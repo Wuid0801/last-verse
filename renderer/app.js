@@ -4,7 +4,8 @@ const END_NAMES = { death: '죽음', escape: '탈출', giveup: '포기' };
 
 let covered = false; // 덮개가 떠 있는 동안(숨기는 중·숨긴 뒤) 입력은 무시한다
 let busy = false;    // 답이 오기 전의 연타는 버린다 — 다음 선택지에 같은 번호가 있으면 원치 않게 골라진다
-let panel = null;    // 열린 패널 id: 'records' | 'settings' | null
+let panel = null;    // 열린 패널 id: 'records' | 'settings' | 'sheet' | null
+let sheet = null;    // 마지막 View의 가방·상태. 직업을 고르기 전과 끝난 판에는 없다
 let wasEnded = null; // 직전에 그린 View가 끝난 판이었는지(처음엔 null)
 let lockUntil = 0;   // 죽은 직후 연타가 마지막 문장을 넘기지 않도록, 이 시각까지 선택 입력을 버린다
 const ENDING_LOCK_MS = 1200;
@@ -63,9 +64,14 @@ function render(view) {
   wasEnded = !!view.ended;
   $('choices').replaceChildren(...view.choices.map(drawChoice));
   chat.scrollTop = chat.scrollHeight; // 선택지 높이가 정해진 뒤에 내려야 맨 아래가 보인다
+  sheet = view.sheet;
 }
 
 async function pick(id) {
+  if (id === '0') { // 가방·상태는 대화에 쌓지 않고 팝업으로 연다. 같은 키로 닫는다
+    if (sheet && !busy) togglePanel('sheet');
+    return;
+  }
   if (busy || panel || Date.now() < lockUntil) return;
   busy = true;
   try {
@@ -94,11 +100,35 @@ async function fillSettings() {
   $('capture').checked = (await api.settings()).captureProtection;
 }
 
+function fillSheet() {
+  const items = sheet.bag.map((i) => {
+    const li = el('li', '', i.name);
+    if (i.note) li.append(el('small', '', i.note));
+    if (i.using) li.append(el('em', '', '사용 중'));
+    return li;
+  });
+  const bag = el('ul', 'bag');
+  bag.append(...(items.length ? items : [el('li', 'empty', '비어 있다.')]));
+  const stats = el('p', 'stats');
+  stats.append(...sheet.stats.map((s) => el('span', '', `${s.name} ${s.value < 0 ? '-' : '+'}${Math.abs(s.value)}`)));
+  $('sheet').replaceChildren(
+    el('h2', '', sheet.className),
+    stats,
+    el('p', '', `체력 ${sheet.hp}/${sheet.maxHp} · 금화 ${sheet.gold}`),
+    el('p', '', `주제 물건: ${sheet.theme || '없음'}`),
+    el('h3', '', `가방 ${sheet.bag.length}/${sheet.bagSize}`),
+    bag,
+    el('small', 'hint', '0 또는 클릭으로 닫기'),
+  );
+}
+
+const FILL = { records: fillRecords, settings: fillSettings, sheet: fillSheet };
+
 async function togglePanel(name) {
   const wasOpen = panel === name;
   closePanel();
   if (wasOpen) return;
-  await (name === 'records' ? fillRecords() : fillSettings());
+  await FILL[name]();
   $(name).hidden = false;
   panel = name;
 }
@@ -112,6 +142,7 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+$('sheet').onclick = () => togglePanel('sheet'); // 팝업을 누르면 닫힌다
 $('recordsBtn').onclick = () => togglePanel('records');
 $('settingsBtn').onclick = () => togglePanel('settings');
 $('hideBtn').onclick = () => api.hide();

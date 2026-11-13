@@ -103,13 +103,25 @@ test('finishing floor 5 ends run with escape', () => {
   assert.equal(choose(story, inEvent('f5-hollow-voice', { floor: 5, eventsOnFloor: 3 }), '1').ended.end, 'escape');
 });
 
-test('bag view does not advance', () => {
+test('bag key adds nothing to the chat', () => {
+  const r = inEvent('f1-dripping-hall');
+  assert.equal(choose(story, r, '0'), r);
+});
+
+test('sheet lists class, stats, hp, gold, theme object and bag', () => {
   const r = inEvent('f1-dripping-hall', { gold: 12, hp: 18 });
-  const out = choose(story, r, '0');
-  assert.deepEqual(out.at, r.at);
-  assert.equal(out.transcript.length, r.transcript.length + 1);
-  assert.equal(out.transcript.at(-1).text, '힘 +3 · 민첩 +1 · 감지 +0 · 의지 +0 / 체력 18/22 · 금화 12 / 주제 물건: 등불 / 가방(2/6): 짧은 검, 물약');
-  assert.match(choose(story, { ...r, themeItemKept: false }, '0').transcript.at(-1).text, /주제 물건: 없음/);
+  assert.deepEqual(viewOf(story, r).sheet, {
+    className: '용병',
+    stats: [{ name: '힘', value: 3 }, { name: '민첩', value: 1 }, { name: '감지', value: 0 }, { name: '의지', value: 0 }],
+    hp: 18, maxHp: 22, gold: 12, theme: '등불', bagSize: 6,
+    bag: [{ name: '짧은 검', note: '피해 3 · 힘', using: true }, { name: '물약', note: '체력 +6', using: false }],
+  });
+  assert.equal(viewOf(story, { ...r, themeItemKept: false }).sheet.theme, null);
+});
+
+test('no sheet before the class pick or after the run ends', () => {
+  assert.equal(viewOf(story, fresh()).sheet, null);
+  assert.equal(viewOf(story, choose(story, inEvent('f5-last-stair', { floor: 5, eventsOnFloor: 3 }), '1')).sheet, null);
 });
 
 test('combat next enters combat with lastFoe set', () => {

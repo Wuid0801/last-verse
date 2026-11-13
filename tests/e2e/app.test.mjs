@@ -209,6 +209,24 @@ test('Esc hides even with a panel open', async (t) => {
   await until(() => win(app, 'isMinimized'));
 });
 
+test('0 opens the bag and status popup and adds nothing to the chat', async (t) => {
+  const { page } = await sandbox(t)();
+  await press(page, '1'); // 용병
+  const lines = await page.locator('#chat > *').count();
+  await page.keyboard.press('0');
+  const sheet = page.locator('#sheet');
+  await sheet.waitFor();
+  const text = await sheet.innerText();
+  for (const s of ['용병', '힘 +3', '체력 22/22', '금화 0', '등불', '짧은 검', '사용 중', '물약']) assert.ok(text.includes(s), `${s} in: ${text}`);
+  assert.equal(await page.locator('#chat > *').count(), lines);
+  await page.keyboard.press('0'); // 같은 키로 닫는다
+  await sheet.waitFor({ state: 'hidden' });
+  await page.locator('.choice', { hasText: '0. 가방 보기' }).click(); // 선택지를 눌러도 열린다
+  await sheet.waitFor();
+  await sheet.click(); // 팝업을 누르면 닫힌다
+  await sheet.waitFor({ state: 'hidden' });
+});
+
 test('the first key after the ending appears does not start a new run', async (t) => {
   const { page } = await sandbox(t)();
   await press(page, '1');

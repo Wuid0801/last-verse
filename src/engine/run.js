@@ -103,16 +103,24 @@ function viewOf(story, run) {
   }
   choices = choices.map((c, i) => ({ id: String(i + 1), chance: null, ...c }));
   if (!run.ended && !run.at.pick) choices.push({ id: '0', label: '가방 보기', chance: null });
-  return { header: { floor: run.floor, place, hp: Math.max(0, run.hp), maxHp: run.maxHp }, transcript: run.transcript, choices, ended: run.ended };
+  return { header: { floor: run.floor, place, hp: Math.max(0, run.hp), maxHp: run.maxHp }, transcript: run.transcript, choices, ended: run.ended, sheet: sheetOf(story, run) };
 }
 
 const STAT_NAMES = [['str', '힘'], ['agi', '민첩'], ['per', '감지'], ['wil', '의지']];
 
-function bagLine(story, run) {
-  const stats = STAT_NAMES.map(([k, n]) => `${n} ${run.stats[k] < 0 ? '-' : '+'}${Math.abs(run.stats[k])}`).join(' · ');
-  const theme = run.themeItemKept ? story.items[run.themeItem].name : '없음';
-  const bag = run.bag.map(id => story.items[id].name).join(', ') || '없음';
-  return `${stats} / 체력 ${run.hp}/${run.maxHp} · 금화 ${run.gold} / 주제 물건: ${theme} / 가방(${run.bag.length}/${BAG_SIZE}): ${bag}`;
+// 가방·상태 팝업에 그릴 내용. 직업을 고르기 전과 판이 끝난 뒤에는 없다.
+function sheetOf(story, run) {
+  if (run.ended || run.at.pick) return null;
+  const using = bestWeapon(story, run);
+  const statName = Object.fromEntries(STAT_NAMES);
+  const note = i => (i.kind === 'weapon' ? `피해 ${2 + (i.damage || 0)} · ${statName[i.stat || 'str']}` : i.heal ? `체력 +${i.heal}` : '');
+  return {
+    className: story.classes[run.classId].name,
+    stats: STAT_NAMES.map(([k, name]) => ({ name, value: run.stats[k] })),
+    hp: run.hp, maxHp: run.maxHp, gold: run.gold, bagSize: BAG_SIZE,
+    theme: run.themeItemKept ? story.items[run.themeItem].name : null,
+    bag: run.bag.map(id => story.items[id]).map(i => ({ name: i.name, note: note(i), using: i === using })),
+  };
 }
 
 // Applies one outcome's effects; with a full bag the first extra item comes back as `pendingDrop`.
@@ -154,7 +162,7 @@ function advance(story, run, rng, next, eventId) {
 
 function choose(story, run, choiceId) {
   if (run.ended || !viewOf(story, run).choices.some(c => c.id === choiceId)) return run;
-  if (choiceId === '0') return say(story, run, 'gm', bagLine(story, run));
+  if (choiceId === '0') return run; // 가방·상태는 대화에 쌓지 않는다. 화면이 view.sheet를 팝업으로 보여 준다
   const n = Number(choiceId) - 1;
   if (run.at.pick) return beginDescent(story, run, run.unlocked[n]);
 
