@@ -7,7 +7,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { JSDOM } = require('jsdom');
 const { loadStory } = require('../../src/engine/story');
-const { startRun, choose, giveUp, viewOf } = require('../../src/engine/run');
+const { startRun, beginDescent, choose, giveUp, viewOf, useItem } = require('../../src/engine/run');
 
 const ROOT = path.join(__dirname, '..', '..');
 const HTML = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
@@ -25,9 +25,10 @@ async function until(fn, ms = 4000) {
 }
 
 // 시드 8: 용병의 첫 사건이 '굴쥐 떼'라, '1'(용병) → '1'(맞선다)이면 전투에 들어간다.
-async function boot(t, { seed = 8, settings = { captureProtection: true } } = {}) {
+// hurt: 용병을 고른 뒤 체력이 그만큼 남은 판에서 시작한다(회복 아이템을 쓸 수 있는 상태).
+async function boot(t, { seed = 8, settings = { captureProtection: true }, hurt } = {}) {
   const fresh = () => startRun(story, { seed, unlockedClassIds: ['sellsword'] });
-  let run = fresh();
+  let run = hurt ? { ...beginDescent(story, fresh(), 'sellsword'), hp: hurt } : fresh();
   const calls = [];
   let onCover;
   let onUncover;
@@ -43,6 +44,7 @@ async function boot(t, { seed = 8, settings = { captureProtection: true } } = {}
       return view();
     },
     giveUp: async () => { run = giveUp(story, run); return view(); },
+    useItem: async (n) => { calls.push(`use:${n}`); run = useItem(story, run, Number(n)); return view(); },
     records: async () => [],
     settings: async () => settings,
     setSettings: async (patch) => Object.assign(settings, patch),
@@ -111,6 +113,35 @@ test('0 opens the bag and status popup and adds nothing to the chat', async (t) 
   assert.equal(s.$('sheet').hidden, false);
   await s.click('sheet'); // 팝업을 누르면 닫힌다
   assert.equal(s.$('sheet').hidden, true);
+});
+
+test('a healing item is used from the bag popup, and the popup stays open with fresh contents', async (t) => {
+  const s = await boot(t, { hurt: 10 });
+  assert.equal(s.$('hp').textContent, '체력 10/22');
+  const lines = s.all('#chat > *').length;
+  await s.key('0');
+  assert.deepEqual(texts(s, '#sheet .use'), ['쓰기']); // 물약만. 무기에는 없다
+  s.all('#sheet .use')[0].click();
+  await tick();
+  assert.deepEqual(s.calls, ['use:1']);
+  assert.equal(s.$('sheet').hidden, false, '쓰기를 눌러도 팝업은 닫히지 않는다');
+  assert.equal(s.$('hp').textContent, '체력 16/22');
+  assert.ok(s.$('sheet').textContent.includes('체력 16/22'));
+  assert.ok(!s.$('sheet').textContent.includes('물약'));
+  assert.equal(s.all('#sheet .use').length, 0);
+  assert.equal(s.all('#chat > *').length, lines + 1);
+  assert.equal(s.all('#chat .sys').at(-1).textContent, '물약을 썼다. 체력 +6');
+});
+
+test('the bag popup offers no use button at full health or in a fight', async (t) => {
+  const s = await boot(t);
+  await s.key('1'); // 용병, 체력 22/22
+  await s.key('0');
+  assert.equal(s.all('#sheet .use').length, 0);
+  await s.key('0');
+  await s.key('1'); // 맞선다 → 전투
+  await s.key('0');
+  assert.equal(s.all('#sheet .use').length, 0);
 });
 
 test('Esc hides even with a panel open, and input is ignored while covered', async (t) => {

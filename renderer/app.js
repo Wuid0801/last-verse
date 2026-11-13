@@ -154,11 +154,32 @@ async function fillSettings() {
   $('diceSetting').checked = !!s.diceAnimation;
 }
 
+// 가방 팝업에서 회복 아이템을 쓴다. 팝업은 열어 둔 채 내용만 새로 그린다.
+async function useItem(n) {
+  if (busy) return;
+  busy = true;
+  try {
+    render(await api.useItem(n));
+    if (sheet) fillSheet();
+    else closePanel();
+  } finally {
+    busy = false;
+  }
+}
+
 function fillSheet() {
-  const items = sheet.bag.map((i) => {
+  const items = sheet.bag.map((i, n) => {
     const li = el('li', '', i.name);
     if (i.note) li.append(el('small', '', i.note));
     if (i.using) li.append(el('em', '', '사용 중'));
+    if (i.usable) {
+      const use = el('button', 'use', '쓰기');
+      use.onclick = (e) => {
+        e.stopPropagation(); // 팝업 클릭(닫기)으로 번지지 않게
+        useItem(n);
+      };
+      li.append(use);
+    }
     return li;
   });
   const bag = el('ul', 'bag');

@@ -3,7 +3,7 @@ const { app, BrowserWindow, ipcMain, screen, globalShortcut, Menu, session } = r
 const fs = require('node:fs');
 const path = require('node:path');
 const { loadStory, validateStory } = require('./src/engine/story');
-const { startRun, resumeRun, choose, giveUp, viewOf } = require('./src/engine/run');
+const { startRun, resumeRun, choose, giveUp, viewOf, useItem } = require('./src/engine/run');
 const { finalizeRecord, unlockedClassIds } = require('./src/engine/records');
 const { openStores } = require('./src/store');
 const {
@@ -57,6 +57,7 @@ function start() {
   });
   ipcMain.handle('game:new', () => commit(run.ended ? newRun() : run)); // 진행 중인 판은 기록 없이 버리지 않는다
   ipcMain.handle('game:giveUp', () => commit(giveUp(story, run)));
+  ipcMain.handle('game:useItem', (_e, n) => commit(useItem(story, run, Number(n)))); // 쓸 수 없는 칸이면 그대로
   ipcMain.handle('records:list', () => records);
   ipcMain.handle('settings:get', () => stores.config.get('settings'));
   ipcMain.handle('settings:set', (_e, patch) => {

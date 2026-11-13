@@ -6,6 +6,7 @@ contextBridge.exposeInMainWorld('api', {
   choose: (id) => ipcRenderer.invoke('game:choose', id),
   newRun: () => ipcRenderer.invoke('game:new'),
   giveUp: () => ipcRenderer.invoke('game:giveUp'),
+  useItem: (n) => ipcRenderer.invoke('game:useItem', n),
   records: () => ipcRenderer.invoke('records:list'),
   settings: () => ipcRenderer.invoke('settings:get'),
   setSettings: (patch) => ipcRenderer.invoke('settings:set', patch),

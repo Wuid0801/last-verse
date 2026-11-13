@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const { loadStory } = require('../../src/engine/story');
 const { createRng } = require('../../src/engine/rng');
-const { startRun, beginDescent, viewOf, drawEvent, choose } = require('../../src/engine/run');
+const { startRun, beginDescent, viewOf, drawEvent, choose, useItem } = require('../../src/engine/run');
 
 const story = loadStory(path.join(__dirname, '..', 'fixtures', 'story-min'));
 const fresh = (seed = 1) => startRun(story, { seed, unlockedClassIds: ['sellsword'] });
@@ -114,9 +114,31 @@ test('sheet lists class, stats, hp, gold, theme object and bag', () => {
     className: '용병',
     stats: [{ name: '힘', value: 3 }, { name: '민첩', value: 1 }, { name: '감지', value: 0 }, { name: '의지', value: 0 }],
     hp: 18, maxHp: 22, gold: 12, theme: '등불', bagSize: 6,
-    bag: [{ name: '짧은 검', note: '피해 3 · 힘', using: true }, { name: '물약', note: '체력 +6', using: false }],
+    bag: [{ name: '짧은 검', note: '피해 3 · 힘', using: true, usable: false }, { name: '물약', note: '체력 +6', using: false, usable: true }],
   });
   assert.equal(viewOf(story, { ...r, themeItemKept: false }).sheet.theme, null);
+});
+
+test('a healing item is used from the bag outside a fight, up to max hp, without a turn passing', () => {
+  const r = inEvent('f1-dripping-hall', { hp: 18 }); // 가방: 짧은 검, 물약(+6)
+  const out = useItem(story, r, 1);
+  assert.deepEqual([out.hp, out.bag, out.at, out.rng], [22, ['short-sword'], r.at, r.rng]);
+  assert.deepEqual(out.transcript.slice(r.transcript.length), [{ who: 'sys', text: '물약을 썼다. 체력 +4' }]);
+  assert.deepEqual(r.bag, ['short-sword', 'potion']); // 입력은 그대로
+  assert.equal(viewOf(story, out).sheet.bag.some(i => i.usable), false);
+});
+
+test('an item cannot be used at full health, from a weapon or empty slot, in a fight or after the end', () => {
+  const r = inEvent('f1-dripping-hall', { hp: 18 });
+  const full = { ...r, hp: 22 };
+  const fight = { ...r, at: { combat: { enemy: story.enemies['cave-rat'], hp: 5, then: null, event: 'f1-dripping-hall', itemMenu: false } } };
+  const over = { ...r, ended: { end: 'giveup', first: 'a', last: 'b' }, at: { done: true } };
+  assert.equal(useItem(story, full, 1), full);
+  assert.equal(useItem(story, r, 0), r); // 무기
+  for (const n of [5, -1, 1.5, NaN]) assert.equal(useItem(story, r, n), r);
+  assert.equal(useItem(story, fight, 1), fight);
+  assert.equal(useItem(story, over, 1), over);
+  assert.equal(viewOf(story, fight).sheet.bag[1].usable, false);
 });
 
 test('no sheet before the class pick or after the run ends', () => {

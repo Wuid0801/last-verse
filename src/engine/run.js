@@ -119,8 +119,22 @@ function sheetOf(story, run) {
     stats: STAT_NAMES.map(([k, name]) => ({ name, value: run.stats[k] })),
     hp: run.hp, maxHp: run.maxHp, gold: run.gold, bagSize: BAG_SIZE,
     theme: run.themeItemKept ? story.items[run.themeItem].name : null,
-    bag: run.bag.map(id => story.items[id]).map(i => ({ name: i.name, note: note(i), using: i === using })),
+    bag: run.bag.map(id => story.items[id]).map((i, n) => ({ name: i.name, note: note(i), using: i === using, usable: canUse(story, run, n) })),
   };
+}
+
+// 가방의 n번째가 지금 쓸 수 있는 회복 아이템인가. 싸움 중에는 전투의 '아이템'(한 턴)으로만 쓴다.
+function canUse(story, run, n) {
+  const item = story.items[run.bag[n]];
+  return !run.ended && !!run.at.event && run.hp < run.maxHp && !!item && item.kind === 'consumable' && item.heal > 0;
+}
+
+// 싸움 밖에서 가방 팝업으로 회복 아이템을 쓴다. 턴이 지나지 않는다. 쓸 수 없으면 run을 그대로 돌려준다.
+function useItem(story, run, n) {
+  if (!canUse(story, run, n)) return run;
+  const item = story.items[run.bag[n]];
+  const hp = Math.min(run.maxHp, run.hp + item.heal);
+  return say(story, { ...run, hp, bag: run.bag.filter((_, j) => j !== n) }, 'sys', `${withJosa(item.name, '을/를')} 썼다. 체력 +${hp - run.hp}`);
 }
 
 // Applies one outcome's effects; with a full bag the first extra item comes back as `pendingDrop`.
@@ -225,4 +239,4 @@ function resumeRun(story, saved) {
   return null;
 }
 
-module.exports = { giveUp, resumeRun, startRun, beginDescent, viewOf, drawEvent, varsOf, say, choose, advance, bestWeapon };
+module.exports = { giveUp, resumeRun, startRun, beginDescent, viewOf, drawEvent, varsOf, say, choose, advance, bestWeapon, useItem };
