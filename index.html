@@ -25,8 +25,11 @@
       <div id="records" class="panel" hidden></div>
       <div id="settings" class="panel" hidden>
         <label><input type="checkbox" id="capture"> 화면 공유·캡처에서 숨기기</label>
+        <label><input type="checkbox" id="diceSetting"> 주사위 장면 보기</label>
         <button id="giveUp">이번 판 포기</button>
       </div>
+      <!-- 주사위 장면: 전체를 덮는 투명 층(어디를 눌러도 넘어간다) 위의 작은 카드 -->
+      <div id="dice" hidden><div class="die"><span id="diceNum"></span><span id="diceLine"></span></div></div>
     </div>
     <div id="cover" hidden><span>.</span></div>
   </div>

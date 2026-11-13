@@ -62,6 +62,7 @@ function start() {
   ipcMain.handle('settings:set', (_e, patch) => {
     const settings = { ...stores.config.get('settings') };
     if (typeof patch?.captureProtection === 'boolean') settings.captureProtection = patch.captureProtection;
+    if (typeof patch?.diceAnimation === 'boolean') settings.diceAnimation = patch.diceAnimation;
     stores.config.set('settings', settings);
     applySettings(win, settings);
     return settings;

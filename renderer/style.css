@@ -65,6 +65,16 @@ input { accent-color: #7a6440; }
   position: absolute; inset: 0; background: #09090a; overflow-y: auto;
   padding: 10px 12px; display: flex; flex-direction: column; gap: 14px;
 }
+#dice { position: absolute; inset: 0; display: grid; place-items: center; cursor: pointer; }
+.die {
+  min-width: 96px; padding: 10px 14px; display: flex; flex-direction: column; align-items: center; gap: 5px;
+  background: #151418; border: 1px solid #2c2830; border-radius: 6px;
+}
+#diceNum { font-size: 30px; line-height: 1; color: #b8954f; }
+#diceLine { font-size: 11px; min-height: 14px; color: #b8954f; }
+#diceLine.ok-t { color: #86b493; }
+#diceLine.ng-t { color: #cc8585; }
+
 #sheet { gap: 8px; cursor: pointer; }
 #sheet h2, #sheet h3, #sheet p, .bag { margin: 0; }
 #sheet h2 { font-size: 14px; font-weight: normal; color: #ddd3c0; }

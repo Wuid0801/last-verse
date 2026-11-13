@@ -9,6 +9,11 @@ let sheet = null;    // 마지막 View의 가방·상태. 직업을 고르기 �
 let wasEnded = null; // 직전에 그린 View가 끝난 판이었는지(처음엔 null)
 let lockUntil = 0;   // 죽은 직후 연타가 마지막 문장을 넘기지 않도록, 이 시각까지 선택 입력을 버린다
 const ENDING_LOCK_MS = 1200;
+let diceOn = false;  // 설정 '주사위 장면 보기'. 기본은 꺼져 있다
+let skipDice = null; // 주사위 장면이 도는 동안에만 있다. 부르면 그 자리에서 끝낸다
+let shown = 0;       // 마지막으로 그린 View의 대화 줄 수. 그 뒤에 온 줄이 새 줄이다
+const SPIN_MS = 600; // 숫자가 도는 시간
+const HOLD_MS = 550; // 멈춘 값과 판정 줄을 보여 주는 시간
 
 function el(tag, cls, text) {
   const e = document.createElement(tag);
@@ -17,7 +22,7 @@ function el(tag, cls, text) {
   return e;
 }
 
-// 판정 줄은 여기서만 그린다. 나중에 주사위 장면을 넣을 때 이 함수만 바꾼다.
+// 대화에 쌓이는 판정 줄은 여기서만 그린다. 주사위 장면은 playDice가 맡는다.
 function drawRoll(text) {
   return el('div', 'roll', text);
 }
@@ -65,6 +70,53 @@ function render(view) {
   $('choices').replaceChildren(...view.choices.map(drawChoice));
   chat.scrollTop = chat.scrollHeight; // 선택지 높이가 정해진 뒤에 내려야 맨 아래가 보인다
   sheet = view.sheet;
+  shown = view.transcript.length;
+}
+
+// 주사위 장면: 숫자가 돌다가 굴린 값에 멈추고, 판정 줄을 잠깐 보여 준 뒤 닫힌다.
+// 판정은 이미 계산돼 저장돼 있다. 여기서는 보여 주기만 한다. 중간에 넘기면 true로 끝난다.
+function playDice(text) {
+  return new Promise((resolve) => {
+    const num = $('diceNum');
+    const line = $('diceLine');
+    const face = () => { num.textContent = 1 + Math.floor(Math.random() * 20); };
+    let hold;
+    const finish = (skipped) => {
+      clearInterval(spin);
+      clearTimeout(land);
+      clearTimeout(hold);
+      $('dice').hidden = true;
+      skipDice = null;
+      resolve(skipped);
+    };
+    line.textContent = '';
+    line.className = '';
+    face();
+    $('dice').hidden = false;
+    const spin = setInterval(face, 60);
+    const land = setTimeout(() => {
+      clearInterval(spin);
+      num.textContent = (text.match(/\d+/) || [''])[0]; // 판정 줄의 첫 숫자가 주사위 값이다(check.js formatRoll)
+      line.textContent = text.replace(/^⬢\s*/, '');
+      line.className = text.endsWith('성공') ? 'ok-t' : 'ng-t';
+      hold = setTimeout(() => finish(false), HOLD_MS);
+    }, SPIN_MS);
+    skipDice = () => finish(true);
+  });
+}
+
+// 새로 온 판정 줄마다 주사위 장면을 먼저 보여 준다. 그 줄부터의 대화는 장면이 끝난 뒤에 그린다.
+async function show(view) {
+  if (diceOn) {
+    for (let i = shown; i < view.transcript.length && !covered; i++) {
+      if (view.transcript[i].who !== 'roll') continue;
+      const chat = $('chat');
+      chat.replaceChildren(...view.transcript.slice(0, i).map(drawLine));
+      chat.scrollTop = chat.scrollHeight;
+      if (await playDice(view.transcript[i].text)) break; // 넘기면 남은 장면도 건너뛴다
+    }
+  }
+  render(view);
 }
 
 async function pick(id) {
@@ -75,7 +127,7 @@ async function pick(id) {
   if (busy || panel || Date.now() < lockUntil) return;
   busy = true;
   try {
-    render(await api.choose(id));
+    await show(await api.choose(id));
   } finally {
     busy = false;
   }
@@ -97,7 +149,9 @@ async function fillRecords() {
 }
 
 async function fillSettings() {
-  $('capture').checked = (await api.settings()).captureProtection;
+  const s = await api.settings();
+  $('capture').checked = s.captureProtection;
+  $('diceSetting').checked = !!s.diceAnimation;
 }
 
 function fillSheet() {
@@ -136,7 +190,10 @@ async function togglePanel(name) {
 document.addEventListener('keydown', (e) => {
   if (covered || e.repeat) return;
   if (e.key === 'Escape') {
+    if (skipDice) skipDice(); // 주사위 장면도 그 자리에서 멈춘다
     api.hide(); // 패널이 열려 있어도 숨기는 것이 먼저다
+  } else if (skipDice) {
+    skipDice(); // 장면 중의 키는 장면만 넘긴다. 선택으로 치지 않는다
   } else if (/^[0-9]$/.test(e.key)) {
     pick(e.key); // 0은 가방 보기
   }
@@ -150,6 +207,11 @@ $('closeBtn').onclick = () => api.close();
 $('capture').onchange = async (e) => {
   e.target.checked = (await api.setSettings({ captureProtection: e.target.checked })).captureProtection;
 };
+$('diceSetting').onchange = async (e) => {
+  diceOn = !!(await api.setSettings({ diceAnimation: e.target.checked })).diceAnimation;
+  e.target.checked = diceOn;
+};
+$('dice').onclick = () => { if (skipDice) skipDice(); }; // 어디를 눌러도 장면을 넘긴다
 $('giveUp').onclick = async () => {
   closePanel();
   render(await api.giveUp());
@@ -157,6 +219,7 @@ $('giveUp').onclick = async () => {
 
 api.onCover(() => {
   covered = true;
+  if (skipDice) skipDice(); // 전역 단축키로 숨길 때도 장면을 멈춘다
   $('cover').hidden = false;
   // 덮개가 실제로 그려진 다음에 최소화되도록, 두 프레임 뒤에 알린다.
   requestAnimationFrame(() => requestAnimationFrame(() => api.covered()));
@@ -166,4 +229,5 @@ api.onUncover(() => {
   $('cover').hidden = true;
 });
 
+api.settings().then((s) => { diceOn = !!s.diceAnimation; });
 api.view().then(render);
