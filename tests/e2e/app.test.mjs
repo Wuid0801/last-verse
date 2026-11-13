@@ -227,6 +227,8 @@ test('0 opens the bag and status popup and adds nothing to the chat', async (t) 
   await sheet.waitFor({ state: 'hidden' });
 });
 
+// 주사위 장면과 팝업의 동작은 앱을 띄우지 않는 tests/renderer/app.test.js가 확인한다.
+
 test('the first key after the ending appears does not start a new run', async (t) => {
   const { page } = await sandbox(t)();
   await press(page, '1');

@@ -5,7 +5,7 @@
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "test": "node --test \"tests/engine/*.test.js\"",
+    "test": "node --test \"tests/engine/*.test.js\" \"tests/renderer/*.test.js\"",
     "test:e2e": "node --test --test-concurrency=1 \"tests/e2e/*.test.mjs\"",
     "validate": "node scripts/validate-story.js data",
     "dist": "npm run validate && electron build/make-icon.cjs && electron-builder --win"
@@ -19,6 +19,7 @@
   "devDependencies": {
     "electron": "^44.11.1",
     "electron-builder": "^26.18.1",
+    "jsdom": "^29.1.1",
     "playwright-core": "^1.65.0"
   },
   "productName": "Last Verse",

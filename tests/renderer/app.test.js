@@ -1,0 +1,213 @@
+// 화면(renderer/app.js)을 앱을 띄우지 않고 확인한다. jsdom으로 index.html을 열고,
+// 메인 프로세스 자리에는 진짜 게임 규칙(src/engine)을 그대로 물린 가짜 api를 둔다.
+// 창 자체의 동작(작업 표시줄로 숨기기, 덮개가 그려진 뒤 최소화)은 tests/e2e에 남아 있다.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { JSDOM } = require('jsdom');
+const { loadStory } = require('../../src/engine/story');
+const { startRun, choose, giveUp, viewOf } = require('../../src/engine/run');
+
+const ROOT = path.join(__dirname, '..', '..');
+const HTML = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+const APP_JS = fs.readFileSync(path.join(ROOT, 'renderer', 'app.js'), 'utf8');
+const story = loadStory(path.join(ROOT, 'tests', 'fixtures', 'story-min'));
+const OPENING = '등불 하나를 들고 계단을 내려갔다.';
+
+const tick = (ms = 0) => new Promise((r) => setTimeout(r, ms));
+async function until(fn, ms = 4000) {
+  const end = Date.now() + ms;
+  while (!fn()) {
+    if (Date.now() > end) throw new Error(`timed out: ${fn}`);
+    await tick(20);
+  }
+}
+
+// 시드 8: 용병의 첫 사건이 '굴쥐 떼'라, '1'(용병) → '1'(맞선다)이면 전투에 들어간다.
+async function boot(t, { seed = 8, settings = { captureProtection: true } } = {}) {
+  const fresh = () => startRun(story, { seed, unlockedClassIds: ['sellsword'] });
+  let run = fresh();
+  const calls = [];
+  let onCover;
+  let onUncover;
+  const dom = new JSDOM(HTML, { runScripts: 'outside-only', pretendToBeVisual: true });
+  t.after(() => dom.window.close());
+  const w = dom.window;
+  const view = () => viewOf(story, run);
+  w.api = {
+    view: async () => view(),
+    choose: async (id) => { // main.js의 game:choose와 같다: 끝난 판의 '1'은 새 판
+      calls.push(id);
+      run = run.ended ? (id === '1' ? fresh() : run) : choose(story, run, String(id));
+      return view();
+    },
+    giveUp: async () => { run = giveUp(story, run); return view(); },
+    records: async () => [],
+    settings: async () => settings,
+    setSettings: async (patch) => Object.assign(settings, patch),
+    hide: () => { calls.push('hide'); onCover(); }, // 메인이 'ui:cover'를 보내는 것까지 흉내 낸다
+    close: () => {},
+    covered: () => {},
+    onCover: (cb) => { onCover = cb; },
+    onUncover: (cb) => { onUncover = cb; },
+  };
+  w.eval(APP_JS);
+  await tick();
+  const $ = (id) => w.document.getElementById(id);
+  const all = (sel) => [...w.document.querySelectorAll(sel)];
+  const key = async (k) => { w.document.dispatchEvent(new w.KeyboardEvent('keydown', { key: k })); await tick(); };
+  const click = async (id) => { $(id).click(); await tick(); };
+  return { $, all, key, click, calls, view, settings, uncover: () => onUncover() };
+}
+
+const texts = (s, sel) => s.all(sel).map((e) => e.textContent);
+
+async function intoFight(s) {
+  await s.key('1'); // 용병
+  await s.key('1'); // 맞선다 → 전투
+}
+
+async function turnDiceOn(s) {
+  await s.click('settingsBtn');
+  await s.click('diceSetting');
+  await s.click('settingsBtn'); // 닫기
+}
+
+test('starts with the opening and the class pick', async (t) => {
+  const s = await boot(t, { seed: 1 });
+  assert.equal(s.all('#chat .gm')[0].textContent, OPENING);
+  assert.deepEqual(texts(s, '.choice'), ['1. 용병']);
+  assert.equal(s.$('place').textContent, '계단 위'); // '지하 0층'은 보이지 않는다
+});
+
+test('a number key chooses, and a checked choice shows its chance bar', async (t) => {
+  const s = await boot(t);
+  await intoFight(s);
+  assert.equal(s.$('place').textContent, '지하 1층 · 굴쥐 떼');
+  assert.equal(s.$('hp').textContent, '체력 22/22');
+  const attack = s.all('.choice')[0];
+  assert.match(attack.textContent, /^1\. 공격.*성공 70%.*실패 30%/);
+  assert.equal(attack.querySelector('.ok').style.width, '70%');
+  assert.equal(s.all('.choice').find((c) => c.textContent.startsWith('3. 아이템')).querySelector('.pr'), null);
+});
+
+test('0 opens the bag and status popup and adds nothing to the chat', async (t) => {
+  const s = await boot(t);
+  await s.key('1'); // 용병
+  const lines = s.all('#chat > *').length;
+  await s.key('0');
+  assert.equal(s.$('sheet').hidden, false);
+  const text = s.$('sheet').textContent;
+  for (const part of ['용병', '힘 +3', '체력 22/22', '금화 0', '등불', '짧은 검', '사용 중', '물약']) assert.ok(text.includes(part), `${part} in: ${text}`);
+  assert.equal(s.all('#chat > *').length, lines);
+  assert.deepEqual(s.calls, ['1']); // 0은 메인에 가지 않는다
+  await s.key('1'); // 팝업이 열려 있는 동안 선택은 막힌다
+  assert.deepEqual(s.calls, ['1']);
+  await s.key('0'); // 같은 키로 닫는다
+  assert.equal(s.$('sheet').hidden, true);
+  s.all('.choice').at(-1).click(); // '0. 가방 보기' 선택지를 눌러도 열린다
+  await tick();
+  assert.equal(s.$('sheet').hidden, false);
+  await s.click('sheet'); // 팝업을 누르면 닫힌다
+  assert.equal(s.$('sheet').hidden, true);
+});
+
+test('Esc hides even with a panel open, and input is ignored while covered', async (t) => {
+  const s = await boot(t);
+  await s.click('recordsBtn');
+  assert.equal(s.$('records').hidden, false);
+  await s.key('Escape');
+  assert.deepEqual(s.calls, ['hide']);
+  assert.equal(s.$('cover').hidden, false);
+  await s.key('1'); // 덮개가 떠 있는 동안은 버려진다
+  assert.deepEqual(s.calls, ['hide']);
+  s.uncover();
+  assert.equal(s.$('cover').hidden, true);
+});
+
+test('the first key after the ending appears does not start a new run', async (t) => {
+  const s = await boot(t, { seed: 1 });
+  await s.key('1'); // 용병
+  await s.click('settingsBtn');
+  await s.click('giveUp');
+  assert.equal(s.all('.ending').length, 1);
+  assert.deepEqual(texts(s, '.choice'), ['1. 새 판']);
+  await s.key('1'); // 연타: 마지막 문장이 넘어가면 안 된다
+  assert.deepEqual(s.calls, ['1']);
+  assert.equal(s.all('.ending').length, 1);
+  await tick(1250);
+  await s.key('1');
+  assert.equal(s.all('.ending').length, 0);
+  assert.deepEqual(texts(s, '.choice'), ['1. 용병']);
+});
+
+test('dice popup is off by default', async (t) => {
+  const s = await boot(t);
+  await intoFight(s);
+  await s.key('1'); // 공격
+  assert.equal(s.$('dice').hidden, true);
+  assert.ok(s.all('#chat .roll').length > 0);
+  assert.equal(s.all('#chat > *').length, s.view().transcript.length);
+});
+
+test('dice popup spins, holds back the roll line, and lands on the roll', async (t) => {
+  const s = await boot(t);
+  await intoFight(s);
+  await turnDiceOn(s);
+  assert.equal(s.settings.diceAnimation, true);
+  const rolls = s.all('#chat .roll').length;
+  await s.key('1'); // 공격
+  assert.equal(s.$('dice').hidden, false);
+  assert.match(s.$('diceNum').textContent, /^([1-9]|1\d|20)$/);
+  assert.equal(s.$('diceLine').textContent, '');
+  assert.equal(s.all('#chat .roll').length, rolls, '장면이 끝나기 전에는 결과 줄이 보이지 않는다');
+  assert.equal(s.$('hp').textContent, '체력 22/22', '체력도 장면이 끝난 뒤에 바뀐다');
+
+  await until(() => s.$('diceLine').textContent !== ''); // 숫자가 멈추고 판정 줄이 뜬다
+  const rolled = s.view().transcript.filter((l) => l.who === 'roll')[rolls].text;
+  assert.equal(s.$('diceNum').textContent, rolled.match(/\d+/)[0]);
+  assert.equal(`⬢ ${s.$('diceLine').textContent}`, rolled);
+  assert.equal(s.$('diceLine').className, rolled.endsWith('성공') ? 'ok-t' : 'ng-t');
+
+  await until(() => s.all('#chat > *').length === s.view().transcript.length); // 남은 장면까지 끝나면 모두 그려진다
+  assert.equal(s.$('dice').hidden, true);
+});
+
+test('a key during the dice popup skips it without choosing', async (t) => {
+  const s = await boot(t);
+  await intoFight(s);
+  await turnDiceOn(s);
+  const before = s.calls.length;
+  await s.key('1'); // 공격
+  assert.equal(s.$('dice').hidden, false);
+  await s.key('1'); // 장면만 넘긴다
+  assert.equal(s.$('dice').hidden, true);
+  assert.equal(s.calls.length, before + 1);
+  assert.equal(s.all('#chat > *').length, s.view().transcript.length);
+});
+
+test('a click on the dice popup skips it', async (t) => {
+  const s = await boot(t);
+  await intoFight(s);
+  await turnDiceOn(s);
+  await s.key('1'); // 공격
+  assert.equal(s.$('dice').hidden, false);
+  await s.click('dice');
+  assert.equal(s.$('dice').hidden, true);
+  assert.equal(s.all('#chat > *').length, s.view().transcript.length);
+});
+
+test('Esc during the dice popup stops it at once and hides', async (t) => {
+  const s = await boot(t);
+  await intoFight(s);
+  await turnDiceOn(s);
+  await s.key('1'); // 공격
+  assert.equal(s.$('dice').hidden, false);
+  await s.key('Escape');
+  assert.equal(s.$('dice').hidden, true);
+  assert.equal(s.calls.at(-1), 'hide');
+  assert.equal(s.$('cover').hidden, false);
+  s.uncover();
+  assert.equal(s.all('#chat > *').length, s.view().transcript.length); // 다시 굴리지 않고 저장된 결과 그대로
+});
