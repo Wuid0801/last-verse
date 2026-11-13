@@ -1,0 +1,12 @@
+[
+  {
+    "id": "cave-rat",
+    "name": "굴쥐 떼",
+    "hp": 5,
+    "defense": 10,
+    "attack": {
+      "dc": 11,
+      "damage": 2
+    }
+  }
+]

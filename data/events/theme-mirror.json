@@ -1,0 +1,58 @@
+[
+  {
+    "id": "t-mirror-behind", "title": "등 뒤의 발소리", "floors": [1, 2], "weight": 3, "theme": "mirror", "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "등 뒤에서 무언가 발소리를 맞춰 걷는다. 돌아보면 아무것도 없다.",
+        "choices": [
+          { "label": "손거울로 등 뒤를 비춘다", "requires": { "items": ["mirror"] },
+            "outcome": { "text": "거울 속, 어깨 너머로 갉는 시체가 보인다. 돌아서기 전에 먼저 내리친다. 시체의 손에서 금화 두 닢이 떨어진다.",
+              "effects": [{ "gold": 2 }], "next": null } },
+          { "label": "홱 돌아본다", "check": { "stat": "per", "dc": 12 },
+            "success": { "text": "그림자 끝이 기둥 뒤로 숨는다. 그 자리에 무덤 이끼가 떨어져 있다.", "effects": [{ "addItem": "grave-moss" }], "next": null },
+            "failure": { "text": "돌아보는 순간 목덜미를 물린다.", "effects": [{ "hp": -1 }], "next": { "combat": "gnawing-dead", "then": null } } },
+          { "label": "걸음을 재촉한다", "outcome": { "text": "발소리는 계단까지 따라오다 그친다. 숨이 턱에 닿는다.", "effects": [{ "hp": -1 }], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "t-mirror-faceless", "title": "얼굴을 잃은 곡꾼", "floors": [3], "weight": 3, "theme": "mirror", "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "너울 쓴 곡꾼이 운다. \"얼굴을 잃었다. 거울이 있으면 다시 찾을 텐데.\"",
+        "choices": [
+          { "label": "손거울을 준다",
+            "outcome": { "text": "손거울을 곡꾼에게 쥐여 준다. 너울 밑에서 거울을 들여다보던 곡꾼이 울음을 그치고, 제 몫의 제삿술을 내민다.",
+              "effects": [{ "loseThemeItem": true }, { "addItem": "funeral-wine" }], "next": null } },
+          { "label": "손거울을 비춰만 준다", "requires": { "items": ["mirror"] }, "check": { "stat": "wil", "dc": 13 },
+            "success": { "text": "곡꾼이 거울 속을 오래 본다. \"내 얼굴이 아니구나.\" 곡꾼이 금화 몇 닢을 떨구고 물러난다.", "effects": [{ "gold": 3 }], "next": null },
+            "failure": { "text": "거울 속을 본 곡꾼이 비명을 지른다.", "effects": [], "next": { "combat": "veiled-mourner", "then": null } } },
+          { "label": "지나간다", "outcome": { "text": "울음이 등 뒤로 멀어진다.", "effects": [], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "t-mirror-pool", "title": "물속 계단", "floors": [4, 5], "weight": 3, "theme": "mirror", "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "고인 물에 비친 계단이 실제보다 한 층 더 깊다. 물속의 내가 먼저 걸음을 뗀다.",
+        "choices": [
+          { "label": "손거울로 물을 비춘다", "requires": { "items": ["mirror"] }, "check": { "stat": "per", "dc": 15 },
+            "success": { "text": "거울과 물이 서로를 비추다 진짜 계단만 남긴다. 숨은 계단참에 흰 꿀 한 병이 놓여 있다.", "effects": [{ "addItem": "white-honey" }], "next": null },
+            "failure": { "text": "거울 속 얼굴이 물속 얼굴과 함께 웃는다. 정신을 차리니 발목까지 물에 잠겼다.", "effects": [{ "hp": -3 }], "next": null } },
+          { "label": "손거울을 물속의 나에게 건넨다",
+            "outcome": { "text": "손거울을 물에 담그자 물속의 내가 받아 들고 먼저 내려간다. 물이 잔잔해지고 몸이 가벼워진다.",
+              "effects": [{ "loseThemeItem": true }, { "maxHp": 2 }], "next": null } },
+          { "label": "벽을 타고 물을 피한다", "check": { "stat": "agi", "dc": 14 },
+            "success": { "text": "젖은 벽을 끝까지 타고 내려간다.", "effects": [], "next": null },
+            "failure": { "text": "손이 미끄러져 물속으로 떨어진다. 물속에서 사제가 솟는다.", "effects": [], "next": { "combat": "drowned-priest", "then": null } } }
+        ]
+      }
+    }
+  }
+]

@@ -1,0 +1,49 @@
+{
+  "name": "last-verse",
+  "version": "1.0.0",
+  "description": "",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test \"tests/engine/*.test.js\"",
+    "test:e2e": "node --test --test-concurrency=1 \"tests/e2e/*.test.mjs\"",
+    "validate": "node scripts/validate-story.js data",
+    "dist": "npm run validate && electron build/make-icon.cjs && electron-builder --win"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "electron-store": "^8.2.0"
+  },
+  "devDependencies": {
+    "electron": "^44.11.1",
+    "electron-builder": "^26.18.1",
+    "playwright-core": "^1.65.0"
+  },
+  "productName": "Last Verse",
+  "build": {
+    "appId": "com.wuid0801.last-verse",
+    "productName": "Last Verse",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "**/*",
+      "build/icon.ico",
+      "data/**",
+      "!tests/**",
+      "!docs/**",
+      "!*.md",
+      "!**/*.map",
+      "!.superpowers/**",
+      "!.*/**",
+      "!dist/**"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico"
+    }
+  }
+}

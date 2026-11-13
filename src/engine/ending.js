@@ -1,0 +1,19 @@
+const { restoreRng } = require('./rng');
+const { fillTemplate, TEMPLATE_FALLBACKS } = require('./korean');
+
+// run.js requires this file, so run.js is required lazily to avoid a circular-export hole.
+const runModule = () => require('./run');
+
+function pickEnding(story, run, end) {
+  const list = story.endings.filter(e => e.theme === run.theme && e.end === end && e.kept === run.themeItemKept);
+  const text = list[Math.floor(restoreRng(run.rng).next() * list.length)].text;
+  return fillTemplate(text, runModule().varsOf(story, run), TEMPLATE_FALLBACKS);
+}
+
+function endRun(story, run, end) {
+  const last = pickEnding(story, run, end);
+  const r = { ...run, ended: { end, first: run.transcript[0].text, last }, at: { done: true } };
+  return { ...r, transcript: [...r.transcript, { who: 'gm', text: last }] };
+}
+
+module.exports = { pickEnding, endRun };

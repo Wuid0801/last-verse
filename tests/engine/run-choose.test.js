@@ -1,0 +1,151 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const { loadStory } = require('../../src/engine/story');
+const { createRng } = require('../../src/engine/rng');
+const { startRun, beginDescent, viewOf, drawEvent, choose } = require('../../src/engine/run');
+
+const story = loadStory(path.join(__dirname, '..', 'fixtures', 'story-min'));
+const fresh = (seed = 1) => startRun(story, { seed, unlockedClassIds: ['sellsword'] });
+const afterPick = (seed = 1) => choose(story, fresh(seed), '1');
+const inEvent = (eventId, over = {}) => {
+  const ev = story.events.find(e => e.id === eventId);
+  return { ...beginDescent(story, fresh(), 'sellsword'), at: { event: eventId, step: ev.start }, ...over };
+};
+const whos = (run, from) => run.transcript.slice(from).map(e => e.who);
+const hopeless = { str: 0, agi: -20, per: 0, wil: 0 }; // every check fails
+
+test('class pick starts the descent', () => {
+  const r = afterPick();
+  assert.deepEqual([r.classId, r.floor, r.themeItemKept], ['sellsword', 1, true]);
+  assert.equal(r.transcript.at(-1).who, 'gm');
+});
+
+test('ignores unknown choice id', () => {
+  const r = afterPick(); assert.equal(choose(story, r, '9'), r);
+  assert.equal(choose(story, r, 'x'), r);
+});
+
+test('does not mutate its input', () => {
+  const r = inEvent('f1-bone-pile'); const copy = JSON.stringify(r);
+  choose(story, r, '1'); assert.equal(JSON.stringify(r), copy);
+});
+
+test('check writes me, roll, gm lines in order', () => {
+  const r = inEvent('f2-broken-bridge', { floor: 2 });
+  const n = r.transcript.length;
+  const out = choose(story, r, '1');
+  assert.deepEqual(whos(out, n).slice(0, 3), ['me', 'roll', 'gm']);
+  assert.notEqual(out.rng, r.rng);
+});
+
+test('same seed and same choices reproduce the same transcript', () => {
+  const play = () => { let r = afterPick(5); for (let i = 0; i < 6; i++) {
+    const ids = viewOf(story, r).choices.map(c => c.id).filter(id => id !== '0');
+    const n = choose(story, r, ids.at(-1)); // last choice is a retreat, so no combat (Task 6) is entered
+    assert.notEqual(n, r); r = n;
+  } return r; };
+  const a = play();
+  assert.deepEqual(a, play());
+  assert.ok(a.floor > 1 || a.eventsOnFloor > 0);
+});
+
+test('effects clamp hp to max, keep gold >= 0, track flags', () => {
+  const r = choose(story, inEvent('f2-shrine', { floor: 2, hp: 21 }), '1');
+  assert.equal(r.hp, 22);
+  assert.ok(r.flags.includes('prayed'));
+  assert.equal(choose(story, inEvent('f1-rusty-door', { gold: 0, stats: hopeless }), '1').gold, 0);
+});
+
+test('flags gate later events', () => {
+  const pool = r => { const rng = createRng(3); return new Set(Array.from({ length: 100 }, () => drawEvent(story, { ...r, floor: 3 }, rng).id)); };
+  const run = inEvent('f2-shrine', { floor: 2 });
+  assert.ok(!pool(run).has('f3-collapsed-hall'));
+  assert.ok(pool(choose(story, run, '1')).has('f3-collapsed-hall'));
+});
+
+test('removeItem removes the held item', () => {
+  const r = inEvent('f1-rusty-door', { bag: ['lockpick'], stats: hopeless });
+  assert.deepEqual(choose(story, r, '1').bag, []);
+});
+
+test('bag full asks what to drop, then continues to stored next', () => {
+  const bag = ['short-sword', 'dagger', 'potion', 'potion', 'lockpick', 'potion'];
+  const r = choose(story, inEvent('f1-bone-pile', { bag }), '1');
+  assert.equal(r.at.drop.item, 'potion');
+  assert.equal(r.transcript.at(-1).text, '가방이 가득 찼다. 무엇을 버릴까?');
+  const labels = viewOf(story, r).choices.map(c => c.label);
+  assert.equal(labels[0], '버린다: 짧은 검');
+  assert.equal(labels[6], '물약을 두고 간다');
+  const dropped = choose(story, r, '1');
+  assert.equal(dropped.bag.length, 6); assert.ok(!dropped.bag.includes('short-sword'));
+  assert.ok(dropped.at.event && !dropped.at.drop);
+  assert.deepEqual(choose(story, r, '7').bag, bag);
+});
+
+test('floor advances after EVENTS_PER_FLOOR events', () => {
+  const out = choose(story, inEvent('f1-dripping-hall', { eventsOnFloor: 3 }), '1');
+  assert.deepEqual([out.floor, out.eventsOnFloor], [2, 0]);
+  assert.ok(out.transcript.some(e => e.who === 'sys' && e.text === '— 지하 2층 —'));
+  assert.equal(out.transcript.at(-1).who, 'gm');
+  const mid = choose(story, inEvent('f1-dripping-hall', { eventsOnFloor: 1 }), '1');
+  assert.deepEqual([mid.floor, mid.eventsOnFloor], [1, 2]);
+});
+
+test('hp <= 0 ends run with death', () => {
+  const out = choose(story, inEvent('f2-broken-bridge', { floor: 2, hp: 1, stats: hopeless }), '1');
+  assert.equal(out.ended.end, 'death');
+  assert.deepEqual(out.at, { done: true });
+});
+
+test('finishing floor 5 ends run with escape', () => {
+  assert.equal(choose(story, inEvent('f5-last-stair', { floor: 5, eventsOnFloor: 3 }), '1').ended.end, 'escape');
+  assert.equal(choose(story, inEvent('f5-hollow-voice', { floor: 5, eventsOnFloor: 3 }), '1').ended.end, 'escape');
+});
+
+test('bag view does not advance', () => {
+  const r = inEvent('f1-dripping-hall', { gold: 12, hp: 18 });
+  const out = choose(story, r, '0');
+  assert.deepEqual(out.at, r.at);
+  assert.equal(out.transcript.length, r.transcript.length + 1);
+  assert.equal(out.transcript.at(-1).text, '힘 +3 · 민첩 +1 · 감지 +0 · 의지 +0 / 체력 18/22 · 금화 12 / 주제 물건: 등불 / 가방(2/6): 짧은 검, 물약');
+  assert.match(choose(story, { ...r, themeItemKept: false }, '0').transcript.at(-1).text, /주제 물건: 없음/);
+});
+
+test('combat next enters combat with lastFoe set', () => {
+  const out = choose(story, inEvent('f1-rats'), '1');
+  assert.deepEqual(out.at.combat, { enemy: story.enemies['cave-rat'], hp: 5, then: null, event: 'f1-rats', itemMenu: false });
+  assert.equal(out.lastFoe, 'cave-rat');
+  assert.equal(out.transcript.at(-1).text, '굴쥐 떼가 앞을 막는다.');
+});
+
+test('ended run is returned as is', () => {
+  const r = choose(story, inEvent('f5-last-stair', { floor: 5, eventsOnFloor: 3 }), '1');
+  assert.equal(choose(story, r, '1'), r);
+});
+
+test('requires.gold hides a choice until the run holds that much gold', () => {
+  const s = structuredClone(story);
+  s.events.find(e => e.id === 'f1-dripping-hall').steps.a.choices[0].requires = { gold: 3 };
+  const labelsAt = gold => viewOf(s, { ...inEvent('f1-dripping-hall'), gold }).choices.map(c => c.label);
+  assert.ok(!labelsAt(2).includes('벽을 짚고 걷는다'));
+  assert.ok(labelsAt(3).includes('벽을 짚고 걷는다'));
+});
+
+test('requires.stats hides a choice at modifier N-1 and shows it at N', () => {
+  const s = structuredClone(story);
+  s.events.find(e => e.id === 'f1-dripping-hall').steps.a.choices[0].requires = { stats: { per: 2 } };
+  const labelsAt = per => viewOf(s, { ...inEvent('f1-dripping-hall'), stats: { str: 0, agi: 0, per, wil: 0 } }).choices.map(c => c.label);
+  assert.ok(!labelsAt(1).includes('벽을 짚고 걷는다'));
+  assert.ok(labelsAt(2).includes('벽을 짚고 걷는다'));
+});
+
+test('header: ended run has no place and hp never below 0; drop state names its event', () => {
+  const dead = choose(story, inEvent('f2-broken-bridge', { floor: 2, hp: 1, stats: hopeless }), '1');
+  assert.equal(dead.ended.end, 'death');
+  const h = viewOf(story, { ...dead, hp: -3 }).header;
+  assert.deepEqual([h.place, h.hp], ['', 0]);
+  const bag = ['short-sword', 'dagger', 'potion', 'potion', 'lockpick', 'potion'];
+  const drop = choose(story, inEvent('f1-bone-pile', { bag }), '1');
+  assert.equal(viewOf(story, drop).header.place, story.events.find(e => e.id === 'f1-bone-pile').title);
+});

@@ -1,0 +1,282 @@
+[
+  {
+    "id": "f1-hollow-dog", "title": "속 빈 개", "floors": [1], "weight": 1, "theme": null, "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "갈비뼈 사이가 텅 빈 개가 뼈를 씹고 있다. 이쪽을 보더니 낮게 으르렁거린다.",
+        "choices": [
+          { "label": "굳은 빵을 던져 준다", "requires": { "items": ["stale-bread"] },
+            "outcome": { "text": "개가 빵을 물고 어둠 속으로 물러난다. 돌아보는 눈이 순하다.",
+              "effects": [{ "removeItem": "stale-bread" }, { "setFlag": "spared-dog" }], "next": null } },
+          { "label": "손을 내밀어 달랜다", "check": { "stat": "wil", "dc": 12 },
+            "success": { "text": "개가 손끝 냄새를 맡더니 비켜선다. 꼬리가 한 번 흔들린다.", "effects": [{ "setFlag": "spared-dog" }], "next": null },
+            "failure": { "text": "개가 이빨을 드러내고 달려든다.", "effects": [], "next": { "combat": "hollow-dog", "then": null } } },
+          { "label": "맞선다",
+            "outcome": { "text": "개가 먼저 뛰어오른다.", "effects": [], "next": { "combat": "hollow-dog", "then": "bone" } } }
+        ]
+      },
+      "bone": {
+        "text": "개가 쓰러진 자리에 씹던 뼈가 남았다. 뼈가 이상하게 무겁다.",
+        "choices": [
+          { "label": "뼈를 쪼갠다", "outcome": { "text": "뼈 속에 금화 두 닢이 박혀 있다.", "effects": [{ "gold": 2 }], "next": null } },
+          { "label": "그냥 간다", "outcome": { "text": "뼈를 발로 밀어 두고 걸음을 옮긴다.", "effects": [], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f1-name-wall", "title": "이름 새긴 벽", "floors": [1], "weight": 1, "theme": null, "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "벽 가득 손톱으로 긁은 이름들이 빼곡하다. 맨 아래 하나는 긁힌 자국이 아직 하얗다.",
+        "choices": [
+          { "label": "이름들을 소리 내어 읽는다", "requires": { "stats": { "wil": 2 } },
+            "outcome": { "text": "마지막 이름까지 읽자 벽의 한숨이 잦아든다. 숨이 한결 편하다.", "effects": [{ "hp": 3 }], "next": null } },
+          { "label": "이름 하나를 읽는다", "check": { "stat": "per", "dc": 11 },
+            "success": { "text": "맨 아래 이름이 눈에 박힌다. 잊히지 않을 것 같다.", "effects": [{ "setFlag": "read-names" }], "next": null },
+            "failure": { "text": "글자가 뭉개져 읽히지 않는다. 눈이 따끔거린다.", "effects": [{ "hp": -1 }], "next": null } },
+          { "label": "내 이름을 새긴다",
+            "outcome": { "text": "손톱 끝이 갈라진다. 벽 어딘가에서 한숨이 새어 나온다.", "effects": [{ "hp": -2 }, { "maxHp": 1 }], "next": null } },
+          { "label": "지나친다", "outcome": { "text": "이름들을 등지고 걷는다.", "effects": [], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f1-sealed-coffin", "title": "봉인된 관", "floors": [1], "weight": 1, "theme": null, "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "밀랍으로 봉하고 사슬을 감은 관이 놓여 있다. 안에서 손톱 긁는 소리가 난다.",
+        "choices": [
+          { "label": "녹슨 열쇠로 사슬을 푼다", "requires": { "items": ["rusted-key"] },
+            "outcome": { "text": "열쇠가 돌고 사슬이 흘러내린다. 관 속 주인은 녹슨 도끼를 안은 채 깨지 않는다.",
+              "effects": [{ "removeItem": "rusted-key" }, { "addItem": "rust-axe" }], "next": null } },
+          { "label": "봉인을 뜯는다", "check": { "stat": "str", "dc": 12 },
+            "success": { "text": "밀랍이 갈라진다. 주인의 품에서 녹슨 도끼를 빼내는 순간, 감긴 눈꺼풀이 떨린다.",
+              "effects": [{ "addItem": "rust-axe" }, { "setFlag": "woke-dead" }], "next": null },
+            "failure": { "text": "봉인이 반쯤 뜯긴 채 뚜껑이 들썩인다. 관 속 것이 먼저 일어난다.",
+              "effects": [], "next": { "combat": "gnawing-dead", "then": "axe" } } },
+          { "label": "관을 두고 간다", "outcome": { "text": "긁는 소리가 등 뒤에서 오래 이어진다.", "effects": [], "next": null } }
+        ]
+      },
+      "axe": {
+        "text": "쓰러진 주인의 손에서 녹슨 도끼가 미끄러져 나온다. 날이 아직 무겁다.",
+        "choices": [
+          { "label": "도끼를 챙긴다", "outcome": { "text": "자루에 감긴 천이 축축하다.", "effects": [{ "addItem": "rust-axe" }], "next": null } },
+          { "label": "주인 곁에 둔다", "outcome": { "text": "도끼를 주인 곁에 눕혀 둔다.", "effects": [], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f1-well-bucket", "title": "두레박 우물", "floors": [1], "weight": 1, "theme": null, "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "마른 줄 알았던 우물에서 물 냄새가 올라온다. 썩은 밧줄에 두레박이 매달려 있다.",
+        "choices": [
+          { "label": "줄을 맨손으로 당겨 올린다", "requires": { "stats": { "str": 2 } },
+            "outcome": { "text": "두레박이 단번에 올라온다. 안에 녹슨 열쇠가 들어 있다.", "effects": [{ "addItem": "rusted-key" }], "next": null } },
+          { "label": "두레박을 끌어올린다", "check": { "stat": "str", "dc": 11 },
+            "success": { "text": "물 대신 녹슨 열쇠 하나가 올라온다.", "effects": [{ "addItem": "rusted-key" }], "next": null },
+            "failure": { "text": "밧줄이 끊어지며 손바닥이 쓸린다.", "effects": [{ "hp": -2 }], "next": null } },
+          { "label": "물을 떠 마신다", "outcome": { "text": "쇠 맛이 나는 물이다. 목이 축여진다.", "effects": [{ "hp": 2 }], "next": null } },
+          { "label": "지나친다", "outcome": { "text": "두레박이 바람에 삐걱거린다.", "effects": [], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f1-ash-altar", "title": "재 덮인 제단", "floors": [1], "weight": 1, "theme": null, "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "재가 수북한 제단 한가운데 엄지손가락 자국이 찍혀 있다. 재는 아직 따뜻하다.",
+        "choices": [
+          { "label": "재를 이마에 바른다",
+            "outcome": { "text": "재가 살갗에 스민다. 어딘가에서 누군가 고개를 숙인다.", "effects": [{ "setFlag": "ash-brow" }], "next": null } },
+          { "label": "재를 헤친다", "check": { "stat": "per", "dc": 12 },
+            "success": { "text": "재 속에서 녹아 붙은 금화 세 닢이 나온다.", "effects": [{ "gold": 3 }], "next": null },
+            "failure": { "text": "재가 일어나 날개를 편다.", "effects": [], "next": { "combat": "ash-moths", "then": null } } },
+          { "label": "물러선다", "outcome": { "text": "재 냄새가 옷에 밴다.", "effects": [], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f1-toll-crone", "title": "계단참의 노파", "floors": [1], "weight": 1, "theme": null, "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "좁은 계단참에 노파가 의자를 놓고 앉아 있다. \"지나가려면 두 닢.\"",
+        "choices": [
+          { "label": "두 닢을 건넨다", "requires": { "gold": 2 },
+            "outcome": { "text": "노파가 금화를 깨물어 보고 다리를 오므린다.", "effects": [{ "gold": -2 }], "next": null } },
+          { "label": "나중에 갚겠다고 한다",
+            "outcome": { "text": "노파가 손톱으로 손등에 금을 긋는다. \"아래에서 받으마.\"", "effects": [{ "setFlag": "promised-toll" }], "next": null } },
+          { "label": "몰래 지나간다", "check": { "stat": "agi", "dc": 12 },
+            "success": { "text": "노파는 끝내 고개를 들지 않는다.", "effects": [], "next": null },
+            "failure": { "text": "지팡이가 정강이를 후려친다.", "effects": [{ "hp": -2 }], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f1-moth-lamp", "title": "나방 붙은 등잔", "floors": [1], "weight": 1, "theme": null, "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "천장에 매달린 등잔에 잿빛 나방이 새까맣게 붙어 있다. 등잔 안에서 기름이 출렁인다.",
+        "choices": [
+          { "label": "살그머니 기름병을 뺀다", "check": { "stat": "agi", "dc": 12 },
+            "success": { "text": "나방이 깨기 전에 기름병만 빼낸다.", "effects": [{ "addItem": "lamp-oil" }], "next": null },
+            "failure": { "text": "나방 떼가 얼굴로 쏟아진다.", "effects": [], "next": { "combat": "ash-moths", "then": null } } },
+          { "label": "손뼉을 쳐 쫓는다",
+            "outcome": { "text": "나방이 한꺼번에 날아올라 이쪽으로 몰려온다.", "effects": [], "next": { "combat": "ash-moths", "then": "lamp" } } },
+          { "label": "건드리지 않는다", "outcome": { "text": "나방 날개 소리가 바스락거린다.", "effects": [], "next": null } }
+        ]
+      },
+      "lamp": {
+        "text": "나방이 흩어진 자리에 등잔만 흔들린다. 기름이 아직 반쯤 남았다.",
+        "choices": [
+          { "label": "기름을 챙긴다", "outcome": { "text": "기름병을 품에 넣는다.", "effects": [{ "addItem": "lamp-oil" }], "next": null } },
+          { "label": "그냥 간다", "outcome": { "text": "등잔이 혼자 흔들린다.", "effects": [], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f1-crawling-dead", "title": "기어 오는 시체", "floors": [1], "weight": 1, "theme": null, "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "턱만 성한 시체가 바닥을 기어 다가온다. 이빨 부딪는 소리가 쉬지 않는다.",
+        "choices": [
+          { "label": "맞선다",
+            "outcome": { "text": "{무기:을/를} 고쳐 쥔다.", "effects": [], "next": { "combat": "gnawing-dead", "then": "loot" } } },
+          { "label": "옆으로 피해 달린다", "check": { "stat": "agi", "dc": 10 },
+            "success": { "text": "느린 손이 허공만 긁는다.", "effects": [], "next": null },
+            "failure": { "text": "발목을 물렸다.", "effects": [{ "hp": -3 }], "next": null } }
+        ]
+      },
+      "loot": {
+        "text": "시체의 품에 헝겊 꾸러미가 있다. 굳은 빵 한 덩이다.",
+        "choices": [
+          { "label": "챙긴다", "outcome": { "text": "곰팡이를 털어 낸다.", "effects": [{ "addItem": "stale-bread" }], "next": null } },
+          { "label": "두고 간다", "outcome": { "text": "꾸러미를 시체 품에 도로 넣는다.", "effects": [], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f1-moss-graves", "title": "이끼 낀 무덤들", "floors": [1], "weight": 1, "theme": null, "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "낮은 무덤들이 창백한 이끼에 덮여 있다. 이끼가 숨 쉬듯 희미하게 빛난다.",
+        "choices": [
+          { "label": "빛이 짙은 이끼만 고른다", "requires": { "stats": { "per": 2 } },
+            "outcome": { "text": "빛이 짙은 쪽이 먹을 수 있는 이끼다. 한 줌을 챙긴다.", "effects": [{ "addItem": "grave-moss" }], "next": null } },
+          { "label": "이끼를 뜯는다", "check": { "stat": "per", "dc": 11 },
+            "success": { "text": "먹을 수 있는 이끼를 골라 뜯는다.", "effects": [{ "addItem": "grave-moss" }], "next": null },
+            "failure": { "text": "잘못 뜯은 이끼에 손이 부어오른다.", "effects": [{ "hp": -2 }], "next": null } },
+          { "label": "무덤 곁에 앉아 쉰다",
+            "outcome": { "text": "잠깐 눈을 붙인다. 아무도 깨우지 않았다.", "effects": [{ "hp": 2 }], "next": null } },
+          { "label": "지나간다", "outcome": { "text": "이끼 빛이 발자국을 따라온다.", "effects": [], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f1-cracked-floor", "title": "갈라진 바닥", "floors": [1], "weight": 1, "theme": null, "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "바닥이 길게 갈라져 따뜻한 바람이 올라온다. 틈 아래에서 무언가 반짝인다.",
+        "choices": [
+          { "label": "손을 넣어 더듬는다", "check": { "stat": "agi", "dc": 11 },
+            "success": { "text": "손끝에 금화 세 닢이 걸려 나온다.", "effects": [{ "gold": 3 }], "next": null },
+            "failure": { "text": "틈이 좁아지며 손목을 문다.", "effects": [{ "hp": -2 }], "next": null } },
+          { "label": "쇠지렛대로 틈을 벌린다", "requires": { "items": ["pry-bar"] },
+            "outcome": { "text": "틈이 벌어지자 금화 네 닢이 드러난다.", "effects": [{ "gold": 4 }], "next": null } },
+          { "label": "꼬챙이로 긁어 올린다", "requires": { "items": ["bent-pick"] },
+            "outcome": { "text": "꼬챙이 끝에 금화가 하나씩 딸려 나온다.", "effects": [{ "gold": 4 }], "next": null } },
+          { "label": "건너간다", "outcome": { "text": "갈라진 틈을 한 걸음에 넘는다.", "effects": [], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f1-weeping-child", "title": "벽을 보는 아이", "floors": [1], "weight": 1, "theme": null, "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "앞쪽에서 아이 우는 소리가 난다. 다가가자 울음이 뚝 그친다. 작은 등이 벽을 보고 서 있다.",
+        "choices": [
+          { "label": "어깨에 손을 얹는다", "check": { "stat": "wil", "dc": 13 },
+            "success": { "text": "아이가 돌아보며 웃고 흩어진다. 눈이 있던 자리는 비어 있었다. 몸이 이상하게 가볍다.", "effects": [{ "hp": 3 }], "next": null },
+            "failure": { "text": "돌아본 얼굴은 입이 귀까지 찢어져 있다. 비명이 머릿속을 긁는다.", "effects": [{ "hp": -2 }], "next": null } },
+          { "label": "말을 건다", "outcome": { "text": "대답 대신 작은 손가락이 아래를 가리킨다.", "effects": [], "next": null } },
+          { "label": "돌아간다", "outcome": { "text": "등 뒤에서 울음이 다시 시작된다.", "effects": [], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f1-collapsed-pantry", "title": "무너진 곳간", "floors": [1], "weight": 1, "theme": null, "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "무너진 선반 아래 식량 꾸러미가 깔려 있다. 썩은 냄새 속에 빵 냄새가 섞여 있다.",
+        "choices": [
+          { "label": "선반을 들어 올린다", "check": { "stat": "str", "dc": 11 },
+            "success": { "text": "선반을 밀어내고 굳은 빵을 꺼낸다.", "effects": [{ "addItem": "stale-bread" }], "next": null },
+            "failure": { "text": "선반이 미끄러져 발등을 찍는다.", "effects": [{ "hp": -2 }], "next": null } },
+          { "label": "틈으로 손을 뻗는다", "check": { "stat": "agi", "dc": 12 },
+            "success": { "text": "손끝에 동전 주머니가 걸린다.", "effects": [{ "gold": 2 }], "next": null },
+            "failure": { "text": "선반 밑에 누운 것이 손을 문다.", "effects": [], "next": { "combat": "gnawing-dead", "then": null } } },
+          { "label": "지나간다", "outcome": { "text": "빵 냄새가 한동안 코끝에 남는다.", "effects": [], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f1-miner-camp", "title": "버려진 야영지", "floors": [1, 2], "weight": 1, "theme": null, "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "식은 모닥불 곁에 모포와 연장이 흩어져 있다. 주인은 서둘러 떠난 것 같다.",
+        "choices": [
+          { "label": "짐을 뒤진다", "check": { "stat": "per", "dc": 12 },
+            "success": { "text": "모포 밑에서 쇠지렛대가 나온다.", "effects": [{ "addItem": "pry-bar" }], "next": null },
+            "failure": { "text": "모포 속에서 잿빛 나방이 쏟아진다.", "effects": [], "next": { "combat": "ash-moths", "then": null } } },
+          { "label": "불씨를 살려 몸을 녹인다",
+            "outcome": { "text": "식은 재에 남은 온기로 손을 녹인다.", "effects": [{ "hp": 2 }], "next": null } },
+          { "label": "지나간다", "outcome": { "text": "주인이 돌아오지 않은 까닭은 묻지 않기로 한다.", "effects": [], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f1-offering-bowl", "title": "얼굴 없는 석상", "floors": [1, 2], "weight": 1, "theme": null, "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "얼굴 없는 석상 앞에 돌 그릇이 놓여 있다. 그릇에 금화가 가득하다.",
+        "choices": [
+          { "label": "금화를 쓸어 담는다",
+            "outcome": { "text": "석상은 얼굴이 없는데도 이쪽을 보는 것 같다.", "effects": [{ "gold": 4 }, { "setFlag": "stole-offering" }], "next": null } },
+          { "label": "한 닢을 바친다", "requires": { "gold": 1 },
+            "outcome": { "text": "그릇 속 금화가 낮게 울린다. 어깨가 가벼워진다.", "effects": [{ "gold": -1 }, { "hp": 2 }], "next": null } },
+          { "label": "석상을 살핀다", "check": { "stat": "per", "dc": 12 },
+            "success": { "text": "석상 목덜미 홈에 녹슨 열쇠가 끼워져 있다.", "effects": [{ "addItem": "rusted-key" }], "next": null },
+            "failure": { "text": "돌가루가 눈에 들어간다.", "effects": [{ "hp": -1 }], "next": null } },
+          { "label": "지나간다", "outcome": { "text": "등 뒤에서 금화 한 닢이 굴러떨어진다.", "effects": [], "next": null } }
+        ]
+      }
+    }
+  }
+]

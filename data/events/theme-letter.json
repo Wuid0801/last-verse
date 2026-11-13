@@ -1,0 +1,59 @@
+[
+  {
+    "id": "t-letter-scent", "title": "편지 냄새", "floors": [1, 2], "weight": 3, "theme": "letter", "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "속 빈 개가 코를 박고 따라온다. 품속의 봉한 편지 냄새를 맡는 것 같다.",
+        "choices": [
+          { "label": "편지 냄새를 맡게 한다", "requires": { "items": ["letter"] },
+            "outcome": { "text": "개가 봉인에 코를 대더니 앞장선다. 개가 멈춘 자리 밑에 누가 묻어 둔 이끼 꾸러미가 있다.",
+              "effects": [{ "addItem": "grave-moss" }, { "setFlag": "spared-dog" }], "next": null } },
+          { "label": "쫓아낸다", "check": { "stat": "str", "dc": 12 },
+            "success": { "text": "발을 구르자 개가 깨갱거리며 달아난다.", "effects": [], "next": null },
+            "failure": { "text": "개가 물러서지 않고 이빨을 드러낸다.", "effects": [], "next": { "combat": "hollow-dog", "then": null } } },
+          { "label": "모른 척 걷는다", "outcome": { "text": "개는 한참을 따라오다 어둠 속에 멈춰 선다.", "effects": [], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "t-letter-claimant", "title": "받을 사람이라는 자", "floors": [3], "weight": 3, "theme": "letter", "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "너울 쓴 곡꾼이 길을 막고 손을 내민다. \"그 편지, 내게 온 것이다.\"",
+        "choices": [
+          { "label": "편지를 건넨다",
+            "outcome": { "text": "봉한 편지를 곡꾼의 손에 얹는다. 곡꾼은 뜯지 않고 품에 넣더니, 재 고약 한 단지를 내민다.",
+              "effects": [{ "loseThemeItem": true }, { "addItem": "ash-salve" }], "next": null } },
+          { "label": "받을 사람의 이름을 묻는다", "requires": { "items": ["letter"] }, "check": { "stat": "per", "dc": 13 },
+            "success": { "text": "곡꾼이 대답하지 못한다. 너울 밑에서 웃음 같은 것이 새고, 곡꾼이 금화를 떨구며 비켜선다.", "effects": [{ "gold": 3 }], "next": null },
+            "failure": { "text": "곡꾼이 아무 이름이나 댄다. 그리고 편지를 빼앗으려 달려든다.", "effects": [], "next": { "combat": "veiled-mourner", "then": null } } },
+          { "label": "거절하고 지나간다", "outcome": { "text": "곡꾼이 등 뒤에서 오래 운다. 그 울음에 귀가 먹먹하다.", "effects": [{ "hp": -1 }], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "t-letter-toll", "title": "봉인을 보는 사제", "floors": [4, 5], "weight": 3, "theme": "letter", "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "물에 잠긴 사제가 젖은 손가락으로 봉인을 가리킨다. \"맨 아래로 가는 편지로구나. 통행료를 내라.\"",
+        "choices": [
+          { "label": "봉인을 보여 준다", "requires": { "items": ["letter"] }, "check": { "stat": "wil", "dc": 15 },
+            "success": { "text": "사제가 봉인 앞에서 고개를 숙인다. 이마에 찍어 준 물에 상처가 아문다.", "effects": [{ "hp": 4 }], "next": null },
+            "failure": { "text": "사제의 눈이 탁해진다. \"뜯어 보면 알겠지.\"", "effects": [], "next": { "combat": "drowned-priest", "then": null } } },
+          { "label": "금화로 통행료를 낸다", "requires": { "gold": 4 },
+            "outcome": { "text": "사제가 금화를 물속에 떨어뜨리고 비켜선다.", "effects": [{ "gold": -4 }], "next": null } },
+          { "label": "편지를 통행료로 내준다",
+            "outcome": { "text": "봉한 편지를 사제에게 건넨다. 사제는 그것을 뜯지 않고 젖은 품에 넣으며, 흰 꿀 한 병을 남긴다.",
+              "effects": [{ "loseThemeItem": true }, { "addItem": "white-honey" }], "next": null } },
+          { "label": "맞선다",
+            "outcome": { "text": "{무기:을/를} 고쳐 쥐고 편지를 품 깊이 넣는다.", "effects": [], "next": { "combat": "drowned-priest", "then": null } } }
+        ]
+      }
+    }
+  }
+]

@@ -1,0 +1,21 @@
+[
+  { "id": "ash-moths", "name": "잿빛 나방 떼", "hp": 4, "defense": 12, "attack": { "dc": 12, "damage": 2 } },
+  { "id": "hollow-dog", "name": "속 빈 개", "hp": 7, "defense": 10, "attack": { "dc": 12, "damage": 3 } },
+  { "id": "gnawing-dead", "name": "갉는 시체", "hp": 8, "defense": 9, "attack": { "dc": 10, "damage": 4 } },
+
+  { "id": "bone-crow", "name": "뼈 까마귀", "hp": 9, "defense": 13, "attack": { "dc": 13, "damage": 2 } },
+  { "id": "chain-hound", "name": "사슬 개", "hp": 11, "defense": 11, "attack": { "dc": 13, "damage": 3 } },
+  { "id": "wax-husk", "name": "밀랍 허물", "hp": 12, "defense": 10, "attack": { "dc": 11, "damage": 3 } },
+
+  { "id": "veiled-mourner", "name": "너울 쓴 곡꾼", "hp": 14, "defense": 12, "attack": { "dc": 13, "damage": 3 } },
+  { "id": "thread-mother", "name": "실 잣는 어미", "hp": 15, "defense": 13, "attack": { "dc": 14, "damage": 3 } },
+  { "id": "stone-eater", "name": "돌 먹는 자", "hp": 19, "defense": 10, "attack": { "dc": 11, "damage": 4 } },
+
+  { "id": "skinless-hunter", "name": "가죽 없는 사냥꾼", "hp": 20, "defense": 12, "attack": { "dc": 15, "damage": 3 } },
+  { "id": "drowned-priest", "name": "물에 잠긴 사제", "hp": 22, "defense": 13, "attack": { "dc": 13, "damage": 3 } },
+  { "id": "rust-sentinel", "name": "녹슨 파수병", "hp": 24, "defense": 14, "attack": { "dc": 12, "damage": 3 } },
+
+  { "id": "nameless-choir", "name": "이름 없는 성가대", "hp": 18, "defense": 16, "attack": { "dc": 16, "damage": 3 } },
+  { "id": "deep-shepherd", "name": "깊은 곳의 목자", "hp": 25, "defense": 15, "attack": { "dc": 13, "damage": 3 } },
+  { "id": "bottom-keeper", "name": "밑바닥 문지기", "hp": 30, "defense": 12, "attack": { "dc": 12, "damage": 4 } }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "t-mask-sniff", "title": "얼굴을 맡는 개", "floors": [1, 2], "weight": 3, "theme": "mask", "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "속 빈 개가 앞을 막고 나무 가면 냄새를 맡는다. 가면 밑의 얼굴을 알아내려는 것 같다.",
+        "choices": [
+          { "label": "가면을 꽉 누르고 버틴다", "requires": { "items": ["mask"] }, "check": { "stat": "wil", "dc": 12 },
+            "success": { "text": "개가 나무 냄새에 재채기를 하고 물러난다. 개가 지키던 자리에 금화 두 닢이 있다.", "effects": [{ "gold": 2 }], "next": null },
+            "failure": { "text": "개가 가면 끝을 물고 늘어진다.", "effects": [], "next": { "combat": "hollow-dog", "then": null } } },
+          { "label": "뒷걸음질 친다", "check": { "stat": "agi", "dc": 12 },
+            "success": { "text": "개가 냄새를 놓치고 고개를 갸웃한다.", "effects": [], "next": null },
+            "failure": { "text": "등을 보이자 개가 달려든다.", "effects": [], "next": { "combat": "hollow-dog", "then": null } } },
+          { "label": "쫓아낸다",
+            "outcome": { "text": "{무기:을/를} 휘두르며 다가선다.", "effects": [], "next": { "combat": "hollow-dog", "then": null } } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "t-mask-faceless", "title": "얼굴 없는 곡꾼들", "floors": [3], "weight": 3, "theme": "mask", "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "너울을 걷은 곡꾼들이 둘러선다. 얼굴이 없는 그들이 손을 내민다. \"그 가면을 다오, 우리 중 하나가 얼굴을 갖게.\"",
+        "choices": [
+          { "label": "나무 가면을 내준다",
+            "outcome": { "text": "나무 가면을 벗어 건넨다. 가면 밑에 숨겨 온 맨얼굴에 바람이 닿는다. 가면을 쓴 곡꾼이 고개를 숙이고, 나머지는 재 고약을 쥐여 주며 길을 연다.",
+              "effects": [{ "loseThemeItem": true }, { "addItem": "ash-salve" }, { "hp": 3 }], "next": null } },
+          { "label": "가면을 붙든 채 지나간다", "requires": { "items": ["mask"] }, "check": { "stat": "wil", "dc": 14 },
+            "success": { "text": "곡꾼들의 손이 가면을 더듬다 미끄러진다. 얼굴을 모르는 것은 붙잡을 수 없다.", "effects": [], "next": null },
+            "failure": { "text": "손톱이 가면 가장자리를 파고든다.", "effects": [{ "hp": -2 }], "next": { "combat": "veiled-mourner", "then": null } } },
+          { "label": "맞선다",
+            "outcome": { "text": "{무기:을/를} 든다. 곡꾼들이 울음을 그친다.", "effects": [], "next": { "combat": "veiled-mourner", "then": null } } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "t-mask-calling", "title": "이름을 부르는 어둠", "floors": [4, 5], "weight": 3, "theme": "mask", "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "어둠이 이름을 부른다. 맞는 이름이다. 나무 가면 너머에서 그것이 얼굴을 찾고 있다.",
+        "choices": [
+          { "label": "가면 속에서 입을 다문다", "requires": { "items": ["mask"] }, "check": { "stat": "wil", "dc": 15 },
+            "success": { "text": "어둠은 대답 없는 나무 얼굴을 지나쳐 다른 이름을 부르며 멀어진다. 숨이 깊어진다.", "effects": [{ "maxHp": 1 }], "next": null },
+            "failure": { "text": "가면이 저절로 들썩인다. 겨우 눌러 쓰지만 이마가 찢어진다.", "effects": [{ "hp": -4 }], "next": null } },
+          { "label": "벽에서 읽은 이름으로 대답한다", "requires": { "flags": ["read-names"] },
+            "outcome": { "text": "남의 이름으로 대답한다. 어둠은 그 이름을 데려가고 다시 부르지 않는다.", "effects": [], "next": null } },
+          { "label": "나무 가면을 어둠에 던져 준다",
+            "outcome": { "text": "나무 가면을 어둠 속으로 던진다. 어둠이 그것을 얼굴인 양 받아 들고 물러간다. 발밑에 그것이 두고 간 흰 꿀이 있다.",
+              "effects": [{ "loseThemeItem": true }, { "addItem": "white-honey" }], "next": null } },
+          { "label": "달린다", "check": { "stat": "agi", "dc": 14 },
+            "success": { "text": "이름이 등 뒤에서 작아진다.", "effects": [], "next": null },
+            "failure": { "text": "이름이 등 뒤에서 이빨을 단다.", "effects": [], "next": { "combat": "skinless-hunter", "then": null } } }
+        ]
+      }
+    }
+  }
+]

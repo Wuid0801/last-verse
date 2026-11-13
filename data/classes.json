@@ -1,0 +1,12 @@
+[
+  { "id": "exiled-knight", "name": "쫓겨난 기사", "stats": { "str": 3, "agi": 1, "per": -1, "wil": 1 },
+    "hp": 22, "items": ["notched-sword", "bitter-tonic"], "unlockAfterRuns": 0 },
+  { "id": "grave-robber", "name": "도굴꾼", "stats": { "str": 0, "agi": 3, "per": 2, "wil": -1 },
+    "hp": 18, "items": ["bone-knife", "bent-pick"], "unlockAfterRuns": 0 },
+  { "id": "ash-pilgrim", "name": "재의 순례자", "stats": { "str": -1, "agi": 1, "per": 2, "wil": 3 },
+    "hp": 20, "items": ["ash-staff", "ash-salve"], "unlockAfterRuns": 0 },
+  { "id": "night-hunter", "name": "밤사냥꾼", "stats": { "str": 1, "agi": 2, "per": 3, "wil": -1 },
+    "hp": 18, "items": ["horn-bow", "hemp-rope"], "unlockAfterRuns": 3 },
+  { "id": "the-returned", "name": "돌아온 자", "stats": { "str": 2, "agi": 2, "per": 1, "wil": 0 },
+    "hp": 20, "items": ["barrow-spear", "charred-map"], "unlockAfterRuns": 8 }
+]

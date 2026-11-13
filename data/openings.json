@@ -1,0 +1,14 @@
+[
+  { "id": "lantern-1", "theme": "lantern", "themeItem": "lantern", "text": "등불 심지를 돋우고 첫 계단에 발을 디뎠다." },
+  { "id": "letter-1", "theme": "letter", "themeItem": "letter", "text": "봉한 편지 한 통을 품에 넣었다. 받을 사람은 맨 아래에 있다고 했다." },
+  { "id": "bell-1", "theme": "bell", "themeItem": "bell", "text": "작은 종을 허리에 매달았다. 길을 잃으면 흔들라고 했다." },
+  { "id": "seed-1", "theme": "seed", "themeItem": "seed", "text": "씨앗 한 톨을 손에 쥐었다. 가장 깊은 곳에 심으라고 했다." },
+  { "id": "mirror-1", "theme": "mirror", "themeItem": "mirror", "text": "손거울에 얼굴을 한 번 비춰 보고 계단을 내려갔다." },
+  { "id": "shoe-1", "theme": "shoe", "themeItem": "shoe", "text": "작은 신발 한 짝을 챙겼다. 나머지 한 짝은 저 아래에 있다." },
+  { "id": "book-1", "theme": "book", "themeItem": "book", "text": "빈 책 한 권을 옆구리에 끼고 내려갔다. 마지막 장에 쓸 말을 찾으러." },
+  { "id": "egg-1", "theme": "egg", "themeItem": "egg", "text": "검은 알 하나를 품에 안았다. 아직 따뜻했다." },
+  { "id": "ring-1", "theme": "ring", "themeItem": "ring", "text": "구리 반지를 끼며 꼭 돌아오겠다고 말했다." },
+  { "id": "hourglass-1", "theme": "hourglass", "themeItem": "hourglass", "text": "모래시계를 뒤집고 내려가기 시작했다. 모래가 다 떨어지기 전에 돌아와야 한다." },
+  { "id": "mask-1", "theme": "mask", "themeItem": "mask", "text": "나무 가면을 썼다. 아래 것들이 내 얼굴을 알아서는 안 된다." },
+  { "id": "feather-1", "theme": "feather", "themeItem": "feather", "text": "흰 깃털 하나를 옷깃에 꽂았다. 땅 밑에는 새가 없다." }
+]

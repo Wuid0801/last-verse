@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+  <title>Last Verse</title>
+  <link rel="stylesheet" href="renderer/style.css">
+</head>
+<body>
+  <div class="widget">
+    <!-- 끌기 영역과 버튼은 형제로 둔다. 버튼을 끌기 영역 안에 no-drag로 박으면 투명 창이 깜빡인다(stock-widget). -->
+    <div class="bar">
+      <span class="drag"><span id="place"></span><span id="hp"></span></span>
+      <span class="btns">
+        <button id="recordsBtn">기록</button>
+        <button id="settingsBtn">설정</button>
+        <button id="hideBtn">숨기기</button>
+        <button id="closeBtn">닫기</button>
+      </span>
+    </div>
+    <div class="main">
+      <div id="chat"></div>
+      <div id="choices"></div>
+      <div id="records" class="panel" hidden></div>
+      <div id="settings" class="panel" hidden>
+        <label><input type="checkbox" id="capture"> 화면 공유·캡처에서 숨기기</label>
+        <button id="giveUp">이번 판 포기</button>
+      </div>
+    </div>
+    <div id="cover" hidden><span>.</span></div>
+  </div>
+  <script src="renderer/app.js"></script>
+</body>
+</html>

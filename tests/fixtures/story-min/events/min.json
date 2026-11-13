@@ -1,0 +1,1214 @@
+[
+  {
+    "id": "f1-rusty-door",
+    "title": "녹슨 철문",
+    "floors": [
+      1,
+      2
+    ],
+    "weight": 3,
+    "theme": null,
+    "exit": false,
+    "start": "door",
+    "steps": {
+      "door": {
+        "text": "녹슨 철문. 문틈으로 무언가 긁는 소리가 난다.",
+        "choices": [
+          {
+            "label": "자물쇠를 딴다",
+            "requires": {
+              "items": [
+                "lockpick"
+              ]
+            },
+            "check": {
+              "stat": "agi",
+              "dc": 12
+            },
+            "success": {
+              "text": "딸깍. 문이 열린다.",
+              "effects": [
+                {
+                  "gold": 3
+                }
+              ],
+              "next": "inside"
+            },
+            "failure": {
+              "text": "핀이 부러진다.",
+              "effects": [
+                {
+                  "removeItem": "lockpick"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "물러선다",
+            "outcome": {
+              "text": "발소리를 죽이고 돌아선다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "inside": {
+        "text": "문 안쪽에 낡은 궤짝이 있다.",
+        "choices": [
+          {
+            "label": "뚜껑을 연다",
+            "outcome": {
+              "text": "바닥에 금화가 깔려 있다.",
+              "effects": [
+                {
+                  "gold": 2
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f1-dripping-hall",
+    "title": "물 떨어지는 복도",
+    "floors": [
+      1
+    ],
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "천장에서 검은 물이 떨어진다. 바닥이 미끄럽다.",
+        "choices": [
+          {
+            "label": "벽을 짚고 걷는다",
+            "outcome": {
+              "text": "손끝이 차가워진다. 무사히 지났다.",
+              "effects": [],
+              "next": null
+            }
+          },
+          {
+            "label": "물러선다",
+            "outcome": {
+              "text": "조용히 돌아선다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f1-bone-pile",
+    "title": "뼈 더미",
+    "floors": [
+      1
+    ],
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "뼈 더미 아래 작은 병이 보인다.",
+        "choices": [
+          {
+            "label": "병을 줍는다",
+            "outcome": {
+              "text": "물약이다. 아직 마개가 단단하다.",
+              "effects": [
+                {
+                  "addItem": "potion"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "물러선다",
+            "outcome": {
+              "text": "조용히 돌아선다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f1-rats",
+    "title": "굴쥐 떼",
+    "floors": [
+      1
+    ],
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "어둠 속에서 수십 개의 눈이 반짝인다.",
+        "choices": [
+          {
+            "label": "맞선다",
+            "outcome": {
+              "text": "굴쥐 떼가 달려든다.",
+              "effects": [],
+              "next": {
+                "combat": "cave-rat",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "물러선다",
+            "outcome": {
+              "text": "조용히 돌아선다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f1-whisper-wall",
+    "title": "속삭이는 벽",
+    "floors": [
+      1
+    ],
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "벽 너머에서 누군가 이름을 부른다.",
+        "choices": [
+          {
+            "label": "귀를 기울인다",
+            "requires": {
+              "stats": {
+                "per": 2
+              }
+            },
+            "outcome": {
+              "text": "벽 틈에서 금화 한 닢이 굴러 나온다.",
+              "effects": [
+                {
+                  "gold": 1
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "귀를 막는다",
+            "outcome": {
+              "text": "소리가 잦아든다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f2-broken-bridge",
+    "title": "부서진 다리",
+    "floors": [
+      2
+    ],
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "깊은 틈 위로 널빤지 하나가 걸려 있다.",
+        "choices": [
+          {
+            "label": "뛰어 건넌다",
+            "check": {
+              "stat": "agi",
+              "dc": 11
+            },
+            "success": {
+              "text": "널빤지가 삐걱거렸지만 건넜다.",
+              "effects": [
+                {
+                  "gold": 2
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "발이 미끄러져 바닥에 쓸린다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "물러선다",
+            "outcome": {
+              "text": "조용히 돌아선다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f2-shrine",
+    "title": "이끼 낀 제단",
+    "floors": [
+      2
+    ],
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "이름 모를 신의 제단. 빛바랜 손자국이 남아 있다.",
+        "choices": [
+          {
+            "label": "손을 얹고 기도한다",
+            "outcome": {
+              "text": "온기가 손바닥에 스민다.",
+              "effects": [
+                {
+                  "setFlag": "prayed"
+                },
+                {
+                  "hp": 2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "물러선다",
+            "outcome": {
+              "text": "조용히 돌아선다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f2-candle-room",
+    "title": "촛농의 방",
+    "floors": [
+      2
+    ],
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "식은 촛농이 바닥을 덮었다.",
+        "choices": [
+          {
+            "label": "제단의 온기를 떠올린다",
+            "requires": {
+              "flags": [
+                "prayed"
+              ]
+            },
+            "outcome": {
+              "text": "촛농 속에서 반짝이는 것을 찾았다.",
+              "effects": [
+                {
+                  "gold": 4
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "그냥 지나친다",
+            "outcome": {
+              "text": "촛농이 신발에 달라붙는다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f2-rats-again",
+    "title": "다시 굴쥐 떼",
+    "floors": [
+      2
+    ],
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "발밑에서 찍찍거리는 소리가 올라온다.",
+        "choices": [
+          {
+            "label": "칼을 뽑는다",
+            "outcome": {
+              "text": "굴쥐 떼가 몰려든다.",
+              "effects": [],
+              "next": {
+                "combat": "cave-rat",
+                "then": "after"
+              }
+            }
+          },
+          {
+            "label": "물러선다",
+            "outcome": {
+              "text": "조용히 돌아선다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "after": {
+        "text": "쥐들이 흩어진 자리에 뼈만 남았다.",
+        "choices": [
+          {
+            "label": "뼈를 뒤진다",
+            "outcome": {
+              "text": "이빨 사이에서 금화를 찾았다.",
+              "effects": [
+                {
+                  "gold": 1
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f2-dry-well",
+    "title": "마른 우물",
+    "floors": [
+      2
+    ],
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "우물 바닥이 보이지 않는다. 돌을 던져도 소리가 없다.",
+        "choices": [
+          {
+            "label": "들여다본다",
+            "outcome": {
+              "text": "바닥에서 무언가 올려다본 것 같다.",
+              "effects": [
+                {
+                  "hp": -1
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "물러선다",
+            "outcome": {
+              "text": "조용히 돌아선다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f3-collapsed-hall",
+    "title": "무너진 회랑",
+    "floors": [
+      3
+    ],
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "지하 {층}층의 회랑이 반쯤 무너져 있다.",
+        "choices": [
+          {
+            "label": "잔해를 헤친다",
+            "check": {
+              "stat": "str",
+              "dc": 11
+            },
+            "success": {
+              "text": "잔해 밑에서 금화가 나온다.",
+              "effects": [
+                {
+                  "gold": 3
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "돌이 어깨를 친다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "물러선다",
+            "outcome": {
+              "text": "조용히 돌아선다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    },
+    "requires": {
+      "flags": [
+        "prayed"
+      ]
+    }
+  },
+  {
+    "id": "f3-black-pool",
+    "title": "검은 웅덩이",
+    "floors": [
+      3
+    ],
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "웅덩이가 하늘 없는 천장을 비춘다.",
+        "choices": [
+          {
+            "label": "물을 마신다",
+            "outcome": {
+              "text": "쓰고 차갑다. 기운이 조금 돌아온다.",
+              "effects": [
+                {
+                  "hp": 2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "물러선다",
+            "outcome": {
+              "text": "조용히 돌아선다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f3-old-grave",
+    "title": "이름 없는 무덤",
+    "floors": [
+      3
+    ],
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "비석에 새긴 글자는 모두 닳아 있다.",
+        "choices": [
+          {
+            "label": "흙을 판다",
+            "outcome": {
+              "text": "썩은 천 아래에서 금화가 나온다.",
+              "effects": [
+                {
+                  "gold": 2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "묵념한다",
+            "outcome": {
+              "text": "잠시 눈을 감는다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f3-scratch-marks",
+    "title": "긁힌 자국",
+    "floors": [
+      3
+    ],
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "벽에 손톱으로 긁은 자국이 길게 이어진다.",
+        "choices": [
+          {
+            "label": "자국을 따라간다",
+            "check": {
+              "stat": "per",
+              "dc": 11
+            },
+            "success": {
+              "text": "자국 끝에서 물약 한 병을 찾았다.",
+              "effects": [
+                {
+                  "addItem": "potion"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "길을 잃고 한참 헤맨다.",
+              "effects": [
+                {
+                  "hp": -1
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "물러선다",
+            "outcome": {
+              "text": "조용히 돌아선다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f3-hollow-voice",
+    "title": "빈 목소리",
+    "floors": [
+      3
+    ],
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "누군가 \"{마지막 적:이/가} 아직 널 기억한다\"고 속삭인다.",
+        "choices": [
+          {
+            "label": "귀를 닫고 버틴다",
+            "check": {
+              "stat": "wil",
+              "dc": 11
+            },
+            "success": {
+              "text": "목소리가 멀어진다.",
+              "effects": [],
+              "next": null
+            },
+            "failure": {
+              "text": "머리가 울려 휘청인다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "물러선다",
+            "outcome": {
+              "text": "조용히 돌아선다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f4-collapsed-hall",
+    "title": "무너진 회랑",
+    "floors": [
+      4
+    ],
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "지하 {층}층의 회랑이 반쯤 무너져 있다.",
+        "choices": [
+          {
+            "label": "잔해를 헤친다",
+            "check": {
+              "stat": "str",
+              "dc": 11
+            },
+            "success": {
+              "text": "잔해 밑에서 금화가 나온다.",
+              "effects": [
+                {
+                  "gold": 3
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "돌이 어깨를 친다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "물러선다",
+            "outcome": {
+              "text": "조용히 돌아선다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f4-black-pool",
+    "title": "검은 웅덩이",
+    "floors": [
+      4
+    ],
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "웅덩이가 하늘 없는 천장을 비춘다.",
+        "choices": [
+          {
+            "label": "물을 마신다",
+            "outcome": {
+              "text": "쓰고 차갑다. 기운이 조금 돌아온다.",
+              "effects": [
+                {
+                  "hp": 2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "물러선다",
+            "outcome": {
+              "text": "조용히 돌아선다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    },
+    "requires": {
+      "notFlags": [
+        "prayed"
+      ]
+    }
+  },
+  {
+    "id": "f4-old-grave",
+    "title": "이름 없는 무덤",
+    "floors": [
+      4
+    ],
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "비석에 새긴 글자는 모두 닳아 있다.",
+        "choices": [
+          {
+            "label": "흙을 판다",
+            "outcome": {
+              "text": "썩은 천 아래에서 금화가 나온다.",
+              "effects": [
+                {
+                  "gold": 2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "묵념한다",
+            "outcome": {
+              "text": "잠시 눈을 감는다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f4-scratch-marks",
+    "title": "긁힌 자국",
+    "floors": [
+      4
+    ],
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "벽에 손톱으로 긁은 자국이 길게 이어진다.",
+        "choices": [
+          {
+            "label": "자국을 따라간다",
+            "check": {
+              "stat": "per",
+              "dc": 11
+            },
+            "success": {
+              "text": "자국 끝에서 물약 한 병을 찾았다.",
+              "effects": [
+                {
+                  "addItem": "potion"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "길을 잃고 한참 헤맨다.",
+              "effects": [
+                {
+                  "hp": -1
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "물러선다",
+            "outcome": {
+              "text": "조용히 돌아선다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f4-hollow-voice",
+    "title": "빈 목소리",
+    "floors": [
+      4
+    ],
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "누군가 \"{마지막 적:이/가} 아직 널 기억한다\"고 속삭인다.",
+        "choices": [
+          {
+            "label": "귀를 닫고 버틴다",
+            "check": {
+              "stat": "wil",
+              "dc": 11
+            },
+            "success": {
+              "text": "목소리가 멀어진다.",
+              "effects": [],
+              "next": null
+            },
+            "failure": {
+              "text": "머리가 울려 휘청인다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "물러선다",
+            "outcome": {
+              "text": "조용히 돌아선다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f5-collapsed-hall",
+    "title": "무너진 회랑",
+    "floors": [
+      5
+    ],
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "지하 {층}층의 회랑이 반쯤 무너져 있다.",
+        "choices": [
+          {
+            "label": "잔해를 헤친다",
+            "check": {
+              "stat": "str",
+              "dc": 11
+            },
+            "success": {
+              "text": "잔해 밑에서 금화가 나온다.",
+              "effects": [
+                {
+                  "gold": 3
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "돌이 어깨를 친다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "물러선다",
+            "outcome": {
+              "text": "조용히 돌아선다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f5-black-pool",
+    "title": "검은 웅덩이",
+    "floors": [
+      5
+    ],
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "웅덩이가 하늘 없는 천장을 비춘다.",
+        "choices": [
+          {
+            "label": "물을 마신다",
+            "outcome": {
+              "text": "쓰고 차갑다. 기운이 조금 돌아온다.",
+              "effects": [
+                {
+                  "hp": 2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "물러선다",
+            "outcome": {
+              "text": "조용히 돌아선다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f5-old-grave",
+    "title": "이름 없는 무덤",
+    "floors": [
+      5
+    ],
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "비석에 새긴 글자는 모두 닳아 있다.",
+        "choices": [
+          {
+            "label": "흙을 판다",
+            "outcome": {
+              "text": "썩은 천 아래에서 금화가 나온다.",
+              "effects": [
+                {
+                  "gold": 2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "묵념한다",
+            "outcome": {
+              "text": "잠시 눈을 감는다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f5-scratch-marks",
+    "title": "긁힌 자국",
+    "floors": [
+      5
+    ],
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "벽에 손톱으로 긁은 자국이 길게 이어진다.",
+        "choices": [
+          {
+            "label": "자국을 따라간다",
+            "check": {
+              "stat": "per",
+              "dc": 11
+            },
+            "success": {
+              "text": "자국 끝에서 물약 한 병을 찾았다.",
+              "effects": [
+                {
+                  "addItem": "potion"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "길을 잃고 한참 헤맨다.",
+              "effects": [
+                {
+                  "hp": -1
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "물러선다",
+            "outcome": {
+              "text": "조용히 돌아선다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f5-hollow-voice",
+    "title": "빈 목소리",
+    "floors": [
+      5
+    ],
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "누군가 \"{마지막 적:이/가} 아직 널 기억한다\"고 속삭인다.",
+        "choices": [
+          {
+            "label": "귀를 닫고 버틴다",
+            "check": {
+              "stat": "wil",
+              "dc": 11
+            },
+            "success": {
+              "text": "목소리가 멀어진다.",
+              "effects": [],
+              "next": null
+            },
+            "failure": {
+              "text": "머리가 울려 휘청인다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "물러선다",
+            "outcome": {
+              "text": "조용히 돌아선다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f5-last-stair",
+    "title": "마지막 계단",
+    "floors": [
+      5
+    ],
+    "weight": 1,
+    "theme": null,
+    "exit": true,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "위로 오르는 계단이 보인다. 문틈으로 빛이 새어 든다.",
+        "choices": [
+          {
+            "label": "계단을 오른다",
+            "outcome": {
+              "text": "{무기:을/를} 꽉 쥐고 빛 속으로 걸어 나간다.",
+              "effects": [],
+              "next": {
+                "end": "escape"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "lantern-gust",
+    "title": "꺼져 가는 불",
+    "floors": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "weight": 1,
+    "theme": "lantern",
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "찬 바람이 불어 {주제 물건:이/가} 흔들린다.",
+        "choices": [
+          {
+            "label": "불꽃을 손으로 감싼다",
+            "outcome": {
+              "text": "불꽃이 버텼다. 손바닥이 그을린다.",
+              "effects": [
+                {
+                  "hp": -1
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "바람에 맡긴다",
+            "outcome": {
+              "text": "불꽃이 꺼졌다. 어둠이 내려앉는다.",
+              "effects": [
+                {
+                  "loseThemeItem": true
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  }
+]

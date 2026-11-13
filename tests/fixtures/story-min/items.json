@@ -1,0 +1,32 @@
+[
+  {
+    "id": "short-sword",
+    "name": "짧은 검",
+    "kind": "weapon",
+    "damage": 1,
+    "stat": "str"
+  },
+  {
+    "id": "dagger",
+    "name": "단검",
+    "kind": "weapon",
+    "damage": 1,
+    "stat": "agi"
+  },
+  {
+    "id": "potion",
+    "name": "물약",
+    "kind": "consumable",
+    "heal": 6
+  },
+  {
+    "id": "lockpick",
+    "name": "자물쇠 따개",
+    "kind": "key"
+  },
+  {
+    "id": "lantern",
+    "name": "등불",
+    "kind": "theme"
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "sellsword",
+    "name": "용병",
+    "stats": {
+      "str": 3,
+      "agi": 1,
+      "per": 0,
+      "wil": 0
+    },
+    "hp": 22,
+    "items": [
+      "short-sword",
+      "potion"
+    ],
+    "unlockAfterRuns": 0
+  },
+  {
+    "id": "scout",
+    "name": "척후",
+    "stats": {
+      "str": 0,
+      "agi": 3,
+      "per": 2,
+      "wil": 0
+    },
+    "hp": 16,
+    "items": [
+      "dagger",
+      "lockpick"
+    ],
+    "unlockAfterRuns": 1
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "theme": "lantern",
+    "end": "death",
+    "kept": true,
+    "text": "등불은 지하 {층}층에서 꺼졌고, 내려간 발소리만 남았다."
+  },
+  {
+    "theme": "lantern",
+    "end": "death",
+    "kept": false,
+    "text": "{주제 물건:은/는} 어둠 속에서 사라졌다. 지하 {층}층이 마지막이었다."
+  },
+  {
+    "theme": "lantern",
+    "end": "escape",
+    "kept": true,
+    "text": "등불이 문턱을 비췄다. 지하 {층}층을 지나 빛 아래로 올라왔다."
+  },
+  {
+    "theme": "lantern",
+    "end": "escape",
+    "kept": false,
+    "text": "손에 빈 손잡이만 쥔 채 지하에서 올라왔다. 금화 {금화}닢이 짤랑거렸다."
+  },
+  {
+    "theme": "lantern",
+    "end": "giveup",
+    "kept": true,
+    "text": "등불을 쥔 채 계단 앞에 앉았다. 더는 내려가지 않았다."
+  },
+  {
+    "theme": "lantern",
+    "end": "giveup",
+    "kept": false,
+    "text": "{주제 물건:을/를} 두고 돌아섰다. 지하 {층}층이 마지막 기억이다."
+  }
+]

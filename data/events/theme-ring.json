@@ -1,0 +1,63 @@
+[
+  {
+    "id": "t-ring-hand", "title": "벽 틈의 손", "floors": [1, 2], "weight": 3, "theme": "ring", "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "벽 틈에서 마른 손 하나가 나와 손가락을 편다. 구리 반지를 달라는 손짓이다.",
+        "choices": [
+          { "label": "반지를 들어 약속을 말한다", "requires": { "items": ["ring"] }, "check": { "stat": "wil", "dc": 12 },
+            "success": { "text": "\"꼭 돌아가겠다고 했다.\" 손이 천천히 물러나고, 틈 안쪽에서 금화 두 닢이 굴러 나온다.", "effects": [{ "gold": 2 }], "next": null },
+            "failure": { "text": "손이 반지를 비틀어 빼려 한다. 겨우 뿌리쳤지만 손가락이 퉁퉁 붓는다.", "effects": [{ "hp": -2 }], "next": null } },
+          { "label": "금화를 쥐여 준다", "requires": { "gold": 2 },
+            "outcome": { "text": "손이 금화를 쥐고 틈으로 들어간다. 대신 굳은 빵 한 덩이가 밀려 나온다.", "effects": [{ "gold": -2 }, { "addItem": "stale-bread" }], "next": null } },
+          { "label": "손을 감추고 지나간다", "check": { "stat": "agi", "dc": 12 },
+            "success": { "text": "마른 손이 허공만 쥔다.", "effects": [], "next": null },
+            "failure": { "text": "마른 손이 손목을 움켜쥔다. 뿌리치느라 살갗이 벗겨진다.", "effects": [{ "hp": -2 }], "next": null } },
+          { "label": "틈을 내리친다",
+            "outcome": { "text": "{무기:으로/로} 틈을 내리친다. 벽 안의 것이 통째로 기어 나온다.", "effects": [], "next": { "combat": "gnawing-dead", "then": null } } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "t-ring-wedding", "title": "곡꾼들의 혼례", "floors": [3], "weight": 3, "theme": "ring", "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "너울 쓴 곡꾼들이 빈 관을 둘러싸고 혼례 노래를 부른다. 신랑 자리가 비었고, 그들이 구리 반지를 본다.",
+        "choices": [
+          { "label": "구리 반지를 관에 넣는다",
+            "outcome": { "text": "구리 반지를 빈 관에 넣는다. 곡꾼들이 노래를 마치고 관 앞에 금화를 쌓아 준다.",
+              "effects": [{ "loseThemeItem": true }, { "gold": 6 }], "next": null } },
+          { "label": "기다리는 사람이 있다고 말한다", "requires": { "items": ["ring"] }, "check": { "stat": "wil", "dc": 14 },
+            "success": { "text": "곡꾼들이 반지를 보고 고개를 숙인다. \"기다리는 이가 있구나.\" 노래가 바뀌자 상처가 조금 아문다.", "effects": [{ "hp": 3 }], "next": null },
+            "failure": { "text": "곡꾼 하나가 너울을 걷고 달려든다.", "effects": [], "next": { "combat": "veiled-mourner", "then": null } } },
+          { "label": "이마의 재를 보인다", "requires": { "flags": ["ash-brow"] },
+            "outcome": { "text": "곡꾼들이 재를 보고 노래를 멈춘다. 상주에게는 반지를 청하지 않는다.", "effects": [], "next": null } },
+          { "label": "몰래 빠져나간다", "check": { "stat": "agi", "dc": 13 },
+            "success": { "text": "노래가 끝나기 전에 관 뒤로 빠져나간다.", "effects": [], "next": null },
+            "failure": { "text": "노래가 뚝 끊긴다.", "effects": [], "next": { "combat": "veiled-mourner", "then": null } } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "t-ring-voice", "title": "낯익은 목소리", "floors": [4, 5], "weight": 3, "theme": "ring", "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "어둠 속에서 목소리가 부른다. 위에 두고 온, 기다리는 사람의 목소리다. \"이제 그만 반지를 벗어 두고 쉬어라.\"",
+        "choices": [
+          { "label": "구리 반지를 벗어 둔다",
+            "outcome": { "text": "구리 반지를 바닥에 내려놓는다. 목소리가 반지를 거두어 가고, 오래 잠들었다 깬 듯 몸이 가볍다.",
+              "effects": [{ "loseThemeItem": true }, { "hp": 8 }], "next": null } },
+          { "label": "반지를 쥐고 대답한다", "requires": { "items": ["ring"] }, "check": { "stat": "wil", "dc": 15 },
+            "success": { "text": "\"꼭 돌아간다고 했다.\" 목소리가 끊긴다. 반지가 손가락을 조이며 몸에 힘이 돈다.", "effects": [{ "maxHp": 2 }], "next": null },
+            "failure": { "text": "목소리가 이빨 가진 것으로 변한다.", "effects": [], "next": { "combat": "skinless-hunter", "then": null } } },
+          { "label": "귀를 막고 걷는다", "outcome": { "text": "목소리가 한참 따라오며 이름을 부른다. 귀가 먹먹하다.", "effects": [{ "hp": -2 }], "next": null } }
+        ]
+      }
+    }
+  }
+]
