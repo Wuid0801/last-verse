@@ -180,6 +180,7 @@ function fillSheet() {
       };
       li.append(use);
     }
+    if (i.blocked) li.append(el('small', 'blocked', i.blocked)); // 왜 지금 못 쓰는지
     return li;
   });
   const bag = el('ul', 'bag');

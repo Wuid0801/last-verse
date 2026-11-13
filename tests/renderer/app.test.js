@@ -133,15 +133,17 @@ test('a healing item is used from the bag popup, and the popup stays open with f
   assert.equal(s.all('#chat .sys').at(-1).textContent, '물약을 썼다. 체력 +6');
 });
 
-test('the bag popup offers no use button at full health or in a fight', async (t) => {
+test('at full health or in a fight the bag popup shows why the item cannot be used, not a button', async (t) => {
   const s = await boot(t);
   await s.key('1'); // 용병, 체력 22/22
   await s.key('0');
   assert.equal(s.all('#sheet .use').length, 0);
+  assert.deepEqual(texts(s, '#sheet .blocked'), ['체력이 가득하다']); // 물약에만
   await s.key('0');
   await s.key('1'); // 맞선다 → 전투
   await s.key('0');
   assert.equal(s.all('#sheet .use').length, 0);
+  assert.deepEqual(texts(s, '#sheet .blocked'), ['싸움 중에는 전투의 아이템으로 쓴다']);
 });
 
 test('Esc hides even with a panel open, and input is ignored while covered', async (t) => {

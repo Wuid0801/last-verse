@@ -119,15 +119,22 @@ function sheetOf(story, run) {
     stats: STAT_NAMES.map(([k, name]) => ({ name, value: run.stats[k] })),
     hp: run.hp, maxHp: run.maxHp, gold: run.gold, bagSize: BAG_SIZE,
     theme: run.themeItemKept ? story.items[run.themeItem].name : null,
-    bag: run.bag.map(id => story.items[id]).map((i, n) => ({ name: i.name, note: note(i), using: i === using, usable: canUse(story, run, n) })),
+    bag: run.bag.map(id => story.items[id]).map((i, n) => {
+      const blocked = useBlock(story, run, n);
+      return { name: i.name, note: note(i), using: i === using, usable: blocked === '', blocked: blocked || '' };
+    }),
   };
 }
 
-// 가방의 n번째가 지금 쓸 수 있는 회복 아이템인가. 싸움 중에는 전투의 '아이템'(한 턴)으로만 쓴다.
-function canUse(story, run, n) {
+// 가방의 n번째 회복 아이템을 지금 쓸 수 있는가: 쓸 수 있으면 '', 못 쓰면 그 이유, 회복 아이템이 아니면 null.
+function useBlock(story, run, n) {
   const item = story.items[run.bag[n]];
-  return !run.ended && !!run.at.event && run.hp < run.maxHp && !!item && item.kind === 'consumable' && item.heal > 0;
+  if (run.ended || !item || item.kind !== 'consumable' || !(item.heal > 0)) return null;
+  if (run.at.combat) return '싸움 중에는 전투의 아이템으로 쓴다'; // 한 턴이 든다
+  if (!run.at.event) return null; // 가방이 가득 차 버릴 것을 고르는 중
+  return run.hp < run.maxHp ? '' : '체력이 가득하다';
 }
+const canUse = (story, run, n) => useBlock(story, run, n) === '';
 
 // 싸움 밖에서 가방 팝업으로 회복 아이템을 쓴다. 턴이 지나지 않는다. 쓸 수 없으면 run을 그대로 돌려준다.
 function useItem(story, run, n) {

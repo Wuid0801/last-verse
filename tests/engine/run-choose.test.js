@@ -114,7 +114,10 @@ test('sheet lists class, stats, hp, gold, theme object and bag', () => {
     className: '용병',
     stats: [{ name: '힘', value: 3 }, { name: '민첩', value: 1 }, { name: '감지', value: 0 }, { name: '의지', value: 0 }],
     hp: 18, maxHp: 22, gold: 12, theme: '등불', bagSize: 6,
-    bag: [{ name: '짧은 검', note: '피해 3 · 힘', using: true, usable: false }, { name: '물약', note: '체력 +6', using: false, usable: true }],
+    bag: [
+      { name: '짧은 검', note: '피해 3 · 힘', using: true, usable: false, blocked: '' },
+      { name: '물약', note: '체력 +6', using: false, usable: true, blocked: '' },
+    ],
   });
   assert.equal(viewOf(story, { ...r, themeItemKept: false }).sheet.theme, null);
 });
@@ -139,6 +142,10 @@ test('an item cannot be used at full health, from a weapon or empty slot, in a f
   assert.equal(useItem(story, fight, 1), fight);
   assert.equal(useItem(story, over, 1), over);
   assert.equal(viewOf(story, fight).sheet.bag[1].usable, false);
+  // 못 쓰는 이유는 팝업에 보여 준다
+  assert.equal(viewOf(story, full).sheet.bag[1].blocked, '체력이 가득하다');
+  assert.equal(viewOf(story, fight).sheet.bag[1].blocked, '싸움 중에는 전투의 아이템으로 쓴다');
+  assert.equal(viewOf(story, full).sheet.bag[0].blocked, ''); // 무기에는 아무 말도 없다
 });
 
 test('no sheet before the class pick or after the run ends', () => {
