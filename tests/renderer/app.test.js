@@ -88,11 +88,11 @@ test('the class pick leads to a fork and a number picks a path', async (t) => {
 });
 
 test('a level-up screen lists stats with their current value and locks capped ones', async (t) => {
-  const s = await boot(t, { over: { at: { levelUp: true }, pendingLevels: 1, stats: { str: 6, agi: 1, per: 0, wil: 0 }, path: 'f1-west', usedEvents: ['f1-rats'] } });
+  const s = await boot(t, { over: { at: { levelUp: true }, pendingLevels: 1, stats: { str: 20, agi: 1, per: 0, wil: 0 }, path: 'f1-west', usedEvents: ['f1-rats'] } });
   assert.equal(s.$('place').textContent, '지하 1층');
   assert.deepEqual(texts(s, '.choice .label'), ['1. 민첩 +1', '2. 감지 +1', '3. 의지 +1', '0. 가방 보기']);
   assert.deepEqual(texts(s, '.choice .note'), ['지금 +1', '지금 +0', '지금 +0']);
-  assert.deepEqual(texts(s, '.locked'), ['힘 +1상한 +6']);
+  assert.deepEqual(texts(s, '.locked'), ['힘 +1상한 +20']);
   await s.key('1'); // 민첩 +1 → 같은 길의 다음 사건
   assert.match(s.$('place').textContent, /^지하 1층 · .+/);
   assert.notEqual(s.$('place').textContent, '지하 1층 · 갈림길');

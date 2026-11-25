@@ -9,6 +9,7 @@ const { successChance } = require('../src/engine/check');
 const { startRun, viewOf, choose, useItem, bestWeapon, bestArmor } = require('../src/engine/run');
 const { startCombat } = require('../src/engine/combat');
 const { buyPrice } = require('../src/engine/shop');
+const { STAT_CAP } = require('../src/engine/growth');
 
 const story = loadStory(path.join(__dirname, '..', 'data'));
 const RUNS = Number(process.argv[2]) || 300;
@@ -111,7 +112,7 @@ function fightLab(classId, level, bag, n) {
   let total = 0;
   for (const enemy of floor5) for (let s = 1; s <= n; s++) {
     let run = choose(story, startRun(story, { seed: s, unlockedClassIds: [classId] }), '1');
-    const stats = { ...run.stats, [main]: Math.min(6, (run.stats[main] || 0) + (level - 1)) };
+    const stats = { ...run.stats, [main]: Math.min(STAT_CAP, (run.stats[main] || 0) + (level - 1)) };
     const maxHp = run.maxHp + 3 * (level - 1);
     run = startCombat(story, { ...run, stats, maxHp, hp: maxHp, bag, floor: FLOORS, rng: s * 31 }, enemy.id, null, story.events.find(e => e.exit).id);
     for (let k = 0; run.at.combat && !run.ended && k < 200; k++) run = choose(story, run, viewOf(story, run).choices[0].id);

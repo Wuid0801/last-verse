@@ -1,5 +1,5 @@
 // 판 안의 성장: 경험치, 레벨, 능력치 상한, 의지 보너스. 매 판 레벨 1에서 시작한다.
-const STAT_CAP = 6;
+const STAT_CAP = 20;
 const STAT_FLOOR = 0;
 const LEVEL_HP = 3; // 레벨업마다 최대·현재 체력
 const WIL_HP = 2;   // 의지 보정 1당 최대 체력(0 이하는 없음)

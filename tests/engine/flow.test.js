@@ -146,11 +146,11 @@ test('level-up choice applies and continues to the next event; two levels ask tw
   assert.deepEqual([done.level, done.stats.str, !!done.at.event], [3, 4, true]);
 });
 
-test('capped stats are listed as locked with 상한 +6', () => {
+test('capped stats are listed as locked with 상한 +20', () => {
   const out = leaveHall({ pendingLevels: 1, stats: { str: STAT_CAP, agi: 1, per: 0, wil: 0 } });
   const v = viewOf(story, out);
   assert.deepEqual(v.choices.map(c => c.label), ['민첩 +1', '감지 +1', '의지 +1', '가방 보기']);
-  assert.deepEqual(v.locked, [{ label: '힘 +1', note: '상한 +6' }]);
+  assert.deepEqual(v.locked, [{ label: '힘 +1', note: '상한 +20' }]);
   assert.equal(choose(story, out, '1').stats.agi, 2); // 번호는 고를 수 있는 것에만 붙는다
 });
 

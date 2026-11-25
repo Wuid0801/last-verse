@@ -49,3 +49,7 @@ test('xp effect feeds gainXp, and a new run starts at level 1 with version 3', (
   const n = ev.steps.a.choices.filter(c => !c.requires).indexOf(open) + 1;
   assert.equal(choose(s, at, String(n)).level + choose(s, at, String(n)).pendingLevels, 2);
 });
+
+test('stat cap is +20 (raised from +6, 2026-11-25)', () => {
+  assert.equal(STAT_CAP, 20);
+});
