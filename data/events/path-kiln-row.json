@@ -258,7 +258,7 @@
                   "hp": -2
                 },
                 {
-                  "xp": 5
+                  "stat": "per"
                 }
               ],
               "next": null
@@ -1018,7 +1018,7 @@
                   "removeItem": "stale-bread"
                 },
                 {
-                  "xp": 5
+                  "stat": "wil"
                 }
               ],
               "next": null

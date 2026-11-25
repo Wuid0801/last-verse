@@ -88,6 +88,11 @@ test('reports an event on a missing path or on a floor its path lacks', () => {
   assert.ok(c.some(e => e.includes('f1-rats')));
 });
 
+test('reports a stat reward with an unknown stat', () => {
+  const errs = errsOf(s => { firstChoice(s).outcome = { text: 'x', effects: [{ stat: 'luck' }], next: null }; });
+  assert.ok(errs.some(e => e.includes('luck')));
+});
+
 test('theme, exit and follow-up events must not have a path', () => { // 후속 사건: 사건에 requires가 붙은 것
   const errs = errsOf(s => {
     s.events.find(e => e.theme).path = 'f1-west';

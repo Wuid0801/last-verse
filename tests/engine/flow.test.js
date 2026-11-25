@@ -187,3 +187,38 @@ test('the bag popup can use a potion at a fork and at a level-up', () => {
   const level = leaveHall({ pendingLevels: 1, hp: 10 });
   assert.equal(useItem(story, level, 1).hp, 16);
 });
+
+// 배움 선택지의 능력치 보상과 얻은 것 한 줄(설계 2026-11-25-last-verse-stat-rewards).
+const withLeaveEffects = effects => {
+  const s = structuredClone(story);
+  s.events.find(e => e.id === 'f1-dripping-hall').steps.a.choices[1].outcome.effects = effects;
+  return s;
+};
+const leaveWith = (s, over = {}) => choose(s, { ...inEvent('f1-dripping-hall', over) }, '2'); // 물러선다
+const gainLine = r => r.transcript.find(l => l.who === 'sys' && /\+\d|상한/.test(l.text) && !l.text.startsWith('—'));
+
+test('a stat reward raises the stat and a system line names what was gained', () => {
+  const s = withLeaveEffects([{ stat: 'agi' }, { stat: 'per' }, { xp: 5 }]);
+  const before = inEvent('f1-dripping-hall');
+  const out = leaveWith(s);
+  assert.deepEqual([out.stats.agi, out.stats.per], [before.stats.agi + 1, before.stats.per + 1]);
+  assert.equal(gainLine(out).text, '민첩 +1 · 감지 +1 · 경험치 +5');
+});
+
+test('a capped stat stays and the line says 상한', () => {
+  const s = withLeaveEffects([{ stat: 'agi' }]);
+  const out = leaveWith(s, { stats: { str: 3, agi: STAT_CAP, per: 0, wil: 0 } });
+  assert.equal(out.stats.agi, STAT_CAP);
+  assert.equal(gainLine(out).text, '민첩 상한');
+});
+
+test('wil from a reward raises max hp like a level-up', () => {
+  const s = withLeaveEffects([{ stat: 'wil' }]);
+  const out = leaveWith(s, { stats: { str: 3, agi: 1, per: 0, wil: 0 }, maxHp: 22, hp: 20 });
+  assert.deepEqual([out.stats.wil, out.maxHp, out.hp], [1, 24, 22]);
+});
+
+test('no gain line when a result gives no stat or xp', () => {
+  const out = leaveWith(withLeaveEffects([]));
+  assert.equal(gainLine(out), undefined);
+});

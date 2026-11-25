@@ -435,3 +435,12 @@ test('stage totals: 4/4/3/3/3 paths, all 17 checked, 205+ general events, varian
   const newItems = Object.values(story.items).filter(i => !BASE.items.includes(i.id));
   assert.ok(newItems.length <= 5 && newItems.every(i => !i.shop && ['consumable', 'key'].includes(i.kind)));
 });
+
+// 배움 선택지는 경험치 대신 능력치를 준다(설계 2026-11-25-last-verse-stat-rewards).
+test('learning choices reward stats', () => {
+  const withStat = story.events.flatMap(e => outcomesOf(e).filter(o => (o.effects || []).some(x => 'stat' in x)).map(o => ({ e, o })));
+  assert.ok(withStat.length >= 6 && withStat.length <= 10, `stat rewards ${withStat.length}`);
+  for (const { e, o } of withStat) assert.ok(o.effects.filter(x => 'stat' in x).length <= 2, e.id);
+  const scale = story.events.find(e => e.id === 'f2-lost-weight').steps.b.choices.find(c => c.label === '저울질 비결을 듣는다');
+  assert.deepEqual(scale.outcome.effects.filter(x => 'stat' in x).map(x => x.stat).sort(), ['agi', 'per']);
+});

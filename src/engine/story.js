@@ -6,7 +6,7 @@ const FLOORS = 5;
 const EVENTS_PER_FLOOR = 4;
 const BAG_SIZE = 6;
 const STATS = ['str', 'agi', 'per', 'wil'];
-const EFFECT_KEYS = ['hp', 'maxHp', 'gold', 'addItem', 'removeItem', 'setFlag', 'clearFlag', 'loseThemeItem', 'xp'];
+const EFFECT_KEYS = ['hp', 'maxHp', 'gold', 'addItem', 'removeItem', 'setFlag', 'clearFlag', 'loseThemeItem', 'xp', 'stat'];
 
 function readJson(file, empty) {
   if (!fs.existsSync(file)) return empty;
@@ -189,6 +189,7 @@ function validateStory(story) {
         if (keys.length !== 1 || !EFFECT_KEYS.includes(keys[0])) { err(`${where}: 알 수 없는 effect ${JSON.stringify(e)}`); continue; }
         if ((keys[0] === 'addItem' || keys[0] === 'removeItem') && !isSlot(e[keys[0]]) && !hasItem(e[keys[0]])) err(`${where}: 없는 아이템 '${e[keys[0]]}'`);
         if (keys[0] === 'xp' && !(Number.isInteger(e.xp) && e.xp >= 0)) err(`${where}: 잘못된 경험치 'xp: ${e.xp}'`);
+        if (keys[0] === 'stat' && !STATS.includes(e.stat)) err(`${where}: 알 수 없는 능력치 '${e.stat}' (stat)`);
       }
       if ((out.effects || []).filter(e => 'addItem' in e).length > 1) err(`${where}: addItem이 한 결과에 둘 이상이다`);
       checkNext(where, from, out.next);

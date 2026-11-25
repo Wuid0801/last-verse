@@ -87,7 +87,7 @@
               "text": "어디가 무너졌고 어디가 숨 쉬는지 그가 읊는다.",
               "effects": [
                 {
-                  "xp": 4
+                  "stat": "per"
                 }
               ],
               "next": null

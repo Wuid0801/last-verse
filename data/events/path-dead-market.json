@@ -720,7 +720,7 @@
               "text": "무게를 속이는 손놀림과 속지 않는 눈을 들려준다.",
               "effects": [
                 {
-                  "xp": 5
+                  "stat": "agi" }, { "stat": "per"
                 }
               ],
               "next": null

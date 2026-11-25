@@ -35,7 +35,7 @@
           { "label": "허리춤의 금화 주머니를 낚는다", "check": { "stat": "agi", "dc": 15 },
             "success": { "text": "줄을 끊어 주머니만 가져온다.", "effects": [{ "gold": 8 }], "next": null },
             "failure": { "text": "줄이 손을 감아 쓸고 간다. 주머니는 놓친다.", "effects": [{ "hp": -2 }], "next": null } },
-          { "label": "행렬이 다 지나갈 때까지 숨어 지켜본다", "outcome": { "text": "사냥꾼들의 걸음과 길을 눈에 새긴다.", "effects": [{ "xp": 3 }], "next": null } }
+          { "label": "행렬이 다 지나갈 때까지 숨어 지켜본다", "outcome": { "text": "사냥꾼들의 걸음과 길을 눈에 새긴다.", "effects": [{ "stat": "agi" }], "next": null } }
         ]
       }
     }

@@ -4,7 +4,7 @@ const { fillTemplate, withJosa, TEMPLATE_FALLBACKS } = require('./korean');
 const { FLOORS, EVENTS_PER_FLOOR, BAG_SIZE } = require('./story');
 const { endRun } = require('./ending');
 const { startCombat, combatChoices, combatTurn } = require('./combat');
-const { gainXp, wilBonus, canRaise, levelUp, need, STAT_CAP, LEVEL_HP, CHECK_XP_PER_FLOOR } = require('./growth');
+const { gainXp, wilBonus, canRaise, levelUp, need, STAT_CAP, LEVEL_HP, WIL_HP, CHECK_XP_PER_FLOOR } = require('./growth');
 const shopModule = () => require('./shop'); // shop.js도 이 파일을 쓰므로 늦게 부른다
 const { pickVariant, variantOf, resolve, resolveEffect } = require('./variant');
 
@@ -274,13 +274,28 @@ function useItem(story, run, n) {
   return say(story, { ...run, hp, bag: run.bag.filter((_, j) => j !== n) }, 'sys', `${withJosa(item.name, '을/를')} 썼다. 체력 +${hp - run.hp}`);
 }
 
+// 결과로 얻은 능력치·경험치를 한 줄로("민첩 +1 · 경험치 +5"). 없으면 빈 글.
+function gainText(before, after, effects) {
+  const name = Object.fromEntries(STAT_NAMES);
+  const parts = effects.filter(e => 'stat' in e)
+    .map(e => (after.stats[e.stat] > before.stats[e.stat] ? `${name[e.stat]} +1` : `${name[e.stat]} 상한`));
+  const xp = effects.filter(e => 'xp' in e).reduce((n, e) => n + e.xp, 0);
+  if (xp) parts.push(`경험치 +${xp}`);
+  return parts.join(' · ');
+}
+
 // Applies one outcome's effects; with a full bag the first extra item comes back as `pendingDrop`.
 function applyEffects(run, effects) {
   let r = { ...run, bag: [...run.bag], flags: [...run.flags] };
   let pendingDrop = null;
   for (const e of effects) {
     if ('xp' in e) r = gainXp(r, e.xp);
-    else if ('hp' in e) r.hp = Math.min(r.maxHp, r.hp + e.hp);
+    else if ('stat' in e) { // 배움 보상: 능력치 +1(상한이면 그대로), 의지는 레벨업처럼 체력도
+      if (!canRaise(r, e.stat)) continue;
+      const value = (r.stats[e.stat] || 0) + 1;
+      r.stats = { ...r.stats, [e.stat]: value };
+      if (e.stat === 'wil' && value >= 1) { r.maxHp += WIL_HP; r.hp += WIL_HP; }
+    } else if ('hp' in e) r.hp = Math.min(r.maxHp, r.hp + e.hp);
     else if ('maxHp' in e) { r.maxHp += e.maxHp; r.hp = Math.min(r.hp, r.maxHp); }
     else if ('gold' in e) r.gold = Math.max(0, r.gold + e.gold);
     else if ('addItem' in e) {
@@ -345,9 +360,12 @@ function choose(story, run, choiceId) {
     if (roll.success) r = gainXp(r, CHECK_XP_PER_FLOOR * r.floor);
   }
   r = say(story, r, 'gm', outcome.text);
-  const applied = applyEffects(r, (outcome.effects || []).map(e => resolveEffect(story, r, e)));
+  const effects = (outcome.effects || []).map(e => resolveEffect(story, r, e));
+  const applied = applyEffects(r, effects);
+  const gained = gainText(r, applied.run, effects);
   r = applied.run;
   if (r.hp <= 0) return done(endRun(story, r, 'death'));
+  if (gained) r = say(story, r, 'sys', gained);
   if (applied.pendingDrop) {
     r = { ...r, at: { drop: { item: applied.pendingDrop, then: outcome.next, event: ev.id } } };
     return done(say(story, r, 'gm', '가방이 가득 찼다. 무엇을 버릴까?'));
