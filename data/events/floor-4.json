@@ -1,6 +1,6 @@
 [
   {
-    "id": "f4-skinless-hunter", "title": "가죽 없는 사냥꾼", "floors": [4], "weight": 1, "theme": null, "exit": false,
+    "id": "f4-skinless-hunter", "title": "가죽 없는 사냥꾼", "floors": [4], "path": "rust-hunt", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -19,13 +19,13 @@
         "text": "그것이 쓰러진 자리 너머에 사냥꾼의 굴이 있다. 먼저 내려온 이들의 짐이 쌓여 있다.",
         "choices": [
           { "label": "붉은 병을 챙긴다", "outcome": { "text": "병마개에 손톱자국이 나 있다.", "effects": [{ "addItem": "red-draught" }], "next": null } },
-          { "label": "금화를 긁어 담는다", "outcome": { "text": "피 묻은 금화 다섯 닢이다.", "effects": [{ "gold": 5 }], "next": null } }
+          { "label": "금화를 긁어 담는다", "outcome": { "text": "피 묻은 금화 열 닢이다.", "effects": [{ "gold": 10 }], "next": null } }
         ]
       }
     }
   },
   {
-    "id": "f4-drowned-chapel", "title": "잠긴 예배당", "floors": [4], "weight": 1, "theme": null, "exit": false,
+    "id": "f4-drowned-chapel", "title": "잠긴 예배당", "floors": [4], "path": "drowned-way", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -51,7 +51,7 @@
     }
   },
   {
-    "id": "f4-rust-sentinel", "title": "녹슨 파수병", "floors": [4], "weight": 1, "theme": null, "exit": false,
+    "id": "f4-rust-sentinel", "title": "녹슨 파수병", "floors": [4], "path": "rust-hunt", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -78,14 +78,14 @@
     }
   },
   {
-    "id": "f4-black-lake", "title": "검은 호수", "floors": [4], "weight": 1, "theme": null, "exit": false,
+    "id": "f4-black-lake", "title": "검은 호수", "floors": [4], "path": "drowned-way", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
         "text": "길이 검은 호수에서 끊긴다. 물가에 밑 빠진 배 한 척이 묶여 있다. 건너편에 희미한 계단이 보인다.",
         "choices": [
           { "label": "배를 저어 건넌다", "check": { "stat": "str", "dc": 14 },
-            "success": { "text": "배가 가라앉기 직전에 건너편에 닿는다. 뱃바닥에 금화가 박혀 있다.", "effects": [{ "gold": 3 }], "next": null },
+            "success": { "text": "배가 가라앉기 직전에 건너편에 닿는다. 뱃바닥에 금화가 박혀 있다.", "effects": [{ "gold": 6 }], "next": null },
             "failure": { "text": "배가 반쯤 가라앉는다. 차가운 물을 헤치고 겨우 기어오른다.", "effects": [{ "hp": -3 }], "next": null } },
           { "label": "화로의 불씨를 물에 띄운다", "requires": { "flags": ["lit-brazier"] },
             "outcome": { "text": "위층에서 피운 불씨가 물 위를 미끄러진다. 얕은 여울이 드러난다.", "effects": [], "next": null } },
@@ -96,7 +96,7 @@
     }
   },
   {
-    "id": "f4-hanging-skins", "title": "널어 둔 가죽들", "floors": [4], "weight": 1, "theme": null, "exit": false,
+    "id": "f4-hanging-skins", "title": "널어 둔 가죽들", "floors": [4], "path": "rust-hunt", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -116,7 +116,7 @@
     }
   },
   {
-    "id": "f4-rust-armory", "title": "녹슨 무기고", "floors": [4], "weight": 1, "theme": null, "exit": false,
+    "id": "f4-rust-armory", "title": "녹슨 무기고", "floors": [4], "path": "rust-hunt", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -128,7 +128,7 @@
           { "label": "쇠지렛대를 끼운다", "requires": { "items": ["pry-bar"] },
             "outcome": { "text": "지렛대 한 번에 시렁이 벌어진다. 녹 사이로 검은 단검이 떨어진다.", "effects": [{ "addItem": "black-dagger" }], "next": null } },
           { "label": "녹 속을 훑어본다", "check": { "stat": "per", "dc": 13 },
-            "success": { "text": "칼집 속에 숨긴 금화가 녹과 함께 쏟아진다.", "effects": [{ "gold": 4 }], "next": null },
+            "success": { "text": "칼집 속에 숨긴 금화가 녹과 함께 쏟아진다.", "effects": [{ "gold": 8 }], "next": null },
             "failure": { "text": "녹슨 날에 손끝을 벤다.", "effects": [{ "hp": -1 }], "next": null } },
           { "label": "건드리지 않는다", "outcome": { "text": "녹 냄새가 옷에 밴다.", "effects": [], "next": null } }
         ]
@@ -136,7 +136,7 @@
     }
   },
   {
-    "id": "f4-echo-well", "title": "메아리 우물", "floors": [4], "weight": 1, "theme": null, "exit": false,
+    "id": "f4-echo-well", "title": "메아리 우물", "floors": [4], "path": "drowned-way", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -146,40 +146,40 @@
             "success": { "text": "메아리가 내 이름을 또렷하게 돌려준다. 그 이름이 아직 내 것이다.", "effects": [{ "maxHp": 2 }], "next": null },
             "failure": { "text": "메아리가 낯선 이름을 돌려준다. 무언가 조금 빠져나간다.", "effects": [{ "maxHp": -1 }], "next": null } },
           { "label": "까마귀가 한 말을 우물에 묻는다", "requires": { "flags": ["heard-omen"] },
-            "outcome": { "text": "우물에서 까마귀 소리가 난다. \"바닥에서 돌아보지 마라.\" 깃털과 함께 금화 두 닢이 떨어진다.", "effects": [{ "gold": 2 }, { "setFlag": "well-omen" }], "next": null } },
+            "outcome": { "text": "우물에서 까마귀 소리가 난다. \"바닥에서 돌아보지 마라.\" 깃털과 함께 금화 네 닢이 떨어진다.", "effects": [{ "gold": 4 }, { "setFlag": "well-omen" }], "next": null } },
           { "label": "그냥 지나간다", "outcome": { "text": "등 뒤에서 내 발소리가 한 번 더 난다.", "effects": [], "next": null } }
         ]
       }
     }
   },
   {
-    "id": "f4-sunken-stair", "title": "잠긴 계단", "floors": [4], "weight": 1, "theme": null, "exit": false,
+    "id": "f4-sunken-stair", "title": "잠긴 계단", "floors": [4], "path": "drowned-way", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
         "text": "아래로 가는 계단이 물에 잠겨 있다. 물 밑에서 무언가 반짝인다.",
         "choices": [
           { "label": "숨을 참고 잠수한다", "check": { "stat": "wil", "dc": 15 },
-            "success": { "text": "바닥까지 내려가 반짝이던 것을 쥐고 올라온다. 금화 다섯 닢이다.", "effects": [{ "gold": 5 }], "next": null },
+            "success": { "text": "바닥까지 내려가 반짝이던 것을 쥐고 올라온다. 금화 열 닢이다.", "effects": [{ "gold": 10 }], "next": null },
             "failure": { "text": "숨이 먼저 끊긴다. 물을 토하며 올라온다.", "effects": [{ "hp": -3 }], "next": null } },
           { "label": "밧줄을 매고 내려간다", "requires": { "items": ["hemp-rope"] },
-            "outcome": { "text": "밧줄을 당겨 가며 천천히 다녀온다. 손에 금화가 쥐여 있다.", "effects": [{ "gold": 4 }], "next": null } },
+            "outcome": { "text": "밧줄을 당겨 가며 천천히 다녀온다. 손에 금화가 쥐여 있다.", "effects": [{ "gold": 8 }], "next": null } },
           { "label": "물가를 돌아간다", "outcome": { "text": "젖은 벽을 짚고 아래로 내려간다.", "effects": [], "next": null } }
         ]
       }
     }
   },
   {
-    "id": "f4-bone-merchant", "title": "뼈 장수", "floors": [4], "weight": 1, "theme": null, "exit": false,
+    "id": "f4-bone-merchant", "title": "뼈 장수", "floors": [4], "path": "rust-hunt", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
         "text": "해골 가면을 쓴 장수가 좌판을 펼쳐 놓았다. \"여기까지 온 손님은 오랜만이군.\"",
         "choices": [
-          { "label": "금화 네 닢에 붉은 물약을 산다", "requires": { "gold": 4 },
-            "outcome": { "text": "장수가 금화를 깨물어 보고 병을 건넨다.", "effects": [{ "gold": -4 }, { "addItem": "red-draught" }], "next": null } },
-          { "label": "금화 일곱 닢에 흰 꿀을 산다", "requires": { "gold": 7 },
-            "outcome": { "text": "장수가 꿀단지를 아까운 듯 쓰다듬고 내준다.", "effects": [{ "gold": -7 }, { "addItem": "white-honey" }], "next": null } },
+          { "label": "금화 여덟 닢에 붉은 물약을 산다", "requires": { "gold": 8 },
+            "outcome": { "text": "장수가 금화를 깨물어 보고 병을 건넨다.", "effects": [{ "gold": -8 }, { "addItem": "red-draught" }], "next": null } },
+          { "label": "금화 열네 닢에 흰 꿀을 산다", "requires": { "gold": 14 },
+            "outcome": { "text": "장수가 꿀단지를 아까운 듯 쓰다듬고 내준다.", "effects": [{ "gold": -14 }, { "addItem": "white-honey" }], "next": null } },
           { "label": "좌판을 슬쩍한다", "check": { "stat": "agi", "dc": 15 },
             "success": { "text": "제삿술 한 병이 소매로 들어온다. 장수는 웃기만 한다.", "effects": [{ "addItem": "funeral-wine" }], "next": null },
             "failure": { "text": "뼈 손가락이 손목을 꺾는다. \"손님, 그건 팔 물건이 아니야.\"", "effects": [{ "hp": -3 }], "next": null } },
@@ -189,7 +189,7 @@
     }
   },
   {
-    "id": "f4-old-delver", "title": "먼저 내려온 자", "floors": [4], "weight": 1, "theme": null, "exit": false,
+    "id": "f4-old-delver", "title": "먼저 내려온 자", "floors": [4], "path": "rust-hunt", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -200,14 +200,14 @@
           { "label": "벽에서 읽은 이름으로 부른다", "requires": { "flags": ["read-names"] },
             "outcome": { "text": "그가 눈을 뜬다. \"내 이름이 아직 저 위에 있구나.\" 웃으며 흰 꿀단지를 쥐여 준다.", "effects": [{ "addItem": "white-honey" }], "next": null } },
           { "label": "숨이 붙은 채로 짐을 뒤진다", "check": { "stat": "per", "dc": 14 },
-            "success": { "text": "안감 속에서 금화 여섯 닢이 나온다.", "effects": [{ "gold": 6 }], "next": null },
+            "success": { "text": "안감 속에서 금화 열두 닢이 나온다.", "effects": [{ "gold": 12 }], "next": null },
             "failure": { "text": "그의 손이 마지막 힘으로 손목을 붙든다. 손톱이 깊게 박힌다.", "effects": [{ "hp": -2 }], "next": null } }
         ]
       }
     }
   },
   {
-    "id": "f4-rising-water", "title": "거꾸로 흐르는 물", "floors": [4], "weight": 1, "theme": null, "exit": false,
+    "id": "f4-rising-water", "title": "거꾸로 흐르는 물", "floors": [4], "path": "drowned-way", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -219,7 +219,7 @@
             "success": { "text": "바깥의 비 맛이다. 몸 깊은 곳이 따뜻해진다.", "effects": [{ "maxHp": 2 }], "next": null },
             "failure": { "text": "물이 목에서 거꾸로 솟는다. 한참을 토한다.", "effects": [{ "hp": -3 }], "next": null } },
           { "label": "물줄기를 따라 틈을 찾는다", "check": { "stat": "per", "dc": 14 },
-            "success": { "text": "물이 빨려 드는 틈 앞에 누군가 놓고 간 금화가 있다.", "effects": [{ "gold": 4 }], "next": null },
+            "success": { "text": "물이 빨려 드는 틈 앞에 누군가 놓고 간 금화가 있다.", "effects": [{ "gold": 8 }], "next": null },
             "failure": { "text": "틈에 손이 끼어 살갗이 벗겨진다.", "effects": [{ "hp": -2 }], "next": null } },
           { "label": "얼굴만 씻고 간다", "outcome": { "text": "찬물이 정신을 깨운다.", "effects": [{ "hp": 1 }], "next": null } }
         ]
@@ -227,7 +227,7 @@
     }
   },
   {
-    "id": "f4-hunter-trap", "title": "사냥꾼의 덫", "floors": [4], "weight": 1, "theme": null, "exit": false,
+    "id": "f4-hunter-trap", "title": "사냥꾼의 덫", "floors": [4], "path": "rust-hunt", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -246,7 +246,7 @@
     }
   },
   {
-    "id": "f4-drowned-hands", "title": "물 밑의 손들", "floors": [4], "weight": 1, "theme": null, "exit": false,
+    "id": "f4-drowned-hands", "title": "물 밑의 손들", "floors": [4], "path": "drowned-way", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -255,10 +255,10 @@
           { "label": "손 하나를 잡아 끌어 올린다", "check": { "stat": "str", "dc": 15 },
             "success": { "text": "올라온 손이 쥐고 있던 병을 내려놓고 가라앉는다. 제삿술이다.", "effects": [{ "addItem": "funeral-wine" }], "next": null },
             "failure": { "text": "손이 거꾸로 끌어당긴다. 물속에서 사제의 노래가 들린다.", "effects": [], "next": { "combat": "drowned-priest", "then": null } } },
-          { "label": "손바닥마다 금화를 쥐여 준다", "requires": { "gold": 2 },
-            "outcome": { "text": "손들이 금화를 받고 길을 비킨다.", "effects": [{ "gold": -2 }], "next": null } },
+          { "label": "손바닥마다 금화를 쥐여 준다", "requires": { "gold": 4 },
+            "outcome": { "text": "손들이 금화를 받고 길을 비킨다.", "effects": [{ "gold": -4 }], "next": null } },
           { "label": "위층에서 깨운 자의 냄새를 풍긴다", "requires": { "flags": ["woke-dead"] },
-            "outcome": { "text": "관의 주인이 남긴 냄새에 손들이 움츠러든다. 한 손이 금화를 놓친다.", "effects": [{ "gold": 3 }], "next": null } },
+            "outcome": { "text": "관의 주인이 남긴 냄새에 손들이 움츠러든다. 한 손이 금화를 놓친다.", "effects": [{ "gold": 6 }], "next": null } },
           { "label": "빠르게 건넌다",
             "outcome": { "text": "손톱이 종아리를 긁고 지나간다.", "effects": [{ "hp": -2 }], "next": null } }
         ]
@@ -266,16 +266,16 @@
     }
   },
   {
-    "id": "f4-rust-rain", "title": "녹물 비", "floors": [4], "weight": 1, "theme": null, "exit": false,
+    "id": "f4-rust-rain", "title": "녹물 비", "floors": [4], "path": "rust-hunt", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
         "text": "천장에서 녹물이 비처럼 떨어진다. 떨어진 자리마다 돌이 삭아 있다.",
         "choices": [
           { "label": "녹물 사이를 한달음에 달린다", "requires": { "stats": { "agi": 3 } },
-            "outcome": { "text": "한 방울도 맞지 않고 건넌다. 삭은 돌 틈에 금화가 드러나 있다.", "effects": [{ "gold": 3 }], "next": null } },
+            "outcome": { "text": "한 방울도 맞지 않고 건넌다. 삭은 돌 틈에 금화가 드러나 있다.", "effects": [{ "gold": 6 }], "next": null } },
           { "label": "빗방울 사이로 뛴다", "check": { "stat": "agi", "dc": 14 },
-            "success": { "text": "젖지 않고 건너편에 닿는다. 삭은 돌 틈에 금화가 드러나 있다.", "effects": [{ "gold": 3 }], "next": null },
+            "success": { "text": "젖지 않고 건너편에 닿는다. 삭은 돌 틈에 금화가 드러나 있다.", "effects": [{ "gold": 6 }], "next": null },
             "failure": { "text": "녹물이 어깨를 태운다.", "effects": [{ "hp": -3 }], "next": null } },
           { "label": "빗줄기의 박자를 센다", "check": { "stat": "per", "dc": 14 },
             "success": { "text": "비가 멎는 틈을 골라 걸어서 지나간다.", "effects": [], "next": null },
@@ -287,14 +287,14 @@
     }
   },
   {
-    "id": "f4-candle-boats", "title": "촛불 배", "floors": [4, 5], "weight": 1, "theme": null, "exit": false,
+    "id": "f4-candle-boats", "title": "촛불 배", "floors": [4], "path": "drowned-way", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
         "text": "좁은 물길로 작은 배들이 흘러간다. 배마다 촛불 하나와 이름 하나가 실려 있다.",
         "choices": [
           { "label": "이름들을 읽는다", "check": { "stat": "per", "dc": 14 },
-            "success": { "text": "이름 아래마다 노잣돈이 붙어 있다. 몇 닢을 빌린다.", "effects": [{ "gold": 3 }], "next": null },
+            "success": { "text": "이름 아래마다 노잣돈이 붙어 있다. 몇 닢을 빌린다.", "effects": [{ "gold": 6 }], "next": null },
             "failure": { "text": "읽은 이름이 입안에 남아 쓰다.", "effects": [{ "hp": -2 }], "next": null } },
           { "label": "내 이름을 적은 배를 띄운다",
             "outcome": { "text": "작은 불이 아래로 아래로 흘러간다. 이상하게 마음이 놓인다.", "effects": [{ "maxHp": 1 }], "next": null } },
@@ -314,7 +314,7 @@
           { "label": "개를 따라간다",
             "outcome": { "text": "개가 무언가 도사린 길을 피해 돌아간다. 물고 있던 것은 붉은 병이다.", "effects": [{ "addItem": "red-draught" }], "next": null } },
           { "label": "머리를 쓰다듬고 보낸다",
-            "outcome": { "text": "개가 한 번 짖고 어둠으로 돌아간다. 발밑에 금화 두 닢이 떨어져 있다.", "effects": [{ "gold": 2 }], "next": null } }
+            "outcome": { "text": "개가 한 번 짖고 어둠으로 돌아간다. 발밑에 금화 네 닢이 떨어져 있다.", "effects": [{ "gold": 4 }], "next": null } }
         ]
       }
     }
@@ -327,8 +327,8 @@
       "a": {
         "text": "벽에 주인 없는 굽은 그림자가 비친다. 그림자가 손을 내민다. \"아직 안 갚았지.\"",
         "choices": [
-          { "label": "금화 여섯 닢으로 갚는다", "requires": { "gold": 6 },
-            "outcome": { "text": "그림자가 금화를 삼키고 벽에서 사라진다.", "effects": [{ "gold": -6 }, { "clearFlag": "promised-toll" }], "next": null } },
+          { "label": "금화 열두 닢으로 갚는다", "requires": { "gold": 12 },
+            "outcome": { "text": "그림자가 금화를 삼키고 벽에서 사라진다.", "effects": [{ "gold": -12 }, { "clearFlag": "promised-toll" }], "next": null } },
           { "label": "피로 갚는다",
             "outcome": { "text": "그림자가 내 그림자의 목을 문다. 다리가 풀린다.", "effects": [{ "hp": -4 }, { "clearFlag": "promised-toll" }], "next": null } },
           { "label": "그림자를 밟고 지나간다", "check": { "stat": "wil", "dc": 16 },

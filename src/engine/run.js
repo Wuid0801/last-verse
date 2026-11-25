@@ -4,11 +4,17 @@ const { fillTemplate, withJosa, TEMPLATE_FALLBACKS } = require('./korean');
 const { FLOORS, EVENTS_PER_FLOOR, BAG_SIZE } = require('./story');
 const { endRun } = require('./ending');
 const { startCombat, combatChoices, combatTurn } = require('./combat');
+const { gainXp, wilBonus, canRaise, levelUp, need, STAT_CAP, LEVEL_HP, CHECK_XP_PER_FLOOR } = require('./growth');
+const shopModule = () => require('./shop'); // shop.js도 이 파일을 쓰므로 늦게 부른다
+const { pickVariant, variantOf, resolve, resolveEffect } = require('./variant');
 
 const pickWeighted = (rng, list, weightOf) => {
   let r = rng.next() * list.reduce((n, x) => n + weightOf(x), 0);
   return list.find(x => (r -= weightOf(x)) < 0) || list[list.length - 1];
 };
+
+const bestArmor = (story, run) => run.bag.map(id => story.items[id]).filter(i => i && i.kind === 'armor')
+  .reduce((a, b) => (!a || b.armor > a.armor ? b : a), null);
 
 const score = (run, w) => (w.damage || 0) + (run.stats[w.stat || 'str'] || 0);
 const bestWeapon = (story, run) => run.bag.map(id => story.items[id]).filter(i => i && i.kind === 'weapon')
@@ -21,6 +27,7 @@ function varsOf(story, run) {
   return {
     '층': String(run.floor), '무기': best ? best.name : '', '마지막 적': foe ? foe.name : '',
     '주제 물건': theme ? theme.name : '', '금화': String(run.gold),
+    '변주': (variantOf(story, run) || {}).phrase || '',
   };
 }
 
@@ -28,31 +35,97 @@ const say = (story, run, who, text) => ({
   ...run, transcript: [...run.transcript, { who, text: fillTemplate(text, varsOf(story, run), TEMPLATE_FALLBACKS) }],
 });
 
+const holds = (run, id) => run.bag.includes(id) || (run.themeItemKept && run.themeItem === id);
+const flagsOk = (run, r) => (r.flags || []).every(f => run.flags.includes(f)) && !(r.notFlags || []).some(f => run.flags.includes(f));
+
 function meets(run, requires) {
   const r = requires || {};
-  const has = id => run.bag.includes(id) || (run.themeItemKept && run.themeItem === id);
-  return (r.flags || []).every(f => run.flags.includes(f))
-    && !(r.notFlags || []).some(f => run.flags.includes(f))
-    && (r.items || []).every(has)
+  return flagsOk(run, r)
+    && (r.items || []).every(id => holds(run, id))
     && Object.entries(r.stats || {}).every(([k, v]) => (run.stats[k] || 0) >= v)
     && run.gold >= (r.gold || 0);
 }
 
-function drawEvent(story, run, rng) {
+// 다음 자리에 올 사건 후보를 서로 다르게 최대 n개 뽑는다. 이번 판에 안 나온 사건이 먼저, 모자라면 나왔던 사건으로 채운다.
+// 길에 들어서 있으면 그 길의 사건만 본다. 길이 없는 사건(주제·탈출·후속)은 어느 길에서나 나온다.
+function drawEvents(story, run, rng, n) {
   const lastSlot = run.floor === FLOORS && run.eventsOnFloor === EVENTS_PER_FLOOR - 1;
-  const base = story.events.filter(e => e.floors.includes(run.floor) && meets(run, e.requires)
+  const onPath = e => !run.path || !e.path || e.path === run.path;
+  const base = story.events.filter(e => e.floors.includes(run.floor) && meets(run, e.requires) && onPath(e)
     && (!e.theme || (e.theme === run.theme && run.themeItemKept)) && !!e.exit === lastSlot);
-  const fresh = base.filter(e => !run.usedEvents.includes(e.id));
-  const pool = fresh.length ? fresh : base;
-  return pool.length ? pickWeighted(rng, pool, e => e.weight || 1) : null;
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    const left = base.filter(e => !out.includes(e));
+    const fresh = left.filter(e => !run.usedEvents.includes(e.id));
+    const pool = fresh.length ? fresh : left;
+    if (!pool.length) break;
+    out.push(pickWeighted(rng, pool, e => e.weight || 1));
+  }
+  return out;
 }
+const drawEvent = (story, run, rng) => drawEvents(story, run, rng, 1)[0] ?? null;
+
+const lineOf = (rng, list) => list[Math.floor(rng.next() * list.length)];
+
+function startEvent(story, run, rng, eventId) {
+  const ev = story.events.find(e => e.id === eventId);
+  const id = pickVariant(ev, rng); // 변주는 사건이 시작될 때 정해 이름으로 저장한다
+  const r = { ...run, usedEvents: [...run.usedEvents, ev.id], at: { event: ev.id, step: ev.start }, variant: id ? { event: ev.id, id } : null };
+  return say(story, r, 'gm', ev.steps[ev.start].text);
+}
+
+const pathsFor = (story, floor) => story.paths.filter(p => p.floors.includes(floor));
+
+// 같은 길에서 다음 사건을 뽑아 시작한다.
+const nextInPath = (story, run, rng) => startEvent(story, run, rng, drawEvents(story, run, rng, 1)[0].id);
+
+// 층에 들어설 때 그 층의 길 두 개 중 하나를 고르게 한다. 길이 하나뿐이면 갈림길 없이 그 길로 들어간다.
+function offerFork(story, run, rng) {
+  const all = pathsFor(story, run.floor);
+  if (all.length < 2) return enterPath(story, run, rng, all[0].id);
+  const first = all[Math.floor(rng.next() * all.length)];
+  const rest = all.filter(p => p !== first);
+  const second = rest[Math.floor(rng.next() * rest.length)];
+  return say(story, { ...run, at: { fork: { paths: [first.id, second.id] } } }, 'gm', lineOf(rng, story.lines.fork));
+}
+
+function enterPath(story, run, rng, pathId) {
+  const path = story.paths.find(p => p.id === pathId);
+  return nextInPath(story, say(story, { ...run, path: pathId }, 'sys', `— ${path.name} —`), rng);
+}
+
+function descend(story, run, rng) {
+  const r = say(story, { ...run, floor: run.floor + 1, eventsOnFloor: 0, path: null }, 'sys', `— 지하 ${run.floor + 1}층 —`);
+  return offerFork(story, r, rng);
+}
+
+function offerLevelUp(story, run, rng) {
+  const next = run.level + 1;
+  if (!STAT_NAMES.some(([k]) => canRaise(run, k))) { // 모든 능력치가 상한이면 체력만 오르고 넘어간다
+    return proceed(story, say(story, levelUp(run, null), 'sys', `— 레벨 ${next} — 최대 체력 +${LEVEL_HP}`), rng);
+  }
+  const r = say(story, { ...run, at: { levelUp: true } }, 'sys', `— 레벨 ${next} —`);
+  return say(story, r, 'gm', `${lineOf(rng, story.lines.levelUp)} 최대 체력 +${LEVEL_HP}. 무엇을 기를까?`);
+}
+
+// 사건이 끝난 뒤: ① 5층을 다 지났으면 탈출(남은 레벨업은 버린다) ② 레벨업 ③ 층의 마지막 사건이었으면 계단참 상점
+// (떠나면 다음 층과 길 고르기) ④ 같은 길의 다음 사건.
+function proceed(story, run, rng) {
+  if (run.eventsOnFloor === EVENTS_PER_FLOOR && run.floor === FLOORS) return endRun(story, run, 'escape');
+  if (run.pendingLevels > 0) return offerLevelUp(story, run, rng);
+  if (run.eventsOnFloor === EVENTS_PER_FLOOR) return shopModule().openShop(story, run, rng);
+  return nextInPath(story, run, rng);
+}
+
+const endEvent = (story, run, rng) => proceed(story, { ...run, eventsOnFloor: run.eventsOnFloor + 1 }, rng);
 
 function startRun(story, { seed, unlockedClassIds }) {
   const rng = createRng(seed);
   const opening = pickWeighted(rng, story.openings, () => 1);
   let run = {
-    version: 1, rng: rng.state(), theme: opening.theme, openingId: opening.id, themeItem: opening.themeItem,
+    version: 3, rng: rng.state(), theme: opening.theme, openingId: opening.id, themeItem: opening.themeItem,
     themeItemKept: false, classId: null, stats: { str: 0, agi: 0, per: 0, wil: 0 }, hp: 0, maxHp: 0, gold: 0,
+    level: 1, xp: 0, pendingLevels: 0, variant: null, merchantsMet: [], path: null,
     bag: [], flags: [], floor: 0, eventsOnFloor: 0, usedEvents: [], at: { pick: 'class' }, lastFoe: null,
     transcript: [], ended: null, recorded: false,
     unlocked: unlockedClassIds, // not in the brief's Run shape; viewOf needs it to list the class choices
@@ -64,15 +137,14 @@ function startRun(story, { seed, unlockedClassIds }) {
 function beginDescent(story, run, classId) {
   const cls = story.classes[classId];
   const rng = restoreRng(run.rng);
+  const hp = cls.hp + wilBonus(cls.stats.wil || 0);
   let r = {
-    ...run, classId, stats: { ...cls.stats }, hp: cls.hp, maxHp: cls.hp, bag: [...cls.items],
+    ...run, classId, stats: { str: 0, agi: 0, per: 0, wil: 0, ...cls.stats }, hp, maxHp: hp, bag: [...cls.items],
     themeItemKept: true, floor: 1, eventsOnFloor: 0,
   };
   r = say(story, r, 'me', cls.name);
   r = say(story, r, 'sys', '— 지하 1층 —');
-  const ev = drawEvent(story, r, rng);
-  r = { ...r, usedEvents: [...r.usedEvents, ev.id], at: { event: ev.id, step: ev.start }, rng: rng.state() };
-  return say(story, r, 'gm', ev.steps[ev.start].text);
+  return { ...offerFork(story, r, rng), rng: rng.state() };
 }
 
 const chanceOf = (run, check) => {
@@ -80,48 +152,106 @@ const chanceOf = (run, check) => {
   return { success, failure: 100 - success };
 };
 
+const signed = n => `${n < 0 ? '-' : '+'}${Math.abs(n)}`;
+
+// 직업을 고를 때 이름 아래에 보여 줄 한 줄: 능력치, 체력, 시작 아이템.
+const classNote = (story, c) => [
+  ...STAT_NAMES.map(([k, name]) => `${name} ${signed(c.stats[k] || 0)}`),
+  `체력 ${c.hp + wilBonus(c.stats.wil || 0)}`, // 시작 체력(의지 보너스 포함)
+  c.items.map(id => story.items[id].name).join(', '),
+].join(' · ');
+
+// 조건이 안 맞아 못 고르는 선택지에 붙일 말: 모자란 능력치·아이템·금화. 다 갖췄으면 null.
+// 표시(flag)로 열리는 선택지는 이름을 댈 수 없으니 끝까지 숨긴다(null).
+function lockNote(story, run, requires) {
+  const r = requires || {};
+  if (!flagsOk(run, r)) return null;
+  const statName = Object.fromEntries(STAT_NAMES);
+  const need = [
+    ...Object.entries(r.stats || {}).filter(([k, v]) => (run.stats[k] || 0) < v).map(([k, v]) => `${statName[k]} ${v}`),
+    ...(r.items || []).filter(id => !holds(run, id)).map(id => story.items[id].name),
+    ...(run.gold < (r.gold || 0) ? [`금화 ${r.gold}`] : []),
+  ];
+  return need.length ? `${need.join(' · ')} 필요` : null;
+}
+
 function viewOf(story, run) {
   let place = '계단 위';
   let choices = [];
+  let locked = []; // 조건이 모자라 못 고르는 선택지와 그 이유. 번호가 없고 고를 수 없다
+  let lockedAt = null; // 잠긴 선택지를 끼울 자리(선택지 몇 개 뒤). null이면 '가방 보기' 바로 앞
+  let foe = null;  // 싸우는 중인 적의 이름과 체력
   if (run.ended) {
     place = '';
     choices = [{ label: '새 판' }];
   } else if (run.at.pick) {
-    choices = run.unlocked.map(id => ({ label: story.classes[id].name }));
+    choices = run.unlocked.map(id => ({ label: story.classes[id].name, note: classNote(story, story.classes[id]) }));
   } else if (run.at.drop) {
     place = story.events.find(e => e.id === run.at.drop.event).title;
     choices = [...run.bag.map(id => ({ label: `버린다: ${story.items[id].name}` })),
       { label: `${withJosa(story.items[run.at.drop.item].name, '을/를')} 두고 간다` }];
   } else if (run.at.combat) {
-    place = story.events.find(e => e.id === run.at.combat.event).title;
-    choices = combatChoices(story, run).map(({ action, ...c }) => c);
+    const c = run.at.combat;
+    place = story.events.find(e => e.id === c.event).title;
+    choices = combatChoices(story, run).map(({ action, ...choice }) => choice);
+    foe = { name: c.enemy.name, hp: Math.max(0, c.hp), maxHp: c.enemy.hp };
+  } else if (run.at.shop) {
+    place = '계단참';
+    const v = shopModule().shopView(story, run);
+    choices = v.choices.map(({ action, ...c }) => c);
+    locked = v.locked;
+    lockedAt = v.lockedAt ?? null;
+  } else if (run.at.fork) {
+    place = '갈림길';
+    choices = run.at.fork.paths.map(id => story.paths.find(p => p.id === id)).map(p => ({ label: `${p.name} — ${p.text}` }));
+  } else if (run.at.levelUp) {
+    place = '';
+    const row = ([k, name]) => ({ label: `${name} +1`, note: `지금 ${signed(run.stats[k] || 0)}` });
+    choices = STAT_NAMES.filter(([k]) => canRaise(run, k)).map(row);
+    locked = STAT_NAMES.filter(([k]) => !canRaise(run, k)).map(s => ({ ...row(s), note: `상한 +${STAT_CAP}` }));
   } else if (run.at.event) {
     const ev = story.events.find(e => e.id === run.at.event);
+    const all = ev.steps[run.at.step].choices;
     place = ev.title;
-    choices = ev.steps[run.at.step].choices.filter(c => meets(run, c.requires))
+    choices = all.filter(c => meets(run, c.requires))
       .map(c => ({ label: c.label, chance: c.check ? chanceOf(run, c.check) : null }));
+    locked = all.filter(c => !meets(run, c.requires))
+      .map(c => ({ label: c.label, note: lockNote(story, run, c.requires) })).filter(c => c.note);
   }
   choices = choices.map((c, i) => ({ id: String(i + 1), chance: null, ...c }));
   if (!run.ended && !run.at.pick) choices.push({ id: '0', label: '가방 보기', chance: null });
-  return { header: { floor: run.floor, place, hp: Math.max(0, run.hp), maxHp: run.maxHp }, transcript: run.transcript, choices, ended: run.ended, sheet: sheetOf(story, run) };
+  return {
+    header: { floor: run.floor, place, hp: Math.max(0, run.hp), maxHp: run.maxHp },
+    transcript: run.transcript, choices, locked, lockedAt, foe, ended: run.ended, sheet: sheetOf(story, run),
+    gold: run.at.shop && !run.ended ? run.gold : null, // 상점에서만 보인다
+  };
 }
 
 const STAT_NAMES = [['str', '힘'], ['agi', '민첩'], ['per', '감지'], ['wil', '의지']];
 
+// 아이템의 효과를 짧게: 가방 팝업과 상점이 같이 쓴다.
+function itemNote(i) {
+  const statName = Object.fromEntries(STAT_NAMES);
+  if (i.kind === 'weapon') return `피해 ${2 + (i.damage || 0)} · ${statName[i.stat || 'str']}`;
+  if (i.kind === 'armor') return `받는 피해 -${i.armor}`;
+  return i.heal ? `체력 +${i.heal}` : '';
+}
+
 // 가방·상태 팝업에 그릴 내용. 직업을 고르기 전과 판이 끝난 뒤에는 없다.
 function sheetOf(story, run) {
   if (run.ended || run.at.pick) return null;
-  const using = bestWeapon(story, run);
-  const statName = Object.fromEntries(STAT_NAMES);
-  const note = i => (i.kind === 'weapon' ? `피해 ${2 + (i.damage || 0)} · ${statName[i.stat || 'str']}` : i.heal ? `체력 +${i.heal}` : '');
+  const weapon = bestWeapon(story, run);
+  const armor = bestArmor(story, run);
+  const note = i => itemNote(i);
   return {
     className: story.classes[run.classId].name,
+    level: run.level, xp: run.xp, xpToNext: need(run.level + run.pendingLevels),
     stats: STAT_NAMES.map(([k, name]) => ({ name, value: run.stats[k] })),
     hp: run.hp, maxHp: run.maxHp, gold: run.gold, bagSize: BAG_SIZE,
     theme: run.themeItemKept ? story.items[run.themeItem].name : null,
     bag: run.bag.map(id => story.items[id]).map((i, n) => {
       const blocked = useBlock(story, run, n);
-      return { name: i.name, note: note(i), using: i === using, usable: blocked === '', blocked: blocked || '' };
+      return { name: i.name, note: note(i), using: i === weapon || i === armor, usable: blocked === '', blocked: blocked || '' };
     }),
   };
 }
@@ -131,7 +261,7 @@ function useBlock(story, run, n) {
   const item = story.items[run.bag[n]];
   if (run.ended || !item || item.kind !== 'consumable' || !(item.heal > 0)) return null;
   if (run.at.combat) return '싸움 중에는 전투의 아이템으로 쓴다'; // 한 턴이 든다
-  if (!run.at.event) return null; // 가방이 가득 차 버릴 것을 고르는 중
+  if (!(run.at.event || run.at.fork || run.at.levelUp || run.at.shop)) return null; // 가방이 가득 차 버릴 것을 고르는 중
   return run.hp < run.maxHp ? '' : '체력이 가득하다';
 }
 const canUse = (story, run, n) => useBlock(story, run, n) === '';
@@ -146,10 +276,11 @@ function useItem(story, run, n) {
 
 // Applies one outcome's effects; with a full bag the first extra item comes back as `pendingDrop`.
 function applyEffects(run, effects) {
-  const r = { ...run, bag: [...run.bag], flags: [...run.flags] };
+  let r = { ...run, bag: [...run.bag], flags: [...run.flags] };
   let pendingDrop = null;
   for (const e of effects) {
-    if ('hp' in e) r.hp = Math.min(r.maxHp, r.hp + e.hp);
+    if ('xp' in e) r = gainXp(r, e.xp);
+    else if ('hp' in e) r.hp = Math.min(r.maxHp, r.hp + e.hp);
     else if ('maxHp' in e) { r.maxHp += e.maxHp; r.hp = Math.min(r.hp, r.maxHp); }
     else if ('gold' in e) r.gold = Math.max(0, r.gold + e.gold);
     else if ('addItem' in e) {
@@ -170,15 +301,8 @@ function advance(story, run, rng, next, eventId) {
     return say(story, { ...run, at: { event: eventId, step: next } }, 'gm', text);
   }
   if (next && next.end) return endRun(story, run, next.end);
-  if (next && next.combat) return startCombat(story, run, next.combat, next.then, eventId);
-  let r = { ...run, eventsOnFloor: run.eventsOnFloor + 1 };
-  if (r.eventsOnFloor === EVENTS_PER_FLOOR) {
-    if (r.floor === FLOORS) return endRun(story, r, 'escape');
-    r = say(story, { ...r, floor: r.floor + 1, eventsOnFloor: 0 }, 'sys', `— 지하 ${r.floor + 1}층 —`);
-  }
-  const ev = drawEvent(story, r, rng);
-  r = { ...r, usedEvents: [...r.usedEvents, ev.id], at: { event: ev.id, step: ev.start } };
-  return say(story, r, 'gm', ev.steps[ev.start].text);
+  if (next && next.combat) return startCombat(story, run, resolve(story, run, next.combat), next.then, eventId);
+  return endEvent(story, run, rng);
 }
 
 function choose(story, run, choiceId) {
@@ -191,6 +315,17 @@ function choose(story, run, choiceId) {
 
   const rng = restoreRng(run.rng);
   const done = r => ({ ...r, rng: rng.state() });
+  const label = () => viewOf(story, run).choices[n].label;
+
+  if (run.at.shop) return done(shopModule().shopChoose(story, run, n, rng));
+  if (run.at.fork) {
+    const pathId = run.at.fork.paths[n];
+    return done(enterPath(story, say(story, run, 'me', story.paths.find(p => p.id === pathId).name), rng, pathId));
+  }
+  if (run.at.levelUp) {
+    const stat = STAT_NAMES.map(([k]) => k).filter(k => canRaise(run, k))[n];
+    return done(proceed(story, levelUp(say(story, run, 'me', label()), stat), rng));
+  }
 
   if (run.at.drop) {
     const { item, then, event } = run.at.drop;
@@ -207,9 +342,10 @@ function choose(story, run, choiceId) {
     const roll = rollCheck(rng, r.stats[choice.check.stat] || 0, choice.check.dc);
     r = say(story, r, 'roll', formatRoll(roll));
     outcome = roll.success ? choice.success : choice.failure;
+    if (roll.success) r = gainXp(r, CHECK_XP_PER_FLOOR * r.floor);
   }
   r = say(story, r, 'gm', outcome.text);
-  const applied = applyEffects(r, outcome.effects || []);
+  const applied = applyEffects(r, (outcome.effects || []).map(e => resolveEffect(story, r, e)));
   r = applied.run;
   if (r.hp <= 0) return done(endRun(story, r, 'death'));
   if (applied.pendingDrop) {
@@ -225,18 +361,31 @@ const giveUp = (story, run) => (run.ended || run.at.pick ? run : endRun(story, r
 // Guards against a save written by an older story: null unless every reference still exists.
 function resumeRun(story, saved) {
   const r = saved;
-  if (!r || typeof r !== 'object' || r.version !== 1 || !r.at || typeof r.at !== 'object') return null;
+  if (!r || typeof r !== 'object' || r.version !== 3 || !r.at || typeof r.at !== 'object') return null;
   const has = (map, id) => typeof id === 'string' && Object.prototype.hasOwnProperty.call(map, id);
   const eventOf = id => story.events.find(e => e.id === id);
   const stepOk = (ev, step) => !!ev && has(ev.steps, step);
   if (!Array.isArray(r.bag) || !Array.isArray(r.unlocked) || !r.unlocked.every(id => has(story.classes, id))) return null;
   if (!story.openings.some(o => o.id === r.openingId) || !has(story.items, r.themeItem)) return null;
   if (!r.bag.every(id => has(story.items, id)) || (r.lastFoe !== null && !has(story.enemies, r.lastFoe))) return null;
+  const pathOk = id => story.paths.some(p => p.id === id && p.floors.includes(r.floor)); // 지금 층에 있는 길만
+  if (r.path !== null && !pathOk(r.path)) return null;
+  if (r.variant) { // 없어진 변주를 가리키는 저장 판은 새 판으로
+    const ev = eventOf(r.variant.event);
+    if (!ev || !(ev.variants || []).some(v => v.id === r.variant.id)) return null;
+  }
   const { at } = r;
   if (at.pick) return r.classId === null ? r : null;
   if (!has(story.classes, r.classId)) return null;
   if (at.done) return r.ended ? r : null;
   if (at.event) return stepOk(eventOf(at.event), at.step) ? r : null;
+  if (at.fork) return Array.isArray(at.fork.paths) && at.fork.paths.length === 2 && at.fork.paths.every(pathOk) ? r : null;
+  if (at.levelUp) return r.pendingLevels > 0 ? r : null;
+  if (at.shop) {
+    const s = at.shop;
+    return story.merchants.some(m => m.id === s.merchant) && Array.isArray(s.stock) && s.stock.every(id => has(story.items, id))
+      && Array.isArray(r.merchantsMet) ? r : null;
+  }
   if (at.drop) return has(story.items, at.drop.item) && eventOf(at.drop.event) ? r : null;
   if (at.combat) {
     const c = at.combat;
@@ -246,4 +395,7 @@ function resumeRun(story, saved) {
   return null;
 }
 
-module.exports = { giveUp, resumeRun, startRun, beginDescent, viewOf, drawEvent, varsOf, say, choose, advance, bestWeapon, useItem };
+module.exports = {
+  giveUp, resumeRun, startRun, beginDescent, viewOf, drawEvent, drawEvents, varsOf, say, choose, advance, bestWeapon, useItem,
+  startEvent, offerFork, enterPath, pathsFor, descend, proceed, endEvent, bestArmor, itemNote,
+};

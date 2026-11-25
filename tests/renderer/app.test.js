@@ -24,11 +24,11 @@ async function until(fn, ms = 4000) {
   }
 }
 
-// 시드 8: 용병의 첫 사건이 '굴쥐 떼'라, '1'(용병) → '1'(맞선다)이면 전투에 들어간다.
-// hurt: 용병을 고른 뒤 체력이 그만큼 남은 판에서 시작한다(회복 아이템을 쓸 수 있는 상태).
-async function boot(t, { seed = 8, settings = { captureProtection: true }, hurt } = {}) {
+// 시드 8: 용병을 고르면 갈림길의 2번이 '서쪽 굴'이고 그 길의 첫 사건이 '굴쥐 떼'라, '1'(용병) → '2'(서쪽 굴) → '1'(맞선다)이면 전투에 들어간다.
+// over: 용병을 고른 뒤의 판에 덮어쓸 값으로 시작한다(예: { hp: 10 }, { at: { event, step } }).
+async function boot(t, { seed = 8, settings = { captureProtection: true }, over } = {}) {
   const fresh = () => startRun(story, { seed, unlockedClassIds: ['sellsword'] });
-  let run = hurt ? { ...beginDescent(story, fresh(), 'sellsword'), hp: hurt } : fresh();
+  let run = over ? { ...beginDescent(story, fresh(), 'sellsword'), ...over } : fresh();
   const calls = [];
   let onCover;
   let onUncover;
@@ -67,6 +67,7 @@ const texts = (s, sel) => s.all(sel).map((e) => e.textContent);
 
 async function intoFight(s) {
   await s.key('1'); // 용병
+  await s.key('2'); // 갈림길: 서쪽 굴 → 굴쥐 떼
   await s.key('1'); // 맞선다 → 전투
 }
 
@@ -76,11 +77,77 @@ async function turnDiceOn(s) {
   await s.click('settingsBtn'); // 닫기
 }
 
+test('the class pick leads to a fork and a number picks a path', async (t) => {
+  const s = await boot(t);
+  await s.key('1'); // 용병
+  assert.equal(s.$('place').textContent, '지하 1층 · 갈림길');
+  assert.deepEqual(texts(s, '.choice .label'), ['1. 동쪽 굴 — 마른 바람이 분다', '2. 서쪽 굴 — 물 떨어지는 소리가 난다', '0. 가방 보기']);
+  await s.key('2');
+  assert.equal(s.$('place').textContent, '지하 1층 · 굴쥐 떼');
+  assert.ok(texts(s, '.sys').includes('— 서쪽 굴 —'));
+});
+
+test('a level-up screen lists stats with their current value and locks capped ones', async (t) => {
+  const s = await boot(t, { over: { at: { levelUp: true }, pendingLevels: 1, stats: { str: 6, agi: 1, per: 0, wil: 0 }, path: 'f1-west', usedEvents: ['f1-rats'] } });
+  assert.equal(s.$('place').textContent, '지하 1층');
+  assert.deepEqual(texts(s, '.choice .label'), ['1. 민첩 +1', '2. 감지 +1', '3. 의지 +1', '0. 가방 보기']);
+  assert.deepEqual(texts(s, '.choice .note'), ['지금 +1', '지금 +0', '지금 +0']);
+  assert.deepEqual(texts(s, '.locked'), ['힘 +1상한 +6']);
+  await s.key('1'); // 민첩 +1 → 같은 길의 다음 사건
+  assert.match(s.$('place').textContent, /^지하 1층 · .+/);
+  assert.notEqual(s.$('place').textContent, '지하 1층 · 갈림길');
+});
+
+test('the shop lists prices, shows gold at the bottom right, and locks what cannot be bought', async (t) => {
+  const s = await boot(t, { over: { at: { shop: { merchant: 'peddler', stock: ['leather-vest', 'dagger'], selling: false } }, gold: 6 } });
+  assert.equal(s.$('place').textContent, '지하 1층 · 계단참');
+  assert.deepEqual(texts(s, '.choice .label'), ['1. 단검', '2. 판다', '3. 떠난다', '0. 가방 보기']);
+  assert.equal(texts(s, '.choice .note')[0], '5닢 · 피해 3 · 민첩');
+  assert.deepEqual(texts(s, '.locked'), ['가죽 덧옷7닢 · 받는 피해 -1 · 금화가 모자라다']);
+  assert.equal(s.$('choices').children[1].className, 'locked'); // 잠긴 진열품은 진열품 바로 뒤, 판다 앞
+  assert.equal(s.$('choices').lastElementChild.className, 'gold');
+  assert.equal(s.$('choices').lastElementChild.textContent, '금화 6');
+  await s.key('1'); // 단검을 산다
+  assert.equal(s.$('choices').lastElementChild.textContent, '금화 1');
+});
+
+test('the bag popup shows level, xp and the worn armor', async (t) => {
+  const { XP_TO_NEXT } = require('../../src/engine/growth');
+  const s = await boot(t, { over: { bag: ['short-sword', 'leather-vest'], level: 3, xp: 4 } });
+  await s.key('0');
+  const text = s.$('sheet').textContent;
+  assert.ok(text.includes(`레벨 3 · 경험치 4/${XP_TO_NEXT[3]}`), text);
+  assert.ok(text.includes('받는 피해 -1'), text);
+  assert.equal(s.all('#sheet em').length, 2); // 짧은 검과 가죽 덧옷 모두 '사용 중'
+});
+
 test('starts with the opening and the class pick', async (t) => {
   const s = await boot(t, { seed: 1 });
   assert.equal(s.all('#chat .gm')[0].textContent, OPENING);
-  assert.deepEqual(texts(s, '.choice'), ['1. 용병']);
+  assert.deepEqual(texts(s, '.choice .label'), ['1. 용병']);
+  assert.deepEqual(texts(s, '.choice .note'), ['힘 +3 · 민첩 +1 · 감지 +0 · 의지 +0 · 체력 22 · 짧은 검, 물약']); // 고르기 전에 직업이 보인다
   assert.equal(s.$('place').textContent, '계단 위'); // '지하 0층'은 보이지 않는다
+});
+
+test('a fight shows the enemy health above the choices, and defend says what it does', async (t) => {
+  const s = await boot(t);
+  await s.key('1'); // 용병
+  await s.key('2'); // 갈림길: 서쪽 굴 → 굴쥐 떼
+  assert.equal(s.all('.foe').length, 0);
+  await s.key('1'); // 맞선다 → 전투
+  assert.equal(s.$('choices').firstElementChild.textContent, '굴쥐 떼 · 체력 5/5');
+  assert.deepEqual(texts(s, '.choice .note'), ['피하면 반격 2 피해']);
+  assert.equal(s.all('.choice .note')[0].parentElement.querySelector('.label').textContent, '2. 방어');
+});
+
+test('a choice that needs something missing is shown dimmed, without a number, and cannot be picked', async (t) => {
+  const s = await boot(t, { over: { at: { event: 'f1-rusty-door', step: 'door' } } });
+  assert.deepEqual(texts(s, '.choice .label'), ['1. 물러선다', '0. 가방 보기']);
+  assert.deepEqual(texts(s, '.locked'), ['자물쇠를 딴다자물쇠 따개 필요']);
+  assert.equal(s.$('choices').children[1].className, 'locked'); // '가방 보기' 앞에 온다
+  s.all('.locked')[0].click();
+  await tick();
+  assert.deepEqual(s.calls, []);
 });
 
 test('a number key chooses, and a checked choice shows its chance bar', async (t) => {
@@ -116,7 +183,7 @@ test('0 opens the bag and status popup and adds nothing to the chat', async (t) 
 });
 
 test('a healing item is used from the bag popup, and the popup stays open with fresh contents', async (t) => {
-  const s = await boot(t, { hurt: 10 });
+  const s = await boot(t, { over: { hp: 10 } });
   assert.equal(s.$('hp').textContent, '체력 10/22');
   const lines = s.all('#chat > *').length;
   await s.key('0');
@@ -140,6 +207,7 @@ test('at full health or in a fight the bag popup shows why the item cannot be us
   assert.equal(s.all('#sheet .use').length, 0);
   assert.deepEqual(texts(s, '#sheet .blocked'), ['체력이 가득하다']); // 물약에만
   await s.key('0');
+  await s.key('2'); // 갈림길: 서쪽 굴 → 굴쥐 떼
   await s.key('1'); // 맞선다 → 전투
   await s.key('0');
   assert.equal(s.all('#sheet .use').length, 0);
@@ -172,7 +240,7 @@ test('the first key after the ending appears does not start a new run', async (t
   await tick(1250);
   await s.key('1');
   assert.equal(s.all('.ending').length, 0);
-  assert.deepEqual(texts(s, '.choice'), ['1. 용병']);
+  assert.deepEqual(texts(s, '.choice .label'), ['1. 용병']);
 });
 
 test('dice popup is off by default', async (t) => {

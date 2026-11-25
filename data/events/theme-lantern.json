@@ -1,6 +1,6 @@
 [
   {
-    "id": "t-lantern-wick", "title": "꺼져 가는 심지", "floors": [1, 2], "weight": 3, "theme": "lantern", "exit": false,
+    "id": "t-lantern-wick", "title": "꺼져 가는 심지", "floors": [1, 2], "weight": 6, "theme": "lantern", "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -19,7 +19,7 @@
         "text": "다시 밝아진 불빛에 벽의 틈이 드러난다. 그 안에서 무언가 반짝인다.",
         "choices": [
           { "label": "등불을 틈에 들이민다", "requires": { "items": ["lantern"] },
-            "outcome": { "text": "불빛이 틈 깊숙이 닿는다. 누가 숨겨 둔 금화가 쌓여 있다.", "effects": [{ "gold": 3 }], "next": null } },
+            "outcome": { "text": "불빛이 틈 깊숙이 닿는다. 누가 숨겨 둔 금화가 쌓여 있다.", "effects": [{ "gold": 6 }], "next": null } },
           { "label": "손을 넣어 더듬는다", "check": { "stat": "per", "dc": 12 },
             "success": { "text": "기름 냄새 나는 작은 병이 손에 걸린다.", "effects": [{ "addItem": "lamp-oil" }], "next": null },
             "failure": { "text": "틈 속의 무언가가 손가락을 문다.", "effects": [{ "hp": -2 }], "next": null } },
@@ -29,7 +29,7 @@
     }
   },
   {
-    "id": "t-lantern-spinner", "title": "빛을 탐내는 어미", "floors": [3], "weight": 3, "theme": "lantern", "exit": false,
+    "id": "t-lantern-spinner", "title": "빛을 탐내는 어미", "floors": [3], "weight": 6, "theme": "lantern", "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -39,7 +39,7 @@
             "outcome": { "text": "등불을 실 끝에 매달아 준다. 어미가 빛을 감아 천장으로 올라가며, 실에 걸린 붉은 물약 한 병을 떨군다.",
               "effects": [{ "loseThemeItem": true }, { "addItem": "red-draught" }], "next": null } },
           { "label": "불빛을 실에 들이댄다", "requires": { "items": ["lantern"] }, "check": { "stat": "wil", "dc": 14 },
-            "success": { "text": "실이 불빛에 오그라든다. 어미가 비명을 지르며 달아나고, 실에 감겨 있던 금화가 쏟아진다.", "effects": [{ "gold": 4 }], "next": null },
+            "success": { "text": "실이 불빛에 오그라든다. 어미가 비명을 지르며 달아나고, 실에 감겨 있던 금화가 쏟아진다.", "effects": [{ "gold": 8 }], "next": null },
             "failure": { "text": "어미가 불빛을 피해 옆으로 돈다. 실이 팔을 감는다.", "effects": [], "next": { "combat": "thread-mother", "then": null } } },
           { "label": "실 사이로 빠져나간다", "check": { "stat": "agi", "dc": 13 },
             "success": { "text": "실 하나 건드리지 않고 지나간다. 등불은 품 안에서 낮게 탄다.", "effects": [], "next": null },
@@ -51,7 +51,7 @@
     }
   },
   {
-    "id": "t-lantern-black-water", "title": "검은 물의 불빛", "floors": [4, 5], "weight": 3, "theme": "lantern", "exit": false,
+    "id": "t-lantern-black-water", "title": "검은 물의 불빛", "floors": [4, 5], "weight": 6, "theme": "lantern", "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -59,7 +59,7 @@
         "choices": [
           { "label": "등불을 물에 띄워 보낸다",
             "outcome": { "text": "등불을 부서진 문짝에 얹어 떠민다. 손들이 빛을 따라 멀어지고, 가라앉아 있던 금화가 드러난다.",
-              "effects": [{ "loseThemeItem": true }, { "gold": 6 }], "next": null } },
+              "effects": [{ "loseThemeItem": true }, { "gold": 12 }], "next": null } },
           { "label": "등불을 높이 들고 건넌다", "requires": { "items": ["lantern"] }, "check": { "stat": "wil", "dc": 15 },
             "success": { "text": "빛이 닿는 곳마다 손들이 움츠러든다. 물을 건너니 몸에 힘이 남아 있다.", "effects": [{ "hp": 3 }], "next": null },
             "failure": { "text": "손 하나가 발목을 잡아끈다. 물을 먹고서야 빠져나온다.", "effects": [{ "hp": -3 }], "next": null } },

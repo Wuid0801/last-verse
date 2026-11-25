@@ -4,29 +4,60 @@
     "name": "짧은 검",
     "kind": "weapon",
     "damage": 1,
-    "stat": "str"
+    "stat": "str",
+    "price": 6,
+    "shop": [
+      2,
+      5
+    ]
   },
   {
     "id": "dagger",
     "name": "단검",
     "kind": "weapon",
     "damage": 1,
-    "stat": "agi"
+    "stat": "agi",
+    "price": 5,
+    "shop": [
+      2,
+      5
+    ]
   },
   {
     "id": "potion",
     "name": "물약",
     "kind": "consumable",
-    "heal": 6
+    "heal": 6,
+    "price": 4,
+    "shop": [
+      2,
+      5
+    ]
   },
   {
     "id": "lockpick",
     "name": "자물쇠 따개",
-    "kind": "key"
+    "kind": "key",
+    "price": 3,
+    "shop": [
+      2,
+      5
+    ]
   },
   {
     "id": "lantern",
     "name": "등불",
     "kind": "theme"
+  },
+  {
+    "id": "leather-vest",
+    "name": "가죽 덧옷",
+    "kind": "armor",
+    "armor": 1,
+    "price": 7,
+    "shop": [
+      2,
+      5
+    ]
   }
 ]

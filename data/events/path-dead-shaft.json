@@ -1,0 +1,147 @@
+[
+  {
+    "id": "f1-stalled-cart", "title": "멈춘 광차", "floors": [1], "path": "dead-shaft", "weight": 1, "theme": null, "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "반쯤 실린 광차가 레일 한가운데 멈춰 있다. 짐칸에는 부서진 연장과 돌덩이가 뒤섞여 있다.",
+        "choices": [
+          { "label": "광차를 밀어낸다", "check": { "stat": "str", "dc": 12 },
+            "success": { "text": "녹슨 바퀴가 비명을 지르며 구르자 레일 틈에 눌려 있던 금화 다섯 닢이 드러난다. 그 소리가 갱도 끝까지 멀리 굴러간다.", "effects": [{ "gold": 5 }], "next": "b" },
+            "failure": { "text": "바퀴가 꿈쩍도 하지 않고 어깨뼈만 울린다.", "effects": [{ "hp": -2 }], "next": null } },
+          { "label": "짐칸을 뒤진다", "check": { "stat": "per", "dc": 12 },
+            "success": { "text": "돌덩이 밑에서 쇠지렛대 한 자루가 나온다.", "effects": [{ "addItem": "pry-bar" }], "next": null },
+            "failure": { "text": "손을 넣자 돌덩이가 굴러 발등을 찍는다.", "effects": [{ "hp": -1 }], "next": null } },
+          { "label": "그냥 지나간다", "outcome": { "text": "광차 곁을 돌아 걸음을 옮긴다. 바퀴 하나가 저 혼자 삐걱거린다.", "effects": [], "next": null } }
+        ]
+      },
+      "b": {
+        "text": "되울림이 잦아들자 갱도 끝에서 무언가 질질 끄는 소리가 다가온다. 광차 뒤에 숨을 자리가 있다.",
+        "choices": [
+          { "label": "광차 뒤에 몸을 숨긴다", "check": { "stat": "agi", "dc": 12 },
+            "success": { "text": "다가오던 것이 광차 곁을 그냥 지나쳐 멀어진다. 광차 밑 틈에 굳은 빵 한 덩이가 끼어 있다.", "effects": [{ "xp": 4 }, { "addItem": "stale-bread" }], "next": null },
+            "failure": { "text": "발밑에서 돌이 구르고, 다가오던 것이 달려들어 팔을 할퀸다.", "effects": [{ "hp": -2 }], "next": null } },
+          { "label": "선 채로 기다린다", "outcome": { "text": "다가온 것이 어깨를 스치고 지나간다. 살갗이 쓸려 따갑다.", "effects": [{ "hp": -1 }], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f1-falling-ceiling", "title": "무너지는 천장", "floors": [1], "path": "dead-shaft", "weight": 1, "theme": null, "exit": false,
+    "variants": [
+      { "id": "dust", "gold": 3, "phrase": "머리 위에서 돌가루가 가늘게 떨어진다" },
+      { "id": "beam", "gold": 4, "phrase": "버팀목이 삐걱거리며 휘어든다" },
+      { "id": "crack", "gold": 5, "phrase": "천장에 금이 길게 뻗어 간다" }
+    ],
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "{변주}. 오래 버티지 못할 것 같다.",
+        "choices": [
+          { "label": "앞으로 달려 빠져나간다", "check": { "stat": "agi", "dc": 12 },
+            "success": { "text": "등 뒤에서 돌이 쏟아질 때 이미 갱도를 벗어나 있다.", "effects": [{ "xp": 3 }], "next": null },
+            "failure": { "text": "발목이 돌 틈에 끼어 한참 만에야 빠져나온다.", "effects": [{ "hp": -3 }], "next": null } },
+          { "label": "버팀목을 받친다", "check": { "stat": "wil", "dc": 12 },
+            "success": { "text": "이를 악물고 버티자 무너진 틈에서 금화가 쏟아져 내린다.", "effects": [{ "gold": "$gold" }], "next": null },
+            "failure": { "text": "버팀목이 부러지며 어깨를 때린다.", "effects": [{ "hp": -2 }], "next": null } },
+          { "label": "벽에 붙어 몸을 낮춘다", "outcome": { "text": "돌 몇 개가 등을 두드리고 지나간다. 먼지가 가라앉을 때까지 숨을 참는다.", "effects": [{ "hp": -1 }], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f1-wall-song", "title": "벽 너머의 노래", "floors": [1], "path": "dead-shaft", "weight": 1, "theme": null, "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "벽 너머에서 곡괭이 박자에 맞춘 노래가 들려온다. 가사는 빚 갚을 날을 세는 말뿐이다.",
+        "choices": [
+          { "label": "박자에 맞춰 따라 부른다", "check": { "stat": "wil", "dc": 12 },
+            "success": { "text": "마지막 소절에서 벽 한 칸이 먼지를 털며 열린다. 안쪽 궤짝에 금화 일곱 닢이 남아 있다.", "effects": [{ "gold": 7 }], "next": null },
+            "failure": { "text": "음이 어긋나자 노래가 뚝 끊기고 귓속이 쨍하게 울린다.", "effects": [{ "hp": -2 }], "next": null } },
+          { "label": "벽 앞에 금화 두 닢을 놓는다", "requires": { "gold": 2 },
+            "outcome": { "text": "노래가 잦아들고 벽 한 칸이 조용히 열린다. 안쪽 자리에 앉아 한동안 숨을 돌린다.", "effects": [{ "gold": -2 }, { "hp": 4 }], "next": null } },
+          { "label": "귀를 막고 지나간다", "outcome": { "text": "노래가 등 뒤에서 한 소절 더 이어지다 끊긴다.", "effects": [], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f1-yellow-cage", "title": "노란 새의 새장", "floors": [1], "path": "dead-shaft", "weight": 1, "theme": null, "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "녹슨 못에 새장이 걸려 있다. 안에서 노란 새가 가는 소리로 우는데, 문은 철사로 칭칭 감겨 있다. 철사 틈마다 나방 날개 부스러기가 달라붙어 있다.",
+        "choices": [
+          { "label": "철사 매듭을 찾아 푼다", "check": { "stat": "per", "dc": 12 },
+            "success": { "text": "숨은 매듭을 풀자 새가 솟구쳐 앞쪽 한 갈래로 날아간다. 그쪽 공기가 맑아 숨이 트인다.", "effects": [{ "hp": 3 }], "next": null },
+            "failure": { "text": "엉뚱한 철사를 당기자 새장에 붙어 있던 나방 떼가 한꺼번에 날아오른다.", "effects": [], "next": { "combat": "ash-moths", "then": null } } },
+          { "label": "새장째 떼어 간다", "outcome": { "text": "새장에 은박이 입혀져 있어 값이 나갈 듯하다. 새가 처량하게 운다.", "effects": [{ "gold": 4 }], "next": null } },
+          { "label": "그대로 둔다", "outcome": { "text": "새 울음이 등 뒤로 멀어진다.", "effects": [], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f1-gold-vein", "title": "금빛 줄", "floors": [1], "path": "dead-shaft", "weight": 1, "theme": null, "exit": false,
+    "variants": [
+      { "id": "thin", "gold": 6, "phrase": "벽에 가느다란 금빛 줄이 드러나 있다" },
+      { "id": "thick", "gold": 8, "phrase": "벽 한 면이 금빛으로 번들거린다" }
+    ],
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "{변주}. 곡괭이 자국이 반쯤 파다 만 채로 남아 있다.",
+        "choices": [
+          { "label": "자국을 이어 판다", "check": { "stat": "str", "dc": 12 },
+            "success": { "text": "곡괭이질을 몇 번 하자 광맥이 굵어진다. 어느새 꽤 시간이 흘렀다.", "effects": [], "next": "b" },
+            "failure": { "text": "곡괭이가 튕겨 손등을 찧는다.", "effects": [{ "hp": -2 }], "next": null } },
+          { "label": "부스러기만 긁어낸다", "outcome": { "text": "손톱으로 금빛 알갱이를 긁어모은다. 많지는 않다.", "effects": [{ "gold": 3 }], "next": null } },
+          { "label": "건드리지 않는다", "outcome": { "text": "번들거리는 빛이 한동안 눈에 남는다.", "effects": [], "next": null } }
+        ]
+      },
+      "b": {
+        "text": "광맥은 굵어졌지만 천장에서 가는 돌가루가 흘러내린다. 더 파면 버티지 못할지도 모른다.",
+        "choices": [
+          { "label": "끝까지 판다", "check": { "stat": "str", "dc": 13 },
+            "success": { "text": "마지막 한 덩이가 떨어져 나온다. 품이 묵직해진다.", "effects": [{ "gold": "$gold" }], "next": null },
+            "failure": { "text": "돌가루가 쏟아져 등을 때리고 빈손으로 물러난다.", "effects": [{ "hp": -3 }], "next": null } },
+          { "label": "캔 만큼만 챙기고 물러난다", "outcome": { "text": "이미 캐낸 알갱이만 쓸어 담고 몸을 돌린다.", "effects": [{ "gold": 5 }], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f1-buried-miner", "title": "묻힌 광부", "floors": [1], "path": "dead-shaft", "weight": 1, "theme": null, "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "돌무더기 밑에서 기침 소리가 난다. 손 하나가 돌 틈 밖으로 나와 허공을 더듬는다.",
+        "choices": [
+          { "label": "돌을 들어낸다", "check": { "stat": "str", "dc": 12 },
+            "success": { "text": "큰 돌을 밀어내자 광부의 몸이 드러난다.", "effects": [], "next": "b" },
+            "failure": { "text": "돌이 더 무너져 손등을 찧고, 내민 손이 힘없이 들어간다.", "effects": [{ "hp": -2 }], "next": null } },
+          { "label": "손을 잡고 곁에 있어 준다", "outcome": { "text": "손의 떨림이 잦아든다. 곁을 지킨 것이 조금은 마음에 남는다.", "effects": [{ "xp": 2 }], "next": null } },
+          { "label": "지나친다", "outcome": { "text": "기침 소리가 한동안 등을 따라온다.", "effects": [], "next": null } }
+        ]
+      },
+      "b": {
+        "text": "광부가 겨우 눈을 뜨고 갈라진 입술로 먹을 것을 찾는다. 숨이 꺼질 듯 가늘다.",
+        "choices": [
+          { "label": "굳은 빵을 먹여 준다", "requires": { "items": ["stale-bread"] },
+            "outcome": { "text": "광부가 빵을 삼키고 한결 또렷한 눈으로 이쪽을 본다.", "effects": [{ "removeItem": "stale-bread" }], "next": "c" } },
+          { "label": "등을 받쳐 일으켜 앉힌다", "check": { "stat": "wil", "dc": 11 },
+            "success": { "text": "함께 숨을 고르자 광부의 호흡이 길어진다.", "effects": [], "next": "c" },
+            "failure": { "text": "광부가 끝내 숨을 놓친다. 품에서 동전 세 닢이 굴러 나온다.", "effects": [{ "hp": -1 }, { "gold": 3 }], "next": null } }
+        ]
+      },
+      "c": {
+        "text": "광부가 품을 뒤져 그을린 지도를 꺼낸다. \"내 몫은 여기까지요. 이거나 가져가시오.\"",
+        "choices": [
+          { "label": "지도를 받는다", "outcome": { "text": "접힌 자리마다 재가 묻어난다. 갱도의 길이 거칠게 그려져 있다.", "effects": [{ "addItem": "charred-map" }], "next": null } },
+          { "label": "지도 대신 그의 주머니를 받는다", "outcome": { "text": "광부가 힘없이 웃으며 주머니를 건넨다. 안에 금화 여섯 닢이 들어 있다.", "effects": [{ "gold": 6 }], "next": null } }
+        ]
+      }
+    }
+  }
+]

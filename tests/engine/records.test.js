@@ -7,7 +7,12 @@ const { finalizeRecord, unlockedClassIds } = require('../../src/engine/records')
 
 const story = loadStory(path.join(__dirname, '..', 'fixtures', 'story-min'));
 const fresh = () => startRun(story, { seed: 1, unlockedClassIds: ['sellsword'] });
-const run = () => beginDescent(story, fresh(), 'sellsword');
+// 직업을 고르면 길을 고르는 갈림길이 나온다. 이 파일의 테스트는 사건 안에 있는 판이 필요해 첫 길의 사건으로 들어간다.
+const run = () => {
+  const r = beginDescent(story, fresh(), 'sellsword');
+  const ev = story.events.find(e => e.path === r.at.fork.paths[0]);
+  return { ...r, path: ev.path, usedEvents: [ev.id], at: { event: ev.id, step: ev.start } };
+};
 const roundTrip = r => JSON.parse(JSON.stringify(r));
 
 test('giveUp ends with giveup', () => {
@@ -62,6 +67,10 @@ test('resumeRun returns null for missing event', () => {
 });
 
 test('resumeRun returns null for wrong version', () => {
+  assert.equal(resumeRun(story, { ...roundTrip(run()), version: 4 }), null);
+});
+
+test('resumeRun refuses a version 2 save', () => { // 업데이트 전 저장: 새 판으로 시작하고 기록은 다른 파일이라 남는다
   assert.equal(resumeRun(story, { ...roundTrip(run()), version: 2 }), null);
 });
 

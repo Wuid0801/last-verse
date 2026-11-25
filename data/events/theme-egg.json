@@ -1,6 +1,6 @@
 [
   {
-    "id": "t-egg-cold", "title": "식어 가는 알", "floors": [1, 2], "weight": 3, "theme": "egg", "exit": false,
+    "id": "t-egg-cold", "title": "식어 가는 알", "floors": [1, 2], "weight": 6, "theme": "egg", "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -17,7 +17,7 @@
     }
   },
   {
-    "id": "t-egg-mother", "title": "제 것이라는 어미", "floors": [3], "weight": 3, "theme": "egg", "exit": false,
+    "id": "t-egg-mother", "title": "제 것이라는 어미", "floors": [3], "weight": 6, "theme": "egg", "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -27,7 +27,7 @@
             "outcome": { "text": "검은 알을 실 위에 올려 준다. 어미가 알을 감아 둥지로 끌어올리고, 실에 매달린 붉은 물약을 끊어 떨군다.",
               "effects": [{ "loseThemeItem": true }, { "addItem": "red-draught" }], "next": null } },
           { "label": "알을 어미의 실에 대어 본다", "requires": { "items": ["egg"] }, "check": { "stat": "per", "dc": 14 },
-            "success": { "text": "알의 온기에 실이 움츠러든다. 어미의 것이 아니다. 어미가 실을 거두자 걸려 있던 금화가 떨어진다.", "effects": [{ "gold": 4 }], "next": null },
+            "success": { "text": "알의 온기에 실이 움츠러든다. 어미의 것이 아니다. 어미가 실을 거두자 걸려 있던 금화가 떨어진다.", "effects": [{ "gold": 8 }], "next": null },
             "failure": { "text": "어미가 알째로 감아 가려 한다.", "effects": [], "next": { "combat": "thread-mother", "then": null } } },
           { "label": "알을 감싸고 달아난다", "check": { "stat": "agi", "dc": 13 },
             "success": { "text": "실 사이를 빠져나온다. 알은 여전히 따뜻하다.", "effects": [], "next": null },
@@ -37,7 +37,7 @@
     }
   },
   {
-    "id": "t-egg-warmth", "title": "온기를 쫓는 것", "floors": [4, 5], "weight": 3, "theme": "egg", "exit": false,
+    "id": "t-egg-warmth", "title": "온기를 쫓는 것", "floors": [4, 5], "weight": 6, "theme": "egg", "exit": false,
     "start": "a",
     "steps": {
       "a": {

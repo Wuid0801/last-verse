@@ -1,6 +1,6 @@
 [
   {
-    "id": "f1-hollow-dog", "title": "속 빈 개", "floors": [1], "weight": 1, "theme": null, "exit": false,
+    "id": "f1-hollow-dog", "title": "속 빈 개", "floors": [1], "path": "dead-shaft", "weight": 3, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -19,14 +19,14 @@
       "bone": {
         "text": "개가 쓰러진 자리에 씹던 뼈가 남았다. 뼈가 이상하게 무겁다.",
         "choices": [
-          { "label": "뼈를 쪼갠다", "outcome": { "text": "뼈 속에 금화 두 닢이 박혀 있다.", "effects": [{ "gold": 2 }], "next": null } },
+          { "label": "뼈를 쪼갠다", "outcome": { "text": "뼈 속에 금화 네 닢이 박혀 있다.", "effects": [{ "gold": 4 }], "next": null } },
           { "label": "그냥 간다", "outcome": { "text": "뼈를 발로 밀어 두고 걸음을 옮긴다.", "effects": [], "next": null } }
         ]
       }
     }
   },
   {
-    "id": "f1-name-wall", "title": "이름 새긴 벽", "floors": [1], "weight": 1, "theme": null, "exit": false,
+    "id": "f1-name-wall", "title": "이름 새긴 벽", "floors": [1], "path": "grave-lane", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -45,7 +45,7 @@
     }
   },
   {
-    "id": "f1-sealed-coffin", "title": "봉인된 관", "floors": [1], "weight": 1, "theme": null, "exit": false,
+    "id": "f1-sealed-coffin", "title": "봉인된 관", "floors": [1], "path": "grave-lane", "weight": 3, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -72,7 +72,7 @@
     }
   },
   {
-    "id": "f1-well-bucket", "title": "두레박 우물", "floors": [1], "weight": 1, "theme": null, "exit": false,
+    "id": "f1-well-bucket", "title": "두레박 우물", "floors": [1], "path": "dead-shaft", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -90,7 +90,7 @@
     }
   },
   {
-    "id": "f1-ash-altar", "title": "재 덮인 제단", "floors": [1], "weight": 1, "theme": null, "exit": false,
+    "id": "f1-ash-altar", "title": "재 덮인 제단", "floors": [1], "path": "grave-lane", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -99,7 +99,7 @@
           { "label": "재를 이마에 바른다",
             "outcome": { "text": "재가 살갗에 스민다. 어딘가에서 누군가 고개를 숙인다.", "effects": [{ "setFlag": "ash-brow" }], "next": null } },
           { "label": "재를 헤친다", "check": { "stat": "per", "dc": 12 },
-            "success": { "text": "재 속에서 녹아 붙은 금화 세 닢이 나온다.", "effects": [{ "gold": 3 }], "next": null },
+            "success": { "text": "재 속에서 녹아 붙은 금화 여섯 닢이 나온다.", "effects": [{ "gold": 6 }], "next": null },
             "failure": { "text": "재가 일어나 날개를 편다.", "effects": [], "next": { "combat": "ash-moths", "then": null } } },
           { "label": "물러선다", "outcome": { "text": "재 냄새가 옷에 밴다.", "effects": [], "next": null } }
         ]
@@ -107,14 +107,14 @@
     }
   },
   {
-    "id": "f1-toll-crone", "title": "계단참의 노파", "floors": [1], "weight": 1, "theme": null, "exit": false,
+    "id": "f1-toll-crone", "title": "계단참의 노파", "floors": [1], "path": "dead-shaft", "weight": 3, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
-        "text": "좁은 계단참에 노파가 의자를 놓고 앉아 있다. \"지나가려면 두 닢.\"",
+        "text": "좁은 계단참에 노파가 의자를 놓고 앉아 있다. \"지나가려면 네 닢.\"",
         "choices": [
-          { "label": "두 닢을 건넨다", "requires": { "gold": 2 },
-            "outcome": { "text": "노파가 금화를 깨물어 보고 다리를 오므린다.", "effects": [{ "gold": -2 }], "next": null } },
+          { "label": "네 닢을 건넨다", "requires": { "gold": 4 },
+            "outcome": { "text": "노파가 금화를 깨물어 보고 다리를 오므린다.", "effects": [{ "gold": -4 }], "next": null } },
           { "label": "나중에 갚겠다고 한다",
             "outcome": { "text": "노파가 손톱으로 손등에 금을 긋는다. \"아래에서 받으마.\"", "effects": [{ "setFlag": "promised-toll" }], "next": null } },
           { "label": "몰래 지나간다", "check": { "stat": "agi", "dc": 12 },
@@ -125,7 +125,7 @@
     }
   },
   {
-    "id": "f1-moth-lamp", "title": "나방 붙은 등잔", "floors": [1], "weight": 1, "theme": null, "exit": false,
+    "id": "f1-moth-lamp", "title": "나방 붙은 등잔", "floors": [1], "path": "dead-shaft", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -149,30 +149,35 @@
     }
   },
   {
-    "id": "f1-crawling-dead", "title": "기어 오는 시체", "floors": [1], "weight": 1, "theme": null, "exit": false,
+    "id": "f1-crawling-dead", "title": "기어 오는 시체", "floors": [1], "path": "grave-lane", "weight": 1, "theme": null, "exit": false,
+    "variants": [
+      { "id": "gnawer", "foe": "gnawing-dead", "item": "stale-bread", "phrase": "턱만 성한 시체가 바닥을 기어 다가온다" },
+      { "id": "moth-shroud", "foe": "ash-moths", "item": "grave-moss", "phrase": "수의 자락에 잿빛 나방이 끓는 시체가 바닥을 기어 다가온다" },
+      { "id": "dog-ribs", "foe": "hollow-dog", "item": "bitter-tonic", "phrase": "개의 갈비뼈를 등에 걸친 시체가 네 발로 기어 다가온다" }
+    ],
     "start": "a",
     "steps": {
       "a": {
-        "text": "턱만 성한 시체가 바닥을 기어 다가온다. 이빨 부딪는 소리가 쉬지 않는다.",
+        "text": "{변주}. 이빨 부딪는 소리가 쉬지 않는다.",
         "choices": [
           { "label": "맞선다",
-            "outcome": { "text": "{무기:을/를} 고쳐 쥔다.", "effects": [], "next": { "combat": "gnawing-dead", "then": "loot" } } },
+            "outcome": { "text": "{무기:을/를} 고쳐 쥔다.", "effects": [], "next": { "combat": "$foe", "then": "loot" } } },
           { "label": "옆으로 피해 달린다", "check": { "stat": "agi", "dc": 10 },
             "success": { "text": "느린 손이 허공만 긁는다.", "effects": [], "next": null },
             "failure": { "text": "발목을 물렸다.", "effects": [{ "hp": -3 }], "next": null } }
         ]
       },
       "loot": {
-        "text": "시체의 품에 헝겊 꾸러미가 있다. 굳은 빵 한 덩이다.",
+        "text": "시체의 품에 헝겊 꾸러미가 있다. 아직 무언가 들어 있다.",
         "choices": [
-          { "label": "챙긴다", "outcome": { "text": "곰팡이를 털어 낸다.", "effects": [{ "addItem": "stale-bread" }], "next": null } },
+          { "label": "챙긴다", "outcome": { "text": "곰팡이를 털어 내고 꾸러미를 푼다.", "effects": [{ "addItem": "$item" }], "next": null } },
           { "label": "두고 간다", "outcome": { "text": "꾸러미를 시체 품에 도로 넣는다.", "effects": [], "next": null } }
         ]
       }
     }
   },
   {
-    "id": "f1-moss-graves", "title": "이끼 낀 무덤들", "floors": [1], "weight": 1, "theme": null, "exit": false,
+    "id": "f1-moss-graves", "title": "이끼 낀 무덤들", "floors": [1], "path": "grave-lane", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -191,26 +196,26 @@
     }
   },
   {
-    "id": "f1-cracked-floor", "title": "갈라진 바닥", "floors": [1], "weight": 1, "theme": null, "exit": false,
+    "id": "f1-cracked-floor", "title": "갈라진 바닥", "floors": [1], "path": "dead-shaft", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
         "text": "바닥이 길게 갈라져 따뜻한 바람이 올라온다. 틈 아래에서 무언가 반짝인다.",
         "choices": [
           { "label": "손을 넣어 더듬는다", "check": { "stat": "agi", "dc": 11 },
-            "success": { "text": "손끝에 금화 세 닢이 걸려 나온다.", "effects": [{ "gold": 3 }], "next": null },
+            "success": { "text": "손끝에 금화 여섯 닢이 걸려 나온다.", "effects": [{ "gold": 6 }], "next": null },
             "failure": { "text": "틈이 좁아지며 손목을 문다.", "effects": [{ "hp": -2 }], "next": null } },
           { "label": "쇠지렛대로 틈을 벌린다", "requires": { "items": ["pry-bar"] },
-            "outcome": { "text": "틈이 벌어지자 금화 네 닢이 드러난다.", "effects": [{ "gold": 4 }], "next": null } },
+            "outcome": { "text": "틈이 벌어지자 금화 여덟 닢이 드러난다.", "effects": [{ "gold": 8 }], "next": null } },
           { "label": "꼬챙이로 긁어 올린다", "requires": { "items": ["bent-pick"] },
-            "outcome": { "text": "꼬챙이 끝에 금화가 하나씩 딸려 나온다.", "effects": [{ "gold": 4 }], "next": null } },
+            "outcome": { "text": "꼬챙이 끝에 금화가 하나씩 딸려 나온다.", "effects": [{ "gold": 8 }], "next": null } },
           { "label": "건너간다", "outcome": { "text": "갈라진 틈을 한 걸음에 넘는다.", "effects": [], "next": null } }
         ]
       }
     }
   },
   {
-    "id": "f1-weeping-child", "title": "벽을 보는 아이", "floors": [1], "weight": 1, "theme": null, "exit": false,
+    "id": "f1-weeping-child", "title": "벽을 보는 아이", "floors": [1], "path": "grave-lane", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -226,25 +231,30 @@
     }
   },
   {
-    "id": "f1-collapsed-pantry", "title": "무너진 곳간", "floors": [1], "weight": 1, "theme": null, "exit": false,
+    "id": "f1-collapsed-pantry", "title": "무너진 곳간", "floors": [1], "path": "dead-shaft", "weight": 1, "theme": null, "exit": false,
+    "variants": [
+      { "id": "bread", "foe": "gnawing-dead", "item": "stale-bread", "gold": 4, "phrase": "썩은 냄새 속에 빵 냄새가 섞여 있다" },
+      { "id": "herbs", "foe": "gnawing-dead", "item": "grave-moss", "gold": 6, "phrase": "젖은 흙냄새 속에 쓴 풀 냄새가 섞여 있다" },
+      { "id": "wings", "foe": "ash-moths", "item": "bitter-tonic", "gold": 8, "phrase": "선반 틈에서 마른 날개 비비는 소리가 난다" }
+    ],
     "start": "a",
     "steps": {
       "a": {
-        "text": "무너진 선반 아래 식량 꾸러미가 깔려 있다. 썩은 냄새 속에 빵 냄새가 섞여 있다.",
+        "text": "무너진 선반 아래 식량 꾸러미가 깔려 있다. {변주}.",
         "choices": [
           { "label": "선반을 들어 올린다", "check": { "stat": "str", "dc": 11 },
-            "success": { "text": "선반을 밀어내고 굳은 빵을 꺼낸다.", "effects": [{ "addItem": "stale-bread" }], "next": null },
+            "success": { "text": "선반을 밀어내고 꾸러미를 꺼낸다.", "effects": [{ "addItem": "$item" }], "next": null },
             "failure": { "text": "선반이 미끄러져 발등을 찍는다.", "effects": [{ "hp": -2 }], "next": null } },
           { "label": "틈으로 손을 뻗는다", "check": { "stat": "agi", "dc": 12 },
-            "success": { "text": "손끝에 동전 주머니가 걸린다.", "effects": [{ "gold": 2 }], "next": null },
-            "failure": { "text": "선반 밑에 누운 것이 손을 문다.", "effects": [], "next": { "combat": "gnawing-dead", "then": null } } },
-          { "label": "지나간다", "outcome": { "text": "빵 냄새가 한동안 코끝에 남는다.", "effects": [], "next": null } }
+            "success": { "text": "손끝에 동전 주머니가 걸린다.", "effects": [{ "gold": "$gold" }], "next": null },
+            "failure": { "text": "선반 밑에 숨은 것이 손을 문다.", "effects": [], "next": { "combat": "$foe", "then": null } } },
+          { "label": "지나간다", "outcome": { "text": "그 냄새가 한동안 코끝에 남는다.", "effects": [], "next": null } }
         ]
       }
     }
   },
   {
-    "id": "f1-miner-camp", "title": "버려진 야영지", "floors": [1, 2], "weight": 1, "theme": null, "exit": false,
+    "id": "f1-miner-camp", "title": "버려진 야영지", "floors": [2], "path": "chain-hall", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -261,20 +271,20 @@
     }
   },
   {
-    "id": "f1-offering-bowl", "title": "얼굴 없는 석상", "floors": [1, 2], "weight": 1, "theme": null, "exit": false,
+    "id": "f1-offering-bowl", "title": "얼굴 없는 석상", "floors": [1], "path": "grave-lane", "weight": 3, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
         "text": "얼굴 없는 석상 앞에 돌 그릇이 놓여 있다. 그릇에 금화가 가득하다.",
         "choices": [
           { "label": "금화를 쓸어 담는다",
-            "outcome": { "text": "석상은 얼굴이 없는데도 이쪽을 보는 것 같다.", "effects": [{ "gold": 4 }, { "setFlag": "stole-offering" }], "next": null } },
-          { "label": "한 닢을 바친다", "requires": { "gold": 1 },
-            "outcome": { "text": "그릇 속 금화가 낮게 울린다. 어깨가 가벼워진다.", "effects": [{ "gold": -1 }, { "hp": 2 }], "next": null } },
+            "outcome": { "text": "석상은 얼굴이 없는데도 이쪽을 보는 것 같다.", "effects": [{ "gold": 8 }, { "setFlag": "stole-offering" }], "next": null } },
+          { "label": "두 닢을 바친다", "requires": { "gold": 2 },
+            "outcome": { "text": "그릇 속 금화가 낮게 울린다. 어깨가 가벼워진다.", "effects": [{ "gold": -2 }, { "hp": 2 }], "next": null } },
           { "label": "석상을 살핀다", "check": { "stat": "per", "dc": 12 },
             "success": { "text": "석상 목덜미 홈에 녹슨 열쇠가 끼워져 있다.", "effects": [{ "addItem": "rusted-key" }], "next": null },
             "failure": { "text": "돌가루가 눈에 들어간다.", "effects": [{ "hp": -1 }], "next": null } },
-          { "label": "지나간다", "outcome": { "text": "등 뒤에서 금화 한 닢이 굴러떨어진다.", "effects": [], "next": null } }
+          { "label": "지나간다", "outcome": { "text": "등 뒤에서 금화 두 닢이 굴러떨어진다.", "effects": [], "next": null } }
         ]
       }
     }

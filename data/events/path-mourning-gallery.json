@@ -1,0 +1,140 @@
+[
+  {
+    "id": "f3-hanging-cocoon", "title": "매달린 고치", "floors": [3], "path": "mourning-gallery", "weight": 1, "theme": null, "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "사람만 한 고치가 천장에 매달려 있다. 안에서 누군가 느리고 고르게 두드린다.",
+        "choices": [
+          { "label": "실을 찢어 연다", "check": { "stat": "str", "dc": 13 },
+            "success": { "text": "질긴 실이 소리를 내며 갈라진다. 안에 말라붙은 곡꾼이 웅크려 있다.", "effects": [], "next": "inside" },
+            "failure": { "text": "실이 손목을 감아 조이다가 풀린다.", "effects": [{ "hp": -2 }], "next": null } },
+          { "label": "두드리는 박자에 맞춰 마주 두드린다", "check": { "stat": "wil", "dc": 14 },
+            "success": { "text": "두드림이 잦아든다. 고치가 조용히 말라 가며 한숨 같은 소리를 낸다.", "effects": [{ "xp": 3 }], "next": null },
+            "failure": { "text": "두드림이 두 배로 빨라진다. 귀가 먹먹해져 한참 걷는다.", "effects": [{ "hp": -2 }], "next": null } },
+          { "label": "건드리지 않고 아래를 지나간다", "outcome": { "text": "두드리는 소리가 등 뒤에서 오래 따라온다.", "effects": [], "next": null } }
+        ]
+      },
+      "inside": {
+        "text": "말라붙은 곡꾼의 손에 약병이 꼭 쥐여 있다. 수의 자락은 올이 다 풀렸다.",
+        "choices": [
+          { "label": "약병을 빼낸다", "outcome": { "text": "굳은 손가락을 하나씩 펴서 병을 꺼낸다.", "effects": [{ "addItem": "bitter-tonic" }], "next": null } },
+          { "label": "수의 자락을 여며 준다", "outcome": { "text": "풀린 올을 매만져 몸을 덮어 준다. 두드림이 멎는다.", "effects": [{ "xp": 2 }], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f3-shroud-room", "title": "수의 짓는 방", "floors": [3], "path": "mourning-gallery", "weight": 1, "theme": null, "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "바늘들이 허공에서 혼자 수의를 꿰매고 있다. 치수를 재 보니 내 몸에 꼭 맞는다.",
+        "choices": [
+          { "label": "바늘 사이로 수의를 낚아챈다", "check": { "stat": "agi", "dc": 14 },
+            "success": { "text": "바늘이 스치기 전에 수의를 잡아챈다. 바늘들이 멈칫한다.", "effects": [], "next": "hem" },
+            "failure": { "text": "바늘이 손등을 줄줄이 찌른다.", "effects": [{ "hp": -2 }], "next": null } },
+          { "label": "금화 두 닢을 바늘 밑에 놓는다", "requires": { "gold": 2 },
+            "outcome": { "text": "바늘들이 금화를 물고 멈춘다. 수의를 곱게 개어 내민다.", "effects": [{ "gold": -2 }], "next": "hem" } },
+          { "label": "돌아보지 않고 방을 나선다", "outcome": { "text": "문을 닫아도 바늘 소리가 한동안 들린다.", "effects": [], "next": null } }
+        ]
+      },
+      "hem": {
+        "text": "수의 안단에 무언가 단단한 것이 꿰매져 있다.",
+        "choices": [
+          { "label": "단을 뜯는다", "outcome": { "text": "실밥 속에서 금화 네 닢이 쏟아진다.", "effects": [{ "gold": 4 }], "next": null } },
+          { "label": "바늘에게 수의를 돌려준다", "outcome": { "text": "바늘들이 다시 꿰매기 시작한다. 이번 치수는 다른 사람의 것이다.", "effects": [{ "xp": 3 }], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f3-single-thread", "title": "실 한 가닥", "floors": [3], "path": "mourning-gallery", "weight": 1, "theme": null, "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "바닥에 실 한 가닥이 놓여 어둠 속으로 이어진다. 손끝을 대면 아주 가늘게 떤다.",
+        "choices": [
+          { "label": "떨림의 결을 읽는다", "check": { "stat": "per", "dc": 13 },
+            "success": { "text": "떨림이 모이는 곳을 짚는다. 실 끝에 매인 주머니에 금화 다섯 닢이 들어 있다.", "effects": [{ "gold": 5 }], "next": null },
+            "failure": { "text": "엉뚱한 곳을 잡아당겨 손가락을 벤다.", "effects": [{ "hp": -1 }], "next": null } },
+          { "label": "금화 네 닢을 실에 매어 흘려 보낸다", "requires": { "gold": 4 },
+            "outcome": { "text": "실이 팽팽히 당겨졌다가 헐거워진다. 끝에 기름병이 매여 돌아온다.", "effects": [{ "gold": -4 }, { "addItem": "lamp-oil" }], "next": null } },
+          { "label": "실을 따라가지 않고 넘어간다", "outcome": { "text": "실을 밟지 않게 발끝을 든다. 떨림은 이어진다.", "effects": [], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f3-wail-jars", "title": "울음 항아리", "floors": [3], "path": "mourning-gallery", "weight": 1, "theme": null, "exit": false,
+    "variants": [
+      { "id": "child", "phrase": "아이 울음이 스며 나오는" },
+      { "id": "elder", "phrase": "늙은이 울음이 스며 나오는" }
+    ],
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "{변주} 항아리들이 벽을 따라 늘어서 있다. 입구마다 밀랍으로 봉했다.",
+        "choices": [
+          { "label": "하나를 열어 울음을 맞는다", "check": { "stat": "wil", "dc": 14 },
+            "success": { "text": "울음이 몸을 훑고 빠져나간다. 마음이 비고 정신이 맑아진다.", "effects": [{ "xp": 4 }], "next": null },
+            "failure": { "text": "울음이 귓속으로 쏟아져 들어온다. 한참 주저앉아 있다.", "effects": [{ "hp": -3 }], "next": null } },
+          { "label": "봉한 채 지나간다", "outcome": { "text": "항아리들이 지나가는 발소리에 가만히 떨린다.", "effects": [], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f3-proxy-weeper", "title": "대신 우는 곡꾼", "floors": [3], "path": "mourning-gallery", "weight": 1, "theme": null, "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "곡꾼이 소매를 붙든다. \"금화를 주시면 대신 울어 드리지요. 울고 나면 속이 가벼워집니다.\"",
+        "choices": [
+          { "label": "금화 네 닢을 주고 울게 한다", "requires": { "gold": 4 },
+            "outcome": { "text": "곡꾼이 목 놓아 운다. 가슴을 누르던 것이 함께 빠져나간다.", "effects": [{ "gold": -4 }, { "hp": 3 }], "next": null } },
+          { "label": "내 울음은 내가 운다", "check": { "stat": "wil", "dc": 13 },
+            "success": { "text": "참았던 울음이 터진다. 곡꾼이 말없이 소매를 놓는다. 가슴이 풀린다.", "effects": [{ "hp": 2 }], "next": null },
+            "failure": { "text": "울음이 목에 걸려 숨이 막힌다.", "effects": [{ "hp": -1 }], "next": null } },
+          { "label": "고개를 젓고 지나간다", "outcome": { "text": "곡꾼의 울음이 혼자 이어진다.", "effects": [], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f3-snared-shadow", "title": "실에 걸린 그림자", "floors": [3], "path": "mourning-gallery", "weight": 1, "theme": null, "exit": false,
+    "variants": [
+      { "id": "high", "phrase": "높이 쳐진" },
+      { "id": "low", "phrase": "바닥에 낮게 깔린" }
+    ],
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "{변주} 거미줄에 그림자 하나가 걸려 버둥거린다. 그림자의 주인은 멀쩡히 곁에 서서 아무렇지 않은 얼굴이다.",
+        "choices": [
+          { "label": "줄을 끊어 그림자를 빼낸다", "check": { "stat": "agi", "dc": 14 },
+            "success": { "text": "끈끈한 줄을 한 올씩 끊어 낸다. 그림자가 주인 발밑으로 스며든다.", "effects": [], "next": "freed" },
+            "failure": { "text": "거미줄이 손을 휘감는다. 살갗이 벗겨진다.", "effects": [{ "hp": -2 }], "next": null } },
+          { "label": "그림자에게 조용히 말을 건다", "check": { "stat": "wil", "dc": 13 },
+            "success": { "text": "그림자가 몸부림을 멈춘다. 스스로 줄을 풀고 주인에게 돌아간다.", "effects": [], "next": "freed" },
+            "failure": { "text": "그림자가 대답 대신 내 발밑으로 달려든다. 오한이 든다.", "effects": [{ "hp": -2 }], "next": null } },
+          { "label": "못 본 척 지나간다", "outcome": { "text": "등 뒤에서 거미줄 흔들리는 소리가 이어진다.", "effects": [], "next": null } }
+        ]
+      },
+      "freed": {
+        "text": "주인이 그제야 고개를 돌려 이쪽을 본다. 그림자가 제자리에서 길게 늘어진다.",
+        "choices": [
+          { "label": "사례를 청한다", "outcome": { "text": "주인이 주머니를 뒤적인다.", "effects": [], "next": "reward" } },
+          { "label": "사양하고 떠난다", "outcome": { "text": "주인이 고개를 숙인다. 걸음이 가볍다.", "effects": [{ "xp": 3 }], "next": null } }
+        ]
+      },
+      "reward": {
+        "text": "주인이 금화 몇 닢과 작은 약병을 내민다. 둘 중 하나만 받겠다고 한다.",
+        "choices": [
+          { "label": "금화를 받는다", "outcome": { "text": "주인이 금화 네 닢을 손바닥에 세어 놓는다.", "effects": [{ "gold": 4 }], "next": null } },
+          { "label": "약병을 받는다", "outcome": { "text": "병마개를 열어 보니 쓴 탕약 냄새가 난다.", "effects": [{ "addItem": "bitter-tonic" }], "next": null } }
+        ]
+      }
+    }
+  }
+]

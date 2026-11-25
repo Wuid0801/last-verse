@@ -1,6 +1,6 @@
 [
   {
-    "id": "f3-veiled-mourner", "title": "너울 쓴 곡꾼", "floors": [3], "weight": 1, "theme": null, "exit": false,
+    "id": "f3-veiled-mourner", "title": "너울 쓴 곡꾼", "floors": [3], "path": "mourning-gallery", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -9,7 +9,7 @@
           { "label": "벽에서 읽은 이름을 댄다", "requires": { "flags": ["read-names"] },
             "outcome": { "text": "곡꾼이 그 이름을 받아 길게 운다. 너울 아래에서 붉은 병 하나가 굴러 나온다.", "effects": [{ "addItem": "red-draught" }], "next": null } },
           { "label": "아무 이름이나 댄다", "check": { "stat": "wil", "dc": 14 },
-            "success": { "text": "곡꾼이 고개를 끄덕이고 수의 위의 금화를 밀어 준다.", "effects": [{ "gold": 3 }], "next": null },
+            "success": { "text": "곡꾼이 고개를 끄덕이고 수의 위의 금화를 밀어 준다.", "effects": [{ "gold": 6 }], "next": null },
             "failure": { "text": "곡소리가 비명으로 바뀐다.", "effects": [], "next": { "combat": "veiled-mourner", "then": null } } },
           { "label": "맞선다",
             "outcome": { "text": "너울이 바람도 없이 부풀어 오른다.", "effects": [], "next": { "combat": "veiled-mourner", "then": "shroud" } } },
@@ -26,7 +26,7 @@
     }
   },
   {
-    "id": "f3-thread-mother", "title": "떨리는 실", "floors": [3], "weight": 1, "theme": null, "exit": false,
+    "id": "f3-thread-mother", "title": "떨리는 실", "floors": [3], "path": "mourning-gallery", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -36,7 +36,7 @@
             "success": { "text": "실 한 올 건드리지 않고 빠져나간다.", "effects": [], "next": null },
             "failure": { "text": "실이 떨린다. 위에서 무언가 내려온다.", "effects": [], "next": { "combat": "thread-mother", "then": null } } },
           { "label": "까마귀의 말을 떠올린다", "requires": { "flags": ["heard-omen"] },
-            "outcome": { "text": "실을 밟지 않고 바닥만 골라 디딘다. 실 끝에 걸린 금화 두 닢도 떼어 간다.", "effects": [{ "gold": 2 }], "next": null } },
+            "outcome": { "text": "실을 밟지 않고 바닥만 골라 디딘다. 실 끝에 걸린 금화 네 닢도 떼어 간다.", "effects": [{ "gold": 4 }], "next": null } },
           { "label": "화로 불빛에 실 끝을 본다", "requires": { "flags": ["lit-brazier"] },
             "outcome": { "text": "피워 둔 화로의 불빛이 여기까지 닿는다. 실 끝에 매달린 고치가 보인다.", "effects": [], "next": "cocoon" } },
           { "label": "실을 끊으며 나아간다",
@@ -53,14 +53,14 @@
     }
   },
   {
-    "id": "f3-stone-eater", "title": "돌 씹는 소리", "floors": [3], "weight": 1, "theme": null, "exit": false,
+    "id": "f3-stone-eater", "title": "돌 씹는 소리", "floors": [3], "path": "stone-gut", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
         "text": "거구가 벽을 뜯어 씹으며 다가온다. 돌 부스러기가 턱에서 쏟아진다. 코를 킁킁거린다.",
         "choices": [
           { "label": "그늘에 숨는다", "check": { "stat": "agi", "dc": 13 },
-            "success": { "text": "그것이 바로 옆을 지나간다. 흘린 부스러기에 금화가 섞여 있다.", "effects": [{ "gold": 3 }], "next": null },
+            "success": { "text": "그것이 바로 옆을 지나간다. 흘린 부스러기에 금화가 섞여 있다.", "effects": [{ "gold": 6 }], "next": null },
             "failure": { "text": "그것의 코가 이쪽을 향한다.", "effects": [], "next": { "combat": "stone-eater", "then": null } } },
           { "label": "돌을 건네며 눈을 맞춘다", "check": { "stat": "wil", "dc": 13 },
             "success": { "text": "그것이 돌을 받아 씹으며 길을 비켜 준다.", "effects": [], "next": null },
@@ -87,8 +87,8 @@
       "a": {
         "text": "등 뒤에서 돌 씹는 소리가 따라온다. 석상의 그릇에서 쓸어 온 금화 냄새를 맡은 것이다.",
         "choices": [
-          { "label": "금화 네 닢을 던져 버린다", "requires": { "gold": 4 },
-            "outcome": { "text": "그것이 금화를 쫓아 방향을 튼다.", "effects": [{ "gold": -4 }], "next": null } },
+          { "label": "금화 여덟 닢을 던져 버린다", "requires": { "gold": 8 },
+            "outcome": { "text": "그것이 금화를 쫓아 방향을 튼다.", "effects": [{ "gold": -8 }], "next": null } },
           { "label": "맞선다",
             "outcome": { "text": "그것이 씹던 돌을 뱉고 덤빈다.", "effects": [], "next": { "combat": "stone-eater", "then": null } } },
           { "label": "달아난다", "check": { "stat": "agi", "dc": 14 },
@@ -106,8 +106,8 @@
       "a": {
         "text": "위층의 노파가 길 한가운데 앉아 있다. 어떻게 먼저 내려왔는지 모른다. \"갚을 때다.\"",
         "choices": [
-          { "label": "금화 다섯 닢으로 갚는다", "requires": { "gold": 5 },
-            "outcome": { "text": "노파가 금화를 세어 보고 길을 내준다.", "effects": [{ "gold": -5 }, { "clearFlag": "promised-toll" }], "next": null } },
+          { "label": "금화 열 닢으로 갚는다", "requires": { "gold": 10 },
+            "outcome": { "text": "노파가 금화를 세어 보고 길을 내준다.", "effects": [{ "gold": -10 }, { "clearFlag": "promised-toll" }], "next": null } },
           { "label": "피로 갚는다",
             "outcome": { "text": "노파가 손등의 금을 따라 피를 받는다. 잠깐 눈앞이 하얘진다.", "effects": [{ "hp": -3 }, { "clearFlag": "promised-toll" }], "next": null } },
           { "label": "이미 갚았다고 우긴다", "check": { "stat": "wil", "dc": 14 },
@@ -128,14 +128,14 @@
           { "label": "사내를 따라간다",
             "outcome": { "text": "사내가 숨겨 둔 꾸러미를 내준다. 붉은 물약 한 병이다.", "effects": [{ "addItem": "red-draught" }], "next": null } },
           { "label": "지름길을 묻는다", "check": { "stat": "per", "dc": 12 },
-            "success": { "text": "사내가 일러 준 무너진 벽 너머에 금화가 쌓여 있다.", "effects": [{ "gold": 4 }], "next": null },
+            "success": { "text": "사내가 일러 준 무너진 벽 너머에 금화가 쌓여 있다.", "effects": [{ "gold": 8 }], "next": null },
             "failure": { "text": "사내가 말한 길이 막혀 있다. 되돌아오느라 지친다.", "effects": [{ "hp": -1 }], "next": null } }
         ]
       }
     }
   },
   {
-    "id": "f3-hair-loom", "title": "혼자 도는 베틀", "floors": [3], "weight": 1, "theme": null, "exit": false,
+    "id": "f3-hair-loom", "title": "혼자 도는 베틀", "floors": [3], "path": "mourning-gallery", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -155,18 +155,18 @@
     }
   },
   {
-    "id": "f3-salt-well", "title": "소금 우물", "floors": [3], "weight": 1, "theme": null, "exit": false,
+    "id": "f3-salt-well", "title": "소금 우물", "floors": [3], "path": "stone-gut", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
         "text": "소금이 하얗게 엉긴 우물이 있다. 바닥에서 목소리가 올라온다. \"무엇이든 떨어뜨려 다오.\"",
         "choices": [
-          { "label": "금화 두 닢을 떨어뜨린다", "requires": { "gold": 2 },
-            "outcome": { "text": "물 튀는 소리 뒤로 따뜻한 바람이 올라온다.", "effects": [{ "gold": -2 }, { "hp": 3 }], "next": null } },
+          { "label": "금화 네 닢을 떨어뜨린다", "requires": { "gold": 4 },
+            "outcome": { "text": "물 튀는 소리 뒤로 따뜻한 바람이 올라온다.", "effects": [{ "gold": -4 }, { "hp": 3 }], "next": null } },
           { "label": "뼈 부적을 떨어뜨린다", "requires": { "items": ["bone-charm"] },
             "outcome": { "text": "바닥에서 흡족한 웃음이 울린다. 뼈마디가 단단해진다.", "effects": [{ "removeItem": "bone-charm" }, { "maxHp": 2 }], "next": null } },
           { "label": "들여다본다", "check": { "stat": "per", "dc": 14 },
-            "success": { "text": "소금 결정 사이에 박힌 금화가 보인다. 손을 뻗어 떼어 낸다.", "effects": [{ "gold": 5 }], "next": null },
+            "success": { "text": "소금 결정 사이에 박힌 금화가 보인다. 손을 뻗어 떼어 낸다.", "effects": [{ "gold": 10 }], "next": null },
             "failure": { "text": "소금 바람이 눈을 찌른다.", "effects": [{ "hp": -2 }], "next": null } },
           { "label": "떠난다", "outcome": { "text": "우물 속 목소리가 서운하게 웅얼거린다.", "effects": [], "next": null } }
         ]
@@ -174,7 +174,7 @@
     }
   },
   {
-    "id": "f3-sleeping-mourners", "title": "잠든 곡꾼들", "floors": [3], "weight": 1, "theme": null, "exit": false,
+    "id": "f3-sleeping-mourners", "title": "잠든 곡꾼들", "floors": [3], "path": "mourning-gallery", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -185,7 +185,7 @@
           { "label": "이마의 재를 보인다", "requires": { "flags": ["ash-brow"] },
             "outcome": { "text": "곡꾼 하나가 잠결에 재를 알아보고 쥐고 있던 병을 내민다.", "effects": [{ "addItem": "funeral-wine" }], "next": null } },
           { "label": "발끝으로 지나간다", "check": { "stat": "agi", "dc": 13 },
-            "success": { "text": "곡꾼 발치의 금화까지 챙겨 빠져나간다.", "effects": [{ "gold": 2 }], "next": null },
+            "success": { "text": "곡꾼 발치의 금화까지 챙겨 빠져나간다.", "effects": [{ "gold": 4 }], "next": null },
             "failure": { "text": "하나가 너울 아래로 눈을 뜬다.", "effects": [], "next": { "combat": "veiled-mourner", "then": null } } },
           { "label": "먼 길로 돌아간다", "outcome": { "text": "한참을 돌아 지친다.", "effects": [{ "hp": -1 }], "next": null } }
         ]
@@ -193,7 +193,7 @@
     }
   },
   {
-    "id": "f3-mouth-door", "title": "입 달린 문", "floors": [3], "weight": 1, "theme": null, "exit": false,
+    "id": "f3-mouth-door", "title": "입 달린 문", "floors": [3], "path": "stone-gut", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -213,13 +213,13 @@
         "text": "문 너머 좁은 방에 붉은 병과 금화 주머니가 놓여 있다. 문이 다시 닫히려 한다.",
         "choices": [
           { "label": "물약을 챙긴다", "outcome": { "text": "붉은 병을 품에 넣고 빠져나온다.", "effects": [{ "addItem": "red-draught" }], "next": null } },
-          { "label": "금화를 챙긴다", "outcome": { "text": "주머니를 낚아채고 빠져나온다.", "effects": [{ "gold": 4 }], "next": null } }
+          { "label": "금화를 챙긴다", "outcome": { "text": "주머니를 낚아채고 빠져나온다.", "effects": [{ "gold": 8 }], "next": null } }
         ]
       }
     }
   },
   {
-    "id": "f3-bone-bridge", "title": "뼈 다리", "floors": [3], "weight": 1, "theme": null, "exit": false,
+    "id": "f3-bone-bridge", "title": "뼈 다리", "floors": [3], "path": "stone-gut", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -238,31 +238,31 @@
     }
   },
   {
-    "id": "f3-stone-garden", "title": "돌이 된 사람들", "floors": [3], "weight": 1, "theme": null, "exit": false,
+    "id": "f3-stone-garden", "title": "돌이 된 사람들", "floors": [3], "path": "stone-gut", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
         "text": "걸음 중간에 멈춘 사람들이 돌이 되어 서 있다. 모두 아래를 본다. 하나가 손바닥에 금화를 올려 내밀고 있다.",
         "choices": [
           { "label": "금화를 집는다", "check": { "stat": "agi", "dc": 13 },
-            "success": { "text": "돌손가락이 굳기 전에 금화를 빼낸다.", "effects": [{ "gold": 3 }], "next": null },
+            "success": { "text": "돌손가락이 굳기 전에 금화를 빼낸다.", "effects": [{ "gold": 6 }], "next": null },
             "failure": { "text": "돌손가락이 손목을 움켜쥔다. 돌가루가 살을 타고 오른다.", "effects": [{ "hp": -3 }], "next": null } },
           { "label": "빈손을 펴 보인다", "requires": { "notFlags": ["stole-offering"] },
-            "outcome": { "text": "석상의 손이 스르르 기울어 금화를 쏟아 준다.", "effects": [{ "gold": 4 }], "next": null } },
+            "outcome": { "text": "석상의 손이 스르르 기울어 금화를 쏟아 준다.", "effects": [{ "gold": 8 }], "next": null } },
           { "label": "지나간다", "outcome": { "text": "돌이 된 눈들이 등 뒤를 따라온다.", "effects": [], "next": null } }
         ]
       }
     }
   },
   {
-    "id": "f3-candle-niche", "title": "녹지 않는 초", "floors": [3], "weight": 1, "theme": null, "exit": false,
+    "id": "f3-candle-niche", "title": "녹지 않는 초", "floors": [3], "path": "mourning-gallery", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
         "text": "벽 감실에 녹지 않는 초가 타고 있다. 아래에 글귀가 새겨져 있다. \"가장 아끼는 것을 두고 가라.\"",
         "choices": [
-          { "label": "금화 다섯 닢을 바친다", "requires": { "gold": 5 },
-            "outcome": { "text": "금화 다섯 닢이 초 앞에 쌓인다. 촛불이 한 뼘 커지고 상처가 아문다.", "effects": [{ "gold": -5 }, { "hp": 4 }], "next": null } },
+          { "label": "금화 열 닢을 바친다", "requires": { "gold": 10 },
+            "outcome": { "text": "금화 열 닢이 초 앞에 쌓인다. 촛불이 한 뼘 커지고 상처가 아문다.", "effects": [{ "gold": -10 }, { "hp": 4 }], "next": null } },
           { "label": "피 한 방울을 떨군다", "check": { "stat": "wil", "dc": 13 },
             "success": { "text": "촛불이 피를 마시고 온기를 돌려준다. 뼈가 단단해진다.", "effects": [{ "maxHp": 2 }], "next": null },
             "failure": { "text": "촛불이 피를 너무 많이 마신다. 눈앞이 어지럽다.", "effects": [{ "hp": -3 }], "next": null } },
@@ -275,7 +275,7 @@
     }
   },
   {
-    "id": "f3-lost-miner", "title": "길 잃은 광부", "floors": [3], "weight": 1, "theme": null, "exit": false,
+    "id": "f3-lost-miner", "title": "길 잃은 광부", "floors": [3], "path": "stone-gut", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {

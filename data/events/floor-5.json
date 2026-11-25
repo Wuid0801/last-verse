@@ -1,6 +1,6 @@
 [
   {
-    "id": "f5-nameless-choir", "title": "이름 없는 성가대", "floors": [5], "weight": 1, "theme": null, "exit": false,
+    "id": "f5-nameless-choir", "title": "이름 없는 성가대", "floors": [5], "path": "pale-pasture", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -20,14 +20,14 @@
       "hymnal": {
         "text": "쓰러진 자리에 빈 악보만 남았다. 악보 사이에 금화가 끼워져 있다.",
         "choices": [
-          { "label": "금화를 챙긴다", "outcome": { "text": "금화 여섯 닢이다. 차갑다.", "effects": [{ "gold": 6 }], "next": null } },
+          { "label": "금화를 챙긴다", "outcome": { "text": "금화 열두 닢이다. 차갑다.", "effects": [{ "gold": 12 }], "next": null } },
           { "label": "악보를 덮어 둔다", "outcome": { "text": "빈 악보가 저절로 넘어간다.", "effects": [], "next": null } }
         ]
       }
     }
   },
   {
-    "id": "f5-deep-shepherd", "title": "깊은 곳의 목자", "floors": [5], "weight": 1, "theme": null, "exit": false,
+    "id": "f5-deep-shepherd", "title": "깊은 곳의 목자", "floors": [5], "path": "pale-pasture", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -46,26 +46,26 @@
       "crook": {
         "text": "목자가 쓰러지자 잠든 이들이 흩어진다. 목자의 허리춤에 주머니 두 개가 있다.",
         "choices": [
-          { "label": "무거운 주머니", "outcome": { "text": "금화 일곱 닢이 든다.", "effects": [{ "gold": 7 }], "next": null } },
+          { "label": "무거운 주머니", "outcome": { "text": "금화 열네 닢이 든다.", "effects": [{ "gold": 14 }], "next": null } },
           { "label": "가벼운 주머니", "outcome": { "text": "흰 꿀이 담긴 작은 단지다.", "effects": [{ "addItem": "white-honey" }], "next": null } }
         ]
       }
     }
   },
   {
-    "id": "f5-pale-flock", "title": "창백한 무리", "floors": [5], "weight": 1, "theme": null, "exit": false,
+    "id": "f5-pale-flock", "title": "창백한 무리", "floors": [5], "path": "pale-pasture", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
         "text": "창백한 이들이 바닥에 줄지어 잠들어 있다. 숨은 쉬는데 눈꺼풀이 없다. 목자는 자리를 비웠다.",
         "choices": [
           { "label": "잠든 이들 사이를 소리 없이 걷는다", "requires": { "stats": { "agi": 3 } },
-            "outcome": { "text": "아무도 깨지 않는다. 품에서 흘러나온 금화 네 닢을 줍는다.", "effects": [{ "gold": 4 }], "next": null } },
+            "outcome": { "text": "아무도 깨지 않는다. 품에서 흘러나온 금화 여덟 닢을 줍는다.", "effects": [{ "gold": 8 }], "next": null } },
           { "label": "하나를 깨워 길을 묻는다", "check": { "stat": "per", "dc": 15 },
             "success": { "text": "잠든 이가 손가락으로 아래를 가리킨다. 손에 쥐고 있던 붉은 병을 놓는다.", "effects": [{ "addItem": "red-draught" }], "next": null },
             "failure": { "text": "잠든 이가 비명을 지른다. 멀리서 지팡이 소리가 다가온다.", "effects": [], "next": { "combat": "deep-shepherd", "then": null } } },
           { "label": "잠든 이들의 품을 뒤진다", "check": { "stat": "agi", "dc": 15 },
-            "success": { "text": "아무도 깨지 않는다. 금화 다섯 닢을 모은다.", "effects": [{ "gold": 5 }], "next": null },
+            "success": { "text": "아무도 깨지 않는다. 금화 열 닢을 모은다.", "effects": [{ "gold": 10 }], "next": null },
             "failure": { "text": "차가운 손이 손목을 잡고 놓지 않는다. 겨우 비틀어 뺀다.", "effects": [{ "hp": -3 }], "next": null } },
           { "label": "발끝으로 지나간다", "outcome": { "text": "숨소리가 하나 줄어든 것 같다.", "effects": [], "next": null } }
         ]
@@ -73,7 +73,7 @@
     }
   },
   {
-    "id": "f5-ossuary", "title": "성자의 납골당", "floors": [5], "weight": 1, "theme": null, "exit": false,
+    "id": "f5-ossuary", "title": "성자의 납골당", "floors": [5], "path": "bone-court", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -91,16 +91,16 @@
     }
   },
   {
-    "id": "f5-hanging-roots", "title": "내려온 뿌리", "floors": [5], "weight": 1, "theme": null, "exit": false,
+    "id": "f5-hanging-roots", "title": "내려온 뿌리", "floors": [5], "path": "bone-court", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
         "text": "이 깊은 곳까지 나무뿌리가 내려와 있다. 뿌리 끝에 흙냄새와 햇빛 냄새가 묻어 있다.",
         "choices": [
           { "label": "뿌리를 한 손으로 잡고 오른다", "requires": { "stats": { "str": 3 } },
-            "outcome": { "text": "끝까지 오른다. 뿌리에 얽힌 주머니에 금화 다섯 닢이 들어 있다.", "effects": [{ "gold": 5 }], "next": null } },
+            "outcome": { "text": "끝까지 오른다. 뿌리에 얽힌 주머니에 금화 열 닢이 들어 있다.", "effects": [{ "gold": 10 }], "next": null } },
           { "label": "뿌리를 타고 오른다", "check": { "stat": "str", "dc": 16 },
-            "success": { "text": "한참을 오르다 뿌리에 얽힌 주머니를 찾는다. 위에서 누군가 떨어뜨린 금화다.", "effects": [{ "gold": 5 }], "next": null },
+            "success": { "text": "한참을 오르다 뿌리에 얽힌 주머니를 찾는다. 위에서 누군가 떨어뜨린 금화다.", "effects": [{ "gold": 10 }], "next": null },
             "failure": { "text": "뿌리가 끊어진다. 바닥에 등부터 떨어진다.", "effects": [{ "hp": -4 }], "next": null } },
           { "label": "뿌리를 씹는다", "check": { "stat": "wil", "dc": 14 },
             "success": { "text": "쓴맛 끝에 단맛이 올라온다. 몸에 힘이 돈다.", "effects": [{ "maxHp": 2 }], "next": null },
@@ -111,14 +111,14 @@
     }
   },
   {
-    "id": "f5-bottomless-gap", "title": "바닥 없는 틈", "floors": [5], "weight": 1, "theme": null, "exit": false,
+    "id": "f5-bottomless-gap", "title": "바닥 없는 틈", "floors": [5], "path": "bone-court", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
         "text": "길이 갈라져 있다. 틈 아래로 돌을 떨어뜨려도 소리가 돌아오지 않는다.",
         "choices": [
           { "label": "도움닫기로 뛴다", "check": { "stat": "agi", "dc": 16 },
-            "success": { "text": "건너편 끝을 겨우 밟는다. 누군가 못 건넌 자의 짐이 거기 있다.", "effects": [{ "gold": 4 }], "next": null },
+            "success": { "text": "건너편 끝을 겨우 밟는다. 누군가 못 건넌 자의 짐이 거기 있다.", "effects": [{ "gold": 8 }], "next": null },
             "failure": { "text": "손끝만 걸린다. 팔이 빠질 듯이 기어오른다.", "effects": [{ "hp": -5 }], "next": null } },
           { "label": "밧줄을 걸어 건넌다", "requires": { "items": ["hemp-rope"] },
             "outcome": { "text": "밧줄이 팽팽하게 버틴다. 천천히 건너간다.", "effects": [], "next": null } },
@@ -129,7 +129,7 @@
     }
   },
   {
-    "id": "f5-own-corpse", "title": "내 얼굴의 시체", "floors": [5], "weight": 1, "theme": null, "exit": false,
+    "id": "f5-own-corpse", "title": "내 얼굴의 시체", "floors": [5], "path": "pale-pasture", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -147,7 +147,7 @@
     }
   },
   {
-    "id": "f5-last-fire", "title": "마지막 모닥불", "floors": [5], "weight": 1, "theme": null, "exit": false,
+    "id": "f5-last-fire", "title": "마지막 모닥불", "floors": [5], "path": "bone-court", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -165,16 +165,16 @@
     }
   },
   {
-    "id": "f5-quiet-hall", "title": "소리 없는 회랑", "floors": [5], "weight": 1, "theme": null, "exit": false,
+    "id": "f5-quiet-hall", "title": "소리 없는 회랑", "floors": [5], "path": "pale-pasture", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
         "text": "회랑 벽마다 입을 꿰맨 얼굴이 새겨져 있다. 소리 하나만 나도 무언가 깨어날 것 같다.",
         "choices": [
           { "label": "눈꺼풀을 하나씩 살피며 걷는다", "requires": { "stats": { "per": 3 } },
-            "outcome": { "text": "눈을 감은 얼굴들 쪽으로만 걷는다. 회랑 끝에 금화가 놓여 있다.", "effects": [{ "gold": 3 }], "next": null } },
+            "outcome": { "text": "눈을 감은 얼굴들 쪽으로만 걷는다. 회랑 끝에 금화가 놓여 있다.", "effects": [{ "gold": 6 }], "next": null } },
           { "label": "숨을 죽이고 걷는다", "check": { "stat": "agi", "dc": 16 },
-            "success": { "text": "끝까지 소리 하나 내지 않는다. 회랑 끝에 금화가 놓여 있다.", "effects": [{ "gold": 4 }], "next": null },
+            "success": { "text": "끝까지 소리 하나 내지 않는다. 회랑 끝에 금화가 놓여 있다.", "effects": [{ "gold": 8 }], "next": null },
             "failure": { "text": "자갈 하나가 구른다. 꿰맨 입들이 터지며 노래가 시작된다.", "effects": [], "next": { "combat": "nameless-choir", "then": null } } },
           { "label": "신을 벗고 맨발로 간다",
             "outcome": { "text": "돌바닥이 발바닥을 찢는다. 그래도 소리는 나지 않는다.", "effects": [{ "hp": -2 }], "next": null } },
@@ -186,7 +186,7 @@
     }
   },
   {
-    "id": "f5-black-pool", "title": "검은 웅덩이", "floors": [5], "weight": 1, "theme": null, "exit": false,
+    "id": "f5-black-pool", "title": "검은 웅덩이", "floors": [5], "path": "pale-pasture", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -204,7 +204,7 @@
     }
   },
   {
-    "id": "f5-bone-throne", "title": "빈 뼈 왕좌", "floors": [5], "weight": 1, "theme": null, "exit": false,
+    "id": "f5-bone-throne", "title": "빈 뼈 왕좌", "floors": [5], "path": "bone-court", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -214,7 +214,7 @@
             "success": { "text": "잠깐 이 깊은 곳의 주인이 된다. 일어날 때 무언가 내 안에 남는다.", "effects": [{ "maxHp": 3 }], "next": null },
             "failure": { "text": "왕좌가 앉은 이를 삼키려 든다. 겨우 몸을 뜯어낸다.", "effects": [{ "hp": -5 }], "next": null } },
           { "label": "보석을 뜯어낸다", "check": { "stat": "agi", "dc": 15 },
-            "success": { "text": "보석 세 알을 빼낸다. 금화 여섯 닢어치는 된다.", "effects": [{ "gold": 6 }], "next": null },
+            "success": { "text": "보석 세 알을 빼낸다. 금화 열두 닢어치는 된다.", "effects": [{ "gold": 12 }], "next": null },
             "failure": { "text": "왕좌의 뼈가 울린다. 멀리서 목자가 지팡이를 짚고 온다.", "effects": [], "next": { "combat": "deep-shepherd", "then": null } } },
           { "label": "고개를 숙이고 지나간다", "outcome": { "text": "빈 왕좌가 뒤에서 삐걱거린다.", "effects": [], "next": null } }
         ]
@@ -222,7 +222,7 @@
     }
   },
   {
-    "id": "f5-calling-dark", "title": "이름 부르는 어둠", "floors": [5], "weight": 1, "theme": null, "exit": false,
+    "id": "f5-calling-dark", "title": "이름 부르는 어둠", "floors": [5], "path": "pale-pasture", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -232,7 +232,7 @@
             "success": { "text": "어둠이 내 목소리를 듣고 물러난다. 이름은 아직 내 것이다.", "effects": [{ "hp": 2 }], "next": null },
             "failure": { "text": "이름 한 귀퉁이가 떨어져 나간다.", "effects": [{ "maxHp": -2 }], "next": null } },
           { "label": "벽에서 읽은 이름으로 대답한다", "requires": { "flags": ["read-names"] },
-            "outcome": { "text": "어둠이 그 이름을 받아 들고 떠난다. 남은 자리에 금화가 떨어져 있다.", "effects": [{ "gold": 5 }], "next": null } },
+            "outcome": { "text": "어둠이 그 이름을 받아 들고 떠난다. 남은 자리에 금화가 떨어져 있다.", "effects": [{ "gold": 10 }], "next": null } },
           { "label": "귀를 막고 걷는다",
             "outcome": { "text": "부르는 소리가 머릿속에서 계속 울린다.", "effects": [{ "hp": -2 }], "next": null } }
         ]
@@ -240,14 +240,14 @@
     }
   },
   {
-    "id": "f5-blind-smith", "title": "눈먼 대장장이", "floors": [5], "weight": 1, "theme": null, "exit": false,
+    "id": "f5-blind-smith", "title": "눈먼 대장장이", "floors": [5], "path": "bone-court", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
         "text": "눈먼 대장장이가 빛 없는 화덕 앞에서 검을 두드린다. \"별 없는 검이다. 값을 치르면 가져가.\"",
         "choices": [
-          { "label": "금화 여덟 닢을 낸다", "requires": { "gold": 8 },
-            "outcome": { "text": "대장장이가 금화 소리를 듣고 검을 내민다.", "effects": [{ "gold": -8 }, { "addItem": "starless-blade" }], "next": null } },
+          { "label": "금화 열여섯 닢을 낸다", "requires": { "gold": 16 },
+            "outcome": { "text": "대장장이가 금화 소리를 듣고 검을 내민다.", "effects": [{ "gold": -16 }, { "addItem": "starless-blade" }], "next": null } },
           { "label": "피로 값을 치른다",
             "outcome": { "text": "대장장이가 내 피로 검을 식힌다. 검이 내 것이 되고 몸이 조금 가벼워진다.", "effects": [{ "maxHp": -3 }, { "addItem": "starless-blade" }], "next": null } },
           { "label": "망치를 대신 들어 본다", "check": { "stat": "str", "dc": 16 },
@@ -259,14 +259,14 @@
     }
   },
   {
-    "id": "f5-false-ladder", "title": "위로 난 사다리", "floors": [5], "weight": 1, "theme": null, "exit": false,
+    "id": "f5-false-ladder", "title": "위로 난 사다리", "floors": [5], "path": "bone-court", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
         "text": "벽에 사다리가 위로 뻗어 있다. 꼭대기에서 바람이 내려온다.",
         "choices": [
           { "label": "사다리를 오른다", "check": { "stat": "str", "dc": 15 },
-            "success": { "text": "꼭대기는 막혀 있다. 대신 막힌 돌 틈에 누군가 숨긴 금화가 있다.", "effects": [{ "gold": 5 }], "next": null },
+            "success": { "text": "꼭대기는 막혀 있다. 대신 막힌 돌 틈에 누군가 숨긴 금화가 있다.", "effects": [{ "gold": 10 }], "next": null },
             "failure": { "text": "썩은 가로대가 부러진다. 바닥까지 미끄러진다.", "effects": [{ "hp": -4 }], "next": null } },
           { "label": "바람 냄새를 맡아 본다", "check": { "stat": "per", "dc": 14 },
             "success": { "text": "바깥 바람이 아니다. 숨 쉬는 무언가의 날숨이다. 오르지 않기로 한다.", "effects": [], "next": null },
@@ -284,8 +284,8 @@
       "a": {
         "text": "얼굴 없는 석상이 길을 막고 있다. 위층에서 그릇의 금화를 쓸어 온 바로 그 석상이다. 빈 그릇을 내민다.",
         "choices": [
-          { "label": "금화 다섯 닢을 그릇에 채운다", "requires": { "gold": 5 },
-            "outcome": { "text": "그릇이 차자 석상이 옆으로 비켜선다.", "effects": [{ "gold": -5 }], "next": null } },
+          { "label": "금화 열 닢을 그릇에 채운다", "requires": { "gold": 10 },
+            "outcome": { "text": "그릇이 차자 석상이 옆으로 비켜선다.", "effects": [{ "gold": -10 }], "next": null } },
           { "label": "무릎 꿇고 용서를 빈다", "check": { "stat": "wil", "dc": 16 },
             "success": { "text": "석상이 오래 내려다보다 그릇을 거둔다.", "effects": [], "next": null },
             "failure": { "text": "석상의 손이 이마를 짓누른다. 돌처럼 무겁다.", "effects": [{ "hp": -5 }], "next": null } },

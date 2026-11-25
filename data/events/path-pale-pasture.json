@@ -1,0 +1,179 @@
+[
+  {
+    "id": "f5-stray-child", "title": "무리에서 떨어진 아이", "floors": [5], "path": "pale-pasture", "weight": 1, "theme": null, "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "창백한 아이 하나가 무리에서 떨어져 울고 있다. 눈꺼풀 없는 눈으로 나를 올려다본다. 울음에 소리가 없다.",
+        "choices": [
+          { "label": "손을 잡고 무리로 데려간다", "check": { "stat": "wil", "dc": 15 },
+            "success": { "text": "아이의 손이 얼음처럼 차다. 그래도 놓지 않고 잠든 이들 쪽으로 걷는다.", "effects": [], "next": "b" },
+            "failure": { "text": "손이 닿는 순간 한기가 팔을 타고 오른다. 아이는 어느새 멀리 가 있다.", "effects": [{ "hp": -2 }], "next": null } },
+          { "label": "머리를 쓰다듬어 주고 지나간다", "outcome": { "text": "아이가 울음을 그친다. 대신 내 그림자를 오래 바라본다.", "effects": [{ "xp": 1 }], "next": null } },
+          { "label": "모른 체한다", "outcome": { "text": "등 뒤에서 소리 없는 울음이 따라온다.", "effects": [], "next": null } }
+        ]
+      },
+      "b": {
+        "text": "잠든 이들 사이에 아이의 자리가 비어 있다. 아이가 그 자리를 가리키며 나를 올려다본다.",
+        "choices": [
+          { "label": "아이를 눕히고 곁에 앉는다", "outcome": { "text": "아이가 눈을 감는 시늉을 한다. 곧 숨이 고르게 잦아든다.", "effects": [], "next": "c" } },
+          { "label": "자리만 알려 주고 돌아선다", "outcome": { "text": "아이가 혼자 자리를 찾아 눕는다. 한 번도 뒤돌아보지 않는다.", "effects": [{ "xp": 2 }], "next": null } }
+        ]
+      },
+      "c": {
+        "text": "잠들기 전에 아이가 손에 쥔 작은 병을 내민다. 병에서 쓴 약 냄새가 난다.",
+        "choices": [
+          { "label": "병을 받는다", "outcome": { "text": "병이 아이 손만큼 차갑다. 쓴 탕약이다.", "effects": [{ "addItem": "bitter-tonic" }], "next": null } },
+          { "label": "아이 손에 도로 쥐여 준다", "outcome": { "text": "아이가 병을 품에 안은 채 깊이 잠든다. 어쩐지 마음이 가벼워진다.", "effects": [{ "xp": 3 }], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f5-shepherd-dog", "title": "목자의 개", "floors": [5], "path": "pale-pasture", "weight": 1, "theme": null, "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "눈 없는 잿빛 개가 코를 땅에 박고 다가온다. 잠든 이들의 냄새를 따라 곧장 이쪽이다. 목에 놋쇠 패가 달려 있다.",
+        "choices": [
+          { "label": "바람 아래쪽으로 돌아 숨는다", "check": { "stat": "agi", "dc": 15 },
+            "success": { "text": "개가 냄새를 놓치고 제자리를 맴돈다. 코끝이 내 발자국을 비껴간다.", "effects": [], "next": "b" },
+            "failure": { "text": "발밑에서 돌 하나가 구른다. 개가 고개를 쳐들고 달려든다.", "effects": [], "next": { "combat": "shepherd-dog", "then": null } } },
+          { "label": "달려드는 개를 걷어찬다", "check": { "stat": "str", "dc": 15 },
+            "success": { "text": "발끝이 개의 옆구리에 박힌다. 개가 낑낑대며 어둠 속으로 물러난다.", "effects": [{ "xp": 4 }], "next": null },
+            "failure": { "text": "발이 허공을 가르고, 개의 이빨이 정강이에 박힌다.", "effects": [{ "hp": -3 }], "next": null } },
+          { "label": "굳은 빵을 던져 준다", "requires": { "items": ["stale-bread"] },
+            "outcome": { "text": "개가 빵 냄새에 멈춰 선다. 빵을 물고 어둠 속으로 사라진다.", "effects": [{ "removeItem": "stale-bread" }, { "xp": 3 }], "next": null } },
+          { "label": "엎드려 냄새가 지나가기를 기다린다", "outcome": { "text": "숨을 죽이고 바닥에 붙는다. 개의 코가 머리 위를 지나 멀어진다.", "effects": [], "next": null } }
+        ]
+      },
+      "b": {
+        "text": "개가 돌아선 틈에 놋쇠 패의 글자가 보인다. 목자가 센 머릿수가 빼곡히 새겨져 있다.",
+        "choices": [
+          { "label": "패를 끈째 끊어 간다", "outcome": { "text": "개가 으르렁대며 팔을 문다. 패는 손에 남았다. 금빛이 도는 놋쇠다.", "effects": [{ "hp": -2 }, { "gold": 6 }], "next": null } },
+          { "label": "그대로 두고 간다", "outcome": { "text": "개가 멀어지는 발소리를 끝내 따라오지 않는다.", "effects": [], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f5-tally-stick", "title": "셈 막대", "floors": [5], "path": "pale-pasture", "weight": 1, "theme": null, "exit": false,
+    "variants": [
+      { "id": "wall", "phrase": "벽에 걸려 있다" },
+      { "id": "ground", "phrase": "바닥에 꽂혀 있다" }
+    ],
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "목자가 남긴 셈 막대가 {변주}. 금이 빽빽이 그어져 있고, 맨 아래 금 하나만 아직 마르지 않았다.",
+        "choices": [
+          { "label": "마르지 않은 금을 손톱으로 지운다", "check": { "stat": "per", "dc": 15 },
+            "success": { "text": "금이 지워지자 막대가 한 칸 헐거워진다. 셈이 하나 줄었다는 것을 목자는 모를 것이다.", "effects": [{ "xp": 4 }], "next": null },
+            "failure": { "text": "지운 줄 알았던 금이 내 손등에 그어진다. 피가 배어 나온다.", "effects": [{ "hp": -2 }], "next": null } },
+          { "label": "금을 끝까지 따라 센다", "outcome": { "text": "센 숫자가 머릿속에 남는다. 머리가 무겁다.", "effects": [{ "hp": -1 }, { "xp": 2 }], "next": null } },
+          { "label": "손대지 않는다", "outcome": { "text": "막대가 저 혼자 한 칸 기운다.", "effects": [], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f5-sleep-spring", "title": "잠의 샘", "floors": [5], "path": "pale-pasture", "weight": 1, "theme": null, "exit": false,
+    "variants": [
+      { "id": "crack", "phrase": "갈라진 바닥 틈에 샘이 고여 있다" },
+      { "id": "pillar", "phrase": "무너진 기둥 아래에 샘이 고여 있다" }
+    ],
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "{변주}. 물가에 선 이들이 서서 잠들어 있다. 마시면 깊이 잠들 것이다.",
+        "choices": [
+          { "label": "마시고 잠들었다 깨어난다", "check": { "stat": "wil", "dc": 16 },
+            "success": { "text": "꿈 없는 잠에서 깨어난다. 몸이 가볍다.", "effects": [{ "hp": 6 }], "next": null },
+            "failure": { "text": "눈을 떠 보니 오래 잔 듯하다. 몸 한쪽이 굳어 있다.", "effects": [{ "hp": -3 }], "next": null } },
+          { "label": "입술만 축이고 지나간다", "outcome": { "text": "물이 차고 달다. 졸음이 조금 밀려왔다 간다.", "effects": [{ "hp": 1 }], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f5-pen-gate", "title": "우리 문", "floors": [5], "path": "pale-pasture", "weight": 1, "theme": null, "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "창백한 이들이 낮은 우리에 갇혀 있다. 문에는 매듭 지은 끈 하나뿐인데 아무도 풀지 않는다. 열면 따라올 것 같다.",
+        "choices": [
+          { "label": "매듭을 풀어 문을 연다", "check": { "stat": "wil", "dc": 16 },
+            "success": { "text": "매듭이 손끝에서 스르르 풀린다. 문이 소리 없이 열린다.", "effects": [], "next": "out" },
+            "failure": { "text": "매듭을 풀 때마다 속삭임이 귓속으로 파고든다. 머리가 지끈거린다.", "effects": [{ "hp": -3 }], "next": null } },
+          { "label": "매듭에 금화 다섯 닢을 걸어 두고 간다", "requires": { "gold": 5 },
+            "outcome": { "text": "우리 안의 이들이 동전 소리 없이 고개를 숙인다. 어깨의 한기가 가신다.", "effects": [{ "gold": -5 }, { "hp": 4 }], "next": null } },
+          { "label": "그냥 지나간다", "outcome": { "text": "우리 안의 눈들이 지나가는 나를 따라 돈다.", "effects": [], "next": null } }
+        ]
+      },
+      "out": {
+        "text": "창백한 이들이 한 줄로 나와 내 뒤에 선다. 걸음 소리가 하나도 나지 않는다.",
+        "choices": [
+          { "label": "그들을 데리고 간다", "outcome": { "text": "뒤에서 차가운 숨이 목덜미를 스친다. 한 사람이 품에서 금화를 꺼내 내 주머니에 넣는다.", "effects": [{ "hp": -2 }, { "gold": 8 }], "next": null } },
+          { "label": "등을 밀어 우리로 돌려보낸다", "outcome": { "text": "그들이 말없이 제자리로 돌아간다. 문이 저절로 닫힌다.", "effects": [{ "xp": 3 }], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f5-wool-heap", "title": "양털 더미", "floors": [5], "path": "pale-pasture", "weight": 1, "theme": null, "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "창백한 양털이 무더기로 쌓여 길을 막고 있다. 털 속에서 숨소리가 난다. 밀면 무언가 쏟아질 것 같다.",
+        "choices": [
+          { "label": "양털 더미를 밀어붙인다", "check": { "stat": "str", "dc": 15 },
+            "success": { "text": "더미가 무너지며 길이 열린다. 털 사이에서 금화 아홉 닢이 굴러 나온다.", "effects": [{ "gold": 9 }], "next": null },
+            "failure": { "text": "더미가 무너져 어깨를 짓누른다. 털에서 곰팡이 냄새가 난다.", "effects": [{ "hp": -3 }], "next": null } },
+          { "label": "털 틈으로 기어 지나간다", "outcome": { "text": "털이 숨구멍을 막는다. 가까스로 반대편으로 빠져나온다.", "effects": [{ "hp": -2 }, { "xp": 2 }], "next": null } },
+          { "label": "돌아서 간다", "outcome": { "text": "돌아가는 길에도 털이 발에 감긴다.", "effects": [], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f5-counting-one", "title": "머릿수를 세는 이", "floors": [5], "path": "pale-pasture", "weight": 1, "theme": null, "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "창백한 이 하나가 앉아 머릿수를 중얼거린다. 나를 셀 때마다 숫자를 잊고 처음부터 다시 센다.",
+        "choices": [
+          { "label": "함께 소리 내어 센다", "check": { "stat": "wil", "dc": 16 },
+            "success": { "text": "숫자가 맞아 들어간다. 그가 손가락을 하나 접고 고개를 든다.", "effects": [], "next": "b" },
+            "failure": { "text": "숫자가 입에서 빠져나가지 않는다. 혀가 얼얼하다.", "effects": [{ "hp": -3 }], "next": null } },
+          { "label": "금화 세 닢을 손바닥에 올려 준다", "requires": { "gold": 3 },
+            "outcome": { "text": "그가 금화를 세기 시작하더니 나를 잊는다. 홀가분하다.", "effects": [{ "gold": -3 }, { "xp": 3 }], "next": null } },
+          { "label": "세는 소리를 뒤로하고 간다", "outcome": { "text": "숫자가 등 뒤에서 처음으로 돌아간다.", "effects": [], "next": null } }
+        ]
+      },
+      "b": {
+        "text": "\"셈에서 하나 빠졌구나.\" 그가 처음으로 다른 말을 한다. 깔고 앉은 자루가 불룩하다.",
+        "choices": [
+          { "label": "고개를 끄덕이고 간다", "outcome": { "text": "발걸음이 가벼워진다. 어딘가의 셈에서 정말 빠진 것 같다.", "effects": [{ "hp": 3 }], "next": null } },
+          { "label": "자루를 가리킨다", "outcome": { "text": "그가 자루에서 굳은 빵 한 덩이를 꺼내 준다.", "effects": [{ "addItem": "stale-bread" }], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f5-night-watch", "title": "불침번", "floors": [5], "path": "pale-pasture", "weight": 1, "theme": null, "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "지팡이를 짚은 창백한 목동이 선 채로 깨어 있다. 입술만 움직일 뿐 소리가 없다. 발치에 놓인 병에서 붉은 빛이 샌다.",
+        "choices": [
+          { "label": "눈을 피해 병을 집는다", "check": { "stat": "agi", "dc": 16 },
+            "success": { "text": "불침번은 눈도 깜박이지 않는다. 병이 손에 들어온다.", "effects": [{ "addItem": "red-draught" }], "next": null },
+            "failure": { "text": "차가운 손이 팔을 움켜쥐고 놓지 않는다. 겨우 뿌리친다.", "effects": [{ "hp": -3 }], "next": null } },
+          { "label": "금화 일곱 닢을 놓고 병을 가져간다", "requires": { "gold": 7 },
+            "outcome": { "text": "불침번이 금화를 내려다보고 고개를 끄덕인다. 병은 붉은 물약이다.", "effects": [{ "gold": -7 }, { "addItem": "red-draught" }], "next": null } },
+          { "label": "그냥 지나간다", "outcome": { "text": "불침번의 입술이 내 걸음에 맞춰 움직인다.", "effects": [], "next": null } }
+        ]
+      }
+    }
+  }
+]

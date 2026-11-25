@@ -53,6 +53,12 @@ input { accent-color: #7a6440; }
 }
 .choice { display: block; width: 100%; text-align: left; font-size: 12px; }
 .choice:hover { color: #ddd3c0; }
+.choice .note { display: block; font-size: 10px; color: #8d826e; margin-top: 2px; }
+.locked { font-size: 12px; color: #6b6355; }
+.locked small { font-size: 10px; margin-left: 8px; }
+.foe { font-size: 11px; color: #cc8585; }
+.gold { align-self: flex-end; font-size: 11px; color: #b8954f; }
+#sheet .level { font-size: 11px; color: #8d826e; }
 .pr { display: flex; align-items: center; gap: 6px; font-size: 10px; margin-top: 3px; }
 .pr .meter { flex: 1; height: 4px; border-radius: 2px; overflow: hidden; display: flex; }
 .pr i { display: block; height: 100%; }

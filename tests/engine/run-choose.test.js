@@ -79,12 +79,15 @@ test('bag full asks what to drop, then continues to stored next', () => {
   assert.equal(labels[6], '물약을 두고 간다');
   const dropped = choose(story, r, '1');
   assert.equal(dropped.bag.length, 6); assert.ok(!dropped.bag.includes('short-sword'));
-  assert.ok(dropped.at.event && !dropped.at.drop);
+  assert.ok(dropped.at.event && !dropped.at.drop); // 사건이 끝나 길의 다음 사건으로 간다
   assert.deepEqual(choose(story, r, '7').bag, bag);
 });
 
-test('floor advances after EVENTS_PER_FLOOR events', () => {
-  const out = choose(story, inEvent('f1-dripping-hall', { eventsOnFloor: 3 }), '1');
+test('floor advances after EVENTS_PER_FLOOR events, by way of the stair-landing shop', () => {
+  const shop = choose(story, inEvent('f1-dripping-hall', { eventsOnFloor: 3 }), '2');
+  assert.ok(shop.at.shop);
+  const leave = viewOf(story, shop).choices.find(c => c.label === '떠난다').id;
+  const out = choose(story, shop, leave);
   assert.deepEqual([out.floor, out.eventsOnFloor], [2, 0]);
   assert.ok(out.transcript.some(e => e.who === 'sys' && e.text === '— 지하 2층 —'));
   assert.equal(out.transcript.at(-1).who, 'gm');
@@ -111,7 +114,7 @@ test('bag key adds nothing to the chat', () => {
 test('sheet lists class, stats, hp, gold, theme object and bag', () => {
   const r = inEvent('f1-dripping-hall', { gold: 12, hp: 18 });
   assert.deepEqual(viewOf(story, r).sheet, {
-    className: '용병',
+    className: '용병', level: 1, xp: 0, xpToNext: require('../../src/engine/growth').XP_TO_NEXT[1],
     stats: [{ name: '힘', value: 3 }, { name: '민첩', value: 1 }, { name: '감지', value: 0 }, { name: '의지', value: 0 }],
     hp: 18, maxHp: 22, gold: 12, theme: '등불', bagSize: 6,
     bag: [
@@ -155,7 +158,7 @@ test('no sheet before the class pick or after the run ends', () => {
 
 test('combat next enters combat with lastFoe set', () => {
   const out = choose(story, inEvent('f1-rats'), '1');
-  assert.deepEqual(out.at.combat, { enemy: story.enemies['cave-rat'], hp: 5, then: null, event: 'f1-rats', itemMenu: false });
+  assert.deepEqual(out.at.combat, { enemy: story.enemies['cave-rat'], hp: 5, then: null, event: 'f1-rats', itemMenu: false, firstTurn: true });
   assert.equal(out.lastFoe, 'cave-rat');
   assert.equal(out.transcript.at(-1).text, '굴쥐 떼가 앞을 막는다.');
 });

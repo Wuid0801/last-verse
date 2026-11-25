@@ -1,5 +1,6 @@
 // 실제 앱을 띄워 확인한다. 테스트마다 임시 --user-data-dir를 써서 사용자의 저장 판·기록을 건드리지 않는다.
-// 시드: 기본 1. 시드 8은 용병의 첫 사건이 '굴쥐 떼'라 선택 한 번 만에 전투(판정 막대)에 닿는다.
+// 시드: 기본 1. 시드 8은 용병을 고른 뒤 갈림길 2번 '서쪽 굴'의 첫 사건이 '굴쥐 떼'라, '맞선다'면 전투(판정 막대)에 닿는다.
+// 시드 44는 갈림길 1번 길의 첫 사건이 '굴쥐 떼'이고 첫 공격과 다음 공격이 모두 맞는다(재시작 뒤 이어 싸우기 테스트).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -77,7 +78,7 @@ const snapshot = (page) => page.evaluate(() => ({
 test('starts with opening and class pick', async (t) => {
   const { page } = await sandbox(t)();
   assert.equal(await page.locator('#chat .gm').first().textContent(), OPENING);
-  assert.deepEqual(await texts(page, '.choice'), ['1. 용병']);
+  assert.deepEqual(await texts(page, '.choice .label'), ['1. 용병']);
   assert.equal(await page.locator('#place').textContent(), '계단 위'); // '지하 0층'은 보이지 않는다
 });
 
@@ -89,9 +90,10 @@ test('number key chooses and shows chance bars', async (t) => {
   const mine = (await page.evaluate(() => window.api.view())).transcript.filter((l) => l.who === 'me');
   assert.deepEqual(mine.map((l) => l.text), ['용병']);
   assert.equal(await page.locator('#chat .me').last().textContent(), '용병');
-  assert.equal(await page.locator('#place').textContent(), '지하 1층 · 굴쥐 떼');
+  assert.equal(await page.locator('#place').textContent(), '지하 1층 · 갈림길');
   assert.equal(await page.locator('#hp').textContent(), '체력 22/22');
 
+  await press(page, '2'); // 갈림길: 서쪽 굴 → 굴쥐 떼
   await press(page, '1'); // 맞선다 → 전투
   const attack = page.locator('.choice').first();
   assert.match(await attack.textContent(), /^1\. 공격.*성공 70%.*실패 30%/);
@@ -130,15 +132,16 @@ test('taskbar restore uncovers', async (t) => {
 
 test('resumes mid-combat after restart', async (t) => {
   const launch = sandbox(t);
-  let { app, page } = await launch(8);
+  let { app, page } = await launch(44);
   await press(page, '1'); // 용병
+  await press(page, '1'); // 갈림길: 1번 길 → 굴쥐 떼
   await press(page, '1'); // 맞선다 → 굴쥐 떼(체력 5)
   await press(page, '1'); // 공격: 3 피해 → 굴쥐 떼 체력 2
   await page.locator('#chat .gm', { hasText: '굴쥐 떼를 벤다. 3 피해.' }).waitFor();
   const before = await snapshot(page);
   await app.close();
 
-  ({ app, page } = await launch(8));
+  ({ app, page } = await launch(44));
   assert.deepEqual(await snapshot(page), before);
   assert.ok(await page.evaluate(() => {
     const c = document.getElementById('chat');

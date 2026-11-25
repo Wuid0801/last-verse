@@ -1,0 +1,1107 @@
+[
+  {
+    "id": "f1-root-bound",
+    "title": "뿌리에 감긴 사람",
+    "floors": [
+      1
+    ],
+    "path": "root-hollow",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "굵은 뿌리에 감겨 매달린 사람이 아직 말을 한다. 풀어 달라고, 뿌리가 숨을 내쉴 때만 느슨해진다고.",
+        "choices": [
+          {
+            "label": "뿌리를 힘껏 벌린다",
+            "check": {
+              "stat": "str",
+              "dc": 12
+            },
+            "success": {
+              "text": "뿌리가 벌어지며 사람이 흙바닥에 떨어진다.",
+              "effects": [],
+              "next": "b"
+            },
+            "failure": {
+              "text": "뿌리가 도로 조여 손등을 문다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "삼밧줄을 걸어 당긴다",
+            "requires": {
+              "items": [
+                "hemp-rope"
+              ]
+            },
+            "outcome": {
+              "text": "줄이 뿌리에 먹혀 끊어지는 대신 사람이 풀려난다.",
+              "effects": [
+                {
+                  "removeItem": "hemp-rope"
+                }
+              ],
+              "next": "b"
+            }
+          },
+          {
+            "label": "말만 들어 주고 간다",
+            "outcome": {
+              "text": "그는 오래 말하다 잠잠해진다. 한마디가 귓속에 남는다.",
+              "effects": [
+                {
+                  "xp": 2
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "풀려난 사람이 굴 안쪽을 가리키며 숨을 몰아쉰다. 갚을 것이 있다고 한다.",
+        "choices": [
+          {
+            "label": "품속 주머니를 받는다",
+            "outcome": {
+              "text": "주머니 속에 금화 몇 닢이 흙에 절어 있다.",
+              "effects": [
+                {
+                  "gold": 5
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "그가 아는 길 이야기를 듣는다",
+            "outcome": {
+              "text": "어디가 무너졌고 어디가 숨 쉬는지 그가 읊는다.",
+              "effects": [
+                {
+                  "xp": 4
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f1-earth-wind",
+    "title": "흙냄새 바람",
+    "floors": [
+      1
+    ],
+    "path": "root-hollow",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "위쪽에서 흙냄새 섞인 바람이 분다. 바람은 막힌 굴 쪽으로 빨려 든다.",
+        "choices": [
+          {
+            "label": "바람의 결을 짚어 막힌 굴을 찾는다",
+            "check": {
+              "stat": "per",
+              "dc": 12
+            },
+            "success": {
+              "text": "바람이 새는 자리에서 흙벽이 얇게 울린다.",
+              "effects": [],
+              "next": "b"
+            },
+            "failure": {
+              "text": "흙먼지가 눈에 들어 한참을 비빈다.",
+              "effects": [
+                {
+                  "hp": -1
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "막힌 굴을 맨손으로 판다",
+            "outcome": {
+              "text": "흙이 손톱 밑에 박히지만 구멍이 뚫린다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": "b"
+            }
+          },
+          {
+            "label": "바람을 등지고 간다",
+            "outcome": {
+              "text": "바람은 등 뒤에서 한참 따라온다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "막힌 굴 안쪽에 누군가 숨겨 둔 자루가 있다. 끈에 흙이 엉겨 붙었다.",
+        "choices": [
+          {
+            "label": "자루를 열어 가진다",
+            "outcome": {
+              "text": "자루 속에 금화가 들어 있다.",
+              "effects": [
+                {
+                  "gold": 6
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "자루는 두고 굴의 바람을 쐰다",
+            "outcome": {
+              "text": "바람이 폐 깊이 들어와 숨이 트인다.",
+              "effects": [
+                {
+                  "hp": 2
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f1-burrowing-sound",
+    "title": "파 들어오는 소리",
+    "floors": [
+      1
+    ],
+    "path": "root-hollow",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "벽 속에서 무언가 이쪽으로 파 들어온다. 흙이 벽 안쪽에서 부스러져 내린다.",
+        "choices": [
+          {
+            "label": "벽이 터질 때를 노려 옆으로 빠진다",
+            "check": {
+              "stat": "agi",
+              "dc": 12
+            },
+            "success": {
+              "text": "벽이 터지는 순간 비켜선다. 굴 파는 것이 허공에 머리를 처박는다.",
+              "effects": [
+                {
+                  "xp": 4
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "벽이 터지며 흙더미에 발이 묶인다.",
+              "effects": [],
+              "next": {
+                "combat": "burrower",
+                "then": "b"
+              }
+            }
+          },
+          {
+            "label": "벽이 터지기 전에 먼저 친다",
+            "outcome": {
+              "text": "벽을 부수자 안에서 이빨이 번득인다.",
+              "effects": [],
+              "next": {
+                "combat": "burrower",
+                "then": "b"
+              }
+            }
+          },
+          {
+            "label": "굴을 달려 빠져나간다",
+            "outcome": {
+              "text": "소리가 발밑을 따라오다 멀어진다. 숨이 차오른다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "쓰러진 것이 파던 굴 속에 반짝이는 것이 박혀 있다. 굴 입구가 아직 무너지는 중이다.",
+        "choices": [
+          {
+            "label": "굴 안으로 손을 넣는다",
+            "outcome": {
+              "text": "금화를 빼내는 사이 흙이 손등을 긁는다.",
+              "effects": [
+                {
+                  "gold": 4
+                },
+                {
+                  "hp": -1
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "그대로 두고 간다",
+            "outcome": {
+              "text": "굴 입구가 무너져 닫힌다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f1-red-sap",
+    "title": "붉은 수액",
+    "floors": [
+      1
+    ],
+    "path": "root-hollow",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "뿌리에서 붉은 수액이 방울져 흐른다. 달고 비린 냄새가 난다.",
+        "choices": [
+          {
+            "label": "수액을 마신다",
+            "check": {
+              "stat": "wil",
+              "dc": 12
+            },
+            "success": {
+              "text": "목이 타는 듯하더니 몸이 가벼워진다.",
+              "effects": [
+                {
+                  "hp": 5
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "몸이 납처럼 무거워진다. 걸음마다 흙이 발을 잡는다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "수액을 천에 받아 상처에 바른다",
+            "outcome": {
+              "text": "수액이 상처를 따끔하게 덮는다.",
+              "effects": [
+                {
+                  "hp": 2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "건드리지 않고 지나간다",
+            "outcome": {
+              "text": "수액 방울이 뒤에서 한 번 더 떨어진다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f1-clutched-box",
+    "title": "뿌리가 쥔 상자",
+    "floors": [
+      1
+    ],
+    "path": "root-hollow",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "variants": [
+      {
+        "id": "bread",
+        "item": "stale-bread",
+        "phrase": "마른 빵 냄새가 샌다"
+      },
+      {
+        "id": "moss",
+        "item": "grave-moss",
+        "phrase": "푸른 이끼 냄새가 번진다"
+      },
+      {
+        "id": "tonic",
+        "item": "bitter-tonic",
+        "phrase": "쓴 약내가 샌다"
+      }
+    ],
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "뿌리가 작은 상자를 꽉 쥐고 있다. 상자 틈에서 {변주}.",
+        "choices": [
+          {
+            "label": "뿌리를 잘라 상자를 빼낸다",
+            "check": {
+              "stat": "str",
+              "dc": 12
+            },
+            "success": {
+              "text": "뿌리가 비명을 지르며 풀린다. 상자가 손에 떨어진다.",
+              "effects": [
+                {
+                  "addItem": "$item"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "뿌리가 비명을 지르자 속에서 벌레들이 쏟아진다.",
+              "effects": [],
+              "next": {
+                "combat": "root-grub",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "뿌리 틈으로 손을 넣어 상자만 뺀다",
+            "check": {
+              "stat": "agi",
+              "dc": 12
+            },
+            "success": {
+              "text": "뿌리가 눈치채기 전에 상자가 손에 들어온다.",
+              "effects": [
+                {
+                  "addItem": "$item"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "뿌리가 손목을 조인다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "그냥 둔다",
+            "outcome": {
+              "text": "뿌리가 상자를 더 꽉 쥐는 소리가 난다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f1-grub-room",
+    "title": "애벌레 방",
+    "floors": [
+      1
+    ],
+    "path": "root-hollow",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "흰 애벌레들이 방바닥을 빼곡히 덮고 잠들어 있다. 반대편 출구까지 열 걸음쯤이다.",
+        "choices": [
+          {
+            "label": "발끝으로 빈 틈만 밟아 건넌다",
+            "check": {
+              "stat": "agi",
+              "dc": 12
+            },
+            "success": {
+              "text": "한 마리도 깨우지 않고 맞은편에 닿는다.",
+              "effects": [],
+              "next": "b"
+            },
+            "failure": {
+              "text": "발밑에서 애벌레가 터지고 방 전체가 꿈틀댄다.",
+              "effects": [],
+              "next": {
+                "combat": "root-grub",
+                "then": "b"
+              }
+            }
+          },
+          {
+            "label": "벽을 따라 한참 돌아간다",
+            "outcome": {
+              "text": "벽에 붙은 뿌리 수염에 팔이 긁힌다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "애벌레들을 깨워 한 마리씩 상대한다",
+            "outcome": {
+              "text": "가까운 것부터 발로 건드리자 하얀 것들이 일제히 고개를 든다.",
+              "effects": [],
+              "next": {
+                "combat": "root-grub",
+                "then": "b"
+              }
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "방 끝 마른 둥지 속에 번질한 것이 놓여 있다. 둥지 가장자리에서 애벌레 한 마리가 아직 뒤척인다.",
+        "choices": [
+          {
+            "label": "둥지를 뒤진다",
+            "outcome": {
+              "text": "금화를 꺼내는 사이 애벌레가 손가락을 문다.",
+              "effects": [
+                {
+                  "gold": 5
+                },
+                {
+                  "hp": -1
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "둥지를 건드리지 않고 나간다",
+            "outcome": {
+              "text": "애벌레 뒤척이는 소리를 들으며 방을 나선다.",
+              "effects": [
+                {
+                  "xp": 2
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f1-old-knot",
+    "title": "늙은 옹이",
+    "floors": [
+      1
+    ],
+    "path": "root-hollow",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "굵은 뿌리 한가운데 박힌 옹이가 맥박 친다. 가까이 서면 귓속에서 같은 박자가 울린다.",
+        "choices": [
+          {
+            "label": "손바닥을 옹이에 댄다",
+            "check": {
+              "stat": "wil",
+              "dc": 12
+            },
+            "success": {
+              "text": "맥박이 손바닥을 타고 올라와 가슴과 맞는다.",
+              "effects": [],
+              "next": "b"
+            },
+            "failure": {
+              "text": "맥박이 팔을 타고 올라와 머리가 울린다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "옹이 옆 껍질을 칼끝으로 벗긴다",
+            "outcome": {
+              "text": "껍질 밑에 수액이 고이고 맥박이 빨라진다.",
+              "effects": [
+                {
+                  "hp": -1
+                }
+              ],
+              "next": "b"
+            }
+          },
+          {
+            "label": "듣지 않고 지나간다",
+            "outcome": {
+              "text": "박자는 굴을 벗어난 뒤에도 한동안 귓속에서 난다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "옹이가 박자를 바꾼다. 느려지다가 말처럼 들린다. 이 땅은 오래 살았다고.",
+        "choices": [
+          {
+            "label": "박자에 숨을 맞춘다",
+            "check": {
+              "stat": "wil",
+              "dc": 13
+            },
+            "success": {
+              "text": "맥박이 멎고 옹이가 갈라지며 붉은 진이 흘러내린다.",
+              "effects": [],
+              "next": "c"
+            },
+            "failure": {
+              "text": "박자가 엇나가 숨이 막힌다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "손을 떼고 물러선다",
+            "outcome": {
+              "text": "손바닥에 맥박의 잔상이 남는다.",
+              "effects": [
+                {
+                  "xp": 2
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      },
+      "c": {
+        "text": "붉은 진이 옹이 틈에서 천천히 흐른다. 오래 묵은 기억이 손에 스민다.",
+        "choices": [
+          {
+            "label": "진을 손에 받아 기억을 읽는다",
+            "outcome": {
+              "text": "누군가의 오래된 아침이 지나간다. 머릿속이 넓어진다.",
+              "effects": [
+                {
+                  "xp": 4
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "진을 한 방울 입술에 댄다",
+            "outcome": {
+              "text": "달고 쓴 맛이 입안에 퍼진다.",
+              "effects": [
+                {
+                  "hp": 4
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f1-swallowed-village",
+    "title": "삼켜진 마을",
+    "floors": [
+      1
+    ],
+    "path": "root-hollow",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "variants": [
+      {
+        "id": "salve",
+        "item": "ash-salve",
+        "phrase": "굴뚝 밑 선반에 고약 단지가 보인다"
+      },
+      {
+        "id": "wine",
+        "item": "funeral-wine",
+        "phrase": "문간에 술독이 비스듬히 박혀 있다"
+      },
+      {
+        "id": "honey",
+        "item": "white-honey",
+        "phrase": "처마 밑에 굳은 벌통이 매달려 있다"
+      }
+    ],
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "뿌리 사이로 지붕들이 보인다. 땅에 삼켜진 마을이 그대로 눌려 있다. {변주}.",
+        "choices": [
+          {
+            "label": "집들 사이를 눈여겨 살핀다",
+            "check": {
+              "stat": "per",
+              "dc": 12
+            },
+            "success": {
+              "text": "무너지지 않은 집 한 채가 눈에 띈다. 갉는 소리가 나는 집은 피한다.",
+              "effects": [],
+              "next": "b"
+            },
+            "failure": {
+              "text": "기와가 무너지며 발이 빠진다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "마을 한복판으로 곧장 내려간다",
+            "outcome": {
+              "text": "집 안에서 갉는 소리가 뚝 그치고 시체가 일어선다.",
+              "effects": [],
+              "next": {
+                "combat": "gnawing-dead",
+                "then": "b"
+              }
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "이 마을에 아직 쓸 만한 것이 남아 있다. 집 안 벽에는 주머니도 걸려 있다.",
+        "choices": [
+          {
+            "label": "눈여겨본 것을 챙기러 간다",
+            "outcome": {
+              "text": "눈여겨본 곳에서 쓸 만한 것을 챙긴다.",
+              "effects": [
+                {
+                  "addItem": "$item"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "벽의 주머니를 챙긴다",
+            "outcome": {
+              "text": "주머니 속에 금화가 들어 있다.",
+              "effects": [
+                {
+                  "gold": 6
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f1-gold-ants",
+    "title": "금화 나르는 개미",
+    "floors": [
+      1
+    ],
+    "path": "root-hollow",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "variants": [
+      {
+        "id": "row",
+        "gold": 3,
+        "phrase": "손가락만 한 개미들이 금화를 이고 줄지어 간다"
+      },
+      {
+        "id": "wall",
+        "gold": 4,
+        "phrase": "벽을 따라 개미 줄이 금화를 지고 오르내린다"
+      },
+      {
+        "id": "heap",
+        "gold": 5,
+        "phrase": "개미들이 금화 한 무더기를 굴리듯 나른다"
+      }
+    ],
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "{변주}. 줄은 벽 틈 속으로 이어진다.",
+        "choices": [
+          {
+            "label": "줄 앞에서 금화를 낚아챈다",
+            "check": {
+              "stat": "agi",
+              "dc": 12
+            },
+            "success": {
+              "text": "개미들이 흩어지는 사이 금화를 쥐고 물러선다.",
+              "effects": [
+                {
+                  "gold": "$gold"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "개미들이 손등으로 몰려든다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "줄을 따라 벽 틈을 살핀다",
+            "check": {
+              "stat": "per",
+              "dc": 12
+            },
+            "success": {
+              "text": "개미들이 금화를 어디에 쌓는지 알아낸다.",
+              "effects": [
+                {
+                  "xp": 5
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "개미들이 눈치채고 줄이 끊긴다.",
+              "effects": [
+                {
+                  "hp": -1
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "금화 두 닢을 줄 앞에 내려놓는다",
+            "requires": {
+              "gold": 2
+            },
+            "outcome": {
+              "text": "개미들이 닢을 물고 사라지더니 푸른 이끼 다발을 밀어 놓는다.",
+              "effects": [
+                {
+                  "gold": -2
+                },
+                {
+                  "addItem": "grave-moss"
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f1-root-spring",
+    "title": "땅속 샘",
+    "floors": [
+      1
+    ],
+    "path": "root-hollow",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "맑은 샘 바닥에 동전이 깔려 있다. 물에서는 흙 냄새 대신 단맛이 난다.",
+        "choices": [
+          {
+            "label": "동전을 집는다",
+            "check": {
+              "stat": "wil",
+              "dc": 12
+            },
+            "success": {
+              "text": "물이 마르기 전에 동전을 쥐고 물러난다.",
+              "effects": [
+                {
+                  "gold": 6
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "물이 뚝 마르며 바닥이 갈라져 발목을 친다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "물만 떠 마신다",
+            "outcome": {
+              "text": "물이 차고 달다. 속이 풀린다.",
+              "effects": [
+                {
+                  "hp": 3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "동전 한 닢을 던져 놓고 물을 마신다",
+            "requires": {
+              "gold": 1
+            },
+            "outcome": {
+              "text": "동전이 가라앉으며 물이 한결 맑아진다. 마신 속이 깊이 풀린다.",
+              "effects": [
+                {
+                  "gold": -1
+                },
+                {
+                  "hp": 6
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f1-root-bridge",
+    "title": "뿌리 다리",
+    "floors": [
+      1
+    ],
+    "path": "root-hollow",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "깊은 틈 위로 뿌리가 엉켜 다리가 되었다. 아래에서 축축한 바람이 올라온다.",
+        "choices": [
+          {
+            "label": "뿌리를 밟고 달려 건넌다",
+            "check": {
+              "stat": "agi",
+              "dc": 12
+            },
+            "success": {
+              "text": "발끝이 뿌리 위를 스치듯 지나 맞은편에 닿는다.",
+              "effects": [],
+              "next": null
+            },
+            "failure": {
+              "text": "발이 미끄러져 틈 벽에 부딪힌다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "뿌리에 매달려 천천히 건넌다",
+            "check": {
+              "stat": "str",
+              "dc": 12
+            },
+            "success": {
+              "text": "팔 힘으로 한 뼘씩 건너가며 틈 밑을 내려다본다.",
+              "effects": [
+                {
+                  "xp": 3
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "손바닥이 쓸리고 몸이 한 번 크게 흔들린다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "틈을 따라 돌아간다",
+            "outcome": {
+              "text": "좁은 가장자리를 게걸음으로 간다. 옷이 흙에 쓸린다.",
+              "effects": [
+                {
+                  "hp": -1
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f1-snare-hut",
+    "title": "덫 놓은 자리",
+    "floors": [
+      1
+    ],
+    "path": "root-hollow",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "작은 짐승 덫이 줄지어 놓여 있고 주인 없는 움막이 서 있다. 덫 하나에 뼈가 걸려 있다.",
+        "choices": [
+          {
+            "label": "덫 자리를 살피며 움막으로 간다",
+            "check": {
+              "stat": "per",
+              "dc": 12
+            },
+            "success": {
+              "text": "덫 사이 빈 땅만 골라 움막 앞에 선다.",
+              "effects": [],
+              "next": "b"
+            },
+            "failure": {
+              "text": "덫 하나가 발목을 문다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "삼밧줄로 덫들을 터뜨리며 간다",
+            "requires": {
+              "items": [
+                "hemp-rope"
+              ]
+            },
+            "outcome": {
+              "text": "줄 끝이 덫에 물려 끊기지만 길은 열린다.",
+              "effects": [
+                {
+                  "removeItem": "hemp-rope"
+                }
+              ],
+              "next": "b"
+            }
+          },
+          {
+            "label": "덫을 돌아서 간다",
+            "outcome": {
+              "text": "먼 길을 에둘러 움막을 등진다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "움막 안에 낡은 요가 깔려 있고 한쪽에 줄 뭉치가 걸려 있다.",
+        "choices": [
+          {
+            "label": "줄 뭉치를 챙긴다",
+            "outcome": {
+              "text": "삼밧줄이 아직 질기다.",
+              "effects": [
+                {
+                  "addItem": "hemp-rope"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "요 밑을 뒤진다",
+            "outcome": {
+              "text": "요 밑 흙 속에서 금화가 나온다.",
+              "effects": [
+                {
+                  "gold": 4
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  }
+]

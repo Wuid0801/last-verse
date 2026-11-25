@@ -1,0 +1,1103 @@
+[
+  {
+    "id": "f1-drifted-cart",
+    "title": "떠내려온 수레",
+    "floors": [
+      1
+    ],
+    "path": "rain-culvert",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "variants": [
+      {
+        "id": "bread",
+        "item": "stale-bread",
+        "phrase": "짐칸 틈으로 마른 빵 냄새가 난다"
+      },
+      {
+        "id": "moss",
+        "item": "grave-moss",
+        "phrase": "짐 사이로 푸른 이끼 다발이 삐져나와 있다"
+      },
+      {
+        "id": "tonic",
+        "item": "bitter-tonic",
+        "phrase": "깨진 항아리에서 쓴 약내가 올라온다"
+      }
+    ],
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "쓸려 온 수레가 수로 모서리에 걸려 있다. {변주}.",
+        "choices": [
+          {
+            "label": "녹슨 열쇠로 짐칸 자물쇠를 푼다",
+            "requires": {
+              "items": [
+                "rusted-key"
+              ]
+            },
+            "outcome": {
+              "text": "자물쇠가 젖은 소리를 내며 떨어진다. 짐 속에서 쓸 만한 것을 집는다.",
+              "effects": [
+                {
+                  "addItem": "$item"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "수레를 물가로 끌어당긴다",
+            "check": {
+              "stat": "str",
+              "dc": 12
+            },
+            "success": {
+              "text": "수레가 뒤집히며 짐이 쏟아진다. 젖지 않은 것 하나를 건진다.",
+              "effects": [
+                {
+                  "addItem": "$item"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "바퀴가 미끄러져 수레가 정강이를 친다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "그냥 지나간다",
+            "outcome": {
+              "text": "수레는 물살에 조금씩 밀린다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f1-writhing-puddle",
+    "title": "꿈틀거리는 웅덩이",
+    "floors": [
+      1
+    ],
+    "path": "rain-culvert",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "variants": [
+      {
+        "id": "leeches",
+        "foe": "leech-swarm",
+        "phrase": "무릎 높이의 웅덩이 표면이 안쪽에서 꿈틀거린다"
+      },
+      {
+        "id": "black-threads",
+        "foe": "leech-swarm",
+        "phrase": "웅덩이 위로 검은 실 같은 것이 수없이 헤엄친다"
+      },
+      {
+        "id": "drowned",
+        "foe": "gnawing-dead",
+        "phrase": "웅덩이 바닥에서 손가락 같은 것이 솟았다 가라앉는다"
+      }
+    ],
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "{변주}. 건너려면 그 위를 지나야 한다.",
+        "choices": [
+          {
+            "label": "뛰어서 건넌다",
+            "check": {
+              "stat": "agi",
+              "dc": 12
+            },
+            "success": {
+              "text": "물을 튀기며 맞은편에 닿는다. 뒤에서 물이 한참 일렁인다.",
+              "effects": [],
+              "next": null
+            },
+            "failure": {
+              "text": "발목을 무언가 휘감는다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": {
+                "combat": "$foe",
+                "then": "b"
+              }
+            }
+          },
+          {
+            "label": "돌아서 간다",
+            "outcome": {
+              "text": "벽을 짚고 먼 길을 돌아간다. 물때에 손바닥이 긁힌다.",
+              "effects": [
+                {
+                  "hp": -1
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "웅덩이를 휘저어 쫓는다",
+            "outcome": {
+              "text": "물이 한꺼번에 뭉치며 일어선다.",
+              "effects": [],
+              "next": {
+                "combat": "$foe",
+                "then": "b"
+              }
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "웅덩이가 잠잠해졌다. 바닥에 가라앉은 것이 반짝인다.",
+        "choices": [
+          {
+            "label": "손을 넣어 건진다",
+            "outcome": {
+              "text": "진흙 속에서 동전 몇 닢이 손에 걸린다.",
+              "effects": [
+                {
+                  "gold": 5
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "그냥 간다",
+            "outcome": {
+              "text": "물이 다시 고이는 소리만 뒤에 남는다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f1-rusted-sluice",
+    "title": "녹슨 수문",
+    "floors": [
+      1
+    ],
+    "path": "rain-culvert",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "녹슨 수문 바퀴가 벽에 박혀 있다. 돌리면 물이 빠질 것 같다.",
+        "choices": [
+          {
+            "label": "바퀴를 힘껏 돌린다",
+            "check": {
+              "stat": "str",
+              "dc": 12
+            },
+            "success": {
+              "text": "바퀴가 삐걱대며 돈다. 수문이 천천히 올라간다.",
+              "effects": [],
+              "next": "b"
+            },
+            "failure": {
+              "text": "바퀴가 튕겨 손바닥을 찌른다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "바퀴 축에 등잔 기름을 먹인다",
+            "requires": {
+              "items": [
+                "lamp-oil"
+              ]
+            },
+            "outcome": {
+              "text": "기름이 스며들자 바퀴가 소리 없이 돈다. 수문이 한 뼘씩 올라간다.",
+              "effects": [
+                {
+                  "removeItem": "lamp-oil"
+                }
+              ],
+              "next": "b"
+            }
+          },
+          {
+            "label": "지나간다",
+            "outcome": {
+              "text": "수문 너머에서 물이 한참 부딪는다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "물이 빠지며 바닥이 드러난다. 흩어진 금화가 보인다. 수문 안쪽에서 무언가 함께 쓸려 나온다.",
+        "choices": [
+          {
+            "label": "흘러나오기 전에 금화부터 쓸어 담는다",
+            "check": {
+              "stat": "agi",
+              "dc": 12
+            },
+            "success": {
+              "text": "물살이 닿기 전에 금화 여섯 닢을 쥐고 물러선다.",
+              "effects": [
+                {
+                  "gold": 6
+                }
+              ],
+              "next": "c"
+            },
+            "failure": {
+              "text": "금화에 손이 닿자 검은 것들이 발등으로 기어오른다.",
+              "effects": [],
+              "next": {
+                "combat": "leech-swarm",
+                "then": "c"
+              }
+            }
+          },
+          {
+            "label": "쓸려 나온 것부터 상대한다",
+            "outcome": {
+              "text": "검은 것들이 발등으로 기어오른다.",
+              "effects": [],
+              "next": {
+                "combat": "leech-swarm",
+                "then": "d"
+              }
+            }
+          }
+        ]
+      },
+      "d": {
+        "text": "검은 것들이 흩어졌다. 금화는 물 빠진 바닥에 그대로 흩어져 있다.",
+        "choices": [
+          {
+            "label": "금화를 줍는다",
+            "outcome": {
+              "text": "금화 네 닢이 손에 모인다. 바닥의 녹슨 파편이 손바닥을 벤다.",
+              "effects": [
+                {
+                  "gold": 4
+                },
+                {
+                  "hp": -2
+                }
+              ],
+              "next": "c"
+            }
+          },
+          {
+            "label": "줍지 않고 간다",
+            "outcome": {
+              "text": "발끝으로 금화를 밀어 둔다.",
+              "effects": [],
+              "next": "c"
+            }
+          }
+        ]
+      },
+      "c": {
+        "text": "물이 다 빠진 바닥에 작은 상자가 드러났다. 뚜껑이 녹슬어 붙었다.",
+        "choices": [
+          {
+            "label": "뚜껑을 비튼다",
+            "check": {
+              "stat": "str",
+              "dc": 12
+            },
+            "success": {
+              "text": "뚜껑이 떨어진다. 안에 기름병이 들어 있다.",
+              "effects": [
+                {
+                  "addItem": "lamp-oil"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "뚜껑이 손가락을 문다.",
+              "effects": [
+                {
+                  "hp": -1
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "그냥 간다",
+            "outcome": {
+              "text": "젖은 상자는 그대로 둔다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f1-bloated-beast",
+    "title": "불어 터진 짐승",
+    "floors": [
+      1
+    ],
+    "path": "rain-culvert",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "물에 불은 짐승 시체가 수로를 막고 누워 있다. 배 속에서 무언가 움직인다.",
+        "choices": [
+          {
+            "label": "배를 갈라 길을 낸다",
+            "outcome": {
+              "text": "칼이 들어가자 배가 터지며 안의 것이 일어선다.",
+              "effects": [],
+              "next": {
+                "combat": "bloated-beast",
+                "then": "b"
+              }
+            }
+          },
+          {
+            "label": "숨을 참고 위로 넘는다",
+            "check": {
+              "stat": "wil",
+              "dc": 12
+            },
+            "success": {
+              "text": "악취를 삼키며 시체 위를 기어 넘는다.",
+              "effects": [],
+              "next": null
+            },
+            "failure": {
+              "text": "악취에 속이 뒤집혀 미끄러진다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "물살이 밀어 주기를 기다린다",
+            "outcome": {
+              "text": "한참 기다려도 시체는 꿈쩍하지 않는다. 배 속의 소리만 커진다.",
+              "effects": [
+                {
+                  "hp": -1
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "쓰러진 짐승의 배에서 젖은 주머니가 흘러나온다.",
+        "choices": [
+          {
+            "label": "주머니를 연다",
+            "outcome": {
+              "text": "주머니 속에 금화 다섯 닢이 엉겨 있다.",
+              "effects": [
+                {
+                  "gold": 5
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "두고 간다",
+            "outcome": {
+              "text": "악취가 옷에 오래 밴다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f1-tangled-rats",
+    "title": "꼬리 엉킨 쥐들",
+    "floors": [
+      1
+    ],
+    "path": "rain-culvert",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "꼬리가 한데 엉킨 쥐 무리가 수로 한가운데 모여 있다. 쥐들 밑에 반쯤 갉힌 시체가 깔려 있고 그 가슴께에서 무언가 반짝인다.",
+        "choices": [
+          {
+            "label": "금화 두 닢을 던져 쥐를 흩는다",
+            "requires": {
+              "gold": 2
+            },
+            "outcome": {
+              "text": "쥐들이 반짝이는 소리를 쫓아 한꺼번에 흩어진다.",
+              "effects": [
+                {
+                  "gold": -2
+                }
+              ],
+              "next": "b"
+            }
+          },
+          {
+            "label": "숨죽이고 빈틈을 살핀다",
+            "check": {
+              "stat": "per",
+              "dc": 11
+            },
+            "success": {
+              "text": "쥐들이 한쪽으로 쏠리는 순간 빈틈이 보인다.",
+              "effects": [],
+              "next": "b"
+            },
+            "failure": {
+              "text": "발소리에 쥐들이 흩어지며 갉힌 시체가 몸을 일으킨다.",
+              "effects": [],
+              "next": {
+                "combat": "gnawing-dead",
+                "then": "b"
+              }
+            }
+          },
+          {
+            "label": "쥐 떼를 헤치고 들어간다",
+            "outcome": {
+              "text": "쥐들이 발을 타고 오른다. 깔려 있던 시체가 몸을 일으킨다.",
+              "effects": [],
+              "next": {
+                "combat": "gnawing-dead",
+                "then": "b"
+              }
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "쥐들이 길을 비켰다. 엉킨 꼬리 한가운데 낡은 주머니가 놓여 있다.",
+        "choices": [
+          {
+            "label": "주머니를 연다",
+            "outcome": {
+              "text": "주머니 속에 금화 여섯 닢이 들어 있다.",
+              "effects": [
+                {
+                  "gold": 6
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "놓아 둔다",
+            "outcome": {
+              "text": "쥐들이 다시 모여들기 시작한다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f1-grate-light",
+    "title": "창살 너머 빛",
+    "floors": [
+      1
+    ],
+    "path": "rain-culvert",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "배수구 창살 틈으로 아주 먼 빛이 보인다. 빗물이 창살을 타고 얼굴 위로 떨어진다.",
+        "choices": [
+          {
+            "label": "창살 틈으로 손을 뻗는다",
+            "check": {
+              "stat": "wil",
+              "dc": 11
+            },
+            "success": {
+              "text": "빗물이 얼굴을 씻고 지나간다. 숨이 한결 트인다.",
+              "effects": [
+                {
+                  "hp": 4
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "빛은 손끝에 닿지 않는다. 소매 속으로 찬물이 스며든다.",
+              "effects": [
+                {
+                  "hp": -1
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "고인 빗물을 한 모금 마신다",
+            "outcome": {
+              "text": "물에서 쇠 맛과 흙 맛이 난다.",
+              "effects": [
+                {
+                  "hp": 2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "빛을 등지고 지나간다",
+            "outcome": {
+              "text": "빛은 모퉁이를 돌 때까지 등을 따라온다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f1-paper-boats",
+    "title": "종이배들",
+    "floors": [
+      1
+    ],
+    "path": "rain-culvert",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "variants": [
+      {
+        "id": "row",
+        "gold": 3,
+        "phrase": "접은 종이배들이 줄지어 떠내려온다"
+      },
+      {
+        "id": "one-by-one",
+        "gold": 4,
+        "phrase": "종이배가 하나씩 흘러와 둑에 걸린다"
+      },
+      {
+        "id": "sinking",
+        "gold": 5,
+        "phrase": "가라앉는 종이배 사이로 새것이 섞여 내려온다"
+      }
+    ],
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "{변주}. 하나가 발목에 닿아 멈춘다.",
+        "choices": [
+          {
+            "label": "하나를 건져 펼친다",
+            "check": {
+              "stat": "per",
+              "dc": 11
+            },
+            "success": {
+              "text": "젖은 종이에 서툰 글씨가 적혀 있다. 누군가 살아 돌아오기를 비는 기도다.",
+              "effects": [
+                {
+                  "xp": 4
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "종이가 손안에서 풀어져 진흙이 된다.",
+              "effects": [],
+              "next": null
+            }
+          },
+          {
+            "label": "금화가 얹힌 배를 건진다",
+            "outcome": {
+              "text": "배 위에 얹힌 금화가 손바닥에 미끄러진다.",
+              "effects": [
+                {
+                  "gold": "$gold"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "밀어서 흘려보낸다",
+            "outcome": {
+              "text": "배는 조금 돌다 어둠 속으로 사라진다.",
+              "effects": [
+                {
+                  "hp": 1
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f1-lone-wheel",
+    "title": "혼자 도는 물레",
+    "floors": [
+      1
+    ],
+    "path": "rain-culvert",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "땅속 물레가 혼자 돌고 있다. 축에 무언가 묶여 있다.",
+        "choices": [
+          {
+            "label": "달려들어 축을 붙든다",
+            "check": {
+              "stat": "str",
+              "dc": 12
+            },
+            "success": {
+              "text": "물레가 신음하며 멎는다.",
+              "effects": [],
+              "next": "b"
+            },
+            "failure": {
+              "text": "물레가 팔을 쳐 낸다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "살 사이로 손을 밀어 넣는다",
+            "check": {
+              "stat": "agi",
+              "dc": 12
+            },
+            "success": {
+              "text": "손끝이 살 틈을 빠져나가 축을 잡는다. 물레가 멎는다.",
+              "effects": [],
+              "next": "b"
+            },
+            "failure": {
+              "text": "살이 소매를 물고 손등을 긁는다.",
+              "effects": [
+                {
+                  "hp": -1
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "지나간다",
+            "outcome": {
+              "text": "물레 도는 소리가 한동안 등 뒤를 따라온다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "물레가 멎었다. 축에 낡은 열쇠가 끈으로 묶여 있다.",
+        "choices": [
+          {
+            "label": "끈을 풀어 열쇠를 챙긴다",
+            "outcome": {
+              "text": "열쇠가 빠지자 물레가 한 번 뒤로 돈다.",
+              "effects": [
+                {
+                  "addItem": "rusted-key"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "열쇠를 두고 물레를 다시 돌린다",
+            "outcome": {
+              "text": "물레가 다시 돌며 가늘게 운다. 그 소리가 가슴속에 오래 남는다.",
+              "effects": [
+                {
+                  "xp": 3
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f1-blocked-ladder",
+    "title": "막힌 사다리",
+    "floors": [
+      1
+    ],
+    "path": "rain-culvert",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "위로 가는 사다리 끝이 판자로 막혀 있다. 두드리자 위에서 두 번 대답이 온다.",
+        "choices": [
+          {
+            "label": "같은 박자로 되두드려 답한다",
+            "check": {
+              "stat": "wil",
+              "dc": 12
+            },
+            "success": {
+              "text": "위에서 판자를 미는 소리가 난다. 틈 사이로 목소리가 새어 내려온다.",
+              "effects": [],
+              "next": "b"
+            },
+            "failure": {
+              "text": "대답이 뚝 끊기고 두드림이 거꾸로 되돌아온다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "금화 세 닢을 판자 틈으로 밀어 넣는다",
+            "requires": {
+              "gold": 3
+            },
+            "outcome": {
+              "text": "금화가 위로 끌려 올라간다. 판자 너머에서 한숨이 난다.",
+              "effects": [
+                {
+                  "gold": -3
+                }
+              ],
+              "next": "b"
+            }
+          },
+          {
+            "label": "사다리에서 내려온다",
+            "outcome": {
+              "text": "대답은 한 번 더 오고 그친다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "틈 사이로 쉰 목소리가 말한다. 여기는 늘 비가 온다고, 마르지 말라고.",
+        "choices": [
+          {
+            "label": "귀를 기울인다",
+            "outcome": {
+              "text": "목소리는 오래 말한다. 끝날 즈음에는 걸음이 가벼워진다.",
+              "effects": [
+                {
+                  "xp": 4
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "대답하지 않고 내려온다",
+            "outcome": {
+              "text": "목소리가 한숨 쉬고 물러난다. 어깨에 빗방울이 한 줄 흘러내린다.",
+              "effects": [
+                {
+                  "hp": 2
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f1-washing-woman",
+    "title": "천을 빠는 사람",
+    "floors": [
+      1
+    ],
+    "path": "rain-culvert",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "수로 옆에서 누군가 흰 천을 빨고 있다. 얼룩은 빠지지 않는데 방망이만 쉼 없이 오르내린다.",
+        "choices": [
+          {
+            "label": "등잔 기름을 건넨다",
+            "requires": {
+              "items": [
+                "lamp-oil"
+              ]
+            },
+            "outcome": {
+              "text": "그가 기름을 천에 붓는다. 얼룩이 번지며 흐려진다.",
+              "effects": [
+                {
+                  "removeItem": "lamp-oil"
+                }
+              ],
+              "next": "b"
+            }
+          },
+          {
+            "label": "곁에 앉아 같이 빤다",
+            "check": {
+              "stat": "wil",
+              "dc": 12
+            },
+            "success": {
+              "text": "얼룩이 조금씩 옅어진다. 그가 처음으로 고개를 든다.",
+              "effects": [],
+              "next": "b"
+            },
+            "failure": {
+              "text": "천이 손목을 감아 물속으로 끌어당긴다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "지나간다",
+            "outcome": {
+              "text": "방망이 소리가 모퉁이 너머까지 이어진다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "얼룩이 지워진 천 끝에서 헝겊 꾸러미가 풀려 나온다. 누구의 얼룩인지 그는 말하지 않는다.",
+        "choices": [
+          {
+            "label": "꾸러미를 받는다",
+            "outcome": {
+              "text": "꾸러미 안에 고약이 들어 있다.",
+              "effects": [
+                {
+                  "addItem": "ash-salve"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "천에 손을 얹고 기다린다",
+            "outcome": {
+              "text": "천이 젖은 채 따뜻하다. 손이 한동안 떨리지 않는다.",
+              "effects": [
+                {
+                  "hp": 3
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f1-leaking-dam",
+    "title": "새는 둑",
+    "floors": [
+      1
+    ],
+    "path": "rain-culvert",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "진흙 둑이 샌다. 물줄기가 길을 따라 뒤쪽 어둠으로 흘러간다. 그 어둠에서 무언가 끌려오는 소리가 난다.",
+        "choices": [
+          {
+            "label": "몸으로 틈을 막는다",
+            "check": {
+              "stat": "str",
+              "dc": 10
+            },
+            "success": {
+              "text": "물이 멎고 바닥이 마른다. 끌려오던 소리가 멀어진다.",
+              "effects": [
+                {
+                  "xp": 3
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "둑이 샌 물에 무릎이 쓸린다.",
+              "effects": [
+                {
+                  "hp": -1
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "일부러 둑을 터뜨린다",
+            "check": {
+              "stat": "str",
+              "dc": 12
+            },
+            "success": {
+              "text": "물이 쏟아져 뒤따르던 것들을 쓸어 간다.",
+              "effects": [
+                {
+                  "xp": 5
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "흙덩이가 무너져 어깨를 덮는다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "서둘러 지나간다",
+            "outcome": {
+              "text": "물소리가 커지기 전에 모퉁이를 돈다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f1-silent-frogs",
+    "title": "멈춘 개구리 울음",
+    "floors": [
+      1
+    ],
+    "path": "rain-culvert",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "수백 마리 개구리 울음이 한꺼번에 멈춘다. 물소리만 남는다.",
+        "choices": [
+          {
+            "label": "귀 기울여 까닭을 찾는다",
+            "check": {
+              "stat": "per",
+              "dc": 12
+            },
+            "success": {
+              "text": "천장에서 무언가 늘어지는 소리를 먼저 듣고 비켜선다.",
+              "effects": [
+                {
+                  "xp": 4
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "물속에서 차가운 것이 종아리를 훑는다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "발소리를 죽이고 벽을 짚어 간다",
+            "outcome": {
+              "text": "젖은 벽이 손바닥에 차갑다. 울음은 돌아오지 않는다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  }
+]

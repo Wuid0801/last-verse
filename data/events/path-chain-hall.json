@@ -1,0 +1,201 @@
+[
+  {
+    "id": "f2-warden-keyring", "title": "간수의 열쇠 꾸러미", "floors": [2], "path": "chain-hall", "weight": 1, "theme": null, "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "복도 벽에 열쇠 꾸러미가 걸려 있고, 양쪽으로 문이 여럿 늘어서 있다. 열쇠마다 녹이 다르게 슬었다.",
+        "choices": [
+          { "label": "녹 자국을 보고 맞는 열쇠를 고른다", "check": { "stat": "per", "dc": 12 },
+            "success": { "text": "문마다 쓸린 자국이 다르다. 가장 많이 닳은 열쇠가 맞는다.", "effects": [], "next": "cell" },
+            "failure": { "text": "엉뚱한 열쇠가 자물쇠에 박혀 손가락이 끼인다.", "effects": [{ "hp": -2 }], "next": null } },
+          { "label": "녹슨 열쇠로 가장 낡은 문을 연다", "requires": { "items": ["rusted-key"] },
+            "outcome": { "text": "열쇠가 돌아가자 문이 안쪽으로 밀려난다. 열쇠는 자물쇠 속에서 부러졌다.", "effects": [{ "removeItem": "rusted-key" }], "next": "cell" } },
+          { "label": "건드리지 않고 지나간다", "outcome": { "text": "꾸러미가 바람에 서로 부딪히며 소리를 낸다.", "effects": [], "next": null } }
+        ]
+      },
+      "cell": {
+        "text": "열린 방 한가운데 마른 뼈가 쇠고리에 묶여 누워 있다. 뼈 곁에 열쇠 하나와 금화 네 닢이 있다.",
+        "choices": [
+          { "label": "열쇠를 챙긴다", "outcome": { "text": "녹이 덜 슨 열쇠다. 주머니에 넣자 사슬 소리가 한 번 울린다.", "effects": [{ "addItem": "rusted-key" }], "next": null } },
+          { "label": "금화를 챙긴다", "outcome": { "text": "뼈 손가락 사이에서 금화를 빼낸다.", "effects": [{ "gold": 4 }], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f2-shackle-trail", "title": "족쇄 자국", "floors": [2], "path": "chain-hall", "weight": 1, "theme": null, "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "바닥에 족쇄를 끈 자국이 길게 이어진다. 자국은 무너진 벽 틈으로 사라진다.",
+        "choices": [
+          { "label": "자국을 따라 소리 없이 다가간다", "check": { "stat": "per", "dc": 12 },
+            "success": { "text": "틈 너머에서 숨죽인 사내를 먼저 발견한다. 사내의 발목에는 끊긴 쇠고리가 매달려 있다.", "effects": [], "next": "convict" },
+            "failure": { "text": "마른 사슬 토막을 밟는다. 틈 너머에서 돌멩이가 날아온다.", "effects": [{ "hp": -2 }], "next": null } },
+          { "label": "소리쳐 부른다", "outcome": { "text": "틈에서 사내가 사슬 토막을 쥐고 나온다. 쇠에 맞은 어깨가 얼얼하다.", "effects": [{ "hp": -1 }], "next": "convict" } },
+          { "label": "자국을 등지고 돌아선다", "outcome": { "text": "쇠 끄는 소리가 한참 뒤에서 멈춘다.", "effects": [], "next": null } }
+        ]
+      },
+      "convict": {
+        "text": "탈옥수가 사슬 토막을 쥔 채 길을 막는다. \"네 닢이면 간수 눈을 피하는 길을 알려 주마.\"",
+        "choices": [
+          { "label": "네 닢을 건넨다", "requires": { "gold": 4 },
+            "outcome": { "text": "사내가 금화를 세어 넣고 무너진 통로 쪽을 가리킨다. 일러 준 길로 가니 순찰을 피해 갈 수 있다.", "effects": [{ "gold": -4 }, { "xp": 5 }], "next": null } },
+          { "label": "사슬 토막을 빼앗는다", "check": { "stat": "str", "dc": 13 },
+            "success": { "text": "토막을 비틀어 빼앗자 사내가 허리춤의 금화를 던져 주고 달아난다.", "effects": [{ "gold": 6 }], "next": null },
+            "failure": { "text": "사내가 토막으로 갈비뼈를 후려치고 도망간다.", "effects": [{ "hp": -3 }], "next": null } },
+          { "label": "말없이 물러선다", "outcome": { "text": "사내가 코웃음을 치고 틈 속으로 돌아간다.", "effects": [], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f2-winding-rack", "title": "혼자 감기는 고문대", "floors": [2], "path": "chain-hall", "weight": 1, "theme": null, "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "빈 고문대의 바퀴가 저절로 감긴다. 가죽 끈이 팽팽해지고, 누운 자리를 비워 둔 채 삐걱거린다.",
+        "choices": [
+          { "label": "바퀴를 붙잡아 멈춘다", "check": { "stat": "str", "dc": 13 },
+            "success": { "text": "온 힘으로 바퀴를 눌러 세운다. 끈이 느슨해지며 긴 한숨 같은 소리가 새어 나온다.", "effects": [{ "xp": 5 }], "next": null },
+            "failure": { "text": "바퀴 손잡이가 튕겨 나와 팔을 후려친다.", "effects": [{ "hp": -3 }], "next": null } },
+          { "label": "눈을 감고 바퀴 소리를 견딘다", "check": { "stat": "wil", "dc": 12 },
+            "success": { "text": "소리가 잦아든다. 풀린 끈 사이에서 금화 다섯 닢이 굴러 나온다.", "effects": [{ "gold": 5 }], "next": null },
+            "failure": { "text": "바퀴 소리가 뼈마디마다 파고들어 한참 숨을 고른다.", "effects": [{ "hp": -2 }], "next": null } },
+          { "label": "귀를 막고 지나간다", "outcome": { "text": "등 뒤에서 가죽 끈이 끊어지는 소리가 난다.", "effects": [], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f2-prison-gruel", "title": "감옥 죽솥", "floors": [2], "path": "chain-hall", "weight": 1, "theme": null, "exit": false,
+    "variants": [
+      { "id": "bowls", "phrase": "빈 그릇을 든" },
+      { "id": "hands", "phrase": "숟갈 없이 두 손을 모은" },
+      { "id": "bowed", "phrase": "고개를 푹 떨군" }
+    ],
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "썩은 죽솥 앞에 {변주} 그림자들이 줄을 서 있다. 줄 끝은 비어 있고, 숟갈이 저절로 솥을 젓는다.",
+        "choices": [
+          { "label": "줄 끝에 선다", "check": { "stat": "wil", "dc": 12 },
+            "success": { "text": "그림자들이 한 칸씩 당겨 서며 자리를 내어 준다. 차례가 오자 숟갈이 멈춘다.", "effects": [], "next": "ladle" },
+            "failure": { "text": "줄의 그림자들이 일제히 돌아본다. 서늘한 한기가 정수리를 눌러 온다.", "effects": [{ "hp": -2 }], "next": null } },
+          { "label": "솥에 몰래 손을 뻗는다", "check": { "stat": "agi", "dc": 13 },
+            "success": { "text": "숟갈이 돌아가는 틈에 죽 한 줌을 훔쳐 먹는다. 비린 맛이지만 속은 따뜻해진다.", "effects": [{ "hp": 2 }], "next": null },
+            "failure": { "text": "숟갈이 손등을 내려친다. 그림자들이 낮게 웅성거린다.", "effects": [{ "hp": -3 }], "next": null } },
+          { "label": "줄을 피해 돌아간다", "outcome": { "text": "숟갈 젓는 소리가 멀어진다.", "effects": [], "next": null } }
+        ]
+      },
+      "ladle": {
+        "text": "숟갈이 죽 한 그릇을 퍼 올린다. 김이 오르지만 냄새가 지독하다.",
+        "choices": [
+          { "label": "그 자리에서 먹는다", "check": { "stat": "wil", "dc": 12 },
+            "success": { "text": "눈을 질끈 감고 삼킨다. 속이 뜨겁게 풀리고 기운이 돈다.", "effects": [{ "hp": 5 }], "next": null },
+            "failure": { "text": "삼키자마자 속이 뒤집힌다. 시궁 같은 맛에 그대로 주저앉는다.", "effects": [{ "hp": -3 }], "next": null } },
+          { "label": "그릇을 식혀 굳은 덩이로 싸 간다", "outcome": { "text": "죽이 식으며 빵처럼 굳는다. 천에 싸서 품에 넣는다.", "effects": [{ "addItem": "stale-bread" }], "next": null } },
+          { "label": "그릇을 그림자에게 넘긴다", "outcome": { "text": "그림자가 그릇을 받아 들고 고개를 숙인다. 줄이 한 걸음 가벼워진 듯하다.", "effects": [{ "xp": 3 }], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f2-wall-map", "title": "벽에 그린 지도", "floors": [2], "path": "chain-hall", "weight": 1, "theme": null, "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "감방 벽에 누군가 손톱으로 지도를 긁어 놓았다. 선과 점이 어지럽고, 한쪽 끝에 별 하나가 찍혀 있다.",
+        "choices": [
+          { "label": "선을 따라 읽는다", "check": { "stat": "per", "dc": 13 },
+            "success": { "text": "선은 복도 구조를 거꾸로 그린 것이다. 별은 이 방 안쪽 벽을 가리킨다.", "effects": [], "next": "spot" },
+            "failure": { "text": "엉뚱한 막다른 길로 들어서 천장 흙을 뒤집어쓴다.", "effects": [{ "hp": -2 }], "next": null } },
+          { "label": "기름을 문질러 희미한 선을 드러낸다", "requires": { "items": ["lamp-oil"] },
+            "outcome": { "text": "기름이 스민 자리에 가려졌던 선이 검게 떠오른다. 별이 벽의 헐거운 벽돌을 가리킨다.", "effects": [{ "removeItem": "lamp-oil" }], "next": "spot" } },
+          { "label": "지도를 외면하고 나간다", "outcome": { "text": "긁힌 선들이 등 뒤에서 닳은 손톱 소리를 낸다.", "effects": [], "next": null } }
+        ]
+      },
+      "spot": {
+        "text": "별이 가리키는 벽돌이 헐겁다. 벽돌 뒤에 천 주머니가 박혀 있다.",
+        "choices": [
+          { "label": "주머니만 꺼낸다", "outcome": { "text": "주머니에서 금화 여섯 닢이 쏟아진다.", "effects": [{ "gold": 6 }], "next": null } },
+          { "label": "벽돌 뒤를 더 깊이 더듬는다", "check": { "stat": "agi", "dc": 12 },
+            "success": { "text": "주머니 뒤에 또 하나가 있다. 금화 여덟 닢을 챙긴다.", "effects": [{ "gold": 8 }], "next": null },
+            "failure": { "text": "벽 속에서 쥐덫 같은 쇠 이빨이 손을 문다.", "effects": [{ "hp": -2 }], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f2-cell-whispers", "title": "감방 문틈의 속삭임", "floors": [2], "path": "chain-hall", "weight": 1, "theme": null, "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "빈 감방 문틈에서 속삭임이 새어 나온다. 알아들을 만한 말인데, 입술 움직이는 기척은 없다.",
+        "choices": [
+          { "label": "귀를 기울여 듣는다", "check": { "stat": "wil", "dc": 12 },
+            "success": { "text": "속삭임이 또렷해진다. 말투는 오래 갇혀 있던 자의 것이다.", "effects": [], "next": "b" },
+            "failure": { "text": "속삭임이 머릿속으로 파고들어 사슬 소리로 바뀐다. 관자놀이가 욱신거린다.", "effects": [{ "hp": -2 }], "next": null } },
+          { "label": "문틈에 대고 말을 건다", "outcome": { "text": "속삭임이 반가워하며 손톱 긁는 소리를 낸다. 문틈에서 나온 찬바람이 손등을 할퀸다.", "effects": [{ "hp": -1 }], "next": "b" } },
+          { "label": "듣지 않고 지나간다", "outcome": { "text": "속삭임이 한참 뒤까지 발끝을 따라온다.", "effects": [], "next": null } }
+        ]
+      },
+      "b": {
+        "text": "속삭임이 마지막 죄수가 간수 몰래 숨겨 둔 것이 바닥 돌 밑에 있다고 말한다. 헐거운 돌이 하나 보인다.",
+        "choices": [
+          { "label": "헐거운 돌을 힘으로 들춘다", "check": { "stat": "str", "dc": 12 },
+            "success": { "text": "돌이 뜯기듯 들린다. 속삭임이 \"그래, 그것이다\" 하고 속삭인다.", "effects": [], "next": "c" },
+            "failure": { "text": "돌이 미끄러지며 손가락을 찧는다. 속삭임이 안타까워한다.", "effects": [{ "hp": -2 }], "next": null } },
+          { "label": "금화 한 닢을 돌 틈에 밀어 넣어 속삭임을 달랜다", "requires": { "gold": 1 },
+            "outcome": { "text": "금화가 틈으로 떨어지자 돌이 저절로 옆으로 밀린다.", "effects": [{ "gold": -1 }], "next": "c" } }
+        ]
+      },
+      "c": {
+        "text": "돌 밑에 천 꾸러미가 있다. 안에는 금화와 굳은 빵 한 덩이가 들어 있다. 속삭임이 \"하나만\" 하고 속삭인다.",
+        "choices": [
+          { "label": "금화를 가져간다", "outcome": { "text": "꾸러미에서 금화 일곱 닢을 꺼낸다. 속삭임이 조용해진다.", "effects": [{ "gold": 7 }], "next": null } },
+          { "label": "빵을 가져간다", "outcome": { "text": "굳은 빵을 품에 넣는다. 속삭임이 고맙다는 듯 낮게 웃는다.", "effects": [{ "addItem": "stale-bread" }], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f2-sleeping-jailer", "title": "졸고 있는 간수", "floors": [2], "path": "chain-hall", "weight": 1, "theme": null, "exit": false,
+    "variants": [
+      { "id": "helm", "phrase": "투구가 벗겨진" },
+      { "id": "club", "phrase": "한 손에 곤봉을 쥔" },
+      { "id": "chained", "phrase": "목뼈에 사슬이 감긴" }
+    ],
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "{변주} 간수의 해골이 의자에 앉아 졸고 있다. 허리춤에 열쇠가 매달려 있다.",
+        "choices": [
+          { "label": "열쇠를 슬쩍 떼어 낸다", "check": { "stat": "agi", "dc": 13 },
+            "success": { "text": "뼈 마디가 서로 부딪히기 전에 열쇠를 빼낸다. 해골은 계속 졸고 있다.", "effects": [{ "addItem": "rusted-key" }], "next": null },
+            "failure": { "text": "열쇠가 딸랑거리자 해골의 눈구멍이 번뜩이고, 손바닥이 내려친다.", "effects": [{ "hp": -3 }], "next": null } },
+          { "label": "뼈 부적을 내밀어 보인다", "requires": { "items": ["bone-charm"] },
+            "outcome": { "text": "해골이 부적을 보고 고개를 끄덕이며 열쇠를 풀어 준다. 부적은 해골의 손에 남는다.", "effects": [{ "removeItem": "bone-charm" }, { "addItem": "rusted-key" }], "next": null } },
+          { "label": "발소리를 죽이고 지나간다", "outcome": { "text": "졸음 섞인 뼈 소리가 한 번 울렸다가 멎는다.", "effects": [], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f2-iron-collars", "title": "빈 쇠목걸이", "floors": [2], "path": "chain-hall", "weight": 1, "theme": null, "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "벽에 빈 쇠목걸이가 줄지어 걸려 있다. 하나만 아직 조금씩 흔들린다.",
+        "choices": [
+          { "label": "흔들리는 목걸이를 비틀어 연다", "check": { "stat": "str", "dc": 12 },
+            "success": { "text": "쇠고리가 벌어지며 안쪽에서 꼬챙이 하나가 떨어진다.", "effects": [{ "addItem": "bent-pick" }], "next": null },
+            "failure": { "text": "목걸이가 도로 닫히며 손목을 물고 놓지 않는다. 겨우 빼낸다.", "effects": [{ "hp": -2 }], "next": null } },
+          { "label": "멀쩡한 목걸이를 떼어 쇠값을 받을 궁리를 한다", "outcome": { "text": "녹슨 쇠를 뜯어 주머니에 챙긴다. 장터에서 몇 푼은 받겠다.", "effects": [{ "gold": 3 }], "next": null } },
+          { "label": "건드리지 않는다", "outcome": { "text": "흔들리던 목걸이가 천천히 멎는다.", "effects": [], "next": null } }
+        ]
+      }
+    }
+  }
+]

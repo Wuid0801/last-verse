@@ -1,10 +1,15 @@
 [
   {
-    "id": "f2-chain-hound", "title": "사슬 개의 문", "floors": [2], "weight": 1, "theme": null, "exit": false,
+    "id": "f2-chain-hound", "title": "사슬 개의 문", "floors": [2], "path": "chain-hall", "weight": 1, "theme": null, "exit": false,
+    "variants": [
+      { "id": "wine", "item": "funeral-wine", "gold": 6, "phrase": "목에 사슬을 꿴" },
+      { "id": "one-eye", "item": "red-draught", "gold": 4, "phrase": "눈알 하나가 빠진 채 사슬에 묶인" },
+      { "id": "flayed", "item": "ash-salve", "gold": 10, "phrase": "털가죽이 반쯤 벗겨진 채 사슬에 묶인" }
+    ],
     "start": "a",
     "steps": {
       "a": {
-        "text": "목에 사슬을 꿴 개가 문 앞을 지키고 있다. 사슬은 이쪽까지 넉넉히 닿는다.",
+        "text": "{변주} 개가 문 앞을 지키고 있다. 사슬은 이쪽까지 넉넉히 닿는다.",
         "choices": [
           { "label": "낯익은 짖음에 귀를 기울인다", "requires": { "flags": ["spared-dog"] },
             "outcome": { "text": "위층에서 살려 보낸 개가 뛰어들어 사슬 개를 끌고 간다. 문 앞이 비었다.", "effects": [], "next": "door" } },
@@ -17,16 +22,16 @@
         ]
       },
       "door": {
-        "text": "개가 지키던 문 안에 제사상이 차려져 있다. 술병 하나와 금화 몇 닢이 놓였다.",
+        "text": "개가 지키던 문 안에 제사상이 차려져 있다. 병 하나와 금화 몇 닢이 놓였다.",
         "choices": [
-          { "label": "술병을 챙긴다", "outcome": { "text": "식은 제삿술이다. 마개가 단단하다.", "effects": [{ "addItem": "funeral-wine" }], "next": null } },
-          { "label": "금화를 챙긴다", "outcome": { "text": "향 냄새 밴 금화를 주머니에 넣는다.", "effects": [{ "gold": 3 }], "next": null } }
+          { "label": "병을 챙긴다", "outcome": { "text": "마개가 단단한 병이다. 아직 아무도 손대지 않았다.", "effects": [{ "addItem": "$item" }], "next": null } },
+          { "label": "금화를 챙긴다", "outcome": { "text": "향 냄새 밴 금화를 주머니에 넣는다.", "effects": [{ "gold": "$gold" }], "next": null } }
         ]
       }
     }
   },
   {
-    "id": "f2-caged-captive", "title": "매달린 우리", "floors": [2], "weight": 1, "theme": null, "exit": false,
+    "id": "f2-caged-captive", "title": "매달린 우리", "floors": [2], "path": "chain-hall", "weight": 3, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -41,13 +46,13 @@
             "success": { "text": "녹슨 창살이 휘어진다. 사내가 틈으로 빠져나가며 손을 꼭 잡는다.", "effects": [{ "setFlag": "freed-captive" }], "next": null },
             "failure": { "text": "창살은 꿈쩍도 않는다. 손바닥만 찢어진다.", "effects": [{ "hp": -2 }], "next": null } },
           { "label": "물만 건넨다",
-            "outcome": { "text": "사내가 물을 핥고 품에서 금화 한 닢을 꺼내 준다.", "effects": [{ "gold": 1 }], "next": null } }
+            "outcome": { "text": "사내가 물을 핥고 품에서 금화 두 닢을 꺼내 준다.", "effects": [{ "gold": 2 }], "next": null } }
         ]
       }
     }
   },
   {
-    "id": "f2-bone-crows", "title": "뼈 까마귀 둥지", "floors": [2], "weight": 1, "theme": null, "exit": false,
+    "id": "f2-bone-crows", "title": "뼈 까마귀 둥지", "floors": [2], "path": "chain-hall", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -94,14 +99,14 @@
       "after": {
         "text": "허물이 녹아내린 자리에 금화가 엉겨 붙어 있다.",
         "choices": [
-          { "label": "긁어낸다", "outcome": { "text": "손톱 밑이 밀랍으로 끈적해진다.", "effects": [{ "gold": 3 }], "next": null } },
+          { "label": "긁어낸다", "outcome": { "text": "손톱 밑이 밀랍으로 끈적해진다.", "effects": [{ "gold": 6 }], "next": null } },
           { "label": "떠난다", "outcome": { "text": "녹은 밀랍을 밟지 않게 비켜 간다.", "effects": [], "next": null } }
         ]
       }
     }
   },
   {
-    "id": "f2-cold-brazier", "title": "식은 화로", "floors": [2, 3], "weight": 1, "theme": null, "exit": false,
+    "id": "f2-cold-brazier", "title": "식은 화로", "floors": [3], "path": "mourning-gallery", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -119,7 +124,7 @@
     }
   },
   {
-    "id": "f2-wax-chapel", "title": "밀랍 예배당", "floors": [2], "weight": 1, "theme": null, "exit": false,
+    "id": "f2-wax-chapel", "title": "밀랍 예배당", "floors": [2], "path": "tallow-road", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -139,34 +144,34 @@
     }
   },
   {
-    "id": "f2-chain-bridge", "title": "사슬 다리", "floors": [2], "weight": 1, "theme": null, "exit": false,
+    "id": "f2-chain-bridge", "title": "사슬 다리", "floors": [2], "path": "chain-hall", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
         "text": "깊은 틈 위로 사슬만 엮은 다리가 걸려 있다. 바람이 사슬 사이로 노래한다.",
         "choices": [
           { "label": "건넌다", "check": { "stat": "agi", "dc": 11 },
-            "success": { "text": "건너편 난간에 누군가 두고 간 금화가 있다.", "effects": [{ "gold": 2 }], "next": null },
+            "success": { "text": "건너편 난간에 누군가 두고 간 금화가 있다.", "effects": [{ "gold": 4 }], "next": null },
             "failure": { "text": "사슬 사이로 다리가 빠진다. 간신히 기어오른다.", "effects": [{ "hp": -3 }], "next": null } },
           { "label": "삼밧줄로 몸을 묶고 건넌다", "requires": { "items": ["hemp-rope"] },
-            "outcome": { "text": "밧줄을 사슬에 걸며 천천히 건넌다. 난간에 금화가 놓여 있다.", "effects": [{ "gold": 2 }], "next": null } },
+            "outcome": { "text": "밧줄을 사슬에 걸며 천천히 건넌다. 난간에 금화가 놓여 있다.", "effects": [{ "gold": 4 }], "next": null } },
           { "label": "다른 길을 찾는다", "outcome": { "text": "바람 소리를 등지고 먼 길을 돈다.", "effects": [], "next": null } }
         ]
       }
     }
   },
   {
-    "id": "f2-crow-oracle", "title": "점치는 까마귀", "floors": [2], "weight": 1, "theme": null, "exit": false,
+    "id": "f2-crow-oracle", "title": "점치는 까마귀", "floors": [2], "path": "chain-hall", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
-        "text": "해골 위에 뼈 까마귀 한 마리가 앉아 있다. \"두 닢이면 아래 일을 말해 주지.\"",
+        "text": "해골 위에 뼈 까마귀 한 마리가 앉아 있다. \"네 닢이면 아래 일을 말해 주지.\"",
         "choices": [
-          { "label": "두 닢을 준다", "requires": { "gold": 2 },
+          { "label": "네 닢을 준다", "requires": { "gold": 4 },
             "outcome": { "text": "\"실을 밟지 마라. 실은 어미에게 닿는다.\" 까마귀가 금화를 물고 날아간다.",
-              "effects": [{ "gold": -2 }, { "setFlag": "heard-omen" }], "next": null } },
+              "effects": [{ "gold": -4 }, { "setFlag": "heard-omen" }], "next": null } },
           { "label": "까마귀를 낚아챈다", "check": { "stat": "agi", "dc": 13 },
-            "success": { "text": "까마귀가 물고 있던 금화를 떨어뜨리고 달아난다.", "effects": [{ "gold": 3 }], "next": null },
+            "success": { "text": "까마귀가 물고 있던 금화를 떨어뜨리고 달아난다.", "effects": [{ "gold": 6 }], "next": null },
             "failure": { "text": "까마귀가 눈두덩을 쪼고 날개를 편다.", "effects": [], "next": { "combat": "bone-crow", "then": null } } },
           { "label": "무시한다", "outcome": { "text": "\"후회할걸.\" 까마귀가 등 뒤에서 웃는다.", "effects": [], "next": null } }
         ]
@@ -174,16 +179,16 @@
     }
   },
   {
-    "id": "f2-grave-digger", "title": "무덤 파는 사내", "floors": [2], "weight": 1, "theme": null, "exit": false,
+    "id": "f2-grave-digger", "title": "무덤 파는 사내", "floors": [2], "path": "tallow-road", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
         "text": "누군가 콧노래를 부르며 무덤을 판다. 무덤은 여섯, 하나만 아직 비어 있다. \"그건 네 자리야.\"",
         "choices": [
           { "label": "사내가 등 돌린 틈에 흙을 뒤진다", "requires": { "stats": { "agi": 2 } },
-            "outcome": { "text": "콧노래가 이어지는 동안 파낸 흙 속에서 금화 세 닢을 건진다.", "effects": [{ "gold": 3 }], "next": null } },
+            "outcome": { "text": "콧노래가 이어지는 동안 파낸 흙 속에서 금화 여섯 닢을 건진다.", "effects": [{ "gold": 6 }], "next": null } },
           { "label": "삽을 빼앗는다", "check": { "stat": "str", "dc": 13 },
-            "success": { "text": "사내가 흙 속으로 녹아든다. 빈 무덤 바닥에 금화가 흩어져 있다.", "effects": [{ "gold": 4 }], "next": null },
+            "success": { "text": "사내가 흙 속으로 녹아든다. 빈 무덤 바닥에 금화가 흩어져 있다.", "effects": [{ "gold": 8 }], "next": null },
             "failure": { "text": "삽날이 정강이를 찍는다.", "effects": [{ "hp": -3 }], "next": null } },
           { "label": "빈 무덤에 누워 본다", "check": { "stat": "wil", "dc": 14 },
             "success": { "text": "흙이 차갑게 몸을 감싼다. 일어나니 뼈가 단단해진 것 같다.", "effects": [{ "maxHp": 2 }], "next": null },
@@ -194,7 +199,7 @@
     }
   },
   {
-    "id": "f2-wine-store", "title": "제삿술 곳간", "floors": [2], "weight": 1, "theme": null, "exit": false,
+    "id": "f2-wine-store", "title": "제삿술 곳간", "floors": [2], "path": "tallow-road", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -212,7 +217,7 @@
     }
   },
   {
-    "id": "f2-shadow-ahead", "title": "앞서 걷는 그림자", "floors": [2], "weight": 1, "theme": null, "exit": false,
+    "id": "f2-shadow-ahead", "title": "앞서 걷는 그림자", "floors": [2], "path": "tallow-road", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -230,7 +235,7 @@
     }
   },
   {
-    "id": "f2-ash-procession", "title": "잿빛 행렬", "floors": [2, 3], "weight": 1, "theme": null, "exit": false,
+    "id": "f2-ash-procession", "title": "잿빛 행렬", "floors": [2], "path": "tallow-road", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -239,7 +244,7 @@
           { "label": "이마의 재를 보인다", "requires": { "flags": ["ash-brow"] },
             "outcome": { "text": "행렬이 일제히 고개를 숙인다. 끝의 하나가 붉은 병을 쥐여 준다.", "effects": [{ "addItem": "red-draught" }], "next": null } },
           { "label": "행렬에 끼어 걷는다", "check": { "stat": "wil", "dc": 13 },
-            "success": { "text": "아무도 눈치채지 못한다. 상여 위에 흩어진 금화를 챙긴다.", "effects": [{ "gold": 3 }], "next": null },
+            "success": { "text": "아무도 눈치채지 못한다. 상여 위에 흩어진 금화를 챙긴다.", "effects": [{ "gold": 6 }], "next": null },
             "failure": { "text": "행렬이 일제히 돌아본다. 숨이 막혀 무릎이 꺾인다.", "effects": [{ "hp": -3 }], "next": null } },
           { "label": "벽에 붙어 보낸다", "outcome": { "text": "행렬이 다 지나갈 때까지 숨을 참는다.", "effects": [], "next": null } }
         ]
@@ -247,7 +252,7 @@
     }
   },
   {
-    "id": "f2-rusted-gate", "title": "녹슨 쇠창살 문", "floors": [2], "weight": 1, "theme": null, "exit": false,
+    "id": "f2-rusted-gate", "title": "녹슨 쇠창살 문", "floors": [2], "path": "chain-hall", "weight": 1, "theme": null, "exit": false,
     "start": "a",
     "steps": {
       "a": {

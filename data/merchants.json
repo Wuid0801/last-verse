@@ -1,0 +1,39 @@
+[
+  {
+    "id": "one-eyed-smith",
+    "name": "외눈 대장장이",
+    "text": "모루 소리가 멎는다. 하나 남은 눈이 가방부터 훑는다.",
+    "kinds": [
+      "weapon",
+      "armor"
+    ]
+  },
+  {
+    "id": "herb-crone",
+    "name": "약초 캐는 노파",
+    "text": "마른 풀 다발 사이에서 노파가 손가락을 꼽는다. 값을 세는 손이다.",
+    "kinds": [
+      "consumable"
+    ]
+  },
+  {
+    "id": "pack-carrier",
+    "name": "등짐장수",
+    "text": "등짐을 내려놓은 사내가 말없이 손바닥을 편다. 등짐 안이 생각보다 깊다.",
+    "kinds": [
+      "weapon",
+      "armor",
+      "consumable",
+      "key"
+    ]
+  },
+  {
+    "id": "bone-trader",
+    "name": "뼈 장수",
+    "text": "뼈를 엮은 좌판 너머에서 누군가 웃는다. 얼굴은 등잔 그늘에 묻혀 있다.",
+    "kinds": [
+      "weapon",
+      "key"
+    ]
+  }
+]

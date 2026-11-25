@@ -1,0 +1,563 @@
+[
+  {
+    "id": "f3-spat-heap",
+    "title": "뱉어 낸 무더기",
+    "floors": [
+      3
+    ],
+    "path": "stone-gut",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "variants": [
+      {
+        "id": "blade",
+        "phrase": "부러진 칼날"
+      },
+      {
+        "id": "pouch",
+        "phrase": "가죽 주머니"
+      }
+    ],
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "돌 먹는 자가 뱉어 낸 돌무더기가 침에 젖어 있다. 겉에 금화 몇 닢이 흩어져 있고, 속에는 {변주:이/가} 반쯤 묻혀 반짝인다.",
+        "choices": [
+          {
+            "label": "무더기 속을 깊이 더듬는다",
+            "check": {
+              "stat": "per",
+              "dc": 13
+            },
+            "success": {
+              "text": "반짝이던 것 아래에서 쓴 탕약 병이 손끝에 걸린다. 침이 마르기 전에 챙겨 나온다.",
+              "effects": [
+                {
+                  "addItem": "bitter-tonic"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "무더기가 무너지며 어둠 속에서 돌 씹는 소리가 돌아온다.",
+              "effects": [],
+              "next": {
+                "combat": "stone-eater",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "겉에 보이는 금화만 줍는다",
+            "outcome": {
+              "text": "침이 튀어 손등이 따갑다. 돌 사이에서 금화 몇 닢을 건진다.",
+              "effects": [
+                {
+                  "hp": -1
+                },
+                {
+                  "gold": 4
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "지나간다",
+            "outcome": {
+              "text": "썩은 침 냄새를 뒤로하고 걸음을 옮긴다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f3-salt-pillar",
+    "title": "소금 기둥",
+    "floors": [
+      3
+    ],
+    "path": "stone-gut",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "variants": [
+      {
+        "id": "man",
+        "phrase": "늙은 사내"
+      },
+      {
+        "id": "woman",
+        "phrase": "어린 여자"
+      }
+    ],
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "소금 기둥 속에 {변주:이/가} 갇혀 있다. 눈동자가 이쪽을 따라 움직인다. 입술이 \"꺼내 줘\" 하고 달싹인다.",
+        "choices": [
+          {
+            "label": "기둥을 깨부순다",
+            "check": {
+              "stat": "str",
+              "dc": 14
+            },
+            "success": {
+              "text": "소금 기둥이 쩍 갈라진다. 갇혀 있던 몸이 쓰러져 내린다.",
+              "effects": [],
+              "next": "freed"
+            },
+            "failure": {
+              "text": "기둥은 꿈쩍도 않는다. 반동에 어깨가 울린다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "눈을 마주 보며 달랜다",
+            "check": {
+              "stat": "wil",
+              "dc": 13
+            },
+            "success": {
+              "text": "눈동자가 천천히 감긴다. 소금 눈물이 흘러내려 기둥이 고요해진다.",
+              "effects": [
+                {
+                  "xp": 3
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "눈동자가 울부짖듯 커진다. 소금 가루가 눈을 찌른다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "지나간다",
+            "outcome": {
+              "text": "등 뒤에서 달싹이는 입술을 모른 체한다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "freed": {
+        "text": "쓰러진 몸이 얕게 숨을 쉰다. 소금을 뒤집어쓴 손에 무언가 쥐여 있다.",
+        "choices": [
+          {
+            "label": "손에 쥔 것을 받는다",
+            "outcome": {
+              "text": "손가락을 펴자 쓴 탕약 병이 굴러 나온다.",
+              "effects": [
+                {
+                  "addItem": "bitter-tonic"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "소금을 털어 숨을 틔운다",
+            "outcome": {
+              "text": "숨이 고르게 돌아온다. 그가 말없이 고개를 숙이고, 나는 돌아선다.",
+              "effects": [
+                {
+                  "xp": 4
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f3-breathing-wall",
+    "title": "숨 쉬는 벽",
+    "floors": [
+      3
+    ],
+    "path": "stone-gut",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "벽이 숨을 들이쉬듯 벌어졌다가 천천히 닫힌다. 벌어진 틈 너머로 길이 이어진다. 다음 숨이 오기 전에 지나야 한다.",
+        "choices": [
+          {
+            "label": "틈으로 뛰어든다",
+            "check": {
+              "stat": "agi",
+              "dc": 14
+            },
+            "success": {
+              "text": "벽이 닫히기 직전에 몸을 빼낸다. 저편 바닥에 금화가 흩어져 있다.",
+              "effects": [
+                {
+                  "gold": 5
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "벽이 옆구리를 짓누른다. 숨이 막혀 한참 헐떡인다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "쇠지렛대를 틈에 괸다",
+            "requires": {
+              "items": [
+                "pry-bar"
+              ]
+            },
+            "outcome": {
+              "text": "벽이 지렛대를 문 채 부르르 떤다. 그사이 여유롭게 지나간다.",
+              "effects": [
+                {
+                  "xp": 3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "숨이 길어질 때를 기다린다",
+            "outcome": {
+              "text": "벽이 크게 한 번 벌어진다. 서두르지 않고 지나간다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f3-sour-road",
+    "title": "시큼한 길",
+    "floors": [
+      3
+    ],
+    "path": "stone-gut",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "바닥이 젖어 있고 공기가 시큼하다. 벽이 천천히 오르내린다. 어딘가의 배 속을 걷는 것만 같다.",
+        "choices": [
+          {
+            "label": "숨을 참고 곧장 걷는다",
+            "check": {
+              "stat": "wil",
+              "dc": 14
+            },
+            "success": {
+              "text": "시큼한 김 속을 흔들림 없이 걸어 들어간다.",
+              "effects": [],
+              "next": "deep"
+            },
+            "failure": {
+              "text": "시큼한 김에 속이 뒤집힌다. 한참 토하고서야 걸음을 뗀다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": "deep"
+            }
+          },
+          {
+            "label": "소매로 코를 막고 걷는다",
+            "outcome": {
+              "text": "김이 소매를 적시고 눈이 따갑다.",
+              "effects": [
+                {
+                  "hp": -1
+                }
+              ],
+              "next": "deep"
+            }
+          },
+          {
+            "label": "돌아 나간다",
+            "outcome": {
+              "text": "시큼한 냄새가 멀어질 때까지 뒷걸음질 친다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "deep": {
+        "text": "길이 아래로 기울고 물이 정강이까지 찬다. 물속에 하얗게 녹은 뼈가 보인다. 앞에서 벽이 크게 꿈틀한다.",
+        "choices": [
+          {
+            "label": "물속 뼈를 뒤진다",
+            "check": {
+              "stat": "per",
+              "dc": 13
+            },
+            "success": {
+              "text": "녹은 뼈 사이에서 금화를 건져 낸다.",
+              "effects": [
+                {
+                  "gold": 6
+                }
+              ],
+              "next": "end"
+            },
+            "failure": {
+              "text": "물이 눈과 입으로 튀어 든다. 속이 쓰리다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": "end"
+            }
+          },
+          {
+            "label": "벽을 짚으며 나아간다",
+            "outcome": {
+              "text": "벽이 손바닥 아래에서 뛴다. 박자를 맞춰 걷는다.",
+              "effects": [],
+              "next": "end"
+            }
+          }
+        ]
+      },
+      "end": {
+        "text": "길 끝에서 벽이 움켜쥐듯 오므라든다. 앞쪽에 바깥으로 이어지는 틈이 보인다.",
+        "choices": [
+          {
+            "label": "몸을 웅크려 버틴다",
+            "check": {
+              "stat": "wil",
+              "dc": 14
+            },
+            "success": {
+              "text": "벽이 한참 조이다 힘을 푼다. 틈이 크게 열린다.",
+              "effects": [
+                {
+                  "xp": 4
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "벽이 가슴을 짓누른다. 갈비뼈가 삐걱거린다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "틈으로 기어든다",
+            "outcome": {
+              "text": "벽에 쓸리며 간신히 빠져나온다.",
+              "effects": [
+                {
+                  "hp": -1
+                },
+                {
+                  "xp": 1
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f3-face-carving",
+    "title": "얼굴 새기는 소리",
+    "floors": [
+      3
+    ],
+    "path": "stone-gut",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "벽 안쪽에서 끌질 소리가 난다. 돌 위에 누군가의 얼굴이 새겨지고 있다. 눈매가 점점 내 얼굴을 닮아 간다.",
+        "choices": [
+          {
+            "label": "소리 나는 곳을 찾아낸다",
+            "check": {
+              "stat": "per",
+              "dc": 13
+            },
+            "success": {
+              "text": "반쯤 새겨진 얼굴의 금 간 곳을 찾아 걷어찬다. 끌질이 뚝 그친다.",
+              "effects": [
+                {
+                  "xp": 3
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "끌 든 것이 벽을 뚫고 튀어나온다.",
+              "effects": [],
+              "next": {
+                "combat": "stone-carver",
+                "then": "face"
+              }
+            }
+          },
+          {
+            "label": "벽을 부수고 맞선다",
+            "outcome": {
+              "text": "벽을 걷어차자 끌 든 것이 몸을 돌린다.",
+              "effects": [],
+              "next": {
+                "combat": "stone-carver",
+                "then": "face"
+              }
+            }
+          },
+          {
+            "label": "귀를 막고 지나간다",
+            "outcome": {
+              "text": "끌질 소리가 등 뒤에서 한참 따라온다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "face": {
+        "text": "쓰러진 것 곁 벽에 거의 다 새겨진 얼굴이 남아 있다. 입만 비어 있다. 한쪽 눈에 금화가 박혀 있다.",
+        "choices": [
+          {
+            "label": "돌 얼굴을 부순다",
+            "outcome": {
+              "text": "얼굴이 부스러지자 몸이 한결 가벼워진다.",
+              "effects": [
+                {
+                  "xp": 3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "눈에 박힌 금화를 파낸다",
+            "outcome": {
+              "text": "돌 눈이 비어 버린다. 금화를 소매에 넣는다.",
+              "effects": [
+                {
+                  "gold": 4
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f3-salt-vendor",
+    "title": "소금 장수",
+    "floors": [
+      3
+    ],
+    "path": "stone-gut",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "자루를 멘 장수가 굳은 소금 덩이를 펼쳐 놓았다. \"상처에 문지르면 아프고 낫지. 한 줌에 금화 세 닢.\"",
+        "choices": [
+          {
+            "label": "금화 세 닢을 내고 문지른다",
+            "requires": {
+              "gold": 3
+            },
+            "outcome": {
+              "text": "소금이 살을 파고들어 눈물이 난다. 이내 상처가 아문다.",
+              "effects": [
+                {
+                  "gold": -3
+                },
+                {
+                  "hp": 4
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "값을 깎아 본다",
+            "check": {
+              "stat": "wil",
+              "dc": 13
+            },
+            "success": {
+              "text": "장수가 혀를 차며 소금 한 줌을 거저 쥐여 준다.",
+              "effects": [
+                {
+                  "hp": 2
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "장수가 소금 한 줌을 눈에 뿌린다. 눈이 타는 듯 아프다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "사지 않고 간다",
+            "outcome": {
+              "text": "장수가 소금 덩이를 만지작거리며 배웅한다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  }
+]

@@ -1,6 +1,6 @@
 [
   {
-    "id": "t-letter-scent", "title": "편지 냄새", "floors": [1, 2], "weight": 3, "theme": "letter", "exit": false,
+    "id": "t-letter-scent", "title": "편지 냄새", "floors": [1, 2], "weight": 6, "theme": "letter", "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -18,7 +18,7 @@
     }
   },
   {
-    "id": "t-letter-claimant", "title": "받을 사람이라는 자", "floors": [3], "weight": 3, "theme": "letter", "exit": false,
+    "id": "t-letter-claimant", "title": "받을 사람이라는 자", "floors": [3], "weight": 6, "theme": "letter", "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -28,7 +28,7 @@
             "outcome": { "text": "봉한 편지를 곡꾼의 손에 얹는다. 곡꾼은 뜯지 않고 품에 넣더니, 재 고약 한 단지를 내민다.",
               "effects": [{ "loseThemeItem": true }, { "addItem": "ash-salve" }], "next": null } },
           { "label": "받을 사람의 이름을 묻는다", "requires": { "items": ["letter"] }, "check": { "stat": "per", "dc": 13 },
-            "success": { "text": "곡꾼이 대답하지 못한다. 너울 밑에서 웃음 같은 것이 새고, 곡꾼이 금화를 떨구며 비켜선다.", "effects": [{ "gold": 3 }], "next": null },
+            "success": { "text": "곡꾼이 대답하지 못한다. 너울 밑에서 웃음 같은 것이 새고, 곡꾼이 금화를 떨구며 비켜선다.", "effects": [{ "gold": 6 }], "next": null },
             "failure": { "text": "곡꾼이 아무 이름이나 댄다. 그리고 편지를 빼앗으려 달려든다.", "effects": [], "next": { "combat": "veiled-mourner", "then": null } } },
           { "label": "거절하고 지나간다", "outcome": { "text": "곡꾼이 등 뒤에서 오래 운다. 그 울음에 귀가 먹먹하다.", "effects": [{ "hp": -1 }], "next": null } }
         ]
@@ -36,7 +36,7 @@
     }
   },
   {
-    "id": "t-letter-toll", "title": "봉인을 보는 사제", "floors": [4, 5], "weight": 3, "theme": "letter", "exit": false,
+    "id": "t-letter-toll", "title": "봉인을 보는 사제", "floors": [4, 5], "weight": 6, "theme": "letter", "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -45,8 +45,8 @@
           { "label": "봉인을 보여 준다", "requires": { "items": ["letter"] }, "check": { "stat": "wil", "dc": 15 },
             "success": { "text": "사제가 봉인 앞에서 고개를 숙인다. 이마에 찍어 준 물에 상처가 아문다.", "effects": [{ "hp": 4 }], "next": null },
             "failure": { "text": "사제의 눈이 탁해진다. \"뜯어 보면 알겠지.\"", "effects": [], "next": { "combat": "drowned-priest", "then": null } } },
-          { "label": "금화로 통행료를 낸다", "requires": { "gold": 4 },
-            "outcome": { "text": "사제가 금화를 물속에 떨어뜨리고 비켜선다.", "effects": [{ "gold": -4 }], "next": null } },
+          { "label": "금화로 통행료를 낸다", "requires": { "gold": 8 },
+            "outcome": { "text": "사제가 금화를 물속에 떨어뜨리고 비켜선다.", "effects": [{ "gold": -8 }], "next": null } },
           { "label": "편지를 통행료로 내준다",
             "outcome": { "text": "봉한 편지를 사제에게 건넨다. 사제는 그것을 뜯지 않고 젖은 품에 넣으며, 흰 꿀 한 병을 남긴다.",
               "effects": [{ "loseThemeItem": true }, { "addItem": "white-honey" }], "next": null } },

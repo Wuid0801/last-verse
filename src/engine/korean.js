@@ -29,6 +29,6 @@ function fillTemplate(text, vars, fallbacks = {}) {
   });
 }
 
-const TEMPLATE_VARS = ['층', '무기', '마지막 적', '주제 물건', '금화'];
+const TEMPLATE_VARS = ['층', '무기', '마지막 적', '주제 물건', '금화', '변주']; // 변주: 사건 변주의 한 구절(없으면 빈 글)
 
 module.exports = { withJosa, fillTemplate, TEMPLATE_FALLBACKS, PAIRS, TEMPLATE_VARS };

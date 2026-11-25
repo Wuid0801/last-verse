@@ -18,13 +18,14 @@ test('exports constants', () => {
 
 test('loads fixture', () => {
   const s = loadStory(FIXTURE);
-  assert.ok(s.classes.sellsword && s.events.length === 27);
+  assert.ok(s.classes.sellsword && s.events.length === 30);
+  assert.deepEqual(s.paths.map(p => p.id), ['f1-west', 'f1-east', 'f2-way', 'f3-way', 'f4-way', 'f5-way']);
   assert.equal(s.classes.scout.unlockAfterRuns, 1);
 });
 
 test('missing dir loads as empty story', () => {
   const s = loadStory(path.join(os.tmpdir(), 'no-such-story-dir'));
-  assert.deepEqual([s.classes, s.items, s.enemies, s.events, s.openings, s.endings], [{}, {}, {}, [], [], []]);
+  assert.deepEqual([s.classes, s.items, s.enemies, s.events, s.openings, s.endings, s.paths], [{}, {}, {}, [], [], [], []]);
 });
 
 test('fixture is valid', () => assert.deepEqual(validateStory(fresh()), []));
@@ -76,6 +77,49 @@ test('reports floor with too few plain events, missing exit', () => {
   assert.ok(a.some(e => e.includes('3층')));
   const b = errsOf(s => { s.events = s.events.filter(e => !e.exit); });
   assert.ok(b.some(e => e.includes('exit')));
+});
+
+test('reports an event on a missing path or on a floor its path lacks', () => {
+  const a = errsOf(s => { s.events.find(e => e.id === 'f1-rats').path = 'no-path'; });
+  assert.ok(a.some(e => e.includes('f1-rats') && e.includes('no-path')));
+  const b = errsOf(s => { s.events.find(e => e.id === 'f1-rats').floors = [1, 2]; });
+  assert.ok(b.some(e => e.includes('f1-rats') && e.includes('2층') && e.includes('f1-west')));
+  const c = errsOf(s => { delete s.events.find(e => e.id === 'f1-rats').path; });
+  assert.ok(c.some(e => e.includes('f1-rats')));
+});
+
+test('theme, exit and follow-up events must not have a path', () => { // 후속 사건: 사건에 requires가 붙은 것
+  const errs = errsOf(s => {
+    s.events.find(e => e.theme).path = 'f1-west';
+    s.events.find(e => e.exit).path = 'f5-way';
+    s.events.find(e => e.id === 'f3-collapsed-hall').path = 'f3-way';
+  });
+  assert.ok(errs.some(e => e.includes('lantern-gust')));
+  assert.ok(errs.some(e => e.includes('f5-last-stair')));
+  assert.ok(errs.some(e => e.includes('f3-collapsed-hall')));
+});
+
+test('reports a path too short to fill its floor', () => {
+  const a = errsOf(s => { s.events = s.events.filter(e => e.id !== 'f1-east-ash'); });
+  assert.ok(a.some(e => e.includes('f1-east') && e.includes('1층') && e.includes('3개')));
+  const drop = ids => errsOf(s => { s.events = s.events.filter(e => !ids.includes(e.id)); });
+  const b = drop(['f5-old-grave', 'f5-black-pool', 'f5-scratch-marks']); // 5층은 탈출 자리를 빼고 3개면 된다
+  assert.ok(b.some(e => e.includes('f5-way') && e.includes('5층')));
+  assert.deepEqual(drop(['f5-old-grave', 'f5-black-pool']), []);
+});
+
+test('reports bad paths: duplicate id, missing name or text, brace, bad floors, floor with no path', () => {
+  const errs = errsOf(s => {
+    s.paths.push({ ...s.paths[0] });
+    s.paths[2].name = ' ';
+    s.paths[3].text = '{이름}의 길';
+    s.paths[4].floors = [9];
+  });
+  assert.ok(errs.some(e => e.includes('f1-west') && e.includes('중복')));
+  assert.ok(errs.some(e => e.includes('f2-way') && e.includes('name')));
+  assert.ok(errs.some(e => e.includes('f3-way') && e.includes('{')));
+  assert.ok(errs.some(e => e.includes('f4-way') && e.includes('floors')));
+  assert.ok(errs.some(e => e.includes('4층') && e.includes('길이 없다')));
 });
 
 test('reports missing ending and bad theme item', () => {

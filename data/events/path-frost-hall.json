@@ -1,0 +1,1178 @@
+[
+  {
+    "id": "f4-wall-person",
+    "title": "얼음벽 속 사람",
+    "floors": [
+      4
+    ],
+    "path": "frost-hall",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "얼음벽 속에 사람이 서 있다. 눈을 뜬 채 입술만 달싹인다. 소리는 나오지 않는다.",
+        "choices": [
+          {
+            "label": "입 모양을 읽는다",
+            "check": {
+              "stat": "per",
+              "dc": 14
+            },
+            "success": {
+              "text": "입술이 같은 말을 되풀이한다. 한 마디씩 읽어 낸다.",
+              "effects": [],
+              "next": "b"
+            },
+            "failure": {
+              "text": "입 모양이 번져 보이고 눈이 시리다. 한참 눈을 비빈다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "얼어붙은 손에서 금화를 뜯어낸다",
+            "outcome": {
+              "text": "손가락을 꺾어 쥔 금화를 빼내자 살갗이 함께 뜯긴다. 사람의 입이 더는 움직이지 않는다.",
+              "effects": [
+                {
+                  "hp": -2
+                },
+                {
+                  "gold": 6
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "못 본 척 지나간다",
+            "outcome": {
+              "text": "등 뒤에서 얼음이 한 번 운다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "사람이 말한다. 아래 길에서는 불을 피우지 말라고, 따뜻한 것이 먼저 먹힌다고 한다. 말을 마친 입이 다시 굳는다.",
+        "choices": [
+          {
+            "label": "말을 새겨 두고 돌아선다",
+            "outcome": {
+              "text": "그의 말을 속으로 되뇌며 걷는다.",
+              "effects": [
+                {
+                  "xp": 4
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "얼음을 깨고 품을 뒤진다",
+            "check": {
+              "stat": "wil",
+              "dc": 14
+            },
+            "success": {
+              "text": "떨리는 손을 다잡고 얼음을 깬다. 품속에서 쓴 탕약이 나온다.",
+              "effects": [
+                {
+                  "addItem": "bitter-tonic"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "얼음 파편이 손등을 긁는다. 아무것도 건지지 못한다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f4-cold-campfire",
+    "title": "식은 화톳불",
+    "floors": [
+      4
+    ],
+    "path": "frost-hall",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "variants": [
+      {
+        "id": "char",
+        "phrase": "숯이 검게 굳은"
+      },
+      {
+        "id": "ring",
+        "phrase": "돌을 둥글게 두른"
+      },
+      {
+        "id": "bone",
+        "phrase": "뼈로 땔감을 쌓아 둔"
+      }
+    ],
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "{변주} 화톳불 자리에 재가 쌓여 있다. 손을 대 보니 아직 따뜻하다. 불을 피우면 몸이 녹겠지만 불빛을 보는 것이 있을 것이다.",
+        "choices": [
+          {
+            "label": "불을 피우고 몸을 녹인다",
+            "check": {
+              "stat": "wil",
+              "dc": 14
+            },
+            "success": {
+              "text": "불빛 너머에서 흰 눈들이 지켜보다 물러난다. 몸이 풀린다.",
+              "effects": [
+                {
+                  "hp": 4
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "불이 붙자마자 어둠 속에서 흰 털이 솟는다. 늑대가 불빛을 따라왔다.",
+              "effects": [],
+              "next": {
+                "combat": "white-wolf",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "재만 쓸어 모아 손을 데운다",
+            "outcome": {
+              "text": "불은 피우지 않고 재의 온기만 쬔다.",
+              "effects": [
+                {
+                  "hp": 2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "불을 피우고 늑대를 기다린다",
+            "outcome": {
+              "text": "불꽃이 일자 흰 늑대가 소리 없이 다가온다.",
+              "effects": [],
+              "next": {
+                "combat": "white-wolf",
+                "then": "b"
+              }
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "늑대가 쓰러진 자리에 그것이 지키던 잠자리가 있다. 털과 재 사이에 먹다 남은 것이 보인다.",
+        "choices": [
+          {
+            "label": "재 밑을 뒤진다",
+            "outcome": {
+              "text": "재 밑에서 굳은 빵 하나가 나온다.",
+              "effects": [
+                {
+                  "addItem": "stale-bread"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "흰 가죽을 벗겨 두른다",
+            "outcome": {
+              "text": "아직 온기가 남은 가죽을 어깨에 두른다.",
+              "effects": [
+                {
+                  "hp": 3
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f4-cracked-bridge",
+    "title": "금 간 얼음 다리",
+    "floors": [
+      4
+    ],
+    "path": "frost-hall",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "깊은 틈 위에 얼음 다리가 놓여 있다. 한가운데로 금이 갈라지며 소리를 낸다. 건너편이 길이다.",
+        "choices": [
+          {
+            "label": "가볍게 뛰어 건넌다",
+            "check": {
+              "stat": "agi",
+              "dc": 15
+            },
+            "success": {
+              "text": "금이 번지기 전에 건너편에 닿는다.",
+              "effects": [
+                {
+                  "xp": 3
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "발밑이 꺼지며 허리까지 틈에 빠진다. 간신히 기어오른다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "배를 대고 기어서 건넌다",
+            "check": {
+              "stat": "agi",
+              "dc": 13
+            },
+            "success": {
+              "text": "얼음의 울음을 들으며 천천히 건넌다.",
+              "effects": [
+                {
+                  "xp": 2
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "팔꿈치 아래서 얼음이 갈라진다. 손을 크게 긁힌다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "틈을 따라 먼 길로 돌아간다",
+            "outcome": {
+              "text": "찬 바람을 맞으며 한참 돌아 건너편으로 간다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f4-wolf-pack",
+    "title": "흰 늑대 무리",
+    "floors": [
+      4
+    ],
+    "path": "frost-hall",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "variants": [
+      {
+        "id": "blue",
+        "phrase": "푸르스름한"
+      },
+      {
+        "id": "wet",
+        "phrase": "물기 어린"
+      },
+      {
+        "id": "rim",
+        "phrase": "테두리가 하얀"
+      }
+    ],
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "어둠 속에 {변주} 눈들이 떠 있다. 헤아릴수록 하나둘 늘어난다. 눈을 피하면 달려들 것이다.",
+        "choices": [
+          {
+            "label": "눈을 피하지 않고 마주 본다",
+            "check": {
+              "stat": "wil",
+              "dc": 15
+            },
+            "success": {
+              "text": "눈들이 한 쌍씩 꺼진다. 무리가 어둠 속으로 물러난다.",
+              "effects": [
+                {
+                  "xp": 4
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "눈을 피하는 순간 흰 늑대 한 마리가 뛰쳐나온다.",
+              "effects": [],
+              "next": {
+                "combat": "white-wolf",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "굳은 빵을 던져 주고 물러난다",
+            "requires": {
+              "items": [
+                "stale-bread"
+              ]
+            },
+            "outcome": {
+              "text": "늑대들이 빵을 두고 다투는 사이 빠져나간다. 무리가 떠난 자리에 얼어붙은 금화 두 닢이 남아 있다.",
+              "effects": [
+                {
+                  "removeItem": "stale-bread"
+                },
+                {
+                  "gold": 2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "뒷걸음질로 물러난다",
+            "outcome": {
+              "text": "눈을 보며 천천히 뒷걸음질로 물러난다. 무리는 따라오지 않는다.",
+              "effects": [],
+              "next": null
+            }
+          },
+          {
+            "label": "맞선다",
+            "outcome": {
+              "text": "흰 늑대 한 마리가 앞으로 나선다.",
+              "effects": [],
+              "next": {
+                "combat": "white-wolf",
+                "then": "b"
+              }
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "쓰러진 우두머리 곁에 뼈와 낡은 주머니가 흩어져 있다. 남은 눈들은 멀어졌다.",
+        "choices": [
+          {
+            "label": "주머니를 연다",
+            "outcome": {
+              "text": "주머니 안에 금화가 얼어붙어 있다.",
+              "effects": [
+                {
+                  "gold": 8
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "남은 고기를 먹는다",
+            "outcome": {
+              "text": "식어 가는 고기로 허기를 달랜다.",
+              "effects": [
+                {
+                  "hp": 3
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f4-frozen-scout",
+    "title": "품은 채 언 탐색꾼",
+    "floors": [
+      4
+    ],
+    "path": "frost-hall",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "탐색꾼이 가슴에 무언가를 안은 채 앉아 얼어 죽어 있다. 팔이 굳어 풀리지 않는다. 얼굴은 편안하다.",
+        "choices": [
+          {
+            "label": "굳은 팔을 한 마디씩 풀어 낸다",
+            "check": {
+              "stat": "wil",
+              "dc": 14
+            },
+            "success": {
+              "text": "오래 걸려 팔을 풀어 낸다. 품에서 재 고약 통이 나온다.",
+              "effects": [
+                {
+                  "addItem": "ash-salve"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "풀다 말고 손이 얼음에 달라붙는다. 살갗이 찢겨 나간다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "품을 억지로 헤집는다",
+            "outcome": {
+              "text": "손이 얼어 아프지만 무덤 이끼 한 줌을 꺼낸다.",
+              "effects": [
+                {
+                  "hp": -2
+                },
+                {
+                  "addItem": "grave-moss"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "눈을 감겨 주고 간다",
+            "outcome": {
+              "text": "눈꺼풀을 내려 주고 짧게 고개를 숙인다.",
+              "effects": [
+                {
+                  "xp": 2
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f4-icicle-ceiling",
+    "title": "고드름 천장",
+    "floors": [
+      4
+    ],
+    "path": "frost-hall",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "천장에 고드름이 빽빽하게 매달려 있다. 작은 소리에도 서로 부딪쳐 울린다. 하나라도 떨어지면 줄줄이 떨어질 것이다.",
+        "choices": [
+          {
+            "label": "발끝으로 소리 없이 지난다",
+            "check": {
+              "stat": "agi",
+              "dc": 14
+            },
+            "success": {
+              "text": "숨을 죽이고 한 걸음씩 건넌다.",
+              "effects": [
+                {
+                  "xp": 2
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "발밑 얼음이 깨진다. 고드름 몇 개가 어깨를 찍는다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "위를 보며 떨어질 자리를 가려 걷는다",
+            "check": {
+              "stat": "per",
+              "dc": 13
+            },
+            "success": {
+              "text": "흔들리는 것을 피해 안전한 길만 골라 걷는다.",
+              "effects": [
+                {
+                  "xp": 2
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "눈을 뗀 사이 고드름이 팔을 스친다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "일부러 쳐서 떨어뜨리고 지난다",
+            "outcome": {
+              "text": "고드름이 쏟아져 팔을 찢는다. 바닥에 박힌 것 사이에서 금화 몇 닢이 나온다.",
+              "effects": [
+                {
+                  "hp": -2
+                },
+                {
+                  "gold": 4
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "돌아서 다른 길을 찾는다",
+            "outcome": {
+              "text": "고드름 아래를 포기하고 먼 길을 택한다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f4-lake-below",
+    "title": "언 호수 밑",
+    "floors": [
+      4
+    ],
+    "path": "frost-hall",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "언 호수 밑으로 거대한 그림자가 천천히 지나간다. 그림자가 지날 때마다 얼음이 운다. 얼음 위를 건너야 길이 이어진다.",
+        "choices": [
+          {
+            "label": "그림자의 움직임을 읽고 건넌다",
+            "check": {
+              "stat": "per",
+              "dc": 14
+            },
+            "success": {
+              "text": "그림자가 멀어진 틈에 건너편으로 간다.",
+              "effects": [],
+              "next": "b"
+            },
+            "failure": {
+              "text": "읽다 놓친 사이 발밑이 갈라져 허리까지 물에 빠진다. 간신히 기어 나와 건너지 못한 채 물러선다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "금화를 던져 그림자를 다른 데로 끈다",
+            "requires": {
+              "gold": 5
+            },
+            "outcome": {
+              "text": "금화가 얼음 밑으로 가라앉자 그림자가 그쪽으로 쏠려 간다. 그 사이 건넌다.",
+              "effects": [
+                {
+                  "gold": -5
+                }
+              ],
+              "next": "b"
+            }
+          },
+          {
+            "label": "가장자리를 따라 조심조심 돈다",
+            "outcome": {
+              "text": "얼음이 얇은 곳을 피하느라 한참 걸린다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "건너편 얼음 위에 금화가 몇 닢 얼어붙어 있다. 그림자가 방향을 돌려 이쪽으로 천천히 돌아오고 있다.",
+        "choices": [
+          {
+            "label": "금화를 재빨리 캐낸다",
+            "check": {
+              "stat": "agi",
+              "dc": 14
+            },
+            "success": {
+              "text": "그림자가 닿기 전에 금화를 뜯어낸다.",
+              "effects": [
+                {
+                  "gold": 9
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "얼음이 쿵 울리며 갈라진다. 파편에 손을 베고 만다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "그림자를 마주 본 채 천천히 물러난다",
+            "outcome": {
+              "text": "그림자가 방향을 틀어 멀어진다. 숨을 내쉬자 하얗게 흩어진다.",
+              "effects": [
+                {
+                  "xp": 3
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f4-blackening-fingers",
+    "title": "검어지는 손끝",
+    "floors": [
+      4
+    ],
+    "path": "frost-hall",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "손끝이 검게 변하고 감각이 없다. 쥐고 펴는 것도 어렵다. 이대로 가다가는 손가락을 잃는다.",
+        "choices": [
+          {
+            "label": "이를 악물고 버틴다",
+            "check": {
+              "stat": "wil",
+              "dc": 15
+            },
+            "success": {
+              "text": "고통을 삼키며 손을 쥐었다 편다. 점차 피가 돈다.",
+              "effects": [
+                {
+                  "xp": 4
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "참다못해 쥔 것을 놓치고 만다. 손끝이 갈라져 피가 번진다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "삼밧줄을 풀어 손을 감싼다",
+            "requires": {
+              "items": [
+                "hemp-rope"
+              ]
+            },
+            "outcome": {
+              "text": "밧줄을 풀어 손에 감는다. 곧 감각이 돌아온다.",
+              "effects": [
+                {
+                  "removeItem": "hemp-rope"
+                },
+                {
+                  "hp": 2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "손을 품에 넣고 걸음을 늦춘다",
+            "outcome": {
+              "text": "한참 품에서 데우자 손끝에 조금씩 피가 돈다. 그러나 길이 늦어진다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f4-underground-snow",
+    "title": "땅속 눈보라",
+    "floors": [
+      4
+    ],
+    "path": "frost-hall",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "variants": [
+      {
+        "id": "powder",
+        "phrase": "가루 같은"
+      },
+      {
+        "id": "slow",
+        "phrase": "솜처럼 느린"
+      },
+      {
+        "id": "needle",
+        "phrase": "바늘 같은"
+      }
+    ],
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "땅속인데 {변주} 눈이 내린다. 눈보라가 길을 지운다. 길 한쪽에 돌무더기가 쌓여 있다.",
+        "choices": [
+          {
+            "label": "돌벽을 더듬어 방향을 잡는다",
+            "check": {
+              "stat": "per",
+              "dc": 15
+            },
+            "success": {
+              "text": "손끝에 닿는 벽의 결로 길을 찾아낸다.",
+              "effects": [
+                {
+                  "xp": 3
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "방향을 잃고 한참 헤매다 몸이 얼어붙는다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "눈을 파헤쳐 묻힌 주머니를 꺼낸다",
+            "outcome": {
+              "text": "눈 속에서 주머니를 찾는다. 손이 얼어 쓰라리다.",
+              "effects": [
+                {
+                  "hp": -2
+                },
+                {
+                  "gold": 7
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "돌무더기에 금화를 올려 둔다",
+            "requires": {
+              "gold": 3
+            },
+            "outcome": {
+              "text": "돌무더기 위에 금화 세 닢을 올려 두자 눈발이 갈라져 길이 열린다. 돌 틈에서 훈김이 올라와 몸이 조금 풀린다.",
+              "effects": [
+                {
+                  "gold": -3
+                },
+                {
+                  "hp": 2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "눈보라가 잦기를 기다린다",
+            "outcome": {
+              "text": "돌무더기 곁에 웅크려 눈보라가 지나가기를 기다린다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f4-frozen-meat",
+    "title": "언 고기 창고",
+    "floors": [
+      4
+    ],
+    "path": "frost-hall",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "얼어붙은 고기가 갈고리에 줄줄이 걸려 있다. 짐승의 것이 많지만 사람의 것도 있다. 속이 비어 쓰리다.",
+        "choices": [
+          {
+            "label": "고기를 베어 먹는다",
+            "check": {
+              "stat": "wil",
+              "dc": 14
+            },
+            "success": {
+              "text": "눈을 감고 삼킨다. 속이 서서히 따뜻해진다.",
+              "effects": [
+                {
+                  "hp": 5
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "삼키자마자 속이 뒤집힌다. 토하고 나니 몸이 더 식는다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "고기 사이를 뒤져 먹을 만한 것을 챙긴다",
+            "outcome": {
+              "text": "사람의 것이 아닌 고기 옆에서 굳은 빵을 하나 찾는다.",
+              "effects": [
+                {
+                  "addItem": "stale-bread"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "갈고리에 걸린 이름표를 읽는다",
+            "outcome": {
+              "text": "이름표마다 다른 글씨로 이름이 적혀 있다. 하나씩 속으로 외운다.",
+              "effects": [
+                {
+                  "xp": 2
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f4-cold-priest",
+    "title": "추위를 섬기는 사제",
+    "floors": [
+      4
+    ],
+    "path": "frost-hall",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "하얀 제단 앞에 사제가 맨몸으로 서 있다. 입술이 푸르게 굳었다. \"체온을 바치면 추위가 너를 축복하리라.\"",
+        "choices": [
+          {
+            "label": "체온을 바친다",
+            "outcome": {
+              "text": "사제가 손을 얹자 몸의 열이 빠져나간다. 대신 정신이 맑게 가라앉는다.",
+              "effects": [
+                {
+                  "hp": -4
+                },
+                {
+                  "xp": 5
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "축복의 뜻을 따져 묻는다",
+            "check": {
+              "stat": "wil",
+              "dc": 14
+            },
+            "success": {
+              "text": "사제가 입을 다문다. 제단 밑의 얼어붙은 신자들이 눈을 뜬다.",
+              "effects": [
+                {
+                  "xp": 2
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "사제의 눈이 하얗게 번진다. 말문이 막히고 몸이 한꺼번에 식는다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "제단을 지나친다",
+            "outcome": {
+              "text": "사제는 돌아보지 않는다. 등 뒤에서 기도가 길게 이어진다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "얼어붙은 신자들이 손을 뻗어 온다. 사제가 묻는다. \"그렇다면 너는 무엇을 섬기는가.\"",
+        "choices": [
+          {
+            "label": "뜻을 모아 대답한다",
+            "check": {
+              "stat": "wil",
+              "dc": 15
+            },
+            "success": {
+              "text": "대답이 끝나자 사제가 무릎을 꿇는다. 신자들이 손을 내린다.",
+              "effects": [],
+              "next": "c"
+            },
+            "failure": {
+              "text": "대답이 얼어붙어 입 밖으로 나오지 않는다. 신자들이 열을 앗아 간다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "체온을 조금만 내주고 물러난다",
+            "outcome": {
+              "text": "신자들이 손을 대자 몸이 가볍게 떨린다. 그것으로 길이 열린다.",
+              "effects": [
+                {
+                  "hp": -2
+                },
+                {
+                  "xp": 2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "말없이 제단을 돌아 물러난다",
+            "outcome": {
+              "text": "신자들의 손이 닿기 전에 제단을 돌아 나간다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "c": {
+        "text": "사제가 떨리는 손으로 제단 밑을 가리킨다. 따뜻한 돌 하나가 놓여 있다. \"오래 아무도 대답하지 않았다.\"",
+        "choices": [
+          {
+            "label": "따뜻한 돌을 품는다",
+            "outcome": {
+              "text": "돌의 열이 가슴께로 번진다.",
+              "effects": [
+                {
+                  "hp": 5
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "사제의 기도를 끝까지 듣는다",
+            "outcome": {
+              "text": "사제의 말을 새겨 듣는다. 오래된 말이 머리에 남는다.",
+              "effects": [
+                {
+                  "xp": 7
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f4-thaw-sound",
+    "title": "녹는 소리",
+    "floors": [
+      4
+    ],
+    "path": "frost-hall",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "variants": [
+      {
+        "id": "hand",
+        "phrase": "창백한 손이"
+      },
+      {
+        "id": "face",
+        "phrase": "일그러진 얼굴이"
+      },
+      {
+        "id": "nail",
+        "phrase": "검은 손톱이"
+      }
+    ],
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "얼음벽 어딘가가 녹는다. 물방울 소리가 점점 빨라진다. 벽 속에서 {변주} 얼음을 긁어 내고 있다.",
+        "choices": [
+          {
+            "label": "깨어나기 전에 얼음을 힘껏 쳐서 부순다",
+            "check": {
+              "stat": "str",
+              "dc": 14
+            },
+            "success": {
+              "text": "벽이 갈라지며 갇혀 있던 것이 얼음째 부서진다.",
+              "effects": [
+                {
+                  "xp": 4
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "얼음이 튕겨 나가고 서리 시체가 몸을 일으킨다.",
+              "effects": [],
+              "next": {
+                "combat": "frost-corpse",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "깨어나길 기다려 맞선다",
+            "outcome": {
+              "text": "얼음이 터지고 서리 시체가 걸어 나온다.",
+              "effects": [],
+              "next": {
+                "combat": "frost-corpse",
+                "then": "b"
+              }
+            }
+          },
+          {
+            "label": "발소리를 죽이고 물러난다",
+            "outcome": {
+              "text": "녹는 소리가 등을 따라오다 멎는다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "쓰러진 서리 시체 자리에 얼음이 녹아 물웅덩이가 생겼다. 바닥에서 무언가 반짝인다.",
+        "choices": [
+          {
+            "label": "웅덩이에 손을 넣어 건진다",
+            "outcome": {
+              "text": "찬물에 손이 저리다. 바닥에서 금화가 몇 닢 나온다.",
+              "effects": [
+                {
+                  "hp": -2
+                },
+                {
+                  "gold": 8
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "물가에서 숨을 돌린다",
+            "outcome": {
+              "text": "젖지 않은 돌 위에 앉아 숨을 고른다.",
+              "effects": [
+                {
+                  "hp": 2
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  }
+]

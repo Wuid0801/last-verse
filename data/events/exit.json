@@ -53,8 +53,8 @@
         "choices": [
           { "label": "맞선다",
             "outcome": { "text": "목자가 지팡이를 고쳐 잡는다.", "effects": [], "next": { "combat": "deep-shepherd", "then": "top" } } },
-          { "label": "금화로 머릿수를 채워 준다", "requires": { "gold": 6 },
-            "outcome": { "text": "목자가 금화 여섯 닢을 양 대신 센다. 셈이 맞자 길을 비킨다.", "effects": [{ "gold": -6 }], "next": { "end": "escape" } } },
+          { "label": "금화로 머릿수를 채워 준다", "requires": { "gold": 12 },
+            "outcome": { "text": "목자가 금화 열두 닢을 양 대신 센다. 셈이 맞자 길을 비킨다.", "effects": [{ "gold": -12 }], "next": { "end": "escape" } } },
           { "label": "내 일부를 떼어 준다",
             "outcome": { "text": "목자가 내 그림자 한 자락을 잘라 무리에 넣는다. 가벼워진 몸으로 계단을 오른다.", "effects": [{ "maxHp": -4 }], "next": { "end": "escape" } } }
         ]
@@ -75,8 +75,8 @@
       "a": {
         "text": "밑바닥에 검은 강이 흐른다. 거꾸로 위를 향해 흐르는 강이다. 나룻배의 뱃사공이 손을 내민다.",
         "choices": [
-          { "label": "금화 열 닢을 낸다", "requires": { "gold": 10 },
-            "outcome": { "text": "뱃사공이 금화를 하나씩 세고 노를 든다. 배가 물길을 거슬러 오른다.", "effects": [{ "gold": -10 }], "next": { "end": "escape" } } },
+          { "label": "금화 스무 닢을 낸다", "requires": { "gold": 20 },
+            "outcome": { "text": "뱃사공이 금화를 하나씩 세고 노를 든다. 배가 물길을 거슬러 오른다.", "effects": [{ "gold": -20 }], "next": { "end": "escape" } } },
           { "label": "벽에서 읽은 이름을 뱃삯으로 준다", "requires": { "flags": ["read-names"] },
             "outcome": { "text": "뱃사공이 그 이름을 듣고 고개를 끄덕인다. \"그 사람도 이 배를 탔지.\"", "effects": [], "next": { "end": "escape" } } },
           { "label": "남은 날 몇 해를 낸다",

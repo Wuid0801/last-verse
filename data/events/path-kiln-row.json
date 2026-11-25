@@ -1,0 +1,1163 @@
+[
+  {
+    "id": "f2-unfired-dolls",
+    "title": "굽다 만 인형들",
+    "floors": [
+      2
+    ],
+    "path": "kiln-row",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "사람만 한 흙 인형들이 줄지어 서 있다. 모두 말라 갈라졌는데 맨 끝 하나만 물에 젖은 듯 번들거린다.",
+        "choices": [
+          {
+            "label": "젖은 인형을 살핀다",
+            "check": {
+              "stat": "per",
+              "dc": 12
+            },
+            "success": {
+              "text": "젖은 흙 속에 금화 여섯 닢이 박혀 있다. 인형은 움직이지 않는다.",
+              "effects": [
+                {
+                  "gold": 6
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "인형의 눈두덩이 갈라지며 눈이 떠진다. 젖은 몸이 천천히 일어선다.",
+              "effects": [],
+              "next": {
+                "combat": "clay-doll",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "마른 인형들 사이로 살금살금 지난다",
+            "check": {
+              "stat": "agi",
+              "dc": 11
+            },
+            "success": {
+              "text": "흙 부스러기 하나 떨어뜨리지 않고 줄 끝까지 빠져나온다.",
+              "effects": [
+                {
+                  "xp": 2
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "마른 팔이 부러지며 소리가 울린다. 젖은 인형의 고개가 이쪽으로 돌아간다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "돌아선다",
+            "outcome": {
+              "text": "등 뒤에서 흙이 바스락거리지만 따라오는 것은 없다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f2-hot-kiln",
+    "title": "아직 뜨거운 가마",
+    "floors": [
+      2
+    ],
+    "path": "kiln-row",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "식은 줄 알았던 가마의 문틈으로 불빛이 샌다. 안에서 무언가 구워지는 소리가 난다.",
+        "choices": [
+          {
+            "label": "빗장을 힘껏 당긴다",
+            "check": {
+              "stat": "str",
+              "dc": 12
+            },
+            "success": {
+              "text": "빗장이 뜨겁게 달아 있지만 이를 물고 끝까지 당긴다. 문이 열린다.",
+              "effects": [],
+              "next": "b"
+            },
+            "failure": {
+              "text": "달아오른 빗장에 손바닥이 데인다. 문은 꿈쩍도 않는다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "불빛이 잦아들기를 기다린다",
+            "check": {
+              "stat": "wil",
+              "dc": 13
+            },
+            "success": {
+              "text": "불빛이 가라앉고 문이 저절로 열린다.",
+              "effects": [],
+              "next": "b"
+            },
+            "failure": {
+              "text": "열기가 얼굴을 덮치며 문이 터지듯 열린다. 구워진 것이 걸어 나온다.",
+              "effects": [],
+              "next": {
+                "combat": "clay-doll",
+                "then": "b"
+              }
+            }
+          },
+          {
+            "label": "발길을 돌린다",
+            "outcome": {
+              "text": "문틈의 불빛이 등을 오래 따라온다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "선반 위에서 갓 구워진 항아리 몇 개가 김을 올린다. 하나씩 속이 차 있다.",
+        "choices": [
+          {
+            "label": "식기를 기다려 하나를 연다",
+            "outcome": {
+              "text": "한참 뒤 뚜껑을 열자 따뜻한 재 고약이 들어 있다.",
+              "effects": [
+                {
+                  "addItem": "ash-salve"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "뜨거운 채로 깨뜨려 연다",
+            "outcome": {
+              "text": "손을 데이며 항아리를 깨뜨린다. 쏟아진 흙 속에 금화 여섯 닢이 구워져 있다.",
+              "effects": [
+                {
+                  "hp": -2
+                },
+                {
+                  "gold": 6
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f2-potter-wheel",
+    "title": "물레 앞의 도공",
+    "floors": [
+      2
+    ],
+    "path": "kiln-row",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "물레 앞에 앉은 도공이 고개도 들지 않고 흙을 빚는다. 흙덩이는 점점 얼굴이 되어 간다. 내 얼굴이다.",
+        "choices": [
+          {
+            "label": "빚어지는 얼굴을 자세히 본다",
+            "check": {
+              "stat": "per",
+              "dc": 12
+            },
+            "success": {
+              "text": "얼굴 한쪽 눈이 아직 비어 있다. 도공의 손이 처음으로 멈춘다.",
+              "effects": [],
+              "next": "b"
+            },
+            "failure": {
+              "text": "흙이 튀어 눈을 때린다. 얼굴이 일그러지며 웃는다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "도공의 손목을 붙잡는다",
+            "check": {
+              "stat": "str",
+              "dc": 12
+            },
+            "success": {
+              "text": "손이 멈추고 얼굴이 뭉개진다. 도공은 흙먼지가 되어 흩어진다.",
+              "effects": [
+                {
+                  "xp": 3
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "손목이 마른 흙처럼 부서져 손아귀에서 빠져나간다. 물레는 멈추지 않는다.",
+              "effects": [
+                {
+                  "hp": -1
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "물레를 건드리지 않고 지나간다",
+            "outcome": {
+              "text": "물레 도는 소리가 한참 따라온다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "도공이 흙 한 줌을 이쪽으로 내민다. 비어 있는 눈 자리에 채우라는 듯하다.",
+        "choices": [
+          {
+            "label": "흙을 받아 눈 자리를 채운다",
+            "outcome": {
+              "text": "눈이 감기자 내 눈이 따끔거린다. 무언가를 알게 된 기분이다.",
+              "effects": [
+                {
+                  "hp": -2
+                },
+                {
+                  "xp": 5
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "금화 두 닢을 물레 곁에 놓는다",
+            "requires": {
+              "gold": 2
+            },
+            "outcome": {
+              "text": "도공이 말없이 고개를 끄덕이고 손을 거둔다. 빚어지던 얼굴이 어딘가 편해 보인다.",
+              "effects": [
+                {
+                  "gold": -2
+                },
+                {
+                  "xp": 4
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "받지 않고 물러난다",
+            "outcome": {
+              "text": "내민 손이 천천히 내려간다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f2-shard-heap",
+    "title": "깨진 항아리 더미",
+    "floors": [
+      2
+    ],
+    "path": "kiln-row",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "variants": [
+      {
+        "id": "jars",
+        "gold": 9,
+        "phrase": "깨진 항아리 조각이 사람 키만큼 쌓여 있다. 가장자리로 금빛이 비친다"
+      },
+      {
+        "id": "bowls",
+        "gold": 7,
+        "phrase": "이 빠진 사발 조각이 무릎 높이로 쌓여 있다. 조각 틈마다 금빛이 비친다"
+      }
+    ],
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "{변주}.",
+        "choices": [
+          {
+            "label": "더미를 통째로 밀어 쓰러뜨린다",
+            "check": {
+              "stat": "str",
+              "dc": 13
+            },
+            "success": {
+              "text": "더미가 무너지며 조각 사이에서 금화가 쏟아진다.",
+              "effects": [
+                {
+                  "gold": "$gold"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "조각이 쏟아져 정강이를 벤다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "조각을 하나씩 걷어 낸다",
+            "check": {
+              "stat": "agi",
+              "dc": 11
+            },
+            "success": {
+              "text": "손가락 끝으로 틈을 더듬어 금화 여섯 닢을 건진다.",
+              "effects": [
+                {
+                  "gold": 6
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "날 선 조각에 손끝이 베인다.",
+              "effects": [
+                {
+                  "hp": -1
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "지나간다",
+            "outcome": {
+              "text": "조각이 발밑에서 사각거린다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f2-dying-ember",
+    "title": "꺼져 가는 불씨",
+    "floors": [
+      2
+    ],
+    "path": "kiln-row",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "variants": [
+      {
+        "id": "ash-heap",
+        "phrase": "재 더미 한가운데서 불씨 하나가 깜박인다"
+      },
+      {
+        "id": "broken-stove",
+        "phrase": "무너진 아궁이 속에서 불씨 하나가 깜박인다"
+      },
+      {
+        "id": "jar-bottom",
+        "phrase": "깨진 항아리 밑바닥에서 불씨 하나가 깜박인다"
+      }
+    ],
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "{변주}. 꺼지기 싫다고, 살려 달라고 속삭인다.",
+        "choices": [
+          {
+            "label": "숨을 불어 넣는다",
+            "check": {
+              "stat": "wil",
+              "dc": 12
+            },
+            "success": {
+              "text": "불씨가 푸른빛으로 일어나 손바닥 위에 내려앉는다.",
+              "effects": [],
+              "next": "b"
+            },
+            "failure": {
+              "text": "불씨가 갑자기 부풀어 올라 달려든다.",
+              "effects": [],
+              "next": {
+                "combat": "kiln-wisp",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "재를 덮어 꺼 준다",
+            "outcome": {
+              "text": "불씨가 한숨 같은 연기를 내며 사그라진다. 마음이 조금 가라앉는다.",
+              "effects": [
+                {
+                  "xp": 2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "못 들은 척 지나간다",
+            "outcome": {
+              "text": "속삭임이 등 뒤에서 점점 작아진다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "불씨가 손바닥 위에서 따뜻하게 일렁인다. 온기가 팔을 타고 오른다.",
+        "choices": [
+          {
+            "label": "온기를 받아들인다",
+            "outcome": {
+              "text": "온기가 가슴까지 번지며 지친 몸이 풀린다.",
+              "effects": [
+                {
+                  "hp": 3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "불씨를 재 속에 도로 눕힌다",
+            "outcome": {
+              "text": "불씨가 고맙다는 듯 한 번 깜박이고 잠든다. 어떤 기억이 잠깐 머리를 스친다.",
+              "effects": [
+                {
+                  "xp": 4
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f2-glaze-pool",
+    "title": "유약 웅덩이",
+    "floors": [
+      2
+    ],
+    "path": "kiln-row",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "variants": [
+      {
+        "id": "blue",
+        "gold": 7,
+        "phrase": "바닥에 푸른 유약이 얼음처럼 고여 반짝인다"
+      },
+      {
+        "id": "green",
+        "gold": 6,
+        "phrase": "바닥에 녹색 유약이 끈끈하게 고여 반짝인다"
+      }
+    ],
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "{변주}. 가운데에 금화가 가라앉아 있다.",
+        "choices": [
+          {
+            "label": "가장자리를 발끝으로 딛고 건넌다",
+            "check": {
+              "stat": "agi",
+              "dc": 12
+            },
+            "success": {
+              "text": "굳기 전에 발을 빼며 금화를 쓸어 담는다.",
+              "effects": [
+                {
+                  "gold": "$gold"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "발이 유약에 잠기자 순식간에 굳는다. 깨고 나오느라 정강이가 상한다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "삼밧줄을 던져 금화를 끌어 올린다",
+            "requires": {
+              "items": [
+                "hemp-rope"
+              ]
+            },
+            "outcome": {
+              "text": "줄 끝에 금화 여섯 닢이 딸려 올라온다.",
+              "effects": [
+                {
+                  "gold": 6
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "돌아간다",
+            "outcome": {
+              "text": "웅덩이가 거울처럼 하늘 없는 천장을 비춘다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f2-clay-village",
+    "title": "손바닥만 한 마을",
+    "floors": [
+      2
+    ],
+    "path": "kiln-row",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "흙으로 빚은 작은 집 수백 채가 바닥에 늘어서 있다. 지붕 사이로 손톱만 한 사람들이 바삐 오간다.",
+        "choices": [
+          {
+            "label": "집을 밟지 않고 마을 사이를 걷는다",
+            "check": {
+              "stat": "agi",
+              "dc": 13
+            },
+            "success": {
+              "text": "발끝으로 골목을 하나하나 짚어 마을 한가운데에 이른다.",
+              "effects": [],
+              "next": "b"
+            },
+            "failure": {
+              "text": "발끝이 지붕 하나를 무너뜨린다. 작은 사람들이 일제히 달려들어 정강이를 문다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "허리를 굽혀 작은 사람들을 들여다본다",
+            "check": {
+              "stat": "per",
+              "dc": 12
+            },
+            "success": {
+              "text": "사람들은 모두 같은 자리에서 같은 일을 되풀이한다. 그 모양이 한 장면씩 눈에 새겨진다.",
+              "effects": [
+                {
+                  "xp": 4
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "작은 사람들이 몸을 숨기고 마을이 텅 빈다. 얻은 것이 없다.",
+              "effects": [],
+              "next": null
+            }
+          },
+          {
+            "label": "마을을 돌아 나간다",
+            "outcome": {
+              "text": "작은 집들이 멀어진다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "광장에 가장 작은 사람이 서서 이쪽을 올려다본다. 손에 쥔 것을 내민다.",
+        "choices": [
+          {
+            "label": "손을 내밀어 받는다",
+            "outcome": {
+              "text": "흙 알갱이 하나를 받자 마을의 오랜 기억이 머릿속을 지난다.",
+              "effects": [
+                {
+                  "xp": 6
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "고개를 숙여 인사하고 물러난다",
+            "outcome": {
+              "text": "작은 사람들이 몸을 맞부딪쳐 박수 소리를 낸다. 마음이 가벼워진다.",
+              "effects": [
+                {
+                  "hp": 2
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f2-bone-kiln",
+    "title": "뼈 굽던 가마",
+    "floors": [
+      2
+    ],
+    "path": "kiln-row",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "식은 재 속에 덜 탄 뼈가 섞여 있다. 누군가 이곳에서 뼈를 구워 무언가를 만들었다.",
+        "choices": [
+          {
+            "label": "재를 헤쳐 쓸 만한 것을 찾는다",
+            "check": {
+              "stat": "wil",
+              "dc": 13
+            },
+            "success": {
+              "text": "뼈에 서린 기억이 손을 타고 오르지만 이를 악물고 버틴다. 재 속에서 뭉친 덩이 두 개가 잡힌다.",
+              "effects": [],
+              "next": "b"
+            },
+            "failure": {
+              "text": "뼈에 서린 비명이 머릿속을 울린다. 손을 떼고 물러선다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "지나간다",
+            "outcome": {
+              "text": "뼈 한 조각이 발에 밟혀 부서진다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "재 고약 한 덩이와 구운 뼈 부적 하나가 나온다. 둘 다 가져가기에는 손이 모자란 듯하다.",
+        "choices": [
+          {
+            "label": "재 고약을 챙긴다",
+            "outcome": {
+              "text": "고약 덩이를 헝겊에 싼다. 아직 온기가 남아 있다.",
+              "effects": [
+                {
+                  "addItem": "ash-salve"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "뼈 부적을 챙긴다",
+            "outcome": {
+              "text": "부적을 품에 넣는다. 만지는 곳마다 오래된 재가 묻는다.",
+              "effects": [
+                {
+                  "addItem": "bone-charm"
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f2-same-name-brick",
+    "title": "같은 이름의 벽돌",
+    "floors": [
+      2
+    ],
+    "path": "kiln-row",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "가마 벽을 이룬 벽돌마다 같은 이름이 찍혀 있다. 그런데 한 장만 다른 이름이다.",
+        "choices": [
+          {
+            "label": "다른 이름의 벽돌을 찾아낸다",
+            "check": {
+              "stat": "per",
+              "dc": 13
+            },
+            "success": {
+              "text": "수백 장 가운데서 한 장을 짚어 낸다. 그 벽돌만 헐겁다.",
+              "effects": [],
+              "next": "b"
+            },
+            "failure": {
+              "text": "이름들이 눈앞에서 뒤섞여 어느 것이 다른지 알 수 없다. 머리가 어지럽다.",
+              "effects": [
+                {
+                  "hp": -1
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "이름을 소리 내어 읽는다",
+            "check": {
+              "stat": "wil",
+              "dc": 12
+            },
+            "success": {
+              "text": "벽 안에서 낮은 메아리가 답한다. 틈으로 금화 여섯 닢이 밀려 나온다.",
+              "effects": [
+                {
+                  "gold": 6
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "같은 이름이 머릿속에서 되풀이된다. 한참을 멍하니 선다.",
+              "effects": [
+                {
+                  "hp": -1
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "벽돌을 지나친다",
+            "outcome": {
+              "text": "벽돌 하나하나가 이름으로 등을 따라온다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "헐거운 벽돌 뒤에 빈 자리가 있다. 안쪽에서 무언가 반짝인다.",
+        "choices": [
+          {
+            "label": "벽돌을 빼내 손을 깊이 넣는다",
+            "outcome": {
+              "text": "벽돌을 빼자 그을음이 쏟아져 얼굴을 덮는다. 천에 싼 금화 일곱 닢이 손에 잡힌다.",
+              "effects": [
+                {
+                  "hp": -2
+                },
+                {
+                  "gold": 7
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "손끝으로 틈만 쓸어 본다",
+            "outcome": {
+              "text": "틈에 낀 금화 네 닢이 손끝에 묻어 나온다.",
+              "effects": [
+                {
+                  "gold": 4
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "건드리지 않는다",
+            "outcome": {
+              "text": "벽돌이 있던 자리에서 한참 눈을 뗀다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f2-soot-chimney",
+    "title": "그을린 굴뚝",
+    "floors": [
+      2
+    ],
+    "path": "kiln-row",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "가마 위로 굴뚝이 높이 뻗어 있다. 안쪽 벽의 그을음이 사다리처럼 발 디딜 자리를 이루었다.",
+        "choices": [
+          {
+            "label": "그을음 사다리를 타고 오른다",
+            "check": {
+              "stat": "agi",
+              "dc": 12
+            },
+            "success": {
+              "text": "굴뚝 중턱 선반까지 올라 숨을 돌린다.",
+              "effects": [],
+              "next": "b"
+            },
+            "failure": {
+              "text": "디딘 그을음이 부서져 바닥으로 떨어진다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "올라가지 않고 돌아선다",
+            "outcome": {
+              "text": "굴뚝 위에서 재가 한 줌 떨어진다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "중턱 선반에서 위를 보니 불씨들이 굴뚝 벽에 붙어 있다. 선반 틈에는 금이 간 단지가 박혀 있다.",
+        "choices": [
+          {
+            "label": "불씨의 틈을 살피며 더 오른다",
+            "check": {
+              "stat": "per",
+              "dc": 13
+            },
+            "success": {
+              "text": "불씨가 흩어진 틈을 짚어 꼭대기 가까이 오른다.",
+              "effects": [],
+              "next": "c"
+            },
+            "failure": {
+              "text": "가장 가까운 불씨가 눈을 뜨고 떨어져 나와 달려든다.",
+              "effects": [],
+              "next": {
+                "combat": "kiln-wisp",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "단지를 억지로 뽑아낸다",
+            "check": {
+              "stat": "str",
+              "dc": 12
+            },
+            "success": {
+              "text": "단지가 뽑히며 안에서 금화 일곱 닢이 쏟아진다.",
+              "effects": [
+                {
+                  "gold": 7
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "단지가 깨지며 파편이 팔을 긁는다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "조심조심 내려간다",
+            "outcome": {
+              "text": "왔던 길 그대로 그을음을 밟고 내려온다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "c": {
+        "text": "꼭대기에서 보니 가마터가 한눈에 들어온다. 굴뚝 가장자리에 누가 두고 간 병이 놓여 있다.",
+        "choices": [
+          {
+            "label": "병을 집는다",
+            "outcome": {
+              "text": "병마개를 열어 보니 쓴 탕약이다.",
+              "effects": [
+                {
+                  "addItem": "bitter-tonic"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "풍경을 오래 눈에 담는다",
+            "outcome": {
+              "text": "식은 가마들의 배치가 머릿속에 선명히 남는다.",
+              "effects": [
+                {
+                  "xp": 6
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f2-earth-eater",
+    "title": "흙 먹는 아이",
+    "floors": [
+      2
+    ],
+    "path": "kiln-row",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "가마 그늘에 앉은 아이가 흙을 한 줌씩 집어 먹는다. 배고프다고 말하면서도 입은 쉬지 않는다.",
+        "choices": [
+          {
+            "label": "굳은 빵을 내민다",
+            "requires": {
+              "items": [
+                "stale-bread"
+              ]
+            },
+            "outcome": {
+              "text": "아이가 빵을 받아 쥐고 울 듯이 웃는다. 먹는 동안 흙에 새겨진 옛 노래를 들려준다.",
+              "effects": [
+                {
+                  "removeItem": "stale-bread"
+                },
+                {
+                  "xp": 5
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "아이의 손을 흙에서 떼어 낸다",
+            "check": {
+              "stat": "wil",
+              "dc": 12
+            },
+            "success": {
+              "text": "아이가 입을 다물고 올려다본다. 입가에 흙 대신 재가 묻어 있다.",
+              "effects": [],
+              "next": "b"
+            },
+            "failure": {
+              "text": "아이가 손등을 물어뜯고, 뱉은 흙을 다시 주워 삼킨다. 이빨 자국이 깊다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "눈을 피하고 지난다",
+            "outcome": {
+              "text": "흙 씹는 소리가 한참 들린다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "아이가 손바닥 위에 마른 이끼 한 줌을 올려놓는다. 누가 갖다 준 것인지는 말하지 않는다.",
+        "choices": [
+          {
+            "label": "이끼를 받는다",
+            "outcome": {
+              "text": "이끼에서 마른 흙먼지 냄새가 난다. 먹을 수는 있어 보인다.",
+              "effects": [
+                {
+                  "addItem": "grave-moss"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "머리를 쓰다듬고 일어선다",
+            "outcome": {
+              "text": "아이가 처음으로 입가를 올린다. 손끝이 따뜻해진다.",
+              "effects": [
+                {
+                  "hp": 2
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f2-kiln-god-altar",
+    "title": "가마 신의 제단",
+    "floors": [
+      2
+    ],
+    "path": "kiln-row",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "가마 뒤편의 작은 제단에 그을린 공물이 놓여 있다. 이 불을 지키던 무언가가 아직 공물을 받는 모양이다.",
+        "choices": [
+          {
+            "label": "금화 세 닢을 공물로 올린다",
+            "requires": {
+              "gold": 3
+            },
+            "outcome": {
+              "text": "제단의 불이 한 번 일렁이고 몸에 온기가 번진다.",
+              "effects": [
+                {
+                  "gold": -3
+                },
+                {
+                  "hp": 4
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "그을린 공물을 집어 든다",
+            "check": {
+              "stat": "wil",
+              "dc": 13
+            },
+            "success": {
+              "text": "공물이 손 안에서 식으며 금화 여덟 닢으로 굳는다.",
+              "effects": [
+                {
+                  "gold": 8
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "그을음이 손을 타고 올라와 살갗을 지진다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "고개를 숙이고 물러난다",
+            "outcome": {
+              "text": "가마 속 불 소리가 한결 잦아든다.",
+              "effects": [
+                {
+                  "xp": 2
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  }
+]

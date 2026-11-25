@@ -1,10 +1,10 @@
 [
   {
     "id": "f1-rusty-door",
+    "path": "f1-west",
     "title": "녹슨 철문",
     "floors": [
-      1,
-      2
+      1
     ],
     "weight": 3,
     "theme": null,
@@ -75,6 +75,7 @@
   },
   {
     "id": "f1-dripping-hall",
+    "path": "f1-west",
     "title": "물 떨어지는 복도",
     "floors": [
       1
@@ -109,6 +110,7 @@
   },
   {
     "id": "f1-bone-pile",
+    "path": "f1-east",
     "title": "뼈 더미",
     "floors": [
       1
@@ -147,6 +149,7 @@
   },
   {
     "id": "f1-rats",
+    "path": "f1-west",
     "title": "굴쥐 떼",
     "floors": [
       1
@@ -184,6 +187,7 @@
   },
   {
     "id": "f1-whisper-wall",
+    "path": "f1-east",
     "title": "속삭이는 벽",
     "floors": [
       1
@@ -226,7 +230,113 @@
     }
   },
   {
+    "id": "f1-west-moss",
+    "path": "f1-west",
+    "title": "젖은 이끼",
+    "floors": [
+      1
+    ],
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "이끼가 발밑에서 미끄럽다.",
+        "choices": [
+          {
+            "label": "지나간다",
+            "outcome": {
+              "text": "아무 일도 없다.",
+              "effects": [],
+              "next": null
+            }
+          },
+          {
+            "label": "물러선다",
+            "outcome": {
+              "text": "조용히 돌아선다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f1-east-ash",
+    "path": "f1-east",
+    "title": "마른 재",
+    "floors": [
+      1
+    ],
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "재가 발목까지 쌓여 있다.",
+        "choices": [
+          {
+            "label": "지나간다",
+            "outcome": {
+              "text": "아무 일도 없다.",
+              "effects": [],
+              "next": null
+            }
+          },
+          {
+            "label": "물러선다",
+            "outcome": {
+              "text": "조용히 돌아선다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f1-east-bones",
+    "path": "f1-east",
+    "title": "흩어진 뼈",
+    "floors": [
+      1
+    ],
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "뼈가 길을 따라 놓여 있다.",
+        "choices": [
+          {
+            "label": "지나간다",
+            "outcome": {
+              "text": "아무 일도 없다.",
+              "effects": [],
+              "next": null
+            }
+          },
+          {
+            "label": "물러선다",
+            "outcome": {
+              "text": "조용히 돌아선다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
     "id": "f2-broken-bridge",
+    "path": "f2-way",
     "title": "부서진 다리",
     "floors": [
       2
@@ -278,6 +388,7 @@
   },
   {
     "id": "f2-shrine",
+    "path": "f2-way",
     "title": "이끼 낀 제단",
     "floors": [
       2
@@ -319,6 +430,7 @@
   },
   {
     "id": "f2-candle-room",
+    "path": "f2-way",
     "title": "촛농의 방",
     "floors": [
       2
@@ -362,6 +474,7 @@
   },
   {
     "id": "f2-rats-again",
+    "path": "f2-way",
     "title": "다시 굴쥐 떼",
     "floors": [
       2
@@ -416,6 +529,7 @@
   },
   {
     "id": "f2-dry-well",
+    "path": "f2-way",
     "title": "마른 우물",
     "floors": [
       2
@@ -510,6 +624,7 @@
   },
   {
     "id": "f3-black-pool",
+    "path": "f3-way",
     "title": "검은 웅덩이",
     "floors": [
       3
@@ -548,6 +663,7 @@
   },
   {
     "id": "f3-old-grave",
+    "path": "f3-way",
     "title": "이름 없는 무덤",
     "floors": [
       3
@@ -558,18 +674,24 @@
     "start": "a",
     "steps": {
       "a": {
-        "text": "비석에 새긴 글자는 모두 닳아 있다.",
+        "text": "{변주}. 비석에 새긴 글자는 모두 닳아 있다.",
         "choices": [
           {
             "label": "흙을 판다",
             "outcome": {
-              "text": "썩은 천 아래에서 금화가 나온다.",
+              "text": "흙 속에서 무언가가 튀어나온다.",
               "effects": [
                 {
-                  "gold": 2
+                  "gold": "$gold"
+                },
+                {
+                  "addItem": "$item"
                 }
               ],
-              "next": null
+              "next": {
+                "combat": "$foe",
+                "then": null
+              }
             }
           },
           {
@@ -582,10 +704,28 @@
           }
         ]
       }
-    }
+    },
+    "variants": [
+      {
+        "id": "wet",
+        "foe": "cave-rat",
+        "item": "potion",
+        "gold": 2,
+        "phrase": "비석 아래 흙이 젖어 있다"
+      },
+      {
+        "id": "bones",
+        "weight": 2,
+        "foe": "cave-rat",
+        "item": "dagger",
+        "gold": 5,
+        "phrase": "뼈 조각이 흙 위로 비어져 나와 있다"
+      }
+    ]
   },
   {
     "id": "f3-scratch-marks",
+    "path": "f3-way",
     "title": "긁힌 자국",
     "floors": [
       3
@@ -637,6 +777,7 @@
   },
   {
     "id": "f3-hollow-voice",
+    "path": "f3-way",
     "title": "빈 목소리",
     "floors": [
       3
@@ -684,6 +825,7 @@
   },
   {
     "id": "f4-collapsed-hall",
+    "path": "f4-way",
     "title": "무너진 회랑",
     "floors": [
       4
@@ -778,6 +920,7 @@
   },
   {
     "id": "f4-old-grave",
+    "path": "f4-way",
     "title": "이름 없는 무덤",
     "floors": [
       4
@@ -816,6 +959,7 @@
   },
   {
     "id": "f4-scratch-marks",
+    "path": "f4-way",
     "title": "긁힌 자국",
     "floors": [
       4
@@ -867,6 +1011,7 @@
   },
   {
     "id": "f4-hollow-voice",
+    "path": "f4-way",
     "title": "빈 목소리",
     "floors": [
       4
@@ -914,6 +1059,7 @@
   },
   {
     "id": "f5-collapsed-hall",
+    "path": "f5-way",
     "title": "무너진 회랑",
     "floors": [
       5
@@ -965,6 +1111,7 @@
   },
   {
     "id": "f5-black-pool",
+    "path": "f5-way",
     "title": "검은 웅덩이",
     "floors": [
       5
@@ -1003,6 +1150,7 @@
   },
   {
     "id": "f5-old-grave",
+    "path": "f5-way",
     "title": "이름 없는 무덤",
     "floors": [
       5
@@ -1041,6 +1189,7 @@
   },
   {
     "id": "f5-scratch-marks",
+    "path": "f5-way",
     "title": "긁힌 자국",
     "floors": [
       5
@@ -1092,6 +1241,7 @@
   },
   {
     "id": "f5-hollow-voice",
+    "path": "f5-way",
     "title": "빈 목소리",
     "floors": [
       5

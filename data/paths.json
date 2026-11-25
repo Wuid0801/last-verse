@@ -1,0 +1,19 @@
+[
+  { "id": "grave-lane", "name": "무덤 골목", "floors": [1], "text": "낮은 무덤들이 길을 따라 누워 있다" },
+  { "id": "dead-shaft", "name": "버려진 갱도", "floors": [1], "text": "곡괭이 자국 위로 식은 재가 날린다" },
+  { "id": "rain-culvert", "name": "빗물 수로", "floors": [1], "text": "위에서 흘러든 물이 무릎을 적신다" },
+  { "id": "root-hollow", "name": "뿌리 굴", "floors": [1], "text": "천장을 뚫고 내려온 뿌리가 숨을 쉰다" },
+  { "id": "chain-hall", "name": "사슬 회랑", "floors": [2], "text": "어디선가 쇠사슬 끄는 소리가 난다" },
+  { "id": "tallow-road", "name": "촛농 길", "floors": [2], "text": "발밑에 촛농이 두껍게 굳어 있다" },
+  { "id": "dead-market", "name": "죽은 장터", "floors": [2], "text": "빈 좌판마다 저울이 흔들린다" },
+  { "id": "kiln-row", "name": "가마터", "floors": [2], "text": "식은 가마마다 흙 냄새가 남아 있다" },
+  { "id": "mourning-gallery", "name": "곡소리 복도", "floors": [3], "text": "실 잣는 소리에 울음이 섞여 온다" },
+  { "id": "fungal-garden", "name": "버섯 정원", "floors": [3], "text": "발밑에서 희미한 빛이 숨을 쉰다" },
+  { "id": "stone-gut", "name": "돌 창자", "floors": [3], "text": "벽이 씹힌 듯 움푹움푹 파여 있다" },
+  { "id": "drowned-way", "name": "잠긴 물길", "floors": [4], "text": "검은 물이 무릎까지 차오른다" },
+  { "id": "rust-hunt", "name": "녹슨 사냥터", "floors": [4], "text": "녹 냄새 사이로 날가죽 냄새가 난다" },
+  { "id": "pale-pasture", "name": "창백한 목초지", "floors": [5], "text": "잠든 이들의 숨소리만 들린다" },
+  { "id": "bone-court", "name": "뼈 궁정", "floors": [5], "text": "뼈로 쌓은 벽 너머로 불빛이 샌다" },
+  { "id": "frost-hall", "name": "서리 회랑", "floors": [4], "text": "숨이 하얗게 얼어 떨어진다" },
+  { "id": "sunken-spire", "name": "거꾸로 선 탑", "floors": [5], "text": "계단이 탑 꼭대기를 향해 내려간다" }
+]

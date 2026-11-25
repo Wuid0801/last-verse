@@ -1,0 +1,180 @@
+[
+  {
+    "id": "f2-old-chandler", "title": "초 만드는 노인", "floors": [2], "path": "tallow-road", "weight": 1, "theme": null, "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "노인이 큰 솥을 저으며 초를 빚는다. 무엇으로 만들었는지 묻지 말라고, 노인이 먼저 말한다.",
+        "choices": [
+          { "label": "초에 먹일 기름을 산다", "requires": { "gold": 5 },
+            "outcome": { "text": "금화 다섯 닢을 내자 노인이 기름병을 쥐여 준다. 병 바닥에 촛농이 앉아 있다.", "effects": [{ "gold": -5 }, { "addItem": "lamp-oil" }], "next": null } },
+          { "label": "무엇으로 만들었는지 묻는다", "check": { "stat": "wil", "dc": 12 },
+            "success": { "text": "노인이 솥 젓던 손을 멈추고 한참 이쪽을 본다. 그러더니 낮게 웃는다.", "effects": [], "next": "b" },
+            "failure": { "text": "노인이 솥을 휘젓자 끓는 촛농이 튄다. 손등이 따끔하다.", "effects": [{ "hp": -2 }], "next": null } },
+          { "label": "말없이 지나간다", "outcome": { "text": "등 뒤에서 솥 젓는 소리가 계속 따라온다.", "effects": [], "next": null } }
+        ]
+      },
+      "b": {
+        "text": "\"묻는 놈은 오랜만이군.\" 노인이 쓴 탕약 한 병을 내밀고, 솥 바닥을 턱으로 가리킨다. 굳은 촛농 사이로 무언가 반짝인다.",
+        "choices": [
+          { "label": "탕약을 받는다", "outcome": { "text": "병마개에서 촛농 냄새가 난다. 노인은 더 말하지 않는다.", "effects": [{ "addItem": "bitter-tonic" }], "next": null } },
+          { "label": "탕약 대신 금화를 달라 한다", "outcome": { "text": "노인이 투덜대며 금화 네 닢을 던져 준다.", "effects": [{ "gold": 4 }], "next": null } },
+          { "label": "솥 바닥을 긁어 본다", "check": { "stat": "per", "dc": 13 },
+            "success": { "text": "촛농 밑에서 금화 일곱 닢이 나온다. 노인이 혀를 찬다.", "effects": [{ "gold": 7 }], "next": null },
+            "failure": { "text": "솥에서 뜨거운 김이 확 올라온다. 눈앞이 하얗게 흐려진다.", "effects": [{ "hp": -3 }], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f2-melted-door", "title": "녹아 붙은 문", "floors": [2], "path": "tallow-road", "weight": 1, "theme": null, "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "굳은 촛농이 문틈을 메워 문이 벽처럼 되었다. 틈으로 희미한 열기가 샌다.",
+        "choices": [
+          { "label": "기름을 붓고 불을 붙인다", "requires": { "items": ["lamp-oil"] },
+            "outcome": { "text": "촛농이 녹아내리며 문이 열린다. 기름병은 비었다.", "effects": [{ "removeItem": "lamp-oil" }], "next": "inside" } },
+          { "label": "어깨로 문을 부순다", "check": { "stat": "str", "dc": 13 },
+            "success": { "text": "촛농이 깨져 흩어지고 문이 안쪽으로 쓰러진다.", "effects": [], "next": "inside" },
+            "failure": { "text": "문은 꿈쩍도 않고 어깨뼈만 울린다.", "effects": [{ "hp": -3 }], "next": null } },
+          { "label": "문에 귀를 대 본다", "outcome": { "text": "안에서 무언가 천천히 두드리는 소리가 돌아온다. 한참 듣다 물러선다.", "effects": [], "next": null } }
+        ]
+      },
+      "inside": {
+        "text": "선반에 초 굳은 덩어리와 천 주머니가 놓여 있다. 천장에서 촛농이 한 방울씩 떨어진다.",
+        "choices": [
+          { "label": "주머니를 챙긴다", "outcome": { "text": "주머니 안에서 금화 다섯 닢이 짤랑거린다.", "effects": [{ "gold": 5 }], "next": null } },
+          { "label": "덩어리를 쪼개 본다", "check": { "stat": "per", "dc": 12 },
+            "success": { "text": "덩어리 한가운데 고약 단지가 박혀 있다. 밀랍이 쉽게 떨어진다.", "effects": [{ "addItem": "ash-salve" }], "next": null },
+            "failure": { "text": "쪼갠 틈에서 뜨거운 촛농이 손등으로 떨어진다.", "effects": [{ "hp": -2 }], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f2-wax-faces", "title": "벽의 밀랍 얼굴들", "floors": [2], "path": "tallow-road", "weight": 1, "theme": null, "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "벽에 밀랍으로 뜬 얼굴들이 줄지어 입술을 달싹인다. 소리는 없지만 모두 같은 말을 되풀이하는 듯하다.",
+        "choices": [
+          { "label": "입 모양을 읽어 낸다", "check": { "stat": "per", "dc": 13 },
+            "success": { "text": "되풀이하는 말은 입속이라는 한마디다. 벌어진 한 입 속에 금화 일곱 닢이 박혀 있다.", "effects": [{ "gold": 7 }], "next": null },
+            "failure": { "text": "엉뚱한 입 모양을 따라 하자 밀랍이 벽에서 떨어져 일어선다.", "effects": [], "next": { "combat": "wax-husk", "then": null } } },
+          { "label": "같은 말을 함께 읊는다", "check": { "stat": "wil", "dc": 12 },
+            "success": { "text": "얼굴들이 입을 다물고, 한 얼굴이 쉴 곳을 알려 준다. 잠깐 앉았다 일어나니 몸이 한결 낫다.", "effects": [{ "hp": 3 }], "next": null },
+            "failure": { "text": "말이 뒤엉키고 얼굴들이 일제히 웃는다. 그 웃음에 속이 식는다.", "effects": [{ "hp": -2 }], "next": null } },
+          { "label": "귀를 막고 지나간다", "outcome": { "text": "벽을 따라 걷는 내내 속삭임이 뒷덜미에 달라붙는다.", "effects": [], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f2-incense-room", "title": "향 연기 방", "floors": [2], "path": "tallow-road", "weight": 1, "theme": null, "exit": false,
+    "variants": [
+      { "id": "sweet", "phrase": "달고 매운 향이 눈을 찌른다" },
+      { "id": "aloes", "phrase": "묵은 침향 연기가 천장까지 들어찼다" },
+      { "id": "embers", "phrase": "타다 만 향 더미에서 흰 연기가 쉬지 않고 올라온다" }
+    ],
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "{변주}. 한 걸음 앞도 보이지 않는데, 연기 속에서 속삭임이 길을 알려 준다.",
+        "choices": [
+          { "label": "속삭임을 따라간다", "check": { "stat": "wil", "dc": 13 },
+            "success": { "text": "속삭임이 옳았다. 연기가 걷힌 곳 바닥에 금화 일곱 닢이 떨어져 있다.", "effects": [{ "gold": 7 }], "next": null },
+            "failure": { "text": "속삭임이 틀렸다. 벽에 이마를 찧고 한참을 헤맨다.", "effects": [{ "hp": -3 }], "next": null } },
+          { "label": "연기가 옅은 쪽을 냄새로 찾는다", "check": { "stat": "per", "dc": 12 },
+            "success": { "text": "연기가 옅어지는 쪽 벽 틈에 마른 이끼 뭉치가 끼어 있다.", "effects": [{ "addItem": "grave-moss" }], "next": null },
+            "failure": { "text": "같은 자리를 돌고 돌아 기침만 늘어난다.", "effects": [{ "hp": -2 }], "next": null } },
+          { "label": "소매로 코를 막고 벽을 더듬어 나간다", "outcome": { "text": "한참 걸려 빠져나온다. 기침이 쉽게 멎지 않는다.", "effects": [{ "hp": -1 }], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f2-hundred-candles", "title": "백 개의 촛불", "floors": [2], "path": "tallow-road", "weight": 1, "theme": null, "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "방 가득 촛불이 타고 있다. 벽에 초 하나가 꺼질 때마다 누군가 죽는다고 새겨져 있다. 가장자리의 초 하나가 지금 꺼지려 한다.",
+        "choices": [
+          { "label": "손으로 감싸 바람을 막는다", "check": { "stat": "agi", "dc": 12 },
+            "success": { "text": "불꽃이 손바닥 안에서 다시 선다.", "effects": [], "next": "b" },
+            "failure": { "text": "손이 닿기 전에 불꽃이 꺼진다. 멀리서 짧은 비명이 들린다.", "effects": [{ "hp": -2 }], "next": null } },
+          { "label": "숨을 불어 넣어 불꽃을 붙든다", "check": { "stat": "wil", "dc": 13 },
+            "success": { "text": "꺼져 가던 불꽃이 숨결을 따라 올라와 다시 선다.", "effects": [], "next": "b" },
+            "failure": { "text": "불꽃이 가슴으로 파고드는 듯 시리다. 초는 그대로 꺼진다.", "effects": [{ "hp": -3 }], "next": null } },
+          { "label": "꺼지게 둔다", "outcome": { "text": "초가 꺼진다. 어디선가 숨이 멎는 소리가 들린다.", "effects": [], "next": null } }
+        ]
+      },
+      "b": {
+        "text": "방 안 모든 촛불이 한꺼번에 이쪽으로 기운다. \"하나를 살렸으니 하나를 내놓아라.\" 불꽃 사이에서 속삭임이 퍼진다.",
+        "choices": [
+          { "label": "금화 일곱 닢을 촛대 앞에 놓는다", "requires": { "gold": 7 },
+            "outcome": { "text": "금화가 촛농에 녹아 가라앉는다. 촛불이 바르게 선다.", "effects": [{ "gold": -7 }], "next": "c" } },
+          { "label": "손끝을 베어 피 한 방울을 떨군다", "outcome": { "text": "피가 떨어진 초가 잠깐 붉게 탄다. 촛불이 바르게 선다.", "effects": [{ "hp": -3 }], "next": "c" } },
+          { "label": "대답하지 않고 촛불 사이를 가로지른다", "check": { "stat": "agi", "dc": 13 },
+            "success": { "text": "촛불이 길을 비켜 준다. 지나가며 바닥에 떨어진 금화 네 닢을 줍는다.", "effects": [{ "gold": 4 }], "next": null },
+            "failure": { "text": "소맷자락에 불이 옮겨붙는다. 뒹굴어 겨우 끈다.", "effects": [{ "hp": -3 }], "next": null } }
+        ]
+      },
+      "c": {
+        "text": "가운데 촛대 밑에 붉은 병이 놓여 있다. 촛불들이 조용히 타고 있다.",
+        "choices": [
+          { "label": "병을 챙긴다", "outcome": { "text": "병은 따뜻하다. 챙겨 나올 때까지 촛불은 흔들리지 않는다.", "effects": [{ "addItem": "red-draught" }], "next": null } },
+          { "label": "촛불 곁에 앉아 쉰다", "outcome": { "text": "고요한 불빛 아래 숨을 고른다. 지친 몸이 풀린다.", "effects": [{ "hp": 4 }], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f2-melted-saint", "title": "녹아내린 성자상", "floors": [2], "path": "tallow-road", "weight": 1, "theme": null, "exit": false,
+    "variants": [
+      { "id": "salve", "item": "ash-salve", "phrase": "굳은 헝겊에 싼 고약 단지" },
+      { "id": "moss", "item": "grave-moss", "phrase": "말린 이끼 뭉치" },
+      { "id": "tonic", "item": "bitter-tonic", "phrase": "마개 막힌 작은 약병" }
+    ],
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "밀랍 성자상이 제 몸을 녹이며 흘러내린다. 가슴께가 벌어지며 {변주:이/가} 드러난다.",
+        "choices": [
+          { "label": "맨손으로 파낸다", "check": { "stat": "str", "dc": 13 },
+            "success": { "text": "뜨거운 밀랍을 헤쳐 속의 것을 끄집어낸다.", "effects": [{ "addItem": "$item" }], "next": null },
+            "failure": { "text": "밀랍이 손등에 눌어붙는다. 털어 내는 동안 살갗이 쓰라리다.", "effects": [{ "hp": -3 }], "next": null } },
+          { "label": "쇠지렛대로 가슴을 벌린다", "requires": { "items": ["pry-bar"] },
+            "outcome": { "text": "쇠지렛대가 밀랍 속에 박혀 빠지지 않는다. 대신 속의 것이 쉽게 굴러 나온다.", "effects": [{ "removeItem": "pry-bar" }, { "addItem": "$item" }], "next": null } },
+          { "label": "성자상 앞에 무릎 꿇는다", "outcome": { "text": "녹은 밀랍이 어깨 위로 따뜻하게 흘러내린다.", "effects": [{ "hp": 2 }], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f2-wick-thief", "title": "심지 도둑", "floors": [2], "path": "tallow-road", "weight": 1, "theme": null, "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "작은 그림자들이 바닥을 스치며 촛대마다 심지를 뽑아 간다. 그중 하나가 이쪽 주머니로 손을 뻗는다.",
+        "choices": [
+          { "label": "뻗은 손을 낚아챈다", "check": { "stat": "agi", "dc": 13 },
+            "success": { "text": "가느다란 손목이 손아귀에 잡힌다. 그림자가 찍찍 소리를 낸다.", "effects": [], "next": "caught" },
+            "failure": { "text": "손이 허공을 가른다. 그림자들이 몰려든다.", "effects": [], "next": { "combat": "wick-thief", "then": null } } },
+          { "label": "금화 세 닢을 던져 주의를 돌린다", "requires": { "gold": 3 },
+            "outcome": { "text": "그림자들이 금화를 쫓아 흩어진다.", "effects": [{ "gold": -3 }], "next": null } },
+          { "label": "촛대 뒤에 몸을 숨긴다", "outcome": { "text": "그림자들이 촛대를 다 비우고 갈 때까지 웅크린다. 팔꿈치에 촛농이 눌어붙는다.", "effects": [{ "hp": -2 }], "next": null } }
+        ]
+      },
+      "caught": {
+        "text": "붙잡힌 그림자의 다른 손에 심지 한 줌이 쥐여 있다. 그림자가 몸을 비틀며 빠져나가려 한다.",
+        "choices": [
+          { "label": "놓아 준다", "outcome": { "text": "그림자가 금화 네 닢을 흘리고 사라진다.", "effects": [{ "gold": 4 }], "next": null } },
+          { "label": "붙잡은 채 심지를 내놓게 한다", "check": { "stat": "str", "dc": 12 },
+            "success": { "text": "심지 속에서 기름병이 굴러 떨어진다. 그림자는 연기처럼 사라진다.", "effects": [{ "addItem": "lamp-oil" }], "next": null },
+            "failure": { "text": "손목이 빠져나가며 손등을 할퀸다.", "effects": [{ "hp": -2 }], "next": null } }
+        ]
+      }
+    }
+  }
+]

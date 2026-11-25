@@ -1,13 +1,13 @@
 [
   {
-    "id": "t-mask-sniff", "title": "얼굴을 맡는 개", "floors": [1, 2], "weight": 3, "theme": "mask", "exit": false,
+    "id": "t-mask-sniff", "title": "얼굴을 맡는 개", "floors": [1, 2], "weight": 6, "theme": "mask", "exit": false,
     "start": "a",
     "steps": {
       "a": {
         "text": "속 빈 개가 앞을 막고 나무 가면 냄새를 맡는다. 가면 밑의 얼굴을 알아내려는 것 같다.",
         "choices": [
           { "label": "가면을 꽉 누르고 버틴다", "requires": { "items": ["mask"] }, "check": { "stat": "wil", "dc": 12 },
-            "success": { "text": "개가 나무 냄새에 재채기를 하고 물러난다. 개가 지키던 자리에 금화 두 닢이 있다.", "effects": [{ "gold": 2 }], "next": null },
+            "success": { "text": "개가 나무 냄새에 재채기를 하고 물러난다. 개가 지키던 자리에 금화 네 닢이 있다.", "effects": [{ "gold": 4 }], "next": null },
             "failure": { "text": "개가 가면 끝을 물고 늘어진다.", "effects": [], "next": { "combat": "hollow-dog", "then": null } } },
           { "label": "뒷걸음질 친다", "check": { "stat": "agi", "dc": 12 },
             "success": { "text": "개가 냄새를 놓치고 고개를 갸웃한다.", "effects": [], "next": null },
@@ -19,7 +19,7 @@
     }
   },
   {
-    "id": "t-mask-faceless", "title": "얼굴 없는 곡꾼들", "floors": [3], "weight": 3, "theme": "mask", "exit": false,
+    "id": "t-mask-faceless", "title": "얼굴 없는 곡꾼들", "floors": [3], "weight": 6, "theme": "mask", "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -38,7 +38,7 @@
     }
   },
   {
-    "id": "t-mask-calling", "title": "이름을 부르는 어둠", "floors": [4, 5], "weight": 3, "theme": "mask", "exit": false,
+    "id": "t-mask-calling", "title": "이름을 부르는 어둠", "floors": [4, 5], "weight": 6, "theme": "mask", "exit": false,
     "start": "a",
     "steps": {
       "a": {

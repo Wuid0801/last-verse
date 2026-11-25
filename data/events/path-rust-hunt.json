@@ -1,0 +1,114 @@
+[
+  {
+    "id": "f4-hunting-horn", "title": "사냥 나팔", "floors": [4], "path": "rust-hunt", "weight": 1, "theme": null, "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "멀리서 뿔나팔이 길게 운다. 사냥이 시작됐다. 쫓기는 것은 나다.",
+        "choices": [
+          { "label": "소리가 오는 쪽을 가늠한다", "check": { "stat": "per", "dc": 14 },
+            "success": { "text": "나팔이 세 번 울릴 때마다 방향이 바뀐다. 행렬이 지나갈 길목을 알아낸다.", "effects": [], "next": "c" },
+            "failure": { "text": "메아리에 속아 엉뚱한 벽에 부딪힌다. 나팔이 한결 가까워진다.", "effects": [{ "hp": -2 }], "next": "b" } },
+          { "label": "뼈 부적을 높이 들어 보인다", "requires": { "items": ["bone-charm"] },
+            "outcome": { "text": "먼 곳에서 나팔이 짧게 한 번 울고 멎는다. 부적이 바스러져 손에서 흩어진다.", "effects": [{ "removeItem": "bone-charm" }], "next": null } },
+          { "label": "소리를 등지고 걷는다", "outcome": { "text": "걸을수록 나팔이 뒤에서 좁혀 온다.", "effects": [], "next": "b" } }
+        ]
+      },
+      "b": {
+        "text": "나팔이 바로 뒤에서 운다. 개 짖는 소리 대신 쇠 긁는 소리가 따라온다. 앞에 낮은 구멍과 무너진 시렁이 있다.",
+        "choices": [
+          { "label": "낮은 구멍으로 기어든다", "check": { "stat": "agi", "dc": 15 },
+            "success": { "text": "몸을 접어 구멍을 빠져나온다. 행렬이 머리 위를 지나간다.", "effects": [], "next": "c" },
+            "failure": { "text": "어깨가 구멍에 낀다. 간신히 빼내 반대쪽으로 달아난다.", "effects": [{ "hp": -2 }], "next": null } },
+          { "label": "시렁을 쓰러뜨려 길을 막는다", "check": { "stat": "str", "dc": 14 },
+            "success": { "text": "시렁이 쓰러지며 좁은 길을 틀어막는다. 그 뒤에 숨는다.", "effects": [], "next": "c" },
+            "failure": { "text": "시렁이 꿈쩍도 않는다. 손바닥만 갈라진다.", "effects": [{ "hp": -2 }], "next": null } },
+          { "label": "금화 여섯 닢을 흩뿌려 시선을 돌린다", "requires": { "gold": 6 },
+            "outcome": { "text": "쇠 긁는 소리가 금화 쪽으로 몰린다. 그 틈에 빠져나간다.", "effects": [{ "gold": -6 }], "next": "c" } },
+          { "label": "숨죽이고 소리가 멎기를 기다린다", "outcome": { "text": "나팔이 한 번 더 울고 멀어진다. 아무것도 얻지 못한다.", "effects": [], "next": null } }
+        ]
+      },
+      "c": {
+        "text": "행렬이 지나간다. 맨 끝 사냥꾼이 짐 하나를 흘리고 갔다.",
+        "choices": [
+          { "label": "흘린 약 꾸러미를 집는다", "outcome": { "text": "쓴 탕약 한 첩이 들어 있다.", "effects": [{ "addItem": "bitter-tonic" }], "next": null } },
+          { "label": "허리춤의 금화 주머니를 낚는다", "check": { "stat": "agi", "dc": 15 },
+            "success": { "text": "줄을 끊어 주머니만 가져온다.", "effects": [{ "gold": 8 }], "next": null },
+            "failure": { "text": "줄이 손을 감아 쓸고 간다. 주머니는 놓친다.", "effects": [{ "hp": -2 }], "next": null } },
+          { "label": "행렬이 다 지나갈 때까지 숨어 지켜본다", "outcome": { "text": "사냥꾼들의 걸음과 길을 눈에 새긴다.", "effects": [{ "xp": 3 }], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f4-taxidermy-room", "title": "박제 방", "floors": [4], "path": "rust-hunt", "weight": 1, "theme": null, "exit": false,
+    "variants": [
+      { "id": "bottle", "item": "bitter-tonic", "phrase": "품에 병 하나를 안고 선 사람 박제가 섞여 있다" },
+      { "id": "belt", "item": "funeral-wine", "phrase": "허리춤에 병을 찬 사람 박제가 섞여 있다" },
+      { "id": "hand", "item": "ash-salve", "phrase": "굳은 손에 작은 병을 쥔 사람 박제가 섞여 있다" }
+    ],
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "방 가득 박제된 짐승들이 서 있다. 그 사이에 {변주}. 유리 눈들이 한곳을 본다.",
+        "choices": [
+          { "label": "유리 눈이 보는 곳을 따라 살핀다", "check": { "stat": "per", "dc": 14 },
+            "success": { "text": "사람 박제의 목덜미에 꿰맨 자국이 있다. 속이 비어 있다.", "effects": [], "next": "b" },
+            "failure": { "text": "발치의 박제 이빨에 정강이를 긁힌다.", "effects": [{ "hp": -2 }], "next": null } },
+          { "label": "사람 박제를 곧장 뒤진다", "outcome": { "text": "박제 속에 박아 둔 바늘이 손등을 찌른다. 병은 챙긴다.", "effects": [{ "hp": -2 }, { "addItem": "$item" }], "next": null } },
+          { "label": "건드리지 않고 나온다", "outcome": { "text": "유리 눈들이 등을 따라 돈다.", "effects": [], "next": null } }
+        ]
+      },
+      "b": {
+        "text": "꿰맨 자국을 따라 벌리자 안쪽에 병이 걸려 있다. 삼 끈이 목에 감겨 있다.",
+        "choices": [
+          { "label": "병만 조심스레 뺀다", "outcome": { "text": "바늘 하나 건드리지 않고 병을 꺼낸다.", "effects": [{ "addItem": "$item" }], "next": null } },
+          { "label": "삼 끈을 풀어 챙긴다", "outcome": { "text": "질긴 삼 끈이 길게 풀려 나온다.", "effects": [{ "addItem": "hemp-rope" }], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f4-rust-worms", "title": "녹 먹는 벌레", "floors": [4], "path": "rust-hunt", "weight": 1, "theme": null, "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "쇠 갉는 소리가 사방에서 난다. 녹빛 벌레 떼가 쇠붙이마다 들러붙는다. {무기:은/는} 벌써 가루가 날린다.",
+        "choices": [
+          { "label": "벌레를 털어 내며 곧장 뚫고 간다", "check": { "stat": "agi", "dc": 14 },
+            "success": { "text": "벌레만 후드득 떨어진다. 껍질 틈에 금화 몇 닢이 박혀 있다.", "effects": [{ "gold": 5 }], "next": null },
+            "failure": { "text": "벌레가 소매 속으로 파고든다. 살갗이 따끔하게 파인다.", "effects": [{ "hp": -2 }], "next": null } },
+          { "label": "금화 세 닢을 던져 벌레를 홀린다", "requires": { "gold": 3 },
+            "outcome": { "text": "벌레들이 금화로 몰려드는 사이 지나간다. 움직임이 눈에 익는다.", "effects": [{ "gold": -3 }, { "xp": 3 }], "next": null } },
+          { "label": "벽에 붙어 벌레가 지나가기를 기다린다", "outcome": { "text": "한참 만에 쇠 갉는 소리가 멀어진다.", "effects": [], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f4-boiling-hut", "title": "끓는 솥이 있는 움막", "floors": [4], "path": "rust-hunt", "weight": 1, "theme": null, "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "빈 움막 한가운데 솥이 끓고 있다. 고기 냄새와 쓴 풀 냄새가 함께 오른다. 주인은 보이지 않는다.",
+        "choices": [
+          { "label": "허기를 참고 솥 속을 들여다본다", "check": { "stat": "wil", "dc": 14 },
+            "success": { "text": "끓는 국물 밑에 눌어붙은 것들이 보인다. 멀리서 발소리가 다가온다.", "effects": [], "next": "b" },
+            "failure": { "text": "냄새에 홀려 한 모금 삼킨다. 속이 뒤틀린다.", "effects": [{ "hp": -2 }], "next": null } },
+          { "label": "솥 밑의 불을 끈다", "outcome": { "text": "불이 꺼지자 짐승 냄새가 걷힌다. 움막은 다시 빈집이 된다.", "effects": [], "next": null } }
+        ]
+      },
+      "b": {
+        "text": "솥 바닥에 약초가 눌어붙어 있다. 국물에는 손가락 마디가 하나 떠 있다. 발소리가 문 밖까지 왔다.",
+        "choices": [
+          { "label": "약초만 건져 챙긴다", "outcome": { "text": "뜨거운 약초를 소매에 쓸어 담고 뒷문으로 나간다.", "effects": [{ "addItem": "grave-moss" }], "next": null } },
+          { "label": "마디를 걷어 내고 국물을 마신다", "check": { "stat": "wil", "dc": 14 },
+            "success": { "text": "속이 데워진다. 발소리는 문 앞에서 돌아선다.", "effects": [{ "hp": 6 }], "next": null },
+            "failure": { "text": "삼키자마자 토한다. 뜨거운 국물이 턱을 적신다.", "effects": [{ "hp": -2 }], "next": null } },
+          { "label": "금화 두 닢을 솥 곁에 놓고 한 국자 뜬다", "requires": { "gold": 2 },
+            "outcome": { "text": "주인의 몫을 치르고 마신다. 따뜻한 기운이 번진다. 문 앞의 발소리가 국자 소리에 돌아선다.", "effects": [{ "gold": -2 }, { "hp": 6 }], "next": null } }
+        ]
+      }
+    }
+  }
+]

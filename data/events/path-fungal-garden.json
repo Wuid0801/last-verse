@@ -1,0 +1,290 @@
+[
+  {
+    "id": "f3-glowing-ring", "title": "빛나는 버섯 고리", "floors": [3], "path": "fungal-garden", "weight": 1, "theme": null, "exit": false,
+    "variants": [
+      { "id": "blue", "phrase": "푸르스름하게 빛나는" },
+      { "id": "silver", "phrase": "은빛으로 젖은" },
+      { "id": "pulse", "phrase": "숨 쉬듯 깜빡이는" }
+    ],
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "{변주} 버섯들이 둥글게 고리를 이루고 있다. 고리 안으로 한 발 들이자 시간이 멈춘 듯 고요하다.",
+        "choices": [
+          { "label": "고리 한가운데 앉아 숨을 고른다", "check": { "stat": "wil", "dc": 13 },
+            "success": { "text": "빛이 가라앉으며 몸의 상처가 아문다. 눈을 뜨자 고리는 꺼져 있다.", "effects": [{ "hp": 3 }], "next": null },
+            "failure": { "text": "고요 속에서 오래 졸고 만다. 깨어 보니 몸이 굳고 쑤신다.", "effects": [{ "hp": -2 }], "next": null } },
+          { "label": "버섯 하나를 꺾는다",
+            "outcome": { "text": "버섯을 꺾자 포자가 얼굴에 확 인다. 기침이 한참 이어지지만 뿌리에 붙은 이끼는 쓸 만해 보인다.", "effects": [{ "hp": -1 }, { "addItem": "grave-moss" }], "next": null } },
+          { "label": "고리를 밟지 않고 돌아간다",
+            "outcome": { "text": "고리 바깥으로 돌아 지나간다. 등 뒤에서 빛이 한 번 깜빡인다.", "effects": [], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f3-spore-wind", "title": "포자 바람", "floors": [3], "path": "fungal-garden", "weight": 1, "theme": null, "exit": false,
+    "variants": [
+      { "id": "yellow", "phrase": "누런" },
+      { "id": "glow", "phrase": "푸르게 빛나는" },
+      { "id": "snow", "phrase": "눈가루 같은" }
+    ],
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "굴 안쪽에서 {변주} 포자가 한꺼번에 밀려온다. 숨이 막히고 눈이 따갑다.",
+        "choices": [
+          { "label": "몸을 낮추고 바닥 틈으로 빠진다", "check": { "stat": "agi", "dc": 13 },
+            "success": { "text": "포자 구름 아래로 기어 빠져나온다. 숨이 트이자 길이 눈에 들어온다.", "effects": [{ "xp": 3 }], "next": null },
+            "failure": { "text": "엎드리다 포자를 한껏 들이마신다. 기침이 한참 멎지 않는다.", "effects": [{ "hp": -3 }], "next": null } },
+          { "label": "숨을 참고 정신을 다잡는다", "check": { "stat": "wil", "dc": 12 },
+            "success": { "text": "숨을 참고 끝까지 걸어 나온다. 옷에 붙은 포자를 털어 낸다.", "effects": [{ "xp": 2 }], "next": null },
+            "failure": { "text": "숨이 모자라 한 모금 들이마신다. 머리가 어지러워 비틀거린다.", "effects": [{ "hp": -2 }], "next": null } },
+          { "label": "왔던 길로 물러나 바람이 잦기를 기다린다",
+            "outcome": { "text": "한참 기다리자 바람이 잦아든다. 오래 서 있느라 다리가 저리다.", "effects": [{ "hp": -1 }], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f3-sleeping-gardener", "title": "잠든 정원사", "floors": [3], "path": "fungal-garden", "weight": 1, "theme": null, "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "버섯에 덮인 정원사가 흙벽에 기대어 잠들어 있다. 가슴이 아주 느리게 오르내리고, 허리춤 주머니가 불룩하다.",
+        "choices": [
+          { "label": "발소리를 죽이고 주머니를 뒤진다", "check": { "stat": "agi", "dc": 14 },
+            "success": { "text": "주머니 끈을 풀고 손을 넣는다. 정원사는 깨어나지 않는다.", "effects": [], "next": "pouch" },
+            "failure": { "text": "마른 가지를 밟고 만다. 정원사가 눈을 뜨고, 몸을 덮은 버섯이 일제히 갓을 세운다.", "effects": [], "next": { "combat": "garden-keeper", "then": null } } },
+          { "label": "어깨를 흔들어 깨운다",
+            "outcome": { "text": "버섯이 우수수 떨어진다. 정원사가 말없이 몸을 일으켜 낫을 쥔다.", "effects": [], "next": { "combat": "garden-keeper", "then": "pouch" } } },
+          { "label": "그대로 두고 지나간다",
+            "outcome": { "text": "잠든 숨소리를 뒤로하고 걸음을 옮긴다.", "effects": [], "next": null } }
+        ]
+      },
+      "pouch": {
+        "text": "주머니에 마른 약초 꾸러미와 금화 몇 닢이 들어 있다. 하나만 챙길 수 있을 것 같다.",
+        "choices": [
+          { "label": "약초 꾸러미를 가져간다", "outcome": { "text": "꾸러미를 풀자 쓴 냄새가 코를 찌른다. 달여 먹을 만한 약초다.", "effects": [{ "addItem": "bitter-tonic" }], "next": null } },
+          { "label": "금화만 꺼낸다", "outcome": { "text": "주머니 바닥에서 금화를 쥐어 올린다.", "effects": [{ "gold": 5 }], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f3-three-mushrooms", "title": "세 가지 버섯", "floors": [3], "path": "fungal-garden", "weight": 1, "theme": null, "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "바위 턱에 버섯이 세 종류 나란히 자란다. 흰 것, 붉은 점이 박힌 것, 속이 비치는 푸른 것. 이 가운데 하나는 독이다.",
+        "choices": [
+          { "label": "냄새와 갓 밑 주름을 살핀다", "check": { "stat": "per", "dc": 13 },
+            "success": { "text": "붉은 점 버섯에서 쓴 냄새가 난다. 푸른 것도 주름이 이상하다. 흰 버섯이 안전해 보인다.", "effects": [], "next": "pick" },
+            "failure": { "text": "독을 가려내지 못하고 하나를 입에 넣는다. 속이 뒤집힌다.", "effects": [{ "hp": -3 }], "next": null } },
+          { "label": "붉은 점 버섯을 먹어 본다",
+            "outcome": { "text": "혀가 얼얼하더니 속이 뒤틀린다. 한참 게워 내고 나자 머리가 이상하게 맑다.", "effects": [{ "hp": -3 }, { "xp": 4 }], "next": null } },
+          { "label": "건드리지 않고 지나간다",
+            "outcome": { "text": "독이 어느 쪽인지 모른 채 지나간다.", "effects": [], "next": null } }
+        ]
+      },
+      "pick": {
+        "text": "흰 버섯은 갓이 향긋하고 속이 단단하다. 지금 먹을 수도 있고, 말려서 가져갈 수도 있다.",
+        "choices": [
+          { "label": "지금 먹는다", "outcome": { "text": "씹을수록 속이 따뜻해진다.", "effects": [{ "hp": 3 }], "next": null } },
+          { "label": "말려서 챙긴다", "outcome": { "text": "갓을 얇게 저며 옷깃에 말아 둔다. 이끼처럼 두고 쓸 만하다.", "effects": [{ "addItem": "grave-moss" }], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f3-mushroom-corpse", "title": "버섯이 자란 시체", "floors": [3], "path": "fungal-garden", "weight": 1, "theme": null, "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "벽에 기대앉은 시체의 가슴에서 버섯이 가득 자라 있다. 갓들이 한쪽으로 기울어 손짓하듯 흔들린다.",
+        "choices": [
+          { "label": "손짓에 홀리지 않고 품을 뒤진다", "check": { "stat": "wil", "dc": 14 },
+            "success": { "text": "손짓이 눈에 들어와도 마음은 따라가지 않는다. 시체의 품에서 금화를 꺼낸다.", "effects": [{ "gold": 7 }], "next": null },
+            "failure": { "text": "갓들이 한꺼번에 이쪽을 향한다. 시체의 가슴에서 덩굴이 풀려 나온다.", "effects": [], "next": { "combat": "spore-vine", "then": null } } },
+          { "label": "등잔 기름을 끼얹어 태운다", "requires": { "items": ["lamp-oil"] },
+            "outcome": { "text": "불이 붙자 버섯이 비명처럼 터진다. 식은 재 속에서 금화 몇 닢이 나온다.", "effects": [{ "removeItem": "lamp-oil" }, { "gold": 5 }], "next": null } },
+          { "label": "칼끝으로 버섯을 쳐낸다",
+            "outcome": { "text": "버섯 하나가 꺾이자 시체의 가슴이 꿈틀한다. 덩굴이 몸을 일으킨다.", "effects": [], "next": { "combat": "spore-vine", "then": null } } },
+          { "label": "눈을 돌리고 지나간다",
+            "outcome": { "text": "등 뒤에서 갓들이 마른 소리를 내며 흔들린다.", "effects": [], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f3-upside-down-flowers", "title": "거꾸로 핀 꽃밭", "floors": [3], "path": "fungal-garden", "weight": 1, "theme": null, "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "천장에 꽃들이 거꾸로 피어 아래로 늘어졌다. 꽃술 사이에 작은 주머니가 걸려 흔들린다.",
+        "choices": [
+          { "label": "꽃을 건드리지 않고 뛰어올라 낚아챈다", "check": { "stat": "agi", "dc": 14 },
+            "success": { "text": "꽃잎 하나 스치지 않고 주머니를 낚아챈다.", "effects": [], "next": "bag" },
+            "failure": { "text": "발이 미끄러져 꽃에 얼굴을 박는다. 꽃가루가 터져 눈이 쓰라리다.", "effects": [{ "hp": -2 }], "next": null } },
+          { "label": "돌을 던져 주머니를 떨어뜨린다",
+            "outcome": { "text": "돌이 주머니를 쳐 떨어뜨리지만 병이 깨져 버린다. 꽃가루에 팔이 따끔한 채 흩어진 금화 몇 닢만 줍는다.", "effects": [{ "hp": -1 }, { "gold": 4 }], "next": null } },
+          { "label": "꽃 아래를 지나간다",
+            "outcome": { "text": "꽃송이가 머리 위에서 흔들린다. 고개를 숙이고 서둘러 걷는다.", "effects": [], "next": null } }
+        ]
+      },
+      "bag": {
+        "text": "주머니 안에는 마른 꽃잎에 싼 붉은 물약 한 병과 금화가 들어 있다. 한 가지만 챙길 시간이 있다.",
+        "choices": [
+          { "label": "물약을 챙긴다", "outcome": { "text": "병이 아직 미지근하다.", "effects": [{ "addItem": "red-draught" }], "next": null } },
+          { "label": "금화를 챙긴다", "outcome": { "text": "꽃잎 사이에서 금화가 쏟아진다.", "effects": [{ "gold": 7 }], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f3-white-hyphae", "title": "흰 균사 길", "floors": [3], "path": "fungal-garden", "weight": 1, "theme": null, "exit": false,
+    "variants": [
+      { "id": "fluffy", "phrase": "눈송이처럼 포슬한" },
+      { "id": "beat", "phrase": "맥박이 비치는" },
+      { "id": "dew", "phrase": "이슬 맺힌" }
+    ],
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "{변주} 흰 균사가 바닥을 따라 길게 뻗어 있다. 어디론가 안내하는 듯하다.",
+        "choices": [
+          { "label": "균사가 굵어지는 쪽을 따라간다", "check": { "stat": "per", "dc": 13 },
+            "success": { "text": "균사 끝에서 허물어진 틈이 나온다. 안에 금화 여섯 닢이 흩어져 있다.", "effects": [{ "gold": 6 }], "next": null },
+            "failure": { "text": "균사가 갈라지며 막다른 굴로 이어진다. 돌아 나오느라 지친다.", "effects": [{ "hp": -2 }], "next": null } },
+          { "label": "균사를 갈라 속을 더듬는다",
+            "outcome": { "text": "속에서 금화 몇 닢이 만져진다. 균사가 바르르 떨며 포자를 뿜는다.", "effects": [{ "gold": 3 }, { "hp": -1 }], "next": null } },
+          { "label": "균사를 밟지 않고 벽을 따라간다",
+            "outcome": { "text": "벽을 짚으며 균사 곁을 돌아간다. 발밑의 흰 줄은 끝없이 이어진다.", "effects": [], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f3-spore-dream", "title": "포자 속 꿈", "floors": [3], "path": "fungal-garden", "weight": 1, "theme": null, "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "포자가 깊이 스며들자 눈앞에 낯익은 집이 떠오른다. 문 안에서 누군가 이름을 부르며 손을 내민다.",
+        "choices": [
+          { "label": "이름을 불러 대답한다",
+            "outcome": { "text": "대답하자 집이 가까워지고 문이 활짝 열린다.", "effects": [], "next": "house" } },
+          { "label": "눈을 질끈 감는다", "check": { "stat": "wil", "dc": 14 },
+            "success": { "text": "집이 접히듯 사라진다. 정신이 맑아진다.", "effects": [{ "xp": 3 }], "next": null },
+            "failure": { "text": "눈을 감아도 집은 남아 있다. 머리가 지끈거린다.", "effects": [{ "hp": -2 }], "next": null } },
+          { "label": "숨을 참고 뒤로 물러난다",
+            "outcome": { "text": "포자 밖으로 몇 걸음 물러난다. 집은 멀어지지만 입안이 쓰다.", "effects": [{ "hp": -1 }], "next": null } }
+        ]
+      },
+      "house": {
+        "text": "집 안은 따뜻하다. 식탁에 밥이 차려져 있고, 낮은 목소리가 앉으라고 한다.",
+        "choices": [
+          { "label": "식탁에 앉는다",
+            "outcome": { "text": "의자가 몸에 꼭 맞는다. 숟갈이 저절로 손에 쥐어진다.", "effects": [], "next": "table" } },
+          { "label": "문턱에서 멈춘다", "check": { "stat": "wil", "dc": 14 },
+            "success": { "text": "문턱의 온기를 등지고 돌아선다. 눈을 뜨자 정원은 그대로다.", "effects": [{ "xp": 4 }], "next": null },
+            "failure": { "text": "발이 문턱을 넘고 만다. 몸이 의자로 끌려가 앉는다.", "effects": [{ "hp": -2 }], "next": "table" } }
+        ]
+      },
+      "table": {
+        "text": "밥은 따뜻하고, 한 숟갈마다 몸이 가벼워진다. 어느새 손가락 끝이 투명해진다.",
+        "choices": [
+          { "label": "숟갈을 내려놓고 일어선다", "check": { "stat": "wil", "dc": 14 },
+            "success": { "text": "일어서자 식탁이 꺼진다. 입안의 단맛은 남지만 정신은 또렷하다.", "effects": [{ "xp": 5 }, { "hp": -2 }], "next": null },
+            "failure": { "text": "일어서려 해도 몸이 따라 주지 않는다. 포자가 흩어진 뒤에야 풀려나지만 몸이 훨씬 야위었다.", "effects": [{ "hp": -4 }], "next": null } },
+          { "label": "끝까지 먹는다",
+            "outcome": { "text": "밥을 비우자 상처가 아문다. 그러나 무언가 한 조각이 영영 비어 버린 느낌이다.", "effects": [{ "hp": 3 }, { "maxHp": -1 }], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f3-mushroom-peddler", "title": "버섯 장수", "floors": [3], "path": "fungal-garden", "weight": 1, "theme": null, "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "구부정한 장수가 광주리에 버섯을 쌓아 두고 앉아 있다. 갓 아래로 얼굴이 보이지 않는다. 사고팔 것이 있느냐고 손짓한다.",
+        "choices": [
+          { "label": "무덤 이끼를 산다", "requires": { "gold": 4 },
+            "outcome": { "text": "장수가 금화를 받아 광주리 밑에서 이끼 한 덩이를 꺼내 준다.", "effects": [{ "gold": -4 }, { "addItem": "grave-moss" }], "next": null } },
+          { "label": "무덤 이끼를 판다", "requires": { "items": ["grave-moss"] },
+            "outcome": { "text": "장수가 이끼를 코에 대어 보고 금화를 세어 건넨다.", "effects": [{ "removeItem": "grave-moss" }, { "gold": 3 }], "next": null } },
+          { "label": "흥정 없이 지나간다",
+            "outcome": { "text": "장수가 고개를 끄덕이고 다시 버섯을 쓰다듬는다.", "effects": [], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f3-moss-armor", "title": "이끼 덮인 갑옷", "floors": [3], "path": "fungal-garden", "weight": 1, "theme": null, "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "이끼에 덮인 갑옷이 벽가에 우뚝 서 있다. 투구 틈에서 흰 균사가 늘어져 있다. 안에 누가 있었는지, 아직 있는지 알 수 없다.",
+        "choices": [
+          { "label": "투구를 힘껏 벗긴다", "check": { "stat": "str", "dc": 13 },
+            "success": { "text": "이끼가 찢어지며 투구가 벗겨진다. 안에는 사람의 기척이 없다.", "effects": [], "next": "inside" },
+            "failure": { "text": "이끼가 갑옷과 한 몸처럼 굳어 있다. 힘을 쓰다 어깨를 삐끗한다.", "effects": [{ "hp": -2 }], "next": null } },
+          { "label": "쇠지렛대로 이음매를 벌린다", "requires": { "items": ["pry-bar"] },
+            "outcome": { "text": "이음매가 소리를 내며 벌어진다. 지렛대는 휘어 쓸 수 없게 된다.", "effects": [{ "removeItem": "pry-bar" }], "next": "inside" } },
+          { "label": "건드리지 않고 지나간다",
+            "outcome": { "text": "갑옷 앞을 조심스레 지나간다. 균사가 한 번 흔들린다.", "effects": [], "next": null } }
+        ]
+      },
+      "inside": {
+        "text": "갑옷 속에는 마른 뼈가 한 줌 쌓여 있다. 가슴판 안쪽에 고약 통이 매달려 있다.",
+        "choices": [
+          { "label": "고약 통을 챙긴다", "outcome": { "text": "통 속의 고약이 아직 굳지 않았다.", "effects": [{ "addItem": "ash-salve" }], "next": null } },
+          { "label": "뼈를 이끼 아래 묻어 준다", "outcome": { "text": "뼈를 모아 이끼 아래 눕힌다. 마음이 조금 가라앉는다.", "effects": [{ "xp": 4 }], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f3-glowing-pond", "title": "빛나는 연못", "floors": [3], "path": "fungal-garden", "weight": 1, "theme": null, "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "연못 바닥에서 푸른빛이 깜빡인다. 물은 맑아 바닥의 금붙이까지 비친다.",
+        "choices": [
+          { "label": "깜빡임이 느려지는 때를 읽는다", "check": { "stat": "per", "dc": 13 },
+            "success": { "text": "빛이 느려지는 순간 손을 넣어 금화 여덟 닢을 건진다.", "effects": [{ "gold": 8 }], "next": null },
+            "failure": { "text": "빛이 한꺼번에 꺼지고 물이 살갗을 쓰리게 한다. 건진 것 없이 손만 부어오른다.", "effects": [{ "hp": -2 }], "next": null } },
+          { "label": "금화 세 닢을 물에 가라앉힌다", "requires": { "gold": 3 },
+            "outcome": { "text": "금화가 가라앉자 빛이 천천히 일렁인다. 머릿속이 맑아진다.", "effects": [{ "gold": -3 }, { "xp": 4 }], "next": null } },
+          { "label": "손대지 않고 지나간다",
+            "outcome": { "text": "물가를 따라 걷는 동안 빛이 발끝을 따라온다.", "effects": [], "next": null } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f3-garden-master", "title": "정원의 주인", "floors": [3], "path": "fungal-garden", "weight": 1, "theme": null, "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "정원 한가운데 사람 키의 배는 되는 버섯 머리가 솟아 있다. 갓 밑의 구멍이 눈처럼 이쪽을 본다. 발밑의 빛이 일제히 숨을 멈춘다.",
+        "choices": [
+          { "label": "눈을 마주 보고 길을 청한다", "check": { "stat": "wil", "dc": 14 },
+            "success": { "text": "구멍 속의 어둠을 버티고 선다. 갓이 천천히 기울어 길을 터 준다.", "effects": [], "next": "yield" },
+            "failure": { "text": "시선에 짓눌려 무릎이 꺾인다. 갓이 갈라지며 뿌리 같은 팔이 땅을 뚫고 나온다.", "effects": [], "next": { "combat": "garden-keeper", "then": null } } },
+          { "label": "정면으로 베어 든다",
+            "outcome": { "text": "칼날이 갓을 가르자 땅속에서 팔이 솟는다. 정원이 몸을 일으킨다.", "effects": [], "next": { "combat": "garden-keeper", "then": "yield" } } },
+          { "label": "몸을 낮추고 가장자리로 돌아간다",
+            "outcome": { "text": "가장자리 버섯이 발목을 스치며 포자를 뿌린다. 따끔함을 참고 빠져나간다.", "effects": [{ "hp": -2 }], "next": null } }
+        ]
+      },
+      "yield": {
+        "text": "뿌리 사이에 낡은 물병이 놓여 있다. 오래전 정원사가 두고 간 듯하다.",
+        "choices": [
+          { "label": "물병을 가져간다", "outcome": { "text": "병 속에 붉은 물이 남아 있다.", "effects": [{ "addItem": "red-draught" }], "next": null } },
+          { "label": "물병을 두고 고개를 숙인다", "outcome": { "text": "고개를 숙이자 갓이 한 번 더 기울어 답한다.", "effects": [{ "xp": 4 }], "next": null } }
+        ]
+      }
+    }
+  }
+]

@@ -1,0 +1,1020 @@
+[
+  {
+    "id": "f5-named-steps",
+    "title": "계단마다 이름",
+    "floors": [
+      5
+    ],
+    "path": "sunken-spire",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "variants": [
+      {
+        "id": "chisel",
+        "phrase": "깊이 판"
+      },
+      {
+        "id": "nail",
+        "phrase": "얕게 긁은"
+      },
+      {
+        "id": "blade",
+        "phrase": "가늘게 새긴"
+      }
+    ],
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "{변주} 이름이 계단마다 하나씩 새겨져 있다. 내려갈수록 이름이 새것이 된다. 맨 아래 계단은 아직 비어 있다.",
+        "choices": [
+          {
+            "label": "이름을 하나씩 읽으며 내려간다",
+            "check": {
+              "stat": "per",
+              "dc": 14
+            },
+            "success": {
+              "text": "이름들 사이로 서로 닮은 글씨체가 이어지는 것이 보인다. 앞서 간 이들이 서로의 이름을 새겨 준 것이다.",
+              "effects": [],
+              "next": "b"
+            },
+            "failure": {
+              "text": "글자가 뭉개져 보이고 발이 계단 모서리를 놓친다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "난간만 짚고 눈을 감은 채 내려간다",
+            "outcome": {
+              "text": "이름 위를 밟는 감촉만 발바닥에 남는다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "맨 아래 빈 계단 옆에 끌이 놓여 있다. 이름을 새길 자리가 하나 남았다.",
+        "choices": [
+          {
+            "label": "내 이름을 새긴다",
+            "outcome": {
+              "text": "돌이 단단해 손바닥이 갈라진다. 새긴 이름이 계단에 박히자 어딘가가 가벼워진다.",
+              "effects": [
+                {
+                  "hp": -1
+                },
+                {
+                  "xp": 5
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "앞서 간 이들의 이름을 소리 내어 읽는다",
+            "outcome": {
+              "text": "이름마다 한 번씩 부르고 지나간다. 대답은 없다.",
+              "effects": [
+                {
+                  "xp": 3
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f5-hanging-banners",
+    "title": "아래로 늘어진 깃발들",
+    "floors": [
+      5
+    ],
+    "path": "sunken-spire",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "무너진 나라의 깃발들이 천장에서 아래로 늘어져 바닥을 쓸고 있다. 문장이 모두 처음 보는 것이다. 깃대 끝마다 낡은 주머니가 묶여 있다.",
+        "choices": [
+          {
+            "label": "깃발 사이를 지나며 문장을 외운다",
+            "check": {
+              "stat": "wil",
+              "dc": 15
+            },
+            "success": {
+              "text": "문장들이 머릿속에 줄지어 선다. 그 순서대로 깃대를 짚자 끝 주머니 하나가 저절로 풀려 금화 아홉 닢이 쏟아진다.",
+              "effects": [
+                {
+                  "gold": 9
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "깃발이 얼굴을 감아 숨이 막힌다. 겨우 뿌리치고 나온다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "깃대에 묶인 주머니를 푼다",
+            "outcome": {
+              "text": "가장 낮은 주머니에서 금화 세 닢이 나온다.",
+              "effects": [
+                {
+                  "gold": 3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "금화 다섯 닢을 깃발 아래 바친다",
+            "requires": {
+              "gold": 5
+            },
+            "outcome": {
+              "text": "깃발이 한꺼번에 걷히고 안쪽 바닥에 제삿술 병이 놓여 있다.",
+              "effects": [
+                {
+                  "gold": -5
+                },
+                {
+                  "addItem": "funeral-wine"
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f5-window-down",
+    "title": "땅을 향한 창",
+    "floors": [
+      5
+    ],
+    "path": "sunken-spire",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "창문이 바닥 쪽 벽에 아래를 향해 나 있다. 창밖으로 지나온 층들이 거꾸로 매달려 보인다. 맨 위층에서 누군가 걷고 있다.",
+        "choices": [
+          {
+            "label": "창밖을 오래 내려다본다",
+            "check": {
+              "stat": "per",
+              "dc": 14
+            },
+            "success": {
+              "text": "걷고 있는 것은 나다. 한 걸음 앞선 내가 뒤돌아 손짓한다.",
+              "effects": [],
+              "next": "b"
+            },
+            "failure": {
+              "text": "거꾸로 선 풍경에 어지러워 벽에 이마를 찧는다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "창에서 물러나 계단에 앉는다",
+            "outcome": {
+              "text": "찬 돌 위에서 숨을 고른다.",
+              "effects": [
+                {
+                  "hp": 1
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "창밖의 나는 어느 선반 쪽을 가리킨 채 사라진다. 선반은 창틀에서 손이 닿을 듯 말 듯한 곳에 있다.",
+        "choices": [
+          {
+            "label": "창틀에 올라 손을 뻗는다",
+            "check": {
+              "stat": "agi",
+              "dc": 15
+            },
+            "success": {
+              "text": "손끝이 선반에 걸린다. 붉은 물약 병을 끌어당긴다.",
+              "effects": [
+                {
+                  "addItem": "red-draught"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "발이 미끄러져 창틀에 정강이를 찧는다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "손짓이 가리킨 곳을 눈에 새기고 쉰다",
+            "outcome": {
+              "text": "창밖의 층을 한참 바라본다. 지나온 길이 몸에 내려앉는 듯하다.",
+              "effects": [
+                {
+                  "hp": 4
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f5-warden-question",
+    "title": "탑지기의 물음",
+    "floors": [
+      5
+    ],
+    "path": "sunken-spire",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "열쇠 꾸러미를 든 탑지기가 계단 한가운데를 막고 서 있다. \"내려간 자가 다시 올라온 적이 있느냐.\" 열쇠들이 대답을 기다리듯 흔들린다.",
+        "choices": [
+          {
+            "label": "없다고 흔들림 없이 대답한다",
+            "check": {
+              "stat": "wil",
+              "dc": 15
+            },
+            "success": {
+              "text": "탑지기가 고개를 끄덕이고 꾸러미에서 녹슨 열쇠 하나를 떼어 준다.",
+              "effects": [
+                {
+                  "addItem": "rusted-key"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "목소리가 떨린 것을 탑지기가 놓치지 않는다. 열쇠 꾸러미가 쇠뭉치로 바뀐다.",
+              "effects": [],
+              "next": {
+                "combat": "spire-warden",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "대답하지 않고 탑지기 곁을 비켜 간다",
+            "outcome": {
+              "text": "탑지기는 한참 내려다보다 몸을 비킨다. 등 뒤에서 열쇠 소리만 따라온다.",
+              "effects": [],
+              "next": null
+            }
+          },
+          {
+            "label": "금화 여섯 닢을 열쇠 꾸러미에 건다",
+            "requires": {
+              "gold": 6
+            },
+            "outcome": {
+              "text": "탑지기가 닢을 세어 보고 꾸러미에서 기름병을 내려놓는다.",
+              "effects": [
+                {
+                  "gold": -6
+                },
+                {
+                  "addItem": "lamp-oil"
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f5-falling-person",
+    "title": "떨어지는 사람",
+    "floors": [
+      5
+    ],
+    "path": "sunken-spire",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "한 사람이 비명도 없이 계단 옆 허공으로 떨어져 지나간다. 팔을 뻗으면 닿을 거리다. 놓치면 끝없이 아래로 갈 것이다.",
+        "choices": [
+          {
+            "label": "팔을 뻗어 붙잡는다",
+            "check": {
+              "stat": "str",
+              "dc": 16
+            },
+            "success": {
+              "text": "손목을 움켜쥐고 버틴다. 어깨가 빠질 듯하지만 끌어올린다.",
+              "effects": [],
+              "next": "b"
+            },
+            "failure": {
+              "text": "무게에 끌려 난간에 어깨를 찧고 손을 놓친다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "옆 계단에서 몸을 날려 낚아챈다",
+            "check": {
+              "stat": "agi",
+              "dc": 15
+            },
+            "success": {
+              "text": "허공에서 옷깃을 잡아채고 난간에 매달린다.",
+              "effects": [],
+              "next": "b"
+            },
+            "failure": {
+              "text": "발이 헛디뎌 난간 아래로 반쯤 쓸려 내려간다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "삼밧줄을 던져 건다",
+            "requires": {
+              "items": [
+                "hemp-rope"
+              ]
+            },
+            "outcome": {
+              "text": "줄이 사람의 허리에 걸려 멈춘다. 천천히 끌어올린다.",
+              "effects": [
+                {
+                  "removeItem": "hemp-rope"
+                },
+                {
+                  "xp": 3
+                }
+              ],
+              "next": "b"
+            }
+          },
+          {
+            "label": "손을 대지 않고 지켜본다",
+            "outcome": {
+              "text": "아래에서 한참 뒤에야 둔한 소리가 올라온다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "구해 낸 사람이 눈을 뜬다. 얼마나 오래 떨어졌는지 모른다고 한다. 허리춤에서 무언가 짤랑인다.",
+        "choices": [
+          {
+            "label": "계단에 눕히고 숨이 돌아올 때까지 곁을 지킨다",
+            "outcome": {
+              "text": "사람이 몇 번 더 숨을 들이쉬고 어둠 속으로 걸어 내려간다.",
+              "effects": [
+                {
+                  "xp": 4
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "허리춤의 주머니를 받고 계단 밖으로 밀어낸다",
+            "outcome": {
+              "text": "사람이 비명도 없이 다시 허공으로 떨어진다. 주머니에는 금화 다섯 닢이 들어 있다.",
+              "effects": [
+                {
+                  "gold": 5
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f5-stone-heart",
+    "title": "돌 심장",
+    "floors": [
+      5
+    ],
+    "path": "sunken-spire",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "탑 한가운데 돌 심장이 매달려 뛰고 있다. 뛸 때마다 계단이 한 칸씩 가라앉는다. 심장 아래에서 탑지기가 지키고 서 있다.",
+        "choices": [
+          {
+            "label": "박동에 숨을 맞춘다",
+            "check": {
+              "stat": "wil",
+              "dc": 16
+            },
+            "success": {
+              "text": "박동이 느려지고 탑지기가 고개를 돌린다. 계단이 가라앉기를 멈춘다.",
+              "effects": [
+                {
+                  "xp": 6
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "박동이 어긋나 가슴이 찢어질 듯하다. 탑지기가 쇠뭉치를 끌고 다가온다.",
+              "effects": [],
+              "next": {
+                "combat": "spire-warden",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "심장 소리를 등지고 벽을 따라 돈다",
+            "outcome": {
+              "text": "탑지기가 이쪽을 보지 않는다. 박동이 등을 두드린다.",
+              "effects": [],
+              "next": null
+            }
+          },
+          {
+            "label": "금화 일곱 닢을 심장 아래에 놓는다",
+            "requires": {
+              "gold": 7
+            },
+            "outcome": {
+              "text": "심장이 한 박자 쉰다. 그 틈에 아래 선반에서 붉은 물약을 집는다.",
+              "effects": [
+                {
+                  "gold": -7
+                },
+                {
+                  "addItem": "red-draught"
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f5-counting-child",
+    "title": "계단 세는 아이",
+    "floors": [
+      5
+    ],
+    "path": "sunken-spire",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "variants": [
+      {
+        "id": "barefoot",
+        "phrase": "맨발의 아이"
+      },
+      {
+        "id": "blind",
+        "phrase": "눈을 감은 아이"
+      },
+      {
+        "id": "wet",
+        "phrase": "머리가 젖은 아이"
+      }
+    ],
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "{변주:이/가} 계단에 앉아 손가락을 꼽으며 센다. \"사백열둘, 사백열셋.\" 내가 내려온 계단은 그보다 훨씬 많다.",
+        "choices": [
+          {
+            "label": "내가 센 수를 알려 준다",
+            "check": {
+              "stat": "per",
+              "dc": 15
+            },
+            "success": {
+              "text": "아이가 손가락을 접었다 편다. 틀린 수를 처음으로 고친다.",
+              "effects": [],
+              "next": "b"
+            },
+            "failure": {
+              "text": "내가 센 수도 어긋나 있다. 아이가 웃고, 둘 다 처음부터 다시 세다 머리가 엉킨다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "아이가 세는 대로 두고 지나간다",
+            "outcome": {
+              "text": "등 뒤에서 같은 수가 되풀이된다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "아이가 속삭인다. 맨 아래까지 몇 칸이 남았는지 안다고 한다. 손가락 사이에 무언가를 쥐고 있다.",
+        "choices": [
+          {
+            "label": "아이가 알려 주는 칸 수를 귀담아듣는다",
+            "outcome": {
+              "text": "칸 수를 외우며 걷는다. 길이 한결 짧게 느껴진다.",
+              "effects": [
+                {
+                  "xp": 4
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "아이 손에 금화 세 닢을 쥐여 준다",
+            "requires": {
+              "gold": 3
+            },
+            "outcome": {
+              "text": "아이가 쥐고 있던 이끼 뭉치를 내민다. 닢은 계단 틈으로 굴러 떨어진다.",
+              "effects": [
+                {
+                  "gold": -3
+                },
+                {
+                  "addItem": "grave-moss"
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f5-crumbling-landing",
+    "title": "무너지는 층계참",
+    "floors": [
+      5
+    ],
+    "path": "sunken-spire",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "발밑 층계참에 금이 간다. 가운데부터 아래로 무너져 내린다. 건너편 계단까지 세 걸음이다.",
+        "choices": [
+          {
+            "label": "뛰어서 건넌다",
+            "check": {
+              "stat": "agi",
+              "dc": 15
+            },
+            "success": {
+              "text": "마지막 걸음에 발밑이 꺼지지만 건너편 계단을 붙든다. 무너진 돌 틈에서 금화 여덟 닢이 굴러 나온다.",
+              "effects": [
+                {
+                  "gold": 8
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "한쪽 다리가 빠지고 정강이가 돌에 쓸린다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "벽을 짚고 가장자리로 천천히 돌아간다",
+            "outcome": {
+              "text": "돌가루를 뒤집어쓰며 가장자리를 따라 건넌다. 무너지는 소리가 등 뒤에서 멀어진다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f5-echo-room",
+    "title": "메아리 방",
+    "floors": [
+      5
+    ],
+    "path": "sunken-spire",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "둥근 방에서 내가 낸 헛기침이 다른 목소리로 돌아온다. 한 마디를 하면 한 마디가 돌아온다. 돌아오는 말이 점점 나보다 앞선다.",
+        "choices": [
+          {
+            "label": "돌아오는 말을 따라 하지 않는다",
+            "check": {
+              "stat": "wil",
+              "dc": 16
+            },
+            "success": {
+              "text": "메아리가 말을 멈춘다. 방 한가운데에 소리가 가라앉아 고여 있다.",
+              "effects": [],
+              "next": "b"
+            },
+            "failure": {
+              "text": "입이 저절로 열려 메아리의 말을 따라 한다. 목소리들이 하나로 뭉쳐 일어선다.",
+              "effects": [],
+              "next": {
+                "combat": "echo",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "입을 막고 벽을 짚어 방을 돈다",
+            "outcome": {
+              "text": "돌아오는 말이 점점 작아진다. 아무것도 얻지 못한 채 반대편 문에 닿는다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "고여 있는 소리 속에 금속 소리가 섞여 있다. 바닥에 금화가 떨어져 울린다. 소리를 더 들으면 앞선 말들도 들릴 것 같다.",
+        "choices": [
+          {
+            "label": "금화를 줍는다",
+            "outcome": {
+              "text": "금화 다섯 닢이다. 줍는 동안에도 소리가 따라 운다.",
+              "effects": [
+                {
+                  "gold": 5
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "고여 있는 소리를 가만히 듣는다",
+            "outcome": {
+              "text": "앞서 내려간 이들의 마지막 말이 차례로 지나간다.",
+              "effects": [
+                {
+                  "xp": 4
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f5-same-pack",
+    "title": "똑같은 짐",
+    "floors": [
+      5
+    ],
+    "path": "sunken-spire",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "variants": [
+      {
+        "id": "knot",
+        "phrase": "매듭까지 내 것과 같은",
+        "item": "bitter-tonic"
+      },
+      {
+        "id": "stain",
+        "phrase": "끈의 얼룩까지 내 것과 같은",
+        "item": "ash-salve"
+      },
+      {
+        "id": "strap",
+        "phrase": "어깨끈이 닳은 자리까지 내 것과 같은",
+        "item": "funeral-wine"
+      }
+    ],
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "{변주} 짐 하나가 계단 모서리에 놓여 있다. 주인은 보이지 않는다. 열어 보면 안에 든 것도 같을까.",
+        "choices": [
+          {
+            "label": "짐을 살피며 다른 점을 찾는다",
+            "check": {
+              "stat": "per",
+              "dc": 15
+            },
+            "success": {
+              "text": "끈 안쪽에 낯선 매듭이 하나 있다. 풀어 보니 매듭 속에 쓸 만한 것이 숨겨져 있다.",
+              "effects": [
+                {
+                  "addItem": "$item"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "보면 볼수록 내 짐과 구별되지 않는다. 눈이 아파 한참 감는다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "짐을 열어 본다",
+            "outcome": {
+              "text": "안에는 아무것도 없다. 내 짐 속의 빈 자리와 똑같은 모양의 빈 자리뿐이다. 속이 서늘하다.",
+              "effects": [
+                {
+                  "hp": -1
+                },
+                {
+                  "xp": 4
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "손대지 않고 지나간다",
+            "outcome": {
+              "text": "짐은 내가 지나간 뒤에도 그 자리에 놓여 있다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f5-open-summit",
+    "title": "열린 꼭대기",
+    "floors": [
+      5
+    ],
+    "path": "sunken-spire",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "계단 끝에서 탑의 꼭대기가 보인다. 꼭대기는 위가 아니라 아래, 바닥에 있다. 바닥에 문이 하나 열려 있고 빛이 올라온다.",
+        "choices": [
+          {
+            "label": "문가로 다가간다",
+            "check": {
+              "stat": "wil",
+              "dc": 15
+            },
+            "success": {
+              "text": "발밑이 흔들리지만 마음을 다잡고 문턱에 선다.",
+              "effects": [],
+              "next": "b"
+            },
+            "failure": {
+              "text": "발밑이 흔들려 계단 몇 칸을 미끄러진다. 손바닥이 쓸린다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "빛을 등지고 계단에 앉는다",
+            "outcome": {
+              "text": "빛이 등을 데운다. 돌아보지 않고 한참 앉아 있다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "문턱 아래는 끝없는 구멍이고 빛은 구멍 밑에서 올라온다. 구멍 가장자리에 앞서 내려간 이들의 발자국이 모여 있다.",
+        "choices": [
+          {
+            "label": "발자국을 따라 가장자리를 걷는다",
+            "check": {
+              "stat": "wil",
+              "dc": 16
+            },
+            "success": {
+              "text": "발자국에 발을 맞출 때마다 구멍이 조용해진다. 발자국이 끝나는 자리에 이름 없는 돌이 있다.",
+              "effects": [],
+              "next": "c"
+            },
+            "failure": {
+              "text": "발자국이 하나씩 사라지고 어지러워 주저앉는다. 구멍 쪽으로 한 뼘 쓸려 간다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "가장자리에 엎드려 구멍 밑의 소리를 듣는다",
+            "outcome": {
+              "text": "밑에서 올라오는 소리가 낯익다. 먼저 간 이들이 서로를 부르고 있다.",
+              "effects": [
+                {
+                  "xp": 3
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      },
+      "c": {
+        "text": "돌 위에는 먼저 온 누군가가 앉아 쉰 자국이 남아 있다. 구멍에서 올라오는 바람이 따뜻하다. 몸을 내밀면 구멍 밑이 보일 듯하다.",
+        "choices": [
+          {
+            "label": "돌에 앉아 쉬어 간다",
+            "outcome": {
+              "text": "바람이 땀을 말린다. 앞서 온 이가 느꼈을 것을 느낀다.",
+              "effects": [
+                {
+                  "xp": 3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "구멍 속으로 몸을 깊이 내민다",
+            "outcome": {
+              "text": "밑에서 올라온 빛이 눈을 찌르고 몸이 기운다. 간신히 몸을 끌어올린다.",
+              "effects": [
+                {
+                  "hp": -3
+                },
+                {
+                  "xp": 7
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f5-eyes-for-stars",
+    "title": "별 대신 눈",
+    "floors": [
+      5
+    ],
+    "path": "sunken-spire",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "창밖 어둠에 별 대신 눈들이 떠 있다. 눈들이 깜박이는 순서가 내 걸음과 같다. 한 걸음 내디딜 때마다 모두 이쪽을 본다.",
+        "choices": [
+          {
+            "label": "눈을 마주 보며 버틴다",
+            "check": {
+              "stat": "wil",
+              "dc": 16
+            },
+            "success": {
+              "text": "눈들이 하나씩 시선을 거둔다. 마지막 하나가 끄덕이듯 감긴다.",
+              "effects": [
+                {
+                  "xp": 6
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "눈 하나하나가 머릿속을 훑고 지나간다. 이마가 얼음처럼 식는다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "눈길이 닿지 않는 벽에 붙어 걷는다",
+            "outcome": {
+              "text": "벽의 한기가 어깨에 스민다. 눈들은 끝내 따라오지 않는다.",
+              "effects": [],
+              "next": null
+            }
+          },
+          {
+            "label": "금화 네 닢을 창밖으로 던진다",
+            "requires": {
+              "gold": 4
+            },
+            "outcome": {
+              "text": "눈들이 닢을 따라 아래로 시선을 내린다. 그 틈에 지나가며 눈 감는 법을 배운다.",
+              "effects": [
+                {
+                  "gold": -4
+                },
+                {
+                  "xp": 4
+                },
+                {
+                  "hp": 2
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  }
+]

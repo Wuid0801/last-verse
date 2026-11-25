@@ -43,7 +43,8 @@ function lastExchange(transcript) {
 
 function drawChoice(c) {
   const b = el('button', 'choice');
-  b.append(el('span', '', `${c.id}. ${c.label}`));
+  b.append(el('span', 'label', `${c.id}. ${c.label}`));
+  if (c.note) b.append(el('small', 'note', c.note)); // 직업의 능력치·시작 아이템, 방어의 반격 같은 덧붙임
   if (c.chance) {
     const ok = el('i', 'ok');
     const ng = el('i', 'ng');
@@ -67,7 +68,18 @@ function render(view) {
   chat.replaceChildren(...(view.ended ? [...lastExchange(view.transcript).map(drawLine), drawEnding(view.ended)] : view.transcript.map(drawLine)));
   if (view.ended && wasEnded === false) lockUntil = Date.now() + ENDING_LOCK_MS;
   wasEnded = !!view.ended;
-  $('choices').replaceChildren(...view.choices.map(drawChoice));
+  const rows = view.choices.map(drawChoice);
+  // 조건이 모자라 못 고르는 선택지는 번호 없이 흐리게, 무엇이 모자란지와 함께 '가방 보기' 앞에 둔다
+  const locked = view.locked.map((c) => {
+    const row = el('div', 'locked', c.label);
+    row.append(el('small', '', c.note));
+    return row;
+  });
+  const at = view.lockedAt ?? (view.choices.at(-1)?.id === '0' ? rows.length - 1 : rows.length); // 상점은 진열품 바로 뒤
+  rows.splice(at, 0, ...locked);
+  if (view.foe) rows.unshift(el('div', 'foe', `${view.foe.name} · 체력 ${view.foe.hp}/${view.foe.maxHp}`));
+  if (view.gold !== null && view.gold !== undefined) rows.push(el('div', 'gold', `금화 ${view.gold}`)); // 상점에서만
+  $('choices').replaceChildren(...rows);
   chat.scrollTop = chat.scrollHeight; // 선택지 높이가 정해진 뒤에 내려야 맨 아래가 보인다
   sheet = view.sheet;
   shown = view.transcript.length;
@@ -189,6 +201,7 @@ function fillSheet() {
   stats.append(...sheet.stats.map((s) => el('span', '', `${s.name} ${s.value < 0 ? '-' : '+'}${Math.abs(s.value)}`)));
   $('sheet').replaceChildren(
     el('h2', '', sheet.className),
+    el('p', 'level', `레벨 ${sheet.level} · 경험치 ${sheet.xp}/${sheet.xpToNext}`),
     stats,
     el('p', '', `체력 ${sheet.hp}/${sheet.maxHp} · 금화 ${sheet.gold}`),
     el('p', '', `주제 물건: ${sheet.theme || '없음'}`),

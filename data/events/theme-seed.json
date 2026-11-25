@@ -1,6 +1,6 @@
 [
   {
-    "id": "t-seed-soil", "title": "검은 흙", "floors": [1, 2], "weight": 3, "theme": "seed", "exit": false,
+    "id": "t-seed-soil", "title": "검은 흙", "floors": [1, 2], "weight": 6, "theme": "seed", "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -18,7 +18,7 @@
     }
   },
   {
-    "id": "t-seed-hunger", "title": "돌 먹는 자의 허기", "floors": [3], "weight": 3, "theme": "seed", "exit": false,
+    "id": "t-seed-hunger", "title": "돌 먹는 자의 허기", "floors": [3], "weight": 6, "theme": "seed", "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -26,7 +26,7 @@
         "choices": [
           { "label": "씨앗을 내준다",
             "outcome": { "text": "씨앗을 녀석의 넓은 손바닥에 떨군다. 녀석은 그것을 삼키지 않고 바위 틈에 숨겨 두더니, 씹던 바위에서 금화를 뱉어 준다.",
-              "effects": [{ "loseThemeItem": true }, { "gold": 6 }], "next": null } },
+              "effects": [{ "loseThemeItem": true }, { "gold": 12 }], "next": null } },
           { "label": "주먹을 꽉 쥐고 버틴다", "requires": { "items": ["seed"] }, "check": { "stat": "wil", "dc": 14 },
             "success": { "text": "녀석이 한참 냄새를 맡다 바위로 돌아간다. 씨앗은 손안에서 따뜻하다.", "effects": [{ "hp": 2 }], "next": null },
             "failure": { "text": "녀석이 주먹째 물어뜯으려 덤빈다.", "effects": [], "next": { "combat": "stone-eater", "then": null } } },
@@ -38,7 +38,7 @@
     }
   },
   {
-    "id": "t-seed-chasm", "title": "끝이 안 보이는 틈", "floors": [4, 5], "weight": 3, "theme": "seed", "exit": false,
+    "id": "t-seed-chasm", "title": "끝이 안 보이는 틈", "floors": [4, 5], "weight": 6, "theme": "seed", "exit": false,
     "start": "a",
     "steps": {
       "a": {

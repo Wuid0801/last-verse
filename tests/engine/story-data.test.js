@@ -12,8 +12,8 @@ test('classes: 3 starting + unlocks after 3 and 8 runs, stats/hp/items in range'
   assert.deepEqual(cs.map(c => c.unlockAfterRuns).sort((a, b) => a - b), [0, 0, 0, 3, 8]);
   for (const c of cs) {
     assert.deepEqual(Object.keys(c.stats).sort(), [...STATS].sort(), c.id);
-    assert.ok(STATS.every(k => between(c.stats[k], -1, 3)), `${c.id} stat out of -1..3`);
-    assert.ok(between(STATS.reduce((sum, k) => sum + c.stats[k], 0), 4, 5), `${c.id} stat sum`);
+    assert.ok(STATS.every(k => between(c.stats[k], 0, 3)), `${c.id} stat out of 0..3`); // 마이너스 능력치는 없다(사용자 결정 2026-11-19)
+    assert.ok(between(STATS.reduce((sum, k) => sum + c.stats[k], 0), 4, 6), `${c.id} stat sum`);
     assert.ok(between(c.hp, 16, 24), `${c.id} hp`);
     assert.equal(c.items.length, 2, `${c.id} items`);
     for (const id of c.items) assert.ok(story.items[id], `${c.id}: missing item ${id}`);
@@ -24,7 +24,7 @@ test('general items: 20+, weapons 6+, consumables 6+, keys 3+', () => {
   const items = Object.values(story.items).filter(i => i.kind !== 'theme');
   const of = (kind) => items.filter(i => i.kind === kind);
   assert.ok(items.length >= 20, `general items ${items.length}`);
-  assert.ok(items.every(i => ['weapon', 'consumable', 'key'].includes(i.kind)));
+  assert.ok(items.every(i => ['weapon', 'armor', 'consumable', 'key'].includes(i.kind))); // 방어구는 2차에서 더했다
   assert.ok(of('weapon').length >= 6, `weapons ${of('weapon').length}`);
   assert.ok(of('consumable').length >= 6, `consumables ${of('consumable').length}`);
   assert.ok(of('key').length >= 3, `keys ${of('key').length}`);
@@ -294,4 +294,144 @@ test('stat-gated choices: 12+, all four stats, 2+ on every floor, threshold 2 or
 
 test('choice labels carry no template braces', () => {
   for (const e of story.events) for (const c of choicesOf(e)) assert.doesNotMatch(c.label, /[{}]/, `${e.id}: ${c.label}`);
+});
+
+// 2차 1단계: 방어구, 상인, 갈림길·레벨업 문장, 사건 변주 시범
+test('armor tiers', () => {
+  const armor = Object.values(story.items).filter(i => i.kind === 'armor');
+  for (const [cut, from, to] of [[1, 2, 3], [2, 3, 4], [3, 4, 5]]) {
+    const tier = armor.filter(i => i.armor === cut);
+    assert.ok(tier.length >= 2, `armor -${cut}: ${tier.length}`);
+    assert.ok(tier.every(i => i.shop && i.shop[0] <= from && i.shop[1] >= to), `armor -${cut}: sold for floors ${from}-${to}`);
+  }
+});
+
+test('every merchant can stock three items for floors 2 to 5', () => {
+  const { stockFor, SHOP_STOCK_MIN } = require('../../src/engine/shop');
+  assert.ok(story.merchants.length >= 3 && story.merchants.length <= 4);
+  for (const m of story.merchants) for (let f = 2; f <= 5; f++) {
+    assert.ok(stockFor(story, m, f).length >= SHOP_STOCK_MIN, `${m.id} floor ${f}`);
+  }
+});
+
+test('lines have at least six fork and six level-up sentences', () => {
+  assert.ok(story.lines.fork.length >= 6);
+  assert.ok(story.lines.levelUp.length >= 6);
+});
+
+test('three events carry two or more variants', () => {
+  assert.ok(story.events.filter(e => (e.variants || []).length >= 2).length >= 3);
+});
+
+// 글 속 금화 개수("두 닢")는 그 사건의 실제 금화 값과 같아야 한다(금화 값을 바꾸면 글도 따라 바꾼다).
+test('coin counts written in event text match a gold amount of that event', () => {
+  const ONES = ['', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉', '열'];
+  const word = n => (n <= 10 ? ONES[n] : n < 20 ? '열' + ONES[n - 10] : n === 20 ? '스무' : n < 30 ? '스물' + ONES[n - 20]
+    : n === 30 ? '서른' : '서른' + ONES[n - 30]);
+  const NUM = Object.fromEntries(Array.from({ length: 39 }, (_, i) => [word(i + 1), i + 1]));
+  const RE = new RegExp(`(?<![가-힣])(${Object.keys(NUM).sort((a, b) => b.length - a.length).join('|')}) 닢`, 'g');
+  const wrong = [];
+  for (const e of story.events) {
+    const json = JSON.stringify(e);
+    const golds = new Set([...json.matchAll(/"gold":(-?\d+)/g)].map(m => Math.abs(Number(m[1]))));
+    for (const m of json.matchAll(RE)) if (!golds.has(NUM[m[1]])) wrong.push(`${e.id}: ${m[0]}`);
+  }
+  assert.deepEqual(wrong, []);
+});
+
+// 층마다 길을 고른다(설계 2026-11-19-last-verse-paths). 한 층의 두 길은 이름도 분위기도 다르다.
+test('every floor offers two paths with distinct names, ids and Korean text', () => {
+  for (let f = 1; f <= 5; f++) {
+    const paths = story.paths.filter(p => p.floors.includes(f));
+    assert.ok(paths.length >= 2, `${f}층`);
+    assert.equal(new Set(paths.map(p => p.name)).size, paths.length);
+  }
+  assert.equal(new Set(story.paths.map(p => p.name)).size, story.paths.length);
+  for (const p of story.paths) {
+    assert.match(p.id, /^[a-z]+(-[a-z]+)*$/);
+    assert.match(p.name, /^[가-힣 ]+$/, p.id);
+    assert.ok(p.text.length <= 24, `${p.id}: 갈림길 설명은 짧게`);
+  }
+});
+
+test('every path can fill its floor without repeats, and the data passes validation', () => {
+  const { validateStory } = require('../../src/engine/story');
+  assert.deepEqual(validateStory(story), []);
+  for (const p of story.paths) for (const f of p.floors) {
+    const plain = story.events.filter(e => e.path === p.id && e.floors.includes(f) && !e.requires);
+    assert.ok(plain.length >= (f === 5 ? 3 : 4), `${p.id} ${f}층: ${plain.length}`);
+  }
+  assert.ok(story.events.every(e => !('hint' in e)), 'hint는 길이 대신한다');
+});
+
+const BASE = require('./stage-baseline.json');
+const STAGE_PATHS = ['rain-culvert', 'root-hollow', 'dead-market', 'kiln-row', 'grave-lane', 'dead-shaft', 'chain-hall', 'tallow-road', 'fungal-garden', 'frost-hall', 'sunken-spire', 'mourning-gallery', 'stone-gut', 'drowned-way', 'rust-hunt', 'pale-pasture', 'bone-court']; // 길 하나를 다 채울 때마다 그 길 id를 더한다(설계 5.1·5.2)
+
+test('existing ids are kept', () => {
+  for (const id of BASE.events) assert.ok(story.events.some(e => e.id === id), id);
+  for (const id of BASE.enemies) assert.ok(story.enemies[id], id);
+  for (const id of BASE.items) assert.ok(story.items[id], id);
+  for (const id of BASE.paths) assert.ok(story.paths.some(p => p.id === id), id);
+});
+
+for (const pathId of STAGE_PATHS) test(`stage ${pathId}: shape rules (design 5.2)`, () => {
+  const path = story.paths.find(p => p.id === pathId);
+  assert.ok(path, 'path exists');
+  const floor = path.floors[0];
+  const evs = story.events.filter(e => e.path === pathId);
+  const fresh = evs.filter(e => !BASE.events.includes(e.id));
+  // 수와 모양 — 길 전체(기존 + 새)
+  assert.ok(evs.filter(e => !e.requires).length >= 12, `plain ${evs.length}`);
+  assert.ok(evs.some(e => Object.keys(e.steps).length >= 3), 'a 3-step event');
+  assert.ok(evs.filter(e => choicesOf(e).some(c => c.check)).length >= 0.8 * evs.length, 'checks 80%+');
+  assert.deepEqual([...new Set(evs.flatMap(e => choicesOf(e).filter(c => c.check).map(c => c.check.stat)))].sort(), [...STATS].sort());
+  const fights = evs.filter(e => outcomesOf(e).some(o => o.next && o.next.combat)).length / evs.length;
+  assert.ok(fights >= 0.25 && fights <= 0.35, `fights ${fights.toFixed(2)}`);
+  assert.ok(evs.flatMap(choicesOf).filter(c => (c.requires?.gold || 0) > 0).length >= 2, 'gold-spending choices 2+');
+  assert.ok(evs.filter(e => effectsOf(e, 'addItem').length).length >= 2, 'item-giving events 2+');
+  assert.ok(evs.flatMap(choicesOf).some(c => (c.requires?.items || []).length), 'an item-requiring choice');
+  // 새 사건만
+  assert.ok(fresh.filter(e => Object.keys(e.steps).length >= 2).length >= 0.5 * fresh.length, 'new: half multi-step');
+  const res = o => o && [o.effects, o.next]; // 글은 빼고 결과(효과·다음)만 비교한다
+  for (const e of fresh) for (const s of Object.values(e.steps)) {
+    const results = s.choices.map(c => JSON.stringify([c.check?.stat, res(c.outcome), res(c.success), res(c.failure)]));
+    assert.equal(new Set(results).size, results.length, `${e.id}: every choice leads somewhere different`);
+  }
+  // Review Focus 5: no theme object names
+  const THEME_NAMES = Object.values(story.items).filter(i => i.kind === 'theme').map(i => i.name);
+  for (const e of fresh) for (const name of THEME_NAMES) assert.ok(!JSON.stringify(e).includes(name), `${e.id}: ${name}`);
+  // Review Focus 2: required items are obtainable by then
+  const obtainable = new Set([
+    ...Object.values(story.classes).flatMap(c => c.items),
+    ...Object.values(story.items).filter(i => i.shop && i.shop[0] <= floor).map(i => i.id),
+    ...story.events.filter(e => !e.theme && !e.exit && (e.floors.some(f => f < floor) || e.path === pathId)).flatMap(e => effectsOf(e, 'addItem')),
+  ]);
+  for (const c of evs.flatMap(choicesOf)) for (const id of c.requires?.items || []) assert.ok(obtainable.has(id), `${id} by floor ${floor}`);
+  // 새 길은 자기 적이 하나 이상
+  const foes = e => outcomesOf(e).filter(o => o.next && o.next.combat).map(o => o.next.combat);
+  if (!BASE.paths.includes(pathId)) {
+    const others = new Set(story.events.filter(e => e.path !== pathId).flatMap(foes));
+    assert.ok(evs.flatMap(foes).some(id => !others.has(id)), 'an enemy of its own');
+  }
+});
+
+test('new enemies stay inside their floor band', () => {
+  const BAND = { 7: [4, 8, 9, 12, 10, 12, 2, 4], 10: [9, 12, 10, 13, 11, 13, 2, 3], 13: [14, 19, 10, 13, 11, 14, 4, 5], 16: [20, 24, 12, 14, 12, 15, 5, 5], 19: [18, 30, 12, 16, 12, 16, 5, 7] };
+  const GOLD = { 7: 6, 10: 9, 13: 12, 16: 15, 19: 18 };
+  for (const e of Object.values(story.enemies).filter(e => !BASE.enemies.includes(e.id))) {
+    const b = BAND[e.xp];
+    assert.ok(b, `${e.id}: xp must be 7/10/13/16/19`);
+    assert.equal(e.gold, GOLD[e.xp], e.id);
+    assert.ok(between(e.hp, b[0], b[1]) && between(e.defense, b[2], b[3]) && between(e.attack.dc, b[4], b[5]) && between(e.attack.damage, b[6], b[7]), e.id);
+  }
+});
+
+test('stage totals: 4/4/3/3/3 paths, all 17 checked, 205+ general events, variants, few new items', () => {
+  assert.deepEqual([1, 2, 3, 4, 5].map(f => story.paths.filter(p => p.floors.includes(f)).length), [4, 4, 3, 3, 3]);
+  assert.deepEqual([...STAGE_PATHS].sort(), story.paths.map(p => p.id).sort());
+  assert.ok(story.events.filter(e => !e.theme && !e.exit).length >= 205);
+  const fresh = story.events.filter(e => !e.theme && !e.exit && !BASE.events.includes(e.id));
+  assert.ok(fresh.filter(e => (e.variants || []).length >= 2).length >= 30, 'variants on about a quarter of new events');
+  const newItems = Object.values(story.items).filter(i => !BASE.items.includes(i.id));
+  assert.ok(newItems.length <= 5 && newItems.every(i => !i.shop && ['consumable', 'key'].includes(i.kind)));
 });

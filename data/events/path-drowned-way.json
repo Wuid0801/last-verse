@@ -1,0 +1,467 @@
+[
+  {
+    "id": "f4-poleman",
+    "title": "삿대 든 뱃사람",
+    "floors": [
+      4
+    ],
+    "path": "drowned-way",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "삿대 든 뱃사람이 얕은 물 위에 배를 세우고 있다. 건너 주는 값은 금화 다섯 닢이라 한다. 뱃바닥이 젖어 번들거린다.",
+        "choices": [
+          {
+            "label": "금화 다섯 닢을 내고 탄다",
+            "requires": {
+              "gold": 5
+            },
+            "outcome": {
+              "text": "뱃사람이 삿대를 밀자 배가 미끄러진다. 바닥의 물이 발목까지 찬다.",
+              "effects": [
+                {
+                  "gold": -5
+                }
+              ],
+              "next": "b"
+            }
+          },
+          {
+            "label": "뱃바닥을 살피고 값을 깎는다",
+            "check": {
+              "stat": "per",
+              "dc": 14
+            },
+            "success": {
+              "text": "바닥 틈을 짚어 보이자 뱃사람이 혀를 차며 값 없이 태운다.",
+              "effects": [],
+              "next": "b"
+            },
+            "failure": {
+              "text": "뱃사람이 삿대로 어깨를 밀어낸다. 물가에 엉덩방아를 찧는다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "배를 두고 물가를 걷는다",
+            "outcome": {
+              "text": "뱃사람이 삿대로 물을 휘저으며 멀어진다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "배가 물길 한가운데서 느려진다. 바닥의 물이 자꾸 차오른다. 뱃사람은 말없이 물 밑만 짚는다.",
+        "choices": [
+          {
+            "label": "삿대를 함께 짚는다",
+            "check": {
+              "stat": "str",
+              "dc": 14
+            },
+            "success": {
+              "text": "배가 가볍게 나아간다. 뱃사람이 처음으로 고개를 끄덕인다.",
+              "effects": [
+                {
+                  "xp": 3
+                }
+              ],
+              "next": "c"
+            },
+            "failure": {
+              "text": "삿대가 미끄러져 팔이 꺾인다. 배는 겨우 제 길을 찾는다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": "c"
+            }
+          },
+          {
+            "label": "손으로 물을 퍼낸다",
+            "outcome": {
+              "text": "차가운 물을 한참 퍼내자 배가 다시 나아간다.",
+              "effects": [],
+              "next": "c"
+            }
+          }
+        ]
+      },
+      "c": {
+        "text": "뭍에 닿자 뱃사람이 삿대로 물 밑을 가리킨다. 가라앉은 배들이 뱃전만 내민 채 줄지어 있다. 건너는 이들이 그 곁에 금화 한 닢씩 던진다고 한다.",
+        "choices": [
+          {
+            "label": "금화 한 닢을 던진다",
+            "requires": {
+              "gold": 1
+            },
+            "outcome": {
+              "text": "동전이 가라앉는 곳에서 물이 한 번 잔잔해진다. 몸이 조금 가벼워진다.",
+              "effects": [
+                {
+                  "gold": -1
+                },
+                {
+                  "maxHp": 1
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "말없이 내린다",
+            "outcome": {
+              "text": "뱃사람이 삿대를 세우고 안개 속으로 돌아간다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f4-roof-village",
+    "title": "물 위의 지붕",
+    "floors": [
+      4
+    ],
+    "path": "drowned-way",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "variants": [
+      {
+        "id": "man",
+        "phrase": "젖은 외투를 걸친 사내"
+      },
+      {
+        "id": "crone",
+        "phrase": "머리를 풀어 헤친 노파"
+      }
+    ],
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "잠긴 마을의 지붕 끝만 물 위로 나와 있다. 맨 끝 지붕 위에 {변주:이/가} 앉아 이쪽을 보고 있다. 기와를 밟아 건너야 닿을 수 있다.",
+        "choices": [
+          {
+            "label": "기와를 밟아 건넌다",
+            "check": {
+              "stat": "agi",
+              "dc": 14
+            },
+            "success": {
+              "text": "마른 기와만 골라 딛고 지붕 위에 닿는다.",
+              "effects": [],
+              "next": "b"
+            },
+            "failure": {
+              "text": "기와가 미끄러져 물에 빠진다. 겨우 처음 자리로 기어오른다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "물가를 따라 돌아간다",
+            "outcome": {
+              "text": "지붕 위의 눈길이 등에 오래 남는다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "지붕 위의 그가 말없이 옆자리를 두드린다. 발치에 작은 단지가 놓여 있다. 단지에서 단내가 난다.",
+        "choices": [
+          {
+            "label": "곁에 앉아 이야기를 들어 준다",
+            "check": {
+              "stat": "wil",
+              "dc": 14
+            },
+            "success": {
+              "text": "한참 뒤 그가 단지를 밀어 준다. 붉은 물약이 들어 있다.",
+              "effects": [
+                {
+                  "addItem": "red-draught"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "듣는 사이 말이 물처럼 머릿속에 찬다. 일어서니 어지럽다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "단지를 두고 지붕을 내려온다",
+            "outcome": {
+              "text": "내려오는 동안 기와가 하나씩 물에 잠긴다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f4-held-breath",
+    "title": "빨려 드는 물살",
+    "floors": [
+      4
+    ],
+    "path": "drowned-way",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "좁은 통로에 물이 허리까지 차고, 안쪽 배수구로 거센 물살이 빨려 든다. 벽에는 쇠고리가 듬성듬성 박혀 있다. 건너편 마른 바닥이 보인다.",
+        "choices": [
+          {
+            "label": "쇠고리를 번갈아 잡으며 물살을 거슬러 간다",
+            "check": {
+              "stat": "str",
+              "dc": 15
+            },
+            "success": {
+              "text": "고리를 하나씩 건너뛰며 물살을 이겨 낸다. 마른 바닥에 닿자 팔에 힘이 붙은 것이 느껴진다.",
+              "effects": [
+                {
+                  "xp": 5
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "손이 미끄러져 물살에 휩쓸린다. 물을 토하며 되돌아 나온다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "물살이 약한 벽가를 더듬어 간다",
+            "outcome": {
+              "text": "곰팡이 낀 벽에 손이 쓸리며 한 걸음씩 나아간다. 옷이 얼음처럼 무겁다.",
+              "effects": [
+                {
+                  "hp": -2
+                },
+                {
+                  "xp": 2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "물살이 잦아들기를 기다린다",
+            "outcome": {
+              "text": "한참 뒤 물살이 잦아든다. 걸어서 건넌다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f4-offered-hand",
+    "title": "물 먹은 노파",
+    "floors": [
+      4
+    ],
+    "path": "drowned-way",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "반쯤 잠긴 의자에 물 먹은 노파가 눈을 감고 앉아 있다. 목에 건 끈에 작은 병이 매달려 있다. 병 속에서 무언가 출렁인다.",
+        "choices": [
+          {
+            "label": "목끈을 조심스레 푼다",
+            "check": {
+              "stat": "wil",
+              "dc": 14
+            },
+            "success": {
+              "text": "끈이 풀리자 노파가 눈을 뜨지 않은 채 고개만 끄덕인다. 병 속은 쓴 탕약이다.",
+              "effects": [
+                {
+                  "addItem": "bitter-tonic"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "노파가 눈을 번쩍 뜨고 손목을 쥔다. 한참 뒤에야 놓아 준다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "금화 네 닢을 무릎에 놓고 병을 받는다",
+            "requires": {
+              "gold": 4
+            },
+            "outcome": {
+              "text": "노파가 금화를 쓸어 쥐고 스스로 끈을 푼다. 병 속은 쓴 탕약이다.",
+              "effects": [
+                {
+                  "gold": -4
+                },
+                {
+                  "addItem": "bitter-tonic"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "못 본 척 지나간다",
+            "outcome": {
+              "text": "노파의 목이 지나가는 나를 따라 천천히 돌아간다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f4-black-eel",
+    "title": "검은 물뱀",
+    "floors": [
+      4
+    ],
+    "path": "drowned-way",
+    "weight": 1,
+    "theme": null,
+    "exit": false,
+    "variants": [
+      {
+        "id": "calm",
+        "phrase": "물이 고요해지더니"
+      },
+      {
+        "id": "dark",
+        "phrase": "촛불 꺼진 자리에서"
+      }
+    ],
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "{변주} 물결 하나가 흐름을 거슬러 다가온다. 수면 밑으로 검은 몸통이 길게 이어진다.",
+        "choices": [
+          {
+            "label": "다가오는 순간 몸을 틀어 피한다",
+            "check": {
+              "stat": "agi",
+              "dc": 14
+            },
+            "success": {
+              "text": "물뱀이 발밑을 스쳐 간다. 지나간 자리에 비늘이 흩어져 있다.",
+              "effects": [
+                {
+                  "xp": 4
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "발이 미끄러지며 물뱀이 종아리를 문다.",
+              "effects": [],
+              "next": {
+                "combat": "black-eel",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "맞선다",
+            "outcome": {
+              "text": "물뱀이 물을 박차고 솟구친다.",
+              "effects": [],
+              "next": {
+                "combat": "black-eel",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "벽을 짚고 물에서 물러난다",
+            "outcome": {
+              "text": "젖은 벽 위에서 물결이 멀어지기를 기다린다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "비늘 밑에서 금화가 반짝인다. 비늘 가장자리가 칼날처럼 서 있다.",
+        "choices": [
+          {
+            "label": "손을 넣어 금화를 건진다",
+            "outcome": {
+              "text": "손바닥이 베이지만 금화 다섯 닢이 걸려 나온다.",
+              "effects": [
+                {
+                  "hp": -1
+                },
+                {
+                  "gold": 5
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "그대로 두고 간다",
+            "outcome": {
+              "text": "비늘이 물결에 쓸려 흩어진다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  }
+]

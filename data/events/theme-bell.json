@@ -1,13 +1,13 @@
 [
   {
-    "id": "t-bell-fork", "title": "세 갈래 길", "floors": [1, 2], "weight": 3, "theme": "bell", "exit": false,
+    "id": "t-bell-fork", "title": "세 갈래 길", "floors": [1, 2], "weight": 6, "theme": "bell", "exit": false,
     "start": "a",
     "steps": {
       "a": {
         "text": "길이 셋으로 갈라진다. 셋 다 똑같이 어둡고, 바람은 어느 쪽에서도 불지 않는다.",
         "choices": [
           { "label": "작은 종을 흔든다", "requires": { "items": ["bell"] },
-            "outcome": { "text": "맑은 소리가 한쪽 길에서만 되돌아온다. 그 길 끝에 누가 떨어뜨린 금화가 있다.", "effects": [{ "gold": 3 }], "next": null } },
+            "outcome": { "text": "맑은 소리가 한쪽 길에서만 되돌아온다. 그 길 끝에 누가 떨어뜨린 금화가 있다.", "effects": [{ "gold": 6 }], "next": null } },
           { "label": "바닥의 발자국을 읽는다", "check": { "stat": "per", "dc": 12 },
             "success": { "text": "가장 많이 밟힌 길을 고른다. 끝에 굳은 빵 한 덩이가 놓여 있다.", "effects": [{ "addItem": "stale-bread" }], "next": null },
             "failure": { "text": "발자국은 원을 그리며 제자리로 돌아온다. 헤매다 기운이 빠진다.", "effects": [{ "hp": -2 }], "next": null } },
@@ -18,7 +18,7 @@
     }
   },
   {
-    "id": "t-bell-echo", "title": "대답하는 종소리", "floors": [3], "weight": 3, "theme": "bell", "exit": false,
+    "id": "t-bell-echo", "title": "대답하는 종소리", "floors": [3], "weight": 6, "theme": "bell", "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -47,14 +47,14 @@
     }
   },
   {
-    "id": "t-bell-lost-way", "title": "길 잃은 자리", "floors": [4, 5], "weight": 3, "theme": "bell", "exit": false,
+    "id": "t-bell-lost-way", "title": "길 잃은 자리", "floors": [4, 5], "weight": 6, "theme": "bell", "exit": false,
     "start": "a",
     "steps": {
       "a": {
         "text": "같은 기둥을 세 번째 지난다. 그을린 표식들이 저마다 다른 쪽을 가리킨다.",
         "choices": [
           { "label": "작은 종을 흔든다", "requires": { "items": ["bell"] },
-            "outcome": { "text": "소리가 기둥 사이를 돌다 한쪽 벽에서 멎는다. 벽 뒤 숨은 길에 금화가 흩어져 있다.", "effects": [{ "gold": 4 }], "next": null } },
+            "outcome": { "text": "소리가 기둥 사이를 돌다 한쪽 벽에서 멎는다. 벽 뒤 숨은 길에 금화가 흩어져 있다.", "effects": [{ "gold": 8 }], "next": null } },
           { "label": "그을린 지도를 편다", "requires": { "items": ["charred-map"] },
             "outcome": { "text": "타다 남은 선이 기둥의 순서와 맞는다. 길이 보인다.", "effects": [], "next": null } },
           { "label": "작은 종을 기둥에 매달고 간다",

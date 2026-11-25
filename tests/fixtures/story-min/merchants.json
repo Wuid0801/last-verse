@@ -1,0 +1,22 @@
+[
+  {
+    "id": "peddler",
+    "name": "등짐장수",
+    "text": "등짐을 내려놓은 사내가 손바닥을 펴 보인다.",
+    "kinds": [
+      "weapon",
+      "armor",
+      "consumable",
+      "key"
+    ]
+  },
+  {
+    "id": "smith",
+    "name": "외눈 대장장이",
+    "text": "모루 소리가 멎는다.",
+    "kinds": [
+      "weapon",
+      "armor"
+    ]
+  }
+]

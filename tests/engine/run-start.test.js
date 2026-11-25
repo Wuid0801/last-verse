@@ -16,17 +16,19 @@ test('startRun shows opening and class pick', () => {
   assert.equal(r.transcript[0].who, 'gm');
   assert.equal(r.transcript[1].text, '누구로 내려갈까?');
   assert.deepEqual(viewOf(story, r).choices.map(c => c.label), ['용병']);
+  assert.equal(viewOf(story, r).choices[0].note, '힘 +3 · 민첩 +1 · 감지 +0 · 의지 +0 · 체력 22 · 짧은 검, 물약'); // 고르기 전에 무엇이 다른지 보인다
   assert.equal(viewOf(story, r).header.place, '계단 위');
 });
 
-test('beginDescent applies class and draws first event', () => {
+test('beginDescent applies class and offers a fork before the first event', () => {
   const run = descend();
   assert.deepEqual([run.hp, run.maxHp, run.floor, run.eventsOnFloor], [22, 22, 1, 0]);
   assert.deepEqual(run.bag, ['short-sword', 'potion']);
   assert.equal(run.themeItemKept, true);
   assert.deepEqual(run.transcript.slice(2, 4).map(e => [e.who, e.text]), [['me', '용병'], ['sys', '— 지하 1층 —']]);
   assert.equal(run.transcript.at(-1).who, 'gm');
-  assert.ok(run.usedEvents.includes(run.at.event));
+  assert.equal(run.at.fork.paths.length, 2);
+  assert.deepEqual(run.usedEvents, []); // 갈래를 고르기 전에는 아무 사건도 쓰지 않았다
 });
 
 test('same seed, same opening and same first event', () => {
@@ -80,6 +82,18 @@ test('choice chance uses stat modifier; unmet choices hidden and ids renumbered'
   assert.equal(viewOf(story, picked).header.place, '녹슨 철문');
 });
 
+test('a choice missing a stat, an item or gold is listed as locked with what it needs; flag-gated ones stay hidden', () => {
+  const door = at(descend(), { at: { event: 'f1-rusty-door', step: 'door' } });
+  assert.deepEqual(viewOf(story, door).locked, [{ label: '자물쇠를 딴다', note: '자물쇠 따개 필요' }]);
+  assert.deepEqual(viewOf(story, at(door, { bag: ['lockpick'] })).locked, []);
+  const s = structuredClone(story);
+  s.events.find(e => e.id === 'f1-rusty-door').steps.door.choices[0].requires = { stats: { per: 2, str: 3 }, items: ['lockpick'], gold: 5 };
+  assert.deepEqual(viewOf(s, door).locked, [{ label: '자물쇠를 딴다', note: '감지 2 · 자물쇠 따개 · 금화 5 필요' }]); // 힘 3은 이미 갖췄다
+  const candle = at(descend(), { at: { event: 'f2-candle-room', step: 'a' } });
+  assert.deepEqual(viewOf(story, candle).locked, []); // 표시(flag)로 열리는 선택지는 드러내지 않는다
+  assert.deepEqual(viewOf(story, door).choices.map(c => c.id), ['1', '0']); // 잠긴 선택지에는 번호가 없다
+});
+
 test('varsOf picks best weapon and leaves it empty without one', () => {
   const run = descend();
   assert.equal(varsOf(story, run)['무기'], '짧은 검');
@@ -88,8 +102,15 @@ test('varsOf picks best weapon and leaves it empty without one', () => {
 
 test('beginDescent persists the advanced rng state', () => {
   const rng = restoreRng(start().rng);
-  rng.next(); // the first event draw consumes exactly one value
+  rng.next(); rng.next(); rng.next(); // 갈림길: 후보 두 개 뽑기(2) + 갈림길 문장 고르기(1)
   const run = descend();
   assert.notEqual(run.rng, start().rng);
   assert.equal(run.rng, rng.state());
+});
+
+test('the class pick shows starting hp including the wil bonus', () => {
+  const s = structuredClone(story);
+  s.classes.sellsword.stats.wil = 2; // 용병 체력 22 + 의지 2 × 2
+  const note = viewOf(s, startRun(s, { seed: 1, unlockedClassIds: ['sellsword'] })).choices[0].note;
+  assert.equal(note, '힘 +3 · 민첩 +1 · 감지 +0 · 의지 +2 · 체력 26 · 짧은 검, 물약');
 });
