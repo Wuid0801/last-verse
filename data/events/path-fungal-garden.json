@@ -65,7 +65,7 @@
       "pouch": {
         "text": "주머니에 마른 약초 꾸러미와 금화 몇 닢이 들어 있다. 하나만 챙길 수 있을 것 같다.",
         "choices": [
-          { "label": "약초 꾸러미를 가져간다", "outcome": { "text": "꾸러미를 풀자 쓴 냄새가 코를 찌른다. 달여 먹을 만한 약초다.", "effects": [{ "addItem": "bitter-tonic" }], "next": null } },
+          { "label": "약초 꾸러미를 가져간다", "outcome": { "text": "꾸러미를 풀자 쓴 냄새가 코를 찌른다. 독을 푸는 데 쓰는 약초다.", "effects": [{ "addItem": "antidote" }], "next": null } },
           { "label": "금화만 꺼낸다", "outcome": { "text": "주머니 바닥에서 금화를 쥐어 올린다.", "effects": [{ "gold": 5 }], "next": null } }
         ]
       }

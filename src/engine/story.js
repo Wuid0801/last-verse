@@ -1,6 +1,9 @@
 const fs = require('fs');
 const path = require('path');
 const { PAIRS, TEMPLATE_VARS } = require('./korean');
+const { STATUSES } = require('./status');
+const { SELF_KEYS } = require('./skills');
+const { TRAIT_KEYS } = require('./traits');
 
 const FLOORS = 5;
 const EVENTS_PER_FLOOR = 4;
@@ -42,6 +45,8 @@ function loadStory(dir) {
     lines: { fork: [], levelUp: [], ...readJson(path.join(dir, 'lines.json'), {}) }, // 갈림길·레벨업 문장
     merchants: readArray(path.join(dir, 'merchants.json')),
     paths: readArray(path.join(dir, 'paths.json')), // 층마다 고르는 길
+    skills: byId(readArray(path.join(dir, 'skills.json')), 'skills', loadErrors), // 강타와 직업 기술
+    traits: byId(readArray(path.join(dir, 'traits.json')), 'traits', loadErrors), // 적의 특징
     loadErrors,
   };
 }
@@ -74,10 +79,53 @@ function validateStory(story) {
   for (const c of Object.values(story.classes)) {
     for (const id of c.items || []) if (!hasItem(id)) err(`classes ${c.id}: 없는 아이템 '${id}'`);
     for (const k of Object.keys(c.stats || {})) if (!STATS.includes(k)) err(`classes ${c.id}: 알 수 없는 능력치 '${k}'`);
+    if (c.skill !== undefined && !story.skills[c.skill]) err(`classes ${c.id}: 없는 기술 '${c.skill}'`);
   }
   const count = (v, min = 0, max = Infinity) => Number.isInteger(v) && v >= min && v <= max;
+  for (const s of Object.values(story.skills)) {
+    const at = `skills ${s.id}`;
+    if (typeof s.name !== 'string' || !s.name) err(`${at}: 이름이 없다`);
+    if (!count(s.cooldown)) err(`${at}: cooldown은 0 이상의 정수 ('${s.cooldown}')`);
+    if (!s.attack && !s.self) err(`${at}: 효과가 없다 (attack이나 self가 있어야 한다)`);
+    if (s.attack) {
+      if (!Number.isInteger(s.attack.hit)) err(`${at}: attack.hit은 정수 ('${s.attack.hit}')`);
+      if (!(typeof s.attack.mult === 'number' && s.attack.mult > 0)) err(`${at}: attack.mult는 0보다 큰 수 ('${s.attack.mult}')`);
+    }
+    if (s.onHit) {
+      if (!s.attack) err(`${at}: onHit은 attack이 있어야 맞았을 때를 가린다`);
+      if (!STATUSES[s.onHit.status]) err(`${at}: onHit에 없는 상태 '${s.onHit.status}'`);
+      if (!count(s.onHit.turns, 1)) err(`${at}: onHit.turns는 1 이상의 정수 ('${s.onHit.turns}')`);
+      if (!count(s.onHit.chance, 1, 100)) err(`${at}: onHit.chance는 1~100의 정수 ('${s.onHit.chance}')`);
+    }
+    for (const k of Object.keys(s.self || {})) if (!SELF_KEYS.includes(k)) err(`${at}: self에 알 수 없는 키 '${k}'`);
+  }
+  for (const t of Object.values(story.traits)) {
+    const at = `traits ${t.id}`;
+    if (typeof t.name !== 'string' || !t.name) err(`${at}: 이름이 없다`);
+    for (const k of Object.keys(t)) if (!TRAIT_KEYS.includes(k)) err(`${at}: 알 수 없는 키 '${k}'`);
+    if (t.onHit) {
+      if (!STATUSES[t.onHit.status]) err(`${at}: onHit에 없는 상태 '${t.onHit.status}'`);
+      if (!count(t.onHit.turns, 1)) err(`${at}: onHit.turns는 1 이상의 정수 ('${t.onHit.turns}')`);
+      if (!count(t.onHit.chance, 1, 100)) err(`${at}: onHit.chance는 1~100의 정수 ('${t.onHit.chance}')`);
+    }
+    if (t.regen !== undefined && !count(t.regen, 1)) err(`${at}: regen은 1 이상의 정수 ('${t.regen}')`);
+    if (t.heavy) {
+      if (!count(t.heavy.every, 2)) err(`${at}: heavy.every는 2 이상의 정수 ('${t.heavy.every}')`);
+      if (!(typeof t.heavy.mult === 'number' && t.heavy.mult > 1)) err(`${at}: heavy.mult는 1보다 큰 수 ('${t.heavy.mult}')`);
+    }
+  }
   for (const i of Object.values(story.items)) {
     if (i.stat !== undefined && !STATS.includes(i.stat)) err(`items ${i.id}: 알 수 없는 능력치 '${i.stat}'`);
+    if (i.cure !== undefined && !STATUSES[i.cure]) err(`items ${i.id}: cure에 없는 상태 '${i.cure}'`);
+    if (i.verb !== undefined && !(typeof i.verb === 'string' && i.verb.trim())) err(`items ${i.id}: verb는 비어 있지 않은 글`);
+    if (i.onHit !== undefined) {
+      if (i.kind !== 'weapon') err(`items ${i.id}: onHit은 무기에만 있다`);
+      else if (!i.onHit || Array.isArray(i.onHit) || !STATUSES[i.onHit.status]) err(`items ${i.id}: onHit에 없는 상태 '${i.onHit && i.onHit.status}'`);
+      else {
+        if (!count(i.onHit.turns, 1)) err(`items ${i.id}: onHit.turns는 1 이상의 정수 ('${i.onHit.turns}')`);
+        if (!count(i.onHit.chance, 1, 100)) err(`items ${i.id}: onHit.chance는 1~100의 정수 ('${i.onHit.chance}')`);
+      }
+    }
     if (i.kind === 'armor' && !count(i.armor, 1, 3)) err(`items ${i.id}: 방어구의 armor는 1~3이다 ('${i.armor}')`);
     if (i.kind !== 'theme' && !count(i.price, 1)) err(`items ${i.id}: 값 price가 없다`);
     if (i.shop !== undefined && !(Array.isArray(i.shop) && i.shop.length === 2 && count(i.shop[0], 2, FLOORS) && count(i.shop[1], i.shop[0], FLOORS))) {
@@ -101,6 +149,7 @@ function validateStory(story) {
   for (const e of Object.values(story.enemies)) {
     if (!count(e.xp)) err(`enemies ${e.id}: 경험치 xp가 없다`);
     if (!count(e.gold)) err(`enemies ${e.id}: 금화 gold가 없다`);
+    for (const id of e.traits || []) if (!story.traits[id]) err(`enemies ${e.id}: 없는 특징 '${id}'`);
   }
 
   // 사건 변주: 사건이 쓰는 '$foe'·'$item'·'$gold'·{변주}를 모든 변주가 채워야 하고, 변주 없는 사건은 쓸 수 없다.

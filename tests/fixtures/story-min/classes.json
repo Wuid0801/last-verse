@@ -13,7 +13,8 @@
       "short-sword",
       "potion"
     ],
-    "unlockAfterRuns": 0
+    "unlockAfterRuns": 0,
+    "skill": "shield-bash"
   },
   {
     "id": "scout",

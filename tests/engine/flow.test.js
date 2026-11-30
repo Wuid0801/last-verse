@@ -111,8 +111,8 @@ test('resumeRun refuses a path or fork that does not cover the current floor', (
   assert.equal(resumeRun(story, { ...roundTrip(picked()), at: { fork: { paths: ['f1-west', 'f2-way'] } } }), null);
 });
 
-test('resumeRun refuses a version 2 save', () => {
-  assert.equal(resumeRun(story, { ...roundTrip(picked()), version: 2 }), null);
+test('resumeRun refuses a version 3 save', () => {
+  assert.equal(resumeRun(story, { ...roundTrip(picked()), version: 3 }), null);
 });
 
 test('forks per full run are at most one per floor', () => {

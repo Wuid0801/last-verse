@@ -119,6 +119,7 @@ test('the bag popup shows level, xp and the worn armor', async (t) => {
   assert.ok(text.includes(`레벨 3 · 경험치 4/${XP_TO_NEXT[3]}`), text);
   assert.ok(text.includes('받는 피해 -1'), text);
   assert.equal(s.all('#sheet em').length, 2); // 짧은 검과 가죽 덧옷 모두 '사용 중'
+  assert.ok(text.includes('명중 +3 · 피해 2~6 · 회피 +1 · 치명 20 · 방어 1'), text);
 });
 
 test('starts with the opening and the class pick', async (t) => {
@@ -136,8 +137,8 @@ test('a fight shows the enemy health above the choices, and defend says what it 
   assert.equal(s.all('.foe').length, 0);
   await s.key('1'); // 맞선다 → 전투
   assert.equal(s.$('choices').firstElementChild.textContent, '굴쥐 떼 · 체력 5/5');
-  assert.deepEqual(texts(s, '.choice .note'), ['피하면 반격 2 피해']);
-  assert.equal(s.all('.choice .note')[0].parentElement.querySelector('.label').textContent, '2. 방어');
+  assert.deepEqual(texts(s, '.choice .note'), ['명중 70% · 피해 2~6', '명중 50% · 피해 3~9', '명중 80% · 피해 1~3', '피하면 반격 2 피해']);
+  assert.equal(s.all('.choice .note')[3].parentElement.querySelector('.label').textContent, '4. 방어');
 });
 
 test('a choice that needs something missing is shown dimmed, without a number, and cannot be picked', async (t) => {
@@ -158,7 +159,7 @@ test('a number key chooses, and a checked choice shows its chance bar', async (t
   const attack = s.all('.choice')[0];
   assert.match(attack.textContent, /^1\. 공격.*성공 70%.*실패 30%/);
   assert.equal(attack.querySelector('.ok').style.width, '70%');
-  assert.equal(s.all('.choice').find((c) => c.textContent.startsWith('3. 아이템')).querySelector('.pr'), null);
+  assert.equal(s.all('.choice').find((c) => c.textContent.startsWith('5. 아이템')).querySelector('.pr'), null);
 });
 
 test('0 opens the bag and status popup and adds nothing to the chat', async (t) => {
@@ -311,4 +312,9 @@ test('Esc during the dice popup stops it at once and hides', async (t) => {
   assert.equal(s.$('cover').hidden, false);
   s.uncover();
   assert.equal(s.all('#chat > *').length, s.view().transcript.length); // 다시 굴리지 않고 저장된 결과 그대로
+});
+
+test('statuses show on the foe row, and on a row of mine only when I have any', async (t) => {
+  const s = await boot(t, { over: { at: { combat: { enemy: story.enemies['cave-rat'], hp: 5, then: null, event: 'f1-rats', itemMenu: false, foeStatus: { bleed: 2 }, meStatus: { poison: 2 } } } } });
+  assert.deepEqual(texts(s, '.foe'), ['굴쥐 떼 · 체력 5/5 · 출혈 2', '나 · 독 2']);
 });

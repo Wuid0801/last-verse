@@ -1,0 +1,10 @@
+[
+  { "id": "strike", "name": "강타", "cooldown": 0, "attack": { "hit": -4, "mult": 1.5 } },
+  { "id": "shield-bash", "name": "방패 밀치기", "cooldown": 3, "attack": { "hit": 2, "mult": 1 },
+    "onHit": { "status": "stun", "turns": 1, "chance": 100 } },
+  { "id": "vital-stab", "name": "급소 찌르기", "cooldown": 3, "attack": { "hit": 0, "mult": 1 },
+    "onHit": { "status": "bleed", "turns": 3, "chance": 100 } },
+  { "id": "ash-prayer", "name": "재의 기도", "cooldown": 3, "self": { "cleanse": 1, "heal": 8 } },
+  { "id": "take-aim", "name": "겨누기", "cooldown": 3, "self": { "aim": 10 } },
+  { "id": "riposte-stance", "name": "되받아치기 태세", "cooldown": 3, "self": { "guard": 8, "counterFull": true } }
+]

@@ -77,7 +77,8 @@ function render(view) {
   });
   const at = view.lockedAt ?? (view.choices.at(-1)?.id === '0' ? rows.length - 1 : rows.length); // 상점은 진열품 바로 뒤
   rows.splice(at, 0, ...locked);
-  if (view.foe) rows.unshift(el('div', 'foe', `${view.foe.name} · 체력 ${view.foe.hp}/${view.foe.maxHp}`));
+  const tags = list => list.map(s => ` · ${s.name} ${s.turns}`).join('');
+  if (view.foe) rows.unshift(el('div', 'foe', `${view.foe.name} · 체력 ${view.foe.hp}/${view.foe.maxHp}${tags(view.foe.statuses)}${view.foe.telegraph ? " · 숨 고르는 중" : ""}`), ...(view.status.length ? [el('div', 'foe', `나${tags(view.status)}`)] : []));
   if (view.gold !== null && view.gold !== undefined) rows.push(el('div', 'gold', `금화 ${view.gold}`)); // 상점에서만
   $('choices').replaceChildren(...rows);
   chat.scrollTop = chat.scrollHeight; // 선택지 높이가 정해진 뒤에 내려야 맨 아래가 보인다
@@ -179,6 +180,14 @@ async function useItem(n) {
   }
 }
 
+const signed = (n) => `${n < 0 ? '-' : '+'}${Math.abs(n)}`;
+
+// 전투 값 한 줄: 명중 +3 · 피해 3~8 · 회피 +1 · 치명 19~20 · 방어 2
+function combatLine(c) {
+  return [`명중 ${signed(c.hit)}`, `피해 ${c.damage[0]}~${c.damage[1]}`, `회피 ${signed(c.evade)}`,
+    `치명 ${c.crit >= 20 ? 20 : `${c.crit}~20`}`, `방어 ${c.armor}`].join(' · ');
+}
+
 function fillSheet() {
   const items = sheet.bag.map((i, n) => {
     const li = el('li', '', i.name);
@@ -203,6 +212,7 @@ function fillSheet() {
     el('h2', '', sheet.className),
     el('p', 'level', `레벨 ${sheet.level} · 경험치 ${sheet.xp}/${sheet.xpToNext}`),
     stats,
+    el('p', '', combatLine(sheet.combat)),
     el('p', '', `체력 ${sheet.hp}/${sheet.maxHp} · 금화 ${sheet.gold}`),
     el('p', '', `주제 물건: ${sheet.theme || '없음'}`),
     el('h3', '', `가방 ${sheet.bag.length}/${sheet.bagSize}`),

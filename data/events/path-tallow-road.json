@@ -86,7 +86,7 @@
             "success": { "text": "속삭임이 옳았다. 연기가 걷힌 곳 바닥에 금화 일곱 닢이 떨어져 있다.", "effects": [{ "gold": 7 }], "next": null },
             "failure": { "text": "속삭임이 틀렸다. 벽에 이마를 찧고 한참을 헤맨다.", "effects": [{ "hp": -3 }], "next": null } },
           { "label": "연기가 옅은 쪽을 냄새로 찾는다", "check": { "stat": "per", "dc": 12 },
-            "success": { "text": "연기가 옅어지는 쪽 벽 틈에 마른 이끼 뭉치가 끼어 있다.", "effects": [{ "addItem": "grave-moss" }], "next": null },
+            "success": { "text": "연기가 옅어지는 쪽 벽 틈에 헝겊 붕대 뭉치가 끼어 있다.", "effects": [{ "addItem": "bandage" }], "next": null },
             "failure": { "text": "같은 자리를 돌고 돌아 기침만 늘어난다.", "effects": [{ "hp": -2 }], "next": null } },
           { "label": "소매로 코를 막고 벽을 더듬어 나간다", "outcome": { "text": "한참 걸려 빠져나온다. 기침이 쉽게 멎지 않는다.", "effects": [{ "hp": -1 }], "next": null } }
         ]

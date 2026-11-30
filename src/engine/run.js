@@ -3,9 +3,11 @@ const { successChance, rollCheck, formatRoll } = require('./check');
 const { fillTemplate, withJosa, TEMPLATE_FALLBACKS } = require('./korean');
 const { FLOORS, EVENTS_PER_FLOOR, BAG_SIZE } = require('./story');
 const { endRun } = require('./ending');
-const { startCombat, combatChoices, combatTurn } = require('./combat');
+const { startCombat, combatChoices, combatLocked, combatTurn, attackOf, damageFor, meAgi } = require('./combat');
 const { gainXp, wilBonus, canRaise, levelUp, need, STAT_CAP, LEVEL_HP, WIL_HP, CHECK_XP_PER_FLOOR } = require('./growth');
 const shopModule = () => require('./shop'); // shop.js도 이 파일을 쓰므로 늦게 부른다
+const { STATUSES } = require('./status');
+const statusList = m => Object.entries(m).map(([id, turns]) => ({ name: STATUSES[id].name, turns }));
 const { pickVariant, variantOf, resolve, resolveEffect } = require('./variant');
 
 const pickWeighted = (rng, list, weightOf) => {
@@ -123,7 +125,7 @@ function startRun(story, { seed, unlockedClassIds }) {
   const rng = createRng(seed);
   const opening = pickWeighted(rng, story.openings, () => 1);
   let run = {
-    version: 3, rng: rng.state(), theme: opening.theme, openingId: opening.id, themeItem: opening.themeItem,
+    version: 4, rng: rng.state(), theme: opening.theme, openingId: opening.id, themeItem: opening.themeItem,
     themeItemKept: false, classId: null, stats: { str: 0, agi: 0, per: 0, wil: 0 }, hp: 0, maxHp: 0, gold: 0,
     level: 1, xp: 0, pendingLevels: 0, variant: null, merchantsMet: [], path: null,
     bag: [], flags: [], floor: 0, eventsOnFloor: 0, usedEvents: [], at: { pick: 'class' }, lastFoe: null,
@@ -180,6 +182,7 @@ function viewOf(story, run) {
   let choices = [];
   let locked = []; // 조건이 모자라 못 고르는 선택지와 그 이유. 번호가 없고 고를 수 없다
   let lockedAt = null; // 잠긴 선택지를 끼울 자리(선택지 몇 개 뒤). null이면 '가방 보기' 바로 앞
+  let status = []; // 내 상태 이상
   let foe = null;  // 싸우는 중인 적의 이름과 체력
   if (run.ended) {
     place = '';
@@ -194,7 +197,9 @@ function viewOf(story, run) {
     const c = run.at.combat;
     place = story.events.find(e => e.id === c.event).title;
     choices = combatChoices(story, run).map(({ action, ...choice }) => choice);
-    foe = { name: c.enemy.name, hp: Math.max(0, c.hp), maxHp: c.enemy.hp };
+    ({ locked, lockedAt } = combatLocked(story, run)); // 쿨타임 중인 기술
+    foe = { name: c.enemy.name, hp: Math.max(0, c.hp), maxHp: c.enemy.hp, statuses: statusList(c.foeStatus), ...(c.heavy && c.heavy.tele && { telegraph: true }) };
+    status = statusList(c.meStatus);
   } else if (run.at.shop) {
     place = '계단참';
     const v = shopModule().shopView(story, run);
@@ -222,7 +227,7 @@ function viewOf(story, run) {
   if (!run.ended && !run.at.pick) choices.push({ id: '0', label: '가방 보기', chance: null });
   return {
     header: { floor: run.floor, place, hp: Math.max(0, run.hp), maxHp: run.maxHp },
-    transcript: run.transcript, choices, locked, lockedAt, foe, ended: run.ended, sheet: sheetOf(story, run),
+    transcript: run.transcript, choices, locked, lockedAt, foe, status, ended: run.ended, sheet: sheetOf(story, run),
     gold: run.at.shop && !run.ended ? run.gold : null, // 상점에서만 보인다
   };
 }
@@ -234,6 +239,7 @@ function itemNote(i) {
   const statName = Object.fromEntries(STAT_NAMES);
   if (i.kind === 'weapon') return `피해 ${2 + (i.damage || 0)} · ${statName[i.stat || 'str']}`;
   if (i.kind === 'armor') return `받는 피해 -${i.armor}`;
+  if (i.cure) return [i.cure === 'bleed' ? '출혈 멈춤' : `${STATUSES[i.cure].name} 풀기`, i.heal && `체력 +${i.heal}`].filter(Boolean).join(' · ');
   return i.heal ? `체력 +${i.heal}` : '';
 }
 
@@ -243,10 +249,13 @@ function sheetOf(story, run) {
   const weapon = bestWeapon(story, run);
   const armor = bestArmor(story, run);
   const note = i => itemNote(i);
+  const atk = attackOf(story, run);
   return {
     className: story.classes[run.classId].name,
     level: run.level, xp: run.xp, xpToNext: need(run.level + run.pendingLevels),
     stats: STAT_NAMES.map(([k, name]) => ({ name, value: run.stats[k] })),
+    combat: { hit: atk.mod, damage: [damageFor('graze', atk.base), damageFor('deep', atk.base)], evade: run.at.combat ? meAgi(story, run) : run.stats.agi || 0,
+      crit: atk.critMin, resist: run.stats.wil || 0, armor: (armor && armor.armor) || 0 },
     hp: run.hp, maxHp: run.maxHp, gold: run.gold, bagSize: BAG_SIZE,
     theme: run.themeItemKept ? story.items[run.themeItem].name : null,
     bag: run.bag.map(id => story.items[id]).map((i, n) => {
@@ -259,8 +268,9 @@ function sheetOf(story, run) {
 // 가방의 n번째 회복 아이템을 지금 쓸 수 있는가: 쓸 수 있으면 '', 못 쓰면 그 이유, 회복 아이템이 아니면 null.
 function useBlock(story, run, n) {
   const item = story.items[run.bag[n]];
-  if (run.ended || !item || item.kind !== 'consumable' || !(item.heal > 0)) return null;
+  if (run.ended || !item || item.kind !== 'consumable' || !(item.heal > 0 || item.cure)) return null;
   if (run.at.combat) return '싸움 중에는 전투의 아이템으로 쓴다'; // 한 턴이 든다
+  if (item.cure) return '싸움 중에만 쓴다'; // 상태를 푸는 약은 싸움에서만
   if (!(run.at.event || run.at.fork || run.at.levelUp || run.at.shop)) return null; // 가방이 가득 차 버릴 것을 고르는 중
   return run.hp < run.maxHp ? '' : '체력이 가득하다';
 }
@@ -379,7 +389,7 @@ const giveUp = (story, run) => (run.ended || run.at.pick ? run : endRun(story, r
 // Guards against a save written by an older story: null unless every reference still exists.
 function resumeRun(story, saved) {
   const r = saved;
-  if (!r || typeof r !== 'object' || r.version !== 3 || !r.at || typeof r.at !== 'object') return null;
+  if (!r || typeof r !== 'object' || r.version !== 4 || !r.at || typeof r.at !== 'object') return null;
   const has = (map, id) => typeof id === 'string' && Object.prototype.hasOwnProperty.call(map, id);
   const eventOf = id => story.events.find(e => e.id === id);
   const stepOk = (ev, step) => !!ev && has(ev.steps, step);
@@ -408,7 +418,11 @@ function resumeRun(story, saved) {
   if (at.combat) {
     const c = at.combat;
     const ev = eventOf(c.event);
-    return c.enemy && has(story.enemies, c.enemy.id) && ev && (c.then === null || stepOk(ev, c.then)) ? r : null;
+    const statusOk = m => !!m && typeof m === 'object' && Object.entries(m).every(([id, n]) => has(STATUSES, id) && Number.isInteger(n) && n > 0);
+    const countOk = n => Number.isInteger(n) && n >= 0; // 쿨타임과 겨눔
+    const heavyOk = h => h === null || (!!h && typeof h === 'object' && countOk(h.left) && typeof h.tele === 'boolean' && (!h.tele || h.left === 0)); // 큰 일격 예고
+    return c.enemy && has(story.enemies, c.enemy.id) && ev && (c.then === null || stepOk(ev, c.then)) && statusOk(c.foeStatus) && statusOk(c.meStatus)
+      && countOk(c.cooldown) && countOk(c.aim) && heavyOk(c.heavy) ? r : null;
   }
   return null;
 }

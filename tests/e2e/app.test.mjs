@@ -1,6 +1,6 @@
 // 실제 앱을 띄워 확인한다. 테스트마다 임시 --user-data-dir를 써서 사용자의 저장 판·기록을 건드리지 않는다.
 // 시드: 기본 1. 시드 8은 용병을 고른 뒤 갈림길 2번 '서쪽 굴'의 첫 사건이 '굴쥐 떼'라, '맞선다'면 전투(판정 막대)에 닿는다.
-// 시드 44는 갈림길 1번 길의 첫 사건이 '굴쥐 떼'이고 첫 공격과 다음 공격이 모두 맞는다(재시작 뒤 이어 싸우기 테스트).
+// 시드 44는 갈림길 1번 길의 첫 사건이 '굴쥐 떼'이고 방어로 싸움을 이어 간다(재시작 뒤 이어 싸우기 테스트).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -136,20 +136,19 @@ test('resumes mid-combat after restart', async (t) => {
   await press(page, '1'); // 용병
   await press(page, '1'); // 갈림길: 1번 길 → 굴쥐 떼
   await press(page, '1'); // 맞선다 → 굴쥐 떼(체력 5)
-  await press(page, '1'); // 공격: 3 피해 → 굴쥐 떼 체력 2
-  await page.locator('#chat .gm', { hasText: '굴쥐 떼를 벤다. 3 피해.' }).waitFor();
+  await press(page, '2'); // 방어: 피해가 주사위에 따라 달라 공격은 한 번에 쓰러뜨릴 수 있다. 방어는 싸움을 이어 간다
+  await page.locator('#chat .gm', { hasText: '몸을 낮추고 막을 자세를 잡는다.' }).waitFor();
   const before = await snapshot(page);
+  const foeBefore = (await page.evaluate(() => window.api.view())).foe;
   await app.close();
 
   ({ app, page } = await launch(44));
   assert.deepEqual(await snapshot(page), before);
+  assert.deepEqual((await page.evaluate(() => window.api.view())).foe, foeBefore); // 적 체력이 이어졌다(주사위와 무관)
   assert.ok(await page.evaluate(() => {
     const c = document.getElementById('chat');
     return c.scrollHeight > c.clientHeight && c.scrollTop + c.clientHeight >= c.scrollHeight - 1;
   }), '넘치는 대화는 맨 아래(마지막 글)가 보인다');
-  // 남은 체력 2가 이어졌다면 다음 명중(3 피해)에 쓰러진다. 새 굴쥐 떼(체력 5)라면 버틴다.
-  await press(page, '1');
-  await page.locator('#chat .gm', { hasText: '굴쥐 떼가 쓰러졌다.' }).waitFor({ timeout: 3000 });
 });
 
 test('game over shows first and last line and records them', async (t) => {

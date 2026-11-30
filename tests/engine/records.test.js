@@ -67,11 +67,11 @@ test('resumeRun returns null for missing event', () => {
 });
 
 test('resumeRun returns null for wrong version', () => {
-  assert.equal(resumeRun(story, { ...roundTrip(run()), version: 4 }), null);
+  assert.equal(resumeRun(story, { ...roundTrip(run()), version: 5 }), null);
 });
 
-test('resumeRun refuses a version 2 save', () => { // 업데이트 전 저장: 새 판으로 시작하고 기록은 다른 파일이라 남는다
-  assert.equal(resumeRun(story, { ...roundTrip(run()), version: 2 }), null);
+test('resumeRun refuses a version 3 save', () => { // 업데이트 전 저장: 새 판으로 시작하고 기록은 다른 파일이라 남는다
+  assert.equal(resumeRun(story, { ...roundTrip(run()), version: 3 }), null);
 });
 
 test('resumeRun returns null for malformed or dangling refs', () => {

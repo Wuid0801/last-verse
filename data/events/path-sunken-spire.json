@@ -598,13 +598,13 @@
               "gold": 3
             },
             "outcome": {
-              "text": "아이가 쥐고 있던 이끼 뭉치를 내민다. 닢은 계단 틈으로 굴러 떨어진다.",
+              "text": "아이가 쥐고 있던 붕대 뭉치를 내민다. 닢은 계단 틈으로 굴러 떨어진다.",
               "effects": [
                 {
                   "gold": -3
                 },
                 {
-                  "addItem": "grave-moss"
+                  "addItem": "bandage"
                 }
               ],
               "next": null

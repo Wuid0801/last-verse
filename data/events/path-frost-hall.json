@@ -458,13 +458,13 @@
           {
             "label": "품을 억지로 헤집는다",
             "outcome": {
-              "text": "손이 얼어 아프지만 무덤 이끼 한 줌을 꺼낸다.",
+              "text": "손이 얼어 아프지만 얼어붙은 붕대 한 감을 꺼낸다.",
               "effects": [
                 {
                   "hp": -2
                 },
                 {
-                  "addItem": "grave-moss"
+                  "addItem": "bandage"
                 }
               ],
               "next": null

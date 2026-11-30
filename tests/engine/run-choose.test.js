@@ -116,6 +116,7 @@ test('sheet lists class, stats, hp, gold, theme object and bag', () => {
   assert.deepEqual(viewOf(story, r).sheet, {
     className: '용병', level: 1, xp: 0, xpToNext: require('../../src/engine/growth').XP_TO_NEXT[1],
     stats: [{ name: '힘', value: 3 }, { name: '민첩', value: 1 }, { name: '감지', value: 0 }, { name: '의지', value: 0 }],
+    combat: { hit: 3, damage: [2, 6], evade: 1, crit: 20, resist: 0, armor: 0 }, // 기본 피해 2 + 1 + ⌊3÷2⌋ = 4
     hp: 18, maxHp: 22, gold: 12, theme: '등불', bagSize: 6,
     bag: [
       { name: '짧은 검', note: '피해 3 · 힘', using: true, usable: false, blocked: '' },
@@ -137,7 +138,7 @@ test('a healing item is used from the bag outside a fight, up to max hp, without
 test('an item cannot be used at full health, from a weapon or empty slot, in a fight or after the end', () => {
   const r = inEvent('f1-dripping-hall', { hp: 18 });
   const full = { ...r, hp: 22 };
-  const fight = { ...r, at: { combat: { enemy: story.enemies['cave-rat'], hp: 5, then: null, event: 'f1-dripping-hall', itemMenu: false } } };
+  const fight = { ...r, at: { combat: { enemy: story.enemies['cave-rat'], hp: 5, then: null, event: 'f1-dripping-hall', itemMenu: false, foeStatus: {}, meStatus: {} } } };
   const over = { ...r, ended: { end: 'giveup', first: 'a', last: 'b' }, at: { done: true } };
   assert.equal(useItem(story, full, 1), full);
   assert.equal(useItem(story, r, 0), r); // 무기
@@ -158,7 +159,7 @@ test('no sheet before the class pick or after the run ends', () => {
 
 test('combat next enters combat with lastFoe set', () => {
   const out = choose(story, inEvent('f1-rats'), '1');
-  assert.deepEqual(out.at.combat, { enemy: story.enemies['cave-rat'], hp: 5, then: null, event: 'f1-rats', itemMenu: false, firstTurn: true });
+  assert.deepEqual(out.at.combat, { enemy: story.enemies['cave-rat'], hp: 5, then: null, event: 'f1-rats', itemMenu: false, firstTurn: true, foeStatus: {}, meStatus: {}, cooldown: 0, aim: 0, heavy: null });
   assert.equal(out.lastFoe, 'cave-rat');
   assert.equal(out.transcript.at(-1).text, '굴쥐 떼가 앞을 막는다.');
 });

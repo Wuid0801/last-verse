@@ -200,3 +200,43 @@ test('a JSON parse error names the file', () => {
     assert.throws(() => loadStory(dir), /items.json/);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
+
+test('skills: shape errors are named, and a class skill must exist', () => {
+  const skill = (s, patch) => ({ ...s.skills.strike, ...patch });
+  const bad = (id, patch) => errsOf(s => { s.skills[id] = { id, name: '시험', cooldown: 3, attack: { hit: 0, mult: 1 }, ...patch }; });
+  assert.ok(errsOf(s => { s.skills.strike = skill(s, { cooldown: -1 }); }).includes("skills strike: cooldown은 0 이상의 정수 ('-1')"));
+  assert.ok(bad('t', { attack: { hit: 1.5, mult: 1 } }).some(e => e.includes('t: attack.hit은 정수')));
+  assert.ok(bad('t', { attack: { hit: 0, mult: 0 } }).some(e => e.includes('t: attack.mult는 0보다 큰 수')));
+  assert.ok(bad('t', { onHit: { status: 'frozen', turns: 1, chance: 50 } }).some(e => e.includes("onHit에 없는 상태 'frozen'")));
+  assert.ok(bad('t', { onHit: { status: 'stun', turns: 0, chance: 50 } }).some(e => e.includes('onHit.turns는 1 이상')));
+  assert.ok(bad('t', { onHit: { status: 'stun', turns: 1, chance: 101 } }).some(e => e.includes('onHit.chance는 1~100')));
+  assert.ok(bad('t', { attack: undefined, self: { fly: 1 } }).some(e => e.includes("self에 알 수 없는 키 'fly'")));
+  assert.ok(bad('t', { attack: undefined }).some(e => e.includes('t: 효과가 없다')));
+  assert.ok(bad('t', { attack: undefined, self: { aim: 1 }, onHit: { status: 'stun', turns: 1, chance: 50 } }).some(e => e.includes('onHit은 attack이 있어야')));
+  assert.ok(errsOf(s => { s.classes.sellsword.skill = 'nope'; }).includes("classes sellsword: 없는 기술 'nope'"));
+  assert.deepEqual(errsOf(s => { delete s.classes.sellsword.skill; }), []); // 직업 기술은 없어도 된다
+});
+
+test('skills: a duplicate id in skills.json is reported', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lv-skills-'));
+  const list = JSON.parse(fs.readFileSync(path.join(FIXTURE, 'skills.json'), 'utf8'));
+  fs.writeFileSync(path.join(dir, 'skills.json'), JSON.stringify([...list, list[0]]));
+  assert.ok(loadStory(dir).loadErrors.includes("skills: 중복 id 'strike'"));
+  fs.rmSync(dir, { recursive: true });
+});
+
+test('item cure, weapon onHit and verb are checked', () => {
+  const bad = (id, patch) => errsOf(s => { s.items[id] = { ...s.items[id], ...patch }; });
+  const [w] = Object.values(fresh().items).filter(i => i.kind === 'weapon');
+  const [c] = Object.values(fresh().items).filter(i => i.kind === 'consumable');
+  const hit = { status: 'bleed', turns: 3, chance: 25 };
+  assert.deepEqual(bad(w.id, { onHit: hit, verb: '벤다' }), []);
+  assert.deepEqual(bad(c.id, { cure: 'poison' }), []);
+  assert.ok(bad(c.id, { cure: 'nope' }).length);
+  assert.ok(bad(c.id, { onHit: hit }).length);
+  assert.ok(bad(w.id, { onHit: { ...hit, status: 'nope' } }).length);
+  assert.ok(bad(w.id, { onHit: { ...hit, turns: 0 } }).length);
+  assert.ok(bad(w.id, { onHit: { ...hit, chance: 101 } }).length);
+  assert.ok(bad(w.id, { onHit: [hit] }).length);
+  assert.ok(bad(w.id, { verb: '' }).length);
+});

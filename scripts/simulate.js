@@ -32,8 +32,36 @@ function shopPick(run) {
   const better = stock.filter(i => (i.kind === 'weapon' && weaponScore(run, i) > weaponScore(run, w))
     || (i.kind === 'armor' && i.armor > ((a && a.armor) || 0)));
   if (better.length) return better.sort((x, y) => buyPrice(story, run, y.id) - buyPrice(story, run, x.id))[0];
-  const hasHeal = run.bag.some(id => story.items[id].kind === 'consumable');
-  return hasHeal ? null : stock.find(i => i.kind === 'consumable') || null;
+  const hasHeal = run.bag.some(id => story.items[id].heal > 0 && !story.items[id].cure);
+  return hasHeal ? null : stock.find(i => i.heal > 0 && !i.cure) || null;
+}
+
+// 싸움에서 지금 쓸 아이템: 독·출혈이면 그걸 푸는 것, 체력이 1/3 아래면 회복 아이템
+function wantedItem(run) {
+  const me = run.at.combat.meStatus;
+  const bag = run.bag.map(id => story.items[id]);
+  const cure = st => me[st] && bag.find(i => i.cure === st);
+  return cure('poison') || cure('bleed') || (run.hp * 3 < run.maxHp && (bag.find(i => i.heal > 0 && !i.cure) || bag.find(i => i.heal > 0))) || null;
+}
+
+// 똑똑한 정책(사람처럼 상황을 보고 고른다): 급한 아이템 → 예고엔 태세·방어 → 기술 → 강타 → 공격. 보이는 명중 %·피해 범위만 쓴다.
+function smartCombat(run, v) {
+  const c = run.at.combat;
+  const ids = v.choices.filter(x => x.id !== '0');
+  const byLabel = label => ids.find(x => x.label === label);
+  if (ids.length === 1) return ids[0]; // 기절
+  if (c.itemMenu) { const w = wantedItem(run); return (w && byLabel(w.name)) || byLabel('돌아간다'); }
+  if (wantedItem(run) && byLabel('아이템')) return byLabel('아이템');
+  if (c.heavy && c.heavy.tele) return byLabel('되받아치기 태세') || byLabel('방어');
+  const hit = label => (byLabel(label) ? byLabel(label).chance.success : 0);
+  const foeHas = name => v.foe.statuses.some(s => s.name === name);
+  if (byLabel('재의 기도') && (v.status.length || run.hp * 3 < run.maxHp * 2)) return byLabel('재의 기도');
+  if (byLabel('방패 밀치기') && hit('방패 밀치기') >= 50 && !foeHas('기절')) return byLabel('방패 밀치기');
+  if (byLabel('급소 찌르기') && hit('급소 찌르기') >= 50 && !foeHas('출혈')) return byLabel('급소 찌르기');
+  if (byLabel('겨누기') && hit('공격') >= 60) return byLabel('겨누기');
+  const deep = Number(byLabel('공격').note.match(/~(\d+)/)[1]);
+  if (hit('강타') >= 60 && v.foe.hp > deep) return byLabel('강타');
+  return byLabel('공격');
 }
 
 function pickChoice(run, rng, main, log) {
@@ -49,9 +77,7 @@ function pickChoice(run, rng, main, log) {
     return want && byLabel(want.name) ? byLabel(want.name).id : byLabel('떠난다').id;
   }
   if (run.at.combat) {
-    const low = run.hp * 3 < run.maxHp;
-    if (run.at.combat.itemMenu) return ids[0].id; // 첫 회복 아이템
-    return ((low && byLabel('아이템')) || byLabel('공격')).id;
+    return smartCombat(run, v).id;
   }
   // 사건: 판정 성공률을 기록하고, 가장 높은 판정(40% 이상)을, 없으면 판정 없는 첫 선택지를 고른다
   const ev = story.events.find(e => e.id === run.at.event);
@@ -74,6 +100,7 @@ function playRun(seed, classId, log) {
   let prevPath = null;
   let prevEvent = null;
   let lastEvent = null; // 죽기 직전에 있던 사건(싸움 중이면 그 싸움의 사건)
+  let fight = null; // 지금 하는 싸움: 시작한 층과 지금까지 쓴 턴(아이템 메뉴 여닫기는 턴이 아니다)
   const met = { early: false, late: false, follow: false };
   for (let n = 0; !run.ended && n < 3000; n++) {
     if (!reached.has(run.floor)) { reached.add(run.floor); log.levelAt[run.floor].push(run.level); log.arrive[run.floor] += 1; }
@@ -94,8 +121,16 @@ function playRun(seed, classId, log) {
     }
     prevEvent = run.at.event || null;
     lastEvent = run.at.event || (run.at.combat && run.at.combat.event) || lastEvent;
-    run = choose(story, run, pickChoice(run, rng, main, log));
+    const id = pickChoice(run, rng, main, log);
+    if (run.at.combat) {
+      fight = fight || { floor: run.floor, turns: 0 };
+      const label = viewOf(story, run).choices.find(c => c.id === id).label;
+      if (label !== '아이템' && label !== '돌아간다') fight.turns += 1;
+    }
+    run = choose(story, run, id);
+    if (fight && !run.at.combat) { log.turns[fight.floor].push(fight.turns); fight = null; }
   }
+  if (fight) log.turns[fight.floor].push(fight.turns); // 싸움 중에 죽은 판
   if (met.early) log.themeEarly += 1;
   if (met.late) log.themeLate += 1;
   if (met.follow) log.follow += 1;
@@ -104,26 +139,33 @@ function playRun(seed, classId, log) {
   return run;
 }
 
-// 5층 전투 실험: 4층을 마치고 5층에 닿은 상태를 흉내 내, 체력을 가득 채우고 5층 적과 공격만으로 싸운다.
-function fightLab(classId, level, bag, n) {
+// 5층 전투 실험: 4층을 마치고 5층에 닿은 상태를 흉내 내, 체력을 가득 채우고 5층 적과 싸운다.
+// 정책: 'attack'(공격만, 개편 전과 같은 기준) 또는 'smart'. 같은 가방·같은 시드로 두 정책을 비교한다.
+function fightLab(classId, level, bag, n, policy) {
   const main = mainStatOf(story.classes[classId]);
   const floor5 = Object.values(story.enemies).filter(e => story.events.some(ev => ev.floors.includes(FLOORS) && JSON.stringify(ev).includes(`"${e.id}"`)));
   let won = 0;
   let total = 0;
+  let turns = 0;
   for (const enemy of floor5) for (let s = 1; s <= n; s++) {
     let run = choose(story, startRun(story, { seed: s, unlockedClassIds: [classId] }), '1');
     const stats = { ...run.stats, [main]: Math.min(STAT_CAP, (run.stats[main] || 0) + (level - 1)) };
     const maxHp = run.maxHp + 3 * (level - 1);
     run = startCombat(story, { ...run, stats, maxHp, hp: maxHp, bag, floor: FLOORS, rng: s * 31 }, enemy.id, null, story.events.find(e => e.exit).id);
-    for (let k = 0; run.at.combat && !run.ended && k < 200; k++) run = choose(story, run, viewOf(story, run).choices[0].id);
+    for (let k = 0; run.at.combat && !run.ended && k < 200; k++) {
+      const v = viewOf(story, run);
+      const pick = policy === 'smart' ? smartCombat(run, v) : v.choices[0];
+      if (pick.label !== '아이템' && pick.label !== '돌아간다') turns += 1;
+      run = choose(story, run, pick.id);
+    }
     total += 1;
     if (!run.ended || run.ended.end !== 'death') won += 1;
   }
-  return won / total;
+  return { rate: won / total, turns: turns / total };
 }
 
-const log = { main: {}, off: {}, levelAt: {}, goldAt: {}, arrive: {}, ends: {}, pathIn: {}, pathDeath: {}, themeEarly: 0, themeLate: 0, follow: 0, seenShop: new Set() };
-for (let f = 1; f <= FLOORS; f++) { log.main[f] = []; log.off[f] = []; log.levelAt[f] = []; log.goldAt[f] = []; log.arrive[f] = 0; }
+const log = { main: {}, off: {}, levelAt: {}, goldAt: {}, arrive: {}, ends: {}, pathIn: {}, pathDeath: {}, turns: {}, themeEarly: 0, themeLate: 0, follow: 0, seenShop: new Set() };
+for (let f = 1; f <= FLOORS; f++) { log.main[f] = []; log.off[f] = []; log.levelAt[f] = []; log.goldAt[f] = []; log.arrive[f] = 0; log.turns[f] = []; }
 const classes = Object.keys(story.classes);
 const lastBags = {};
 for (let i = 0; i < RUNS; i++) {
@@ -143,13 +185,21 @@ for (let f = 1; f <= FLOORS; f++) {
   console.log(`${f}  | ${String(log.arrive[f]).padStart(4)} | ${avg(log.levelAt[f]).toFixed(1).padStart(8)} | ${pct(m)}${flag(m, TARGET[f])} | ${pct(o)}${flag(o, OFF[f])} | ${Number.isNaN(gold) ? '   -' : gold.toFixed(1).padStart(6)} | ${f < FLOORS ? usefulPrice(f) : '-'}`);
 }
 console.log('끝난 방식:', JSON.stringify(log.ends), `· 탈출률 ${pct(100 * (log.ends.escape || 0) / RUNS)}`);
-console.log('5층 전투 생존(체력 가득, 레벨 5, 주력 무기·방어구 가정):');
-for (const classId of classes) {
-  const bags = lastBags[classId] || [];
-  const rates = bags.slice(0, 15).map(bag => 100 * fightLab(classId, 5, bag, 20));
-  if (!rates.length) rates.push(100 * fightLab(classId, 5, story.classes[classId].items, 20));
-  console.log(`  ${story.classes[classId].name}: 평균 ${pct(avg(rates))} · 최저 ${pct(Math.min(...rates))} (가방 ${rates.length}개)`);
+console.log(`싸움 평균 턴: ${Array.from({ length: FLOORS }, (_, i) => `${i + 1}층 ${avg(log.turns[i + 1]).toFixed(1)}`).join(' · ')}`);
+const labRows = { attack: [], smart: [] };
+for (const [policy, title] of [['attack', '공격만'], ['smart', '똑똑한 정책']]) {
+  console.log(`5층 전투 생존(${title}, 체력 가득, 레벨 5, 주력 무기·방어구 가정):`);
+  for (const classId of classes) {
+    const bags = lastBags[classId] || [];
+    const res = bags.slice(0, 15).map(bag => fightLab(classId, 5, bag, 20, policy));
+    if (!res.length) res.push(fightLab(classId, 5, story.classes[classId].items, 20, policy));
+    const rates = res.map(r => 100 * r.rate);
+    labRows[policy].push({ avg: avg(rates), turns: avg(res.map(r => r.turns)) });
+    console.log(`  ${story.classes[classId].name}: 평균 ${pct(avg(rates))} · 최저 ${pct(Math.min(...rates))} · 평균 턴 ${avg(res.map(r => r.turns)).toFixed(1)} (가방 ${rates.length}개)`);
+  }
 }
+const labAvg = policy => avg(labRows[policy].map(r => r.avg));
+console.log(`똑똑한 정책 − 공격만: 직업별 ${labRows.smart.map((r, i) => (r.avg - labRows.attack[i].avg).toFixed(0)).join('/')}%p · 전체 ${(labAvg('smart') - labAvg('attack')).toFixed(1)}%p`);
 console.log('길별 들어간 횟수 · 그 길에서 죽은 비율(5층은 탈출 사건에서의 죽음 제외):');
 for (const p of story.paths) {
   const n = log.pathIn[p.id] || 0;

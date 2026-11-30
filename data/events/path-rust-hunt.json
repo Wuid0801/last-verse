@@ -31,7 +31,7 @@
       "c": {
         "text": "행렬이 지나간다. 맨 끝 사냥꾼이 짐 하나를 흘리고 갔다.",
         "choices": [
-          { "label": "흘린 약 꾸러미를 집는다", "outcome": { "text": "쓴 탕약 한 첩이 들어 있다.", "effects": [{ "addItem": "bitter-tonic" }], "next": null } },
+          { "label": "흘린 약 꾸러미를 집는다", "outcome": { "text": "해독약 한 첩이 들어 있다.", "effects": [{ "addItem": "antidote" }], "next": null } },
           { "label": "허리춤의 금화 주머니를 낚는다", "check": { "stat": "agi", "dc": 15 },
             "success": { "text": "줄을 끊어 주머니만 가져온다.", "effects": [{ "gold": 8 }], "next": null },
             "failure": { "text": "줄이 손을 감아 쓸고 간다. 주머니는 놓친다.", "effects": [{ "hp": -2 }], "next": null } },

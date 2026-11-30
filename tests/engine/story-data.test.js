@@ -29,7 +29,7 @@ test('general items: 20+, weapons 6+, consumables 6+, keys 3+', () => {
   assert.ok(of('consumable').length >= 6, `consumables ${of('consumable').length}`);
   assert.ok(of('key').length >= 3, `keys ${of('key').length}`);
   for (const w of of('weapon')) assert.ok(STATS.includes(w.stat) && between(w.damage, 1, 20), w.id);
-  for (const c of of('consumable')) assert.ok(between(c.heal, 1, 20), c.id);
+  for (const c of of('consumable')) assert.ok(c.cure ? c.heal === undefined || between(c.heal, 1, 20) : between(c.heal, 1, 20), c.id); // 해독약·붕대는 cure가 있다
 });
 
 test('enemies: 15+, numbers in range, difficulty spread over floors 1-5', () => {
@@ -433,7 +433,7 @@ test('stage totals: 4/4/3/3/3 paths, all 17 checked, 205+ general events, varian
   const fresh = story.events.filter(e => !e.theme && !e.exit && !BASE.events.includes(e.id));
   assert.ok(fresh.filter(e => (e.variants || []).length >= 2).length >= 30, 'variants on about a quarter of new events');
   const newItems = Object.values(story.items).filter(i => !BASE.items.includes(i.id));
-  assert.ok(newItems.length <= 5 && newItems.every(i => !i.shop && ['consumable', 'key'].includes(i.kind)));
+  assert.ok(newItems.length <= 5 && newItems.every(i => (!i.shop || ['antidote', 'bandage'].includes(i.id)) && ['consumable', 'key'].includes(i.kind)));
 });
 
 // 배움 선택지는 경험치 대신 능력치를 준다(설계 2026-11-25-last-verse-stat-rewards).
@@ -443,4 +443,39 @@ test('learning choices reward stats', () => {
   for (const { e, o } of withStat) assert.ok(o.effects.filter(x => 'stat' in x).length <= 2, e.id);
   const scale = story.events.find(e => e.id === 'f2-lost-weight').steps.b.choices.find(c => c.label === '저울질 비결을 듣는다');
   assert.deepEqual(scale.outcome.effects.filter(x => 'stat' in x).map(x => x.stat).sort(), ['agi', 'per']);
+});
+
+// 전투 콘텐츠(설계 5.5, 5.6): 적 특징, 무기 동사, 해독약·붕대 사건 보상.
+test('every enemy has 1-2 known traits', () => {
+  for (const e of Object.values(story.enemies)) {
+    assert.ok(Array.isArray(e.traits) && e.traits.length >= 1 && e.traits.length <= 2, `${e.id} traits`);
+    for (const t of e.traits) assert.ok(story.traits[t], `${e.id}: unknown trait ${t}`);
+  }
+});
+
+test('floor-1 enemies have no heavy/hardened/stun traits', () => {
+  for (const e of Object.values(story.enemies).filter(x => x.xp === 7)) {
+    for (const id of e.traits) {
+      const t = story.traits[id];
+      assert.ok(!t.heavy && !t.hardened && !(t.onHit && t.onHit.status === 'stun'), `${e.id}: ${id}`);
+    }
+  }
+});
+
+test('weapons with onHit have at most one and a known status', () => {
+  const { STATUSES } = require('../../src/engine/status');
+  for (const w of Object.values(story.items).filter(i => i.kind === 'weapon' && i.onHit)) {
+    assert.ok(!Array.isArray(w.onHit) && STATUSES[w.onHit.status], w.id);
+  }
+});
+
+test('every weapon has a verb', () => {
+  for (const w of Object.values(story.items).filter(i => i.kind === 'weapon')) {
+    assert.ok(typeof w.verb === 'string' && w.verb.trim(), w.id);
+  }
+});
+
+test('cure items are given by 4+ events on floors 2-5', () => {
+  const givers = story.events.filter(e => e.floors.some(f => f >= 2) && /"addItem":\s*"(antidote|bandage)"/.test(JSON.stringify(e)));
+  assert.ok(givers.length >= 4, `cure givers ${givers.length}`);
 });

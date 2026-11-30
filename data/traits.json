@@ -1,0 +1,19 @@
+[
+  { "id": "venom-fang", "name": "독니", "onHit": { "status": "poison", "turns": 3, "chance": 40 } },
+  { "id": "venom-sting", "name": "독침", "onHit": { "status": "poison", "turns": 3, "chance": 50 } },
+  { "id": "rending-claws", "name": "찢는 발톱", "onHit": { "status": "bleed", "turns": 3, "chance": 40 } },
+  { "id": "crushing", "name": "짓누르기", "onHit": { "status": "weak", "turns": 2, "chance": 40 } },
+  { "id": "entangle", "name": "휘감기", "onHit": { "status": "slow", "turns": 2, "chance": 40 } },
+  { "id": "toll", "name": "울림", "onHit": { "status": "stun", "turns": 1, "chance": 20 } },
+  { "id": "hard-hide", "name": "단단함", "hardened": true },
+  { "id": "swift", "name": "빠름", "quick": true },
+  { "id": "regrowth", "name": "재생", "regen": 2 },
+  { "id": "big-blow", "name": "큰 일격", "heavy": { "every": 3, "mult": 3.5 } },
+  { "id": "faint-venom", "name": "옅은 독", "onHit": { "status": "poison", "turns": 2, "chance": 25 } },
+  { "id": "shallow-claws", "name": "얕은 발톱", "onHit": { "status": "bleed", "turns": 2, "chance": 25 } },
+  { "id": "clinging", "name": "들러붙기", "onHit": { "status": "slow", "turns": 2, "chance": 25 } },
+  { "id": "faint-crush", "name": "약한 짓누르기", "onHit": { "status": "weak", "turns": 2, "chance": 25 } },
+  { "id": "deep-claws", "name": "깊은 발톱", "onHit": { "status": "bleed", "turns": 3, "chance": 35 } },
+  { "id": "heavy-crush", "name": "짓이기기", "onHit": { "status": "weak", "turns": 3, "chance": 40 } },
+  { "id": "tight-coil", "name": "옥죄기", "onHit": { "status": "slow", "turns": 3, "chance": 35 } }
+]

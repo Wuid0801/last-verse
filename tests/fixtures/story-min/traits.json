@@ -1,0 +1,7 @@
+[
+  { "id": "venom-fang", "name": "독니", "onHit": { "status": "poison", "turns": 3, "chance": 100 } },
+  { "id": "hard-hide", "name": "단단함", "hardened": true },
+  { "id": "swift", "name": "빠름", "quick": true },
+  { "id": "regrowth", "name": "재생", "regen": 2 },
+  { "id": "big-blow", "name": "큰 일격", "heavy": { "every": 3, "mult": 2 } }
+]
