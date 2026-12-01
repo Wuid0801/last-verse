@@ -120,7 +120,7 @@ test('events floors 1-3: 5+ events leave flags, 5+ use them, every flag is used 
   const users = early.filter(e => requiresOf(e).some(r => flagsOf(r).some(f => set.has(f))));
   assert.ok(setters.length >= 5, `setters ${setters.length}`);
   assert.ok(users.length >= 5, `users ${users.length}`);
-  const usedAnywhere = new Set(story.events.flatMap(e => requiresOf(e).flatMap(flagsOf)));
+  const usedAnywhere = new Set([...story.events.flatMap(e => requiresOf(e).flatMap(flagsOf)), ...story.epilogues.flatMap(e => flagsOf(e.when))]);
   for (const f of set) assert.ok(usedAnywhere.has(f), `flag '${f}' is never required`);
   // A gate is reachable only if its flag can be set on the same floor or earlier.
   const firstFloor = f => Math.min(...setters.filter(e => effectsOf(e, 'setFlag').includes(f)).flatMap(e => e.zones));
@@ -198,7 +198,7 @@ test('events floors 4-5: title, 2-4 choices per step with one open to all, floor
       assert.ok(t.split(/[.!?]+/).filter(s => /[가-힣]/.test(s)).length <= 3, `${e.id}: ${t}`);
     }
   }
-  const usedAnywhere = new Set(story.events.flatMap(e => requiresOf(e).flatMap(flagsOf)));
+  const usedAnywhere = new Set([...story.events.flatMap(e => requiresOf(e).flatMap(flagsOf)), ...story.epilogues.flatMap(e => flagsOf(e.when))]);
   for (const f of deep.flatMap(e => effectsOf(e, 'setFlag'))) assert.ok(usedAnywhere.has(f), `flag '${f}' is never required`);
   // The two weapons held back for the deep floors are given there.
   const given = new Set(deep.flatMap(e => effectsOf(e, 'addItem')));
@@ -509,4 +509,39 @@ test('old exit events are zone 5 gates only', () => {
   const old = story.events.filter(e => e.id.startsWith('exit-'));
   assert.equal(old.length, 4);
   for (const e of old) assert.deepEqual(e.zones, [5], e.id);
+});
+
+const OLD_FLAGS = ['spared-dog', 'read-names', 'woke-dead', 'ash-brow', 'promised-toll', 'stole-offering', 'freed-captive', 'lit-brazier', 'heard-omen', 'learned-hymn', 'sentinel-word', 'well-omen'];
+// 선택지의 결과(outcome/success)에서 setFlag를 모은다: 표지 -> 그 선택지 라벨들
+function flagChoices() {
+  const out = {};
+  for (const ev of story.events) for (const step of Object.values(ev.steps)) for (const c of step.choices || []) {
+    for (const o of [c.outcome, c.success]) for (const f of (o && o.effects) || []) if (f.setFlag) (out[f.setFlag] ||= []).push({ ev: ev.id, label: c.label });
+  }
+  return out;
+}
+
+test('epilogues: 40ish lines, every slot used, every end type has a 그날 default', () => {
+  const eps = story.epilogues;
+  assert.ok(eps.length >= 36 && eps.length <= 48, `epilogues ${eps.length}`);
+  for (const slot of ['그날', '사람들', '남은 것']) assert.ok(eps.some(e => e.slot === slot), slot);
+  for (const end of ['death', 'escape', 'giveup']) {
+    assert.ok(eps.some(e => e.slot === '그날' && Object.keys(e.when).join() === 'end' && e.when.end.includes(end)), `${end} default`);
+  }
+});
+
+test('deed flags: 12+ new, set by a labeled choice, each used by an epilogue line', () => {
+  const set = flagChoices();
+  const fresh = Object.keys(set).filter(f => !OLD_FLAGS.includes(f));
+  assert.ok(fresh.length >= 12, `new flags ${fresh.length}`);
+  const used = new Set(story.epilogues.flatMap(e => [...(e.when.flags || []), ...(e.when.notFlags || [])]));
+  for (const f of fresh) {
+    assert.ok(set[f].every(c => c.label), f);
+    assert.ok(used.has(f), `${f} is used by no epilogue`);
+  }
+});
+
+test('every flag an epilogue uses is set by some event', () => {
+  const set = flagChoices();
+  for (const e of story.epilogues) for (const f of [...(e.when.flags || []), ...(e.when.notFlags || [])]) assert.ok(set[f], `${e.id}: ${f}`);
 });

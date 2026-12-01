@@ -146,7 +146,7 @@
             "failure": { "text": "밀랍이 손등에 눌어붙는다. 털어 내는 동안 살갗이 쓰라리다.", "effects": [{ "hp": -3 }], "next": null } },
           { "label": "쇠지렛대로 가슴을 벌린다", "requires": { "items": ["pry-bar"] },
             "outcome": { "text": "쇠지렛대가 밀랍 속에 박혀 빠지지 않는다. 대신 속의 것이 쉽게 굴러 나온다.", "effects": [{ "removeItem": "pry-bar" }, { "addItem": "$item" }], "next": null } },
-          { "label": "성자상 앞에 무릎 꿇는다", "outcome": { "text": "녹은 밀랍이 어깨 위로 따뜻하게 흘러내린다.", "effects": [{ "hp": 2 }], "next": null } }
+          { "label": "성자상 앞에 무릎 꿇는다", "outcome": { "text": "녹은 밀랍이 어깨 위로 따뜻하게 흘러내린다.", "effects": [{ "hp": 2 }, { "setFlag": "knelt-saint" }], "next": null } }
         ]
       }
     }

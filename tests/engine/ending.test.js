@@ -34,3 +34,9 @@ test('ended run shows only new-run choice', () => {
   assert.equal(r.transcript.at(-1).text, r.ended.last);
   assert.deepEqual(viewOf(story, r).choices, [{ id: '1', label: '새 판', chance: null }]);
 });
+
+test('endRun stores the epilogue under the ended card', () => {
+  const r = endRun(story, run(), 'escape');
+  assert.ok(r.ended.epilogue.length >= 1);
+  assert.ok(!r.transcript.some(l => r.ended.epilogue.includes(l.text)));
+});

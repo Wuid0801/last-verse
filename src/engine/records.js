@@ -1,7 +1,7 @@
 function finalizeRecord(records, run, now) {
   if (!run.ended || run.recorded) return { records, run };
   const { first, last, end } = run.ended;
-  return { records: [{ first, last, end, floor: run.floor, date: now.toISOString(), start: run.start, gate: run.gate }, ...records], run: { ...run, recorded: true } };
+  return { records: [{ first, last, end, floor: run.floor, date: now.toISOString(), start: run.start, gate: run.gate, epilogue: run.ended.epilogue || [] }, ...records], run: { ...run, recorded: true } };
 }
 
 const unlockedClassIds = (story, records) =>

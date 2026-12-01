@@ -232,7 +232,7 @@
             "check": { "stat": "wil", "dc": 12 },
             "success": {
               "text": "마른 손이 그릇을 쓰다듬다 멈춘다. 노여움이 가라앉는 것이 느껴진다.",
-              "effects": [],
+              "effects": [{ "setFlag": "fed-the-dead" }],
               "next": "c"
             },
             "failure": {
@@ -246,7 +246,7 @@
             "check": { "stat": "agi", "dc": 11 },
             "success": {
               "text": "빵 한 덩이를 낚아채 달아난다. 뒤에서 손이 허공을 긁는다.",
-              "effects": [{ "addItem": "stale-bread" }],
+              "effects": [{ "addItem": "stale-bread" }, { "setFlag": "snatched-bread" }],
               "next": null
             },
             "failure": {

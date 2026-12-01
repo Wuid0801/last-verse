@@ -46,6 +46,7 @@ input { accent-color: #7a6440; }
 .ending p, .rec p { margin: 0; }
 .first { color: #8d826e; }
 .last { color: #ddd3c0; }
+.epilogue { color: #8d826e; font-size: 0.85em; }
 
 #choices {
   flex: 0 0 auto; max-height: 60%; overflow-y: auto;

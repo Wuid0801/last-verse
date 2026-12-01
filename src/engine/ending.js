@@ -12,7 +12,8 @@ function pickEnding(story, run, end) {
 
 function endRun(story, run, end) {
   const last = pickEnding(story, run, end);
-  const r = { ...run, ended: { end, first: run.transcript[0].text, last }, at: { done: true } };
+  const epilogue = require('./epilogue').pickEpilogue(story, run, end); // 끝 카드만 보여 주므로 대화에는 넣지 않는다
+  const r = { ...run, ended: { end, first: run.transcript[0].text, last, epilogue }, at: { done: true } };
   return { ...r, transcript: [...r.transcript, { who: 'gm', text: last }] };
 }
 

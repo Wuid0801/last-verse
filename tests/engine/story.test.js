@@ -280,3 +280,20 @@ test('requires.fromTop accepts only true', () => {
   assert.deepEqual(errsOf(s => { firstChoice(s).requires = { fromTop: true }; }), []);
   assert.ok(errsOf(s => { firstChoice(s).requires = { fromTop: false }; }).some(e => e.includes('fromTop')));
 });
+
+test('epilogue data errors are caught', () => {
+  const pick = s => s.epilogues.find(e => e.id === 'p-top');
+  const cases = [
+    [s => { pick(s).slot = '아무때'; }, /자리/],
+    [s => { pick(s).when = { moon: 1 }; }, /알 수 없는 키/],
+    [s => { pick(s).when = { flags: ['never-set'] }; }, /never-set/],
+    [s => { pick(s).when = { classId: 'nobody' }; }, /없는 직업/],
+    [s => { pick(s).when = { minFloor: 9, maxFloor: 3 }; }, /minFloor/],
+    [s => { pick(s).when = { start: 'middle' }; }, /start/],
+    [s => { pick(s).text = '{없는 변수}'; }, /변수/],
+    [s => { s.epilogues.push({ ...pick(s) }); }, /겹친다/],
+    [s => { s.epilogues = s.epilogues.filter(e => e.id !== 'g-base'); }, /giveup에 기본 그날/],
+  ];
+  for (const [mutate, re] of cases) assert.ok(errsOf(mutate).some(e => re.test(e)), String(re));
+  assert.deepEqual(validateStory(fresh()).filter(e => /epilogue/.test(e)), []);
+});

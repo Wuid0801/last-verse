@@ -1,0 +1,16 @@
+[
+  { "id": "d-base", "slot": "그날", "when": { "end": ["death"] }, "text": "그날 불은 꺼졌다." },
+  { "id": "e-base", "slot": "그날", "when": { "end": ["escape"] }, "text": "그날 계단 끝에 닿았다." },
+  { "id": "g-base", "slot": "그날", "when": { "end": ["giveup"] }, "text": "그날 발길을 돌렸다." },
+  { "id": "d-deep", "slot": "그날", "when": { "end": ["death"], "minFloor": 4 }, "text": "지하 {층}층에서 쓰러졌다." },
+  { "id": "d-deepest", "slot": "그날", "when": { "end": ["death"], "minFloor": 4, "maxFloor": 6 }, "text": "중간 어귀에서 쓰러졌다." },
+  { "id": "p-a", "slot": "사람들", "text": "사람들은 첫째를 이야기했다." },
+  { "id": "p-b", "slot": "사람들", "text": "사람들은 둘째를 이야기했다." },
+  { "id": "p-top", "slot": "사람들", "when": { "start": "top" }, "text": "맨 위에서 내려온 이로 기억됐다." },
+  { "id": "p-deep", "slot": "사람들", "when": { "start": "deep" }, "text": "표석에서 내려온 이로 기억됐다." },
+  { "id": "r-str", "slot": "남은 것", "when": { "topStat": "str" }, "text": "힘센 손자국이 남았다." },
+  { "id": "r-agi", "slot": "남은 것", "when": { "topStat": "agi" }, "text": "가벼운 발자국이 남았다." },
+  { "id": "r-kept", "slot": "남은 것", "when": { "themeKept": true, "topStat": "per" }, "text": "물건이 곁에 남았다." },
+  { "id": "r-prayed", "slot": "남은 것", "when": { "flags": ["prayed"], "topStat": "wil" }, "text": "기도 자국이 남았다." },
+  { "id": "r-unprayed", "slot": "남은 것", "when": { "notFlags": ["prayed"], "topStat": "wil" }, "text": "기도 없는 바닥이 남았다." }
+]

@@ -6,7 +6,8 @@ const path = require('path');
 const { loadStory, ZONE_SIZE, zoneOf, posOf, bottomZone } = require('../src/engine/story');
 const { createRng } = require('../src/engine/rng');
 const { successChance } = require('../src/engine/check');
-const { startRun, viewOf, choose, useItem, bestWeapon, bestArmor } = require('../src/engine/run');
+const { startRun, viewOf, choose, useItem, bestWeapon, bestArmor, varsOf } = require('../src/engine/run');
+const { fillTemplate, TEMPLATE_FALLBACKS } = require('../src/engine/korean');
 const { startCombat } = require('../src/engine/combat');
 const { buyPrice } = require('../src/engine/shop');
 const { STAT_CAP } = require('../src/engine/growth');
@@ -185,10 +186,15 @@ const makeLog = () => {
 const log = makeLog();
 const classes = Object.keys(story.classes);
 const lastBags = {};
+const epiCount = [0, 0, 0, 0]; // 후일담 줄 수별 판 수
+const epiShown = Object.fromEntries(story.epilogues.map(e => [e.id, 0])); // 줄마다 나온 판 수
 // 구역 표: 1층에서 시작해 문마다 내려간다(맨 밑 문은 올라간다뿐)
 for (let i = 0; i < RUNS; i++) {
   const classId = classes[i % classes.length];
   const { run } = playRun(i + 1, classId, log, { gate: 'down' });
+  const lines = (run.ended && run.ended.epilogue) || [];
+  epiCount[lines.length] += 1;
+  for (const e of story.epilogues) if (lines.includes(fillTemplate(e.text, varsOf(story, run), TEMPLATE_FALLBACKS))) epiShown[e.id] += 1;
   if (zoneOf(run.floor) === ZONES) (lastBags[classId] = lastBags[classId] || []).push(run.bag);
 }
 
@@ -249,3 +255,11 @@ for (const p of story.paths) {
 }
 console.log(`주제 사건을 만난 판: 1~2구역 ${pct(100 * log.themeEarly / RUNS)} · 4~5구역 ${pct(100 * log.themeLate / RUNS)}`);
 console.log(`후속 사건이 나온 판 ${pct(100 * log.follow / RUNS)}`);
+const epiPct = n => 100 * n / RUNS;
+console.log(`후일담 줄 수(1~3줄 판 비율): ${[0, 1, 2, 3].map(n => `${n}줄 ${epiPct(epiCount[n]).toFixed(1)}%`).join(' · ')} · 2줄 이상 ${epiPct(epiCount[2] + epiCount[3]).toFixed(1)}% (목표 80%)`);
+console.log('후일담 줄마다 나온 판 비율:');
+for (const e of story.epilogues) console.log(`  ${e.id} (${e.slot}): ${epiPct(epiShown[e.id]).toFixed(1)}%`);
+const never = story.epilogues.filter(e => !epiShown[e.id]).map(e => e.id);
+const rare = story.epilogues.filter(e => epiShown[e.id] && epiPct(epiShown[e.id]) < 1).map(e => e.id);
+console.log(`한 번도 안 나온 줄: ${never.join(', ') || '없음'}`);
+console.log(`1% 미만으로 나온 줄: ${rare.join(', ') || '없음'}`);

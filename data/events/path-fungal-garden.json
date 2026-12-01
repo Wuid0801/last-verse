@@ -54,7 +54,7 @@
         "text": "버섯에 덮인 정원사가 흙벽에 기대어 잠들어 있다. 가슴이 아주 느리게 오르내리고, 허리춤 주머니가 불룩하다.",
         "choices": [
           { "label": "발소리를 죽이고 주머니를 뒤진다", "check": { "stat": "agi", "dc": 14 },
-            "success": { "text": "주머니 끈을 풀고 손을 넣는다. 정원사는 깨어나지 않는다.", "effects": [], "next": "pouch" },
+            "success": { "text": "주머니 끈을 풀고 손을 넣는다. 정원사는 깨어나지 않는다.", "effects": [{ "setFlag": "robbed-gardener" }], "next": "pouch" },
             "failure": { "text": "마른 가지를 밟고 만다. 정원사가 눈을 뜨고, 몸을 덮은 버섯이 일제히 갓을 세운다.", "effects": [], "next": { "combat": "garden-keeper", "then": null } } },
           { "label": "어깨를 흔들어 깨운다",
             "outcome": { "text": "버섯이 우수수 떨어진다. 정원사가 말없이 몸을 일으켜 낫을 쥔다.", "effects": [], "next": { "combat": "garden-keeper", "then": "pouch" } } },
@@ -239,7 +239,7 @@
         "text": "갑옷 속에는 마른 뼈가 한 줌 쌓여 있다. 가슴판 안쪽에 고약 통이 매달려 있다.",
         "choices": [
           { "label": "고약 통을 챙긴다", "outcome": { "text": "통 속의 고약이 아직 굳지 않았다.", "effects": [{ "addItem": "ash-salve" }], "next": null } },
-          { "label": "뼈를 이끼 아래 묻어 준다", "outcome": { "text": "뼈를 모아 이끼 아래 눕힌다. 마음이 조금 가라앉는다.", "effects": [{ "xp": 4 }], "next": null } }
+          { "label": "뼈를 이끼 아래 묻어 준다", "outcome": { "text": "뼈를 모아 이끼 아래 눕힌다. 마음이 조금 가라앉는다.", "effects": [{ "xp": 4 }, { "setFlag": "buried-bones" }], "next": null } }
         ]
       }
     }

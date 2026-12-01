@@ -43,7 +43,7 @@
           { "label": "네 닢을 건넨다", "requires": { "gold": 4 },
             "outcome": { "text": "사내가 금화를 세어 넣고 무너진 통로 쪽을 가리킨다. 일러 준 길로 가니 순찰을 피해 갈 수 있다.", "effects": [{ "gold": -4 }, { "xp": 5 }], "next": null } },
           { "label": "사슬 토막을 빼앗는다", "check": { "stat": "str", "dc": 13 },
-            "success": { "text": "토막을 비틀어 빼앗자 사내가 허리춤의 금화를 던져 주고 달아난다.", "effects": [{ "gold": 6 }], "next": null },
+            "success": { "text": "토막을 비틀어 빼앗자 사내가 허리춤의 금화를 던져 주고 달아난다.", "effects": [{ "gold": 6 }, { "setFlag": "robbed-convict" }], "next": null },
             "failure": { "text": "사내가 토막으로 갈비뼈를 후려치고 도망간다.", "effects": [{ "hp": -3 }], "next": null } },
           { "label": "말없이 물러선다", "outcome": { "text": "사내가 코웃음을 치고 틈 속으로 돌아간다.", "effects": [], "next": null } }
         ]

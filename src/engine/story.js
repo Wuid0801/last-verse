@@ -48,6 +48,7 @@ function loadStory(dir) {
     events: eventFiles.flatMap(f => readArray(path.join(eventsDir, f))),
     openings: readArray(path.join(dir, 'openings.json')),
     endings: readArray(path.join(dir, 'endings.json')),
+    epilogues: readArray(path.join(dir, 'epilogues.json')), // 끝 문장 밑에 붙는 후일담
     lines: { fork: [], levelUp: [], gate: [], ...readJson(path.join(dir, 'lines.json'), {}) }, // 갈림길·레벨업·문 문장
     merchants: readArray(path.join(dir, 'merchants.json')),
     waypoints: readArray(path.join(dir, 'waypoints.json')), // 표석 시작 캐릭터의 레벨·금화
@@ -313,6 +314,32 @@ function validateStory(story) {
     if (!hasItem(o.themeItem) || story.items[o.themeItem].kind !== 'theme') err(`opening ${o.id}: themeItem '${o.themeItem}'이 theme 아이템이 아니다`);
   }
   story.endings.forEach((e, n) => checkText(`ending ${n + 1} (${e.theme}/${e.end})`, e.text));
+  const { EPILOGUE_SLOTS, WHEN_KEYS } = require('./epilogue');
+  const ENDS = ['death', 'escape', 'giveup'];
+  const epIds = new Set();
+  for (const e of story.epilogues || []) {
+    const at = `epilogue ${e.id}`;
+    if (typeof e.id !== 'string' || !e.id || epIds.has(e.id)) err(`${at}: id가 없거나 겹친다`);
+    epIds.add(e.id);
+    if (!EPILOGUE_SLOTS.includes(e.slot)) err(`${at}: 알 수 없는 자리 '${e.slot}'`);
+    checkText(at, e.text);
+    const w = e.when || {};
+    for (const k of Object.keys(w)) if (!WHEN_KEYS.includes(k)) err(`${at}: when에 알 수 없는 키 '${k}'`);
+    if (w.end !== undefined && !(Array.isArray(w.end) && w.end.length && w.end.every(x => ENDS.includes(x)))) err(`${at}: end는 ${ENDS.join('/')} 배열`);
+    for (const k of ['minFloor', 'maxFloor']) if (w[k] !== undefined && !count(w[k], 1, 100)) err(`${at}: ${k}는 1~100의 정수 ('${w[k]}')`);
+    if (count(w.minFloor, 1, 100) && count(w.maxFloor, 1, 100) && w.minFloor > w.maxFloor) err(`${at}: minFloor가 maxFloor보다 크다`);
+    if (w.start !== undefined && !['top', 'deep'].includes(w.start)) err(`${at}: start는 top/deep ('${w.start}')`);
+    if (w.classId !== undefined && !story.classes[w.classId]) err(`${at}: 없는 직업 '${w.classId}'`);
+    if (w.topStat !== undefined && !STATS.includes(w.topStat)) err(`${at}: 알 수 없는 능력치 '${w.topStat}' (topStat)`);
+    if (w.themeKept !== undefined && typeof w.themeKept !== 'boolean') err(`${at}: themeKept는 true/false`);
+    for (const k of ['flags', 'notFlags']) if (w[k] !== undefined && !Array.isArray(w[k])) err(`${at}: ${k}는 배열`);
+    checkFlags(at, { flags: Array.isArray(w.flags) ? w.flags : [], notFlags: Array.isArray(w.notFlags) ? w.notFlags : [] });
+  }
+  for (const end of ENDS) {
+    // 조건 없는 기본 줄: 어떤 판이든 그날 자리는 비지 않는다
+    const base = (story.epilogues || []).some(e => e.slot === '그날' && Object.keys(e.when || {}).every(k => k === 'end') && (!(e.when || {}).end || e.when.end.includes(end)));
+    if (!base) err(`epilogue: ${end}에 기본 그날 줄이 없다`);
+  }
   for (const kind of ['fork', 'levelUp', 'gate']) {
     const list = (story.lines || {})[kind];
     if (!Array.isArray(list) || !list.length) err(`lines: ${kind} 문장이 없다`);

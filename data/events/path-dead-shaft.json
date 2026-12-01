@@ -138,8 +138,8 @@
       "c": {
         "text": "광부가 품을 뒤져 그을린 지도를 꺼낸다. \"내 몫은 여기까지요. 이거나 가져가시오.\"",
         "choices": [
-          { "label": "지도를 받는다", "outcome": { "text": "접힌 자리마다 재가 묻어난다. 갱도의 길이 거칠게 그려져 있다.", "effects": [{ "addItem": "charred-map" }], "next": null } },
-          { "label": "지도 대신 그의 주머니를 받는다", "outcome": { "text": "광부가 힘없이 웃으며 주머니를 건넨다. 안에 금화 여섯 닢이 들어 있다.", "effects": [{ "gold": 6 }], "next": null } }
+          { "label": "지도를 받는다", "outcome": { "text": "접힌 자리마다 재가 묻어난다. 갱도의 길이 거칠게 그려져 있다.", "effects": [{ "addItem": "charred-map" }, { "setFlag": "freed-miner" }], "next": null } },
+          { "label": "지도 대신 그의 주머니를 받는다", "outcome": { "text": "광부가 힘없이 웃으며 주머니를 건넨다. 안에 금화 여섯 닢이 들어 있다.", "effects": [{ "gold": 6 }, { "setFlag": "freed-miner" }], "next": null } }
         ]
       }
     }

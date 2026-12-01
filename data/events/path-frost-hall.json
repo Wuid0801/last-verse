@@ -45,7 +45,7 @@
                 },
                 {
                   "gold": 6
-                }
+                }, { "setFlag": "pried-frozen-coin" }
               ],
               "next": null
             }
@@ -477,7 +477,7 @@
               "effects": [
                 {
                   "xp": 2
-                }
+                }, { "setFlag": "closed-eyes" }
               ],
               "next": null
             }

@@ -34,7 +34,7 @@ test('finalizeRecord adds once', () => {
   const now = new Date('2026-11-11T00:00:00Z');
   const a = finalizeRecord(old, ended, now);
   assert.equal(a.records.length, 2);
-  assert.deepEqual(a.records[0], { first: ended.ended.first, last: ended.ended.last, end: 'giveup', floor: ended.floor, date: now.toISOString(), start: 1, gate: 0 });
+  assert.deepEqual(a.records[0], { first: ended.ended.first, last: ended.ended.last, end: 'giveup', floor: ended.floor, date: now.toISOString(), start: 1, gate: 0, epilogue: ended.ended.epilogue });
   assert.equal(a.run.recorded, true);
   assert.equal(old.length, 1);
   assert.equal(ended.recorded, false);

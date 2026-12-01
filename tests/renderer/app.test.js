@@ -329,3 +329,32 @@ test('statuses show on the foe row, and on a row of mine only when I have any', 
   const s = await boot(t, { over: { at: { combat: { enemy: story.enemies['cave-rat'], hp: 5, then: null, event: 'f1-rats', itemMenu: false, foeStatus: { bleed: 2 }, meStatus: { poison: 2 } } } } });
   assert.deepEqual(texts(s, '.foe'), ['굴쥐 떼 · 체력 5/5 · 출혈 2', '나 · 독 2']);
 });
+
+test('records and endings without an epilogue still draw, and ones with it show the lines', async (t) => {
+  const base = { first: 'a', last: 'b', end: 'death', floor: 3, date: '2026-11-30T00:00:00Z' };
+  const s = await boot(t, { records: [{ ...base, epilogue: ['그날 하나.', '사람들 둘.'] }, base] });
+  await s.click('recordsBtn');
+  await until(() => s.all('#records .rec').length === 2);
+  const recs = s.all('#records .rec');
+  assert.deepEqual([...recs[0].querySelectorAll('.epilogue')].map(e => e.textContent), ['그날 하나.', '사람들 둘.']);
+  assert.equal(recs[1].querySelectorAll('.epilogue').length, 0);
+  assert.ok(recs[1].querySelector('small'));
+});
+
+// 끝난 판을 바로 띄워 끝 카드만 확인한다
+const endedOver = (ended) => ({ at: { done: true }, transcript: [{ who: 'gm', text: ended.first }, { who: 'gm', text: ended.last }], ended });
+
+test('the ending card draws the epilogue lines after first and last', async (t) => {
+  const s = await boot(t, { over: endedOver({ end: 'death', first: '처음.', last: '끝.', epilogue: ['후일담 하나.', '후일담 둘.'] }) });
+  await until(() => s.all('.ending').length === 1);
+  const kids = [...s.all('.ending')[0].children].map(e => [e.className, e.textContent]);
+  assert.deepEqual(kids, [['first', '처음.'], ['last', '끝.'], ['epilogue', '후일담 하나.'], ['epilogue', '후일담 둘.']]);
+});
+
+test('an ending card without an epilogue still draws first and last', async (t) => {
+  const s = await boot(t, { over: endedOver({ end: 'death', first: '처음.', last: '끝.' }) });
+  await until(() => s.all('.ending').length === 1);
+  const kids = [...s.all('.ending')[0].children].map(e => [e.className, e.textContent]);
+  assert.deepEqual(kids, [['first', '처음.'], ['last', '끝.']]);
+  assert.equal(s.all('.epilogue').length, 0);
+});

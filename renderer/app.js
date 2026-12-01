@@ -29,9 +29,9 @@ function drawRoll(text) {
 
 const drawLine = ({ who, text }) => (who === 'roll' ? drawRoll(text) : el('div', who, text));
 
-function drawEnding({ first, last }) {
+function drawEnding({ first, last, epilogue = [] }) {
   const box = el('div', 'ending');
-  box.append(el('p', 'first', first), el('p', 'last', last));
+  box.append(el('p', 'first', first), el('p', 'last', last), ...epilogue.map(t => el('p', 'epilogue', t)));
   return box;
 }
 
@@ -156,7 +156,7 @@ async function fillRecords() {
   $('records').replaceChildren(...(list.length ? list.map((r) => {
     const box = el('div', 'rec');
     const meta = `${new Date(r.date).toLocaleDateString('ko-KR')} · 지하 ${r.floor}층 · ${END_NAMES[r.end]}${r.start > 1 ? ` · ${r.start}층부터` : ''}`;
-    box.append(el('p', 'first', r.first), el('p', 'last', r.last), el('small', '', meta));
+    box.append(el('p', 'first', r.first), el('p', 'last', r.last), ...(r.epilogue || []).map(t => el('p', 'epilogue', t)), el('small', '', meta));
     return box;
   }) : [el('p', 'empty', '아직 남은 기록이 없다.')]));
 }
