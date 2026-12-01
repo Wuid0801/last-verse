@@ -15,5 +15,11 @@
   { "id": "pale-pasture", "name": "창백한 목초지", "zones": [5], "text": "잠든 이들의 숨소리만 들린다" },
   { "id": "bone-court", "name": "뼈 궁정", "zones": [5], "text": "뼈로 쌓은 벽 너머로 불빛이 샌다" },
   { "id": "frost-hall", "name": "서리 회랑", "zones": [4], "text": "숨이 하얗게 얼어 떨어진다" },
-  { "id": "sunken-spire", "name": "거꾸로 선 탑", "zones": [5], "text": "계단이 탑 꼭대기를 향해 내려간다" }
+  { "id": "sunken-spire", "name": "거꾸로 선 탑", "zones": [5], "text": "계단이 탑 꼭대기를 향해 내려간다" },
+  { "id": "salt-cathedral", "name": "소금 성당", "zones": [6], "text": "소금 결정이 밟힐 때마다 종처럼 운다" },
+  { "id": "sleeping-barracks", "name": "잠든 병영", "zones": [6], "text": "수백 개의 숨소리가 한 박자로 오르내린다" },
+  { "id": "hanging-orchard", "name": "매달린 과수원", "zones": [6], "text": "천장에서 익은 단내가 뚝뚝 떨어진다" },
+  { "id": "starless-shore", "name": "별 없는 기슭", "zones": [7], "text": "보이지 않는 파도가 발끝까지 올라왔다 간다" },
+  { "id": "ash-archive", "name": "재의 서고", "zones": [7], "text": "타다 남은 책장이 서늘하게 바스락거린다" },
+  { "id": "hollow-throne-road", "name": "빈 왕좌의 길", "zones": [7], "text": "붉은 천 깔린 길 끝에 숨소리가 없다" }
 ]

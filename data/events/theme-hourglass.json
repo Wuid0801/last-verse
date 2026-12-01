@@ -52,5 +52,91 @@
         ]
       }
     }
+  },
+  {
+    "id": "t-hourglass-deep",
+    "title": "재가 떨어지는 시계",
+    "zones": [
+      7
+    ],
+    "weight": 6,
+    "theme": "hourglass",
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "재의 서고 한가운데 큰 시계가 있다. 모래 대신 재가 떨어진다. 허리의 모래시계 소리가 그 박자에 겹친다.",
+        "choices": [
+          {
+            "label": "모래시계를 재의 시계 곁에 내려놓는다",
+            "outcome": {
+              "text": "모래시계를 재의 시계 곁에 내려놓는다. 두 시계가 같은 박자로 떨어지고, 흘러내린 재 속에서 남은 시간 한 줌이 몸으로 스민다.",
+              "effects": [
+                {
+                  "loseThemeItem": true
+                },
+                {
+                  "maxHp": 3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "모래시계를 뒤집어 재의 흐름을 멈춘다",
+            "requires": {
+              "items": [
+                "hourglass"
+              ]
+            },
+            "check": {
+              "stat": "wil",
+              "dc": 17
+            },
+            "success": {
+              "text": "재가 허공에 멈춘다. 그사이 서가를 뒤져 재 고약 한 통을 찾는다.",
+              "effects": [
+                {
+                  "addItem": "ash-salve"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "재가 한꺼번에 쏟아진다. 재의 필경사가 그 속에서 몸을 일으킨다.",
+              "effects": [],
+              "next": {
+                "combat": "ash-scribe",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "떨어진 재를 쓸어 낸다",
+            "check": {
+              "stat": "str",
+              "dc": 16
+            },
+            "success": {
+              "text": "재 밑에서 동전 몇 닢이 나온다.",
+              "effects": [
+                {
+                  "gold": 14
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "재가 눈에 들어간다. 한참을 비벼 닦는다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
   }
 ]

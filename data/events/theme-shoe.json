@@ -58,5 +58,94 @@
         ]
       }
     }
+  },
+  {
+    "id": "t-shoe-deep",
+    "title": "신발만 한 구멍",
+    "zones": [
+      6
+    ],
+    "weight": 6,
+    "theme": "shoe",
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "과수원 땅이 질다. 발자국마다 작은 신발만 한 구멍이 남고 그 안에서 뿌리가 꿈틀댄다. 작은 신발이 구멍 하나에 꼭 맞을 듯하다.",
+        "choices": [
+          {
+            "label": "작은 신발을 구멍에 내려놓는다",
+            "outcome": {
+              "text": "작은 신발을 구멍에 내려놓는다. 뿌리가 신발을 감싸 안으며 고요해지고, 뿌리 끝에서 과수원 술 한 병이 맺힌다.",
+              "effects": [
+                {
+                  "loseThemeItem": true
+                },
+                {
+                  "addItem": "orchard-cider"
+                },
+                {
+                  "hp": 3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "작은 신발의 자국을 따라 걷는다",
+            "requires": {
+              "items": [
+                "shoe"
+              ]
+            },
+            "check": {
+              "stat": "agi",
+              "dc": 17
+            },
+            "success": {
+              "text": "발끝이 닿는 곳마다 땅이 단단하다. 길 끝에서 금화를 줍는다.",
+              "effects": [
+                {
+                  "gold": 15
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "뿌리가 발목을 휘감는다. 열매 귀신이 가지 위에서 내려온다.",
+              "effects": [],
+              "next": {
+                "combat": "fruit-wraith",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "뿌리를 끊으며 건넌다",
+            "check": {
+              "stat": "str",
+              "dc": 16
+            },
+            "success": {
+              "text": "뿌리를 끊어 내며 마른 땅까지 건넌다.",
+              "effects": [
+                {
+                  "xp": 3
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "뿌리가 질겨 끊기지 않는다. 한참 뒤엉키다 겨우 빠져나온다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
   }
 ]

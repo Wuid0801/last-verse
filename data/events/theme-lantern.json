@@ -70,5 +70,91 @@
         ]
       }
     }
+  },
+  {
+    "id": "t-lantern-deep",
+    "title": "소금 기둥의 그림자",
+    "zones": [
+      6
+    ],
+    "weight": 6,
+    "theme": "lantern",
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "소금 기둥이 늘어선 성당이다. 기둥마다 불빛을 삼키려는 듯 등불 쪽으로 기운다.",
+        "choices": [
+          {
+            "label": "등불을 제단 촛대에 세워 두고 간다",
+            "outcome": {
+              "text": "등불을 제단 촛대에 세운다. 기둥들이 불빛 쪽으로 고개를 돌리는 사이 제단 밑에서 붉은 물약을 꺼낸다.",
+              "effects": [
+                {
+                  "loseThemeItem": true
+                },
+                {
+                  "addItem": "red-draught"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "등불로 기둥 사이를 비춘다",
+            "requires": {
+              "items": [
+                "lantern"
+              ]
+            },
+            "check": {
+              "stat": "wil",
+              "dc": 17
+            },
+            "success": {
+              "text": "비추는 곳마다 소금이 녹아 길이 열린다. 길 끝 바닥에 금화 주머니가 있다.",
+              "effects": [
+                {
+                  "gold": 14
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "불꽃이 소금 바람에 눕는다. 어둠 속에서 소금 순례자가 일어선다.",
+              "effects": [],
+              "next": {
+                "combat": "salt-pilgrim",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "기둥 사이로 옆걸음 친다",
+            "check": {
+              "stat": "agi",
+              "dc": 16
+            },
+            "success": {
+              "text": "소금 한 톨 흩지 않고 빠져나온다.",
+              "effects": [
+                {
+                  "xp": 3
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "소금 모서리에 팔이 긁힌다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
   }
 ]

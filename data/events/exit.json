@@ -1,10 +1,10 @@
 [
   {
-    "id": "exit-bottom-gate", "title": "밑바닥 문", "zones": [5], "weight": 1, "theme": null, "gate": true,
+    "id": "exit-bottom-gate", "title": "깊은 문", "zones": [5], "weight": 1, "theme": null, "gate": true,
     "start": "a",
     "steps": {
       "a": {
-        "text": "더 내려갈 곳이 없다. 마지막 문 앞에 밑바닥 문지기가 앉아 있다. 문틈으로 위로 가는 계단이 보인다.",
+        "text": "문 앞에 깊은 문지기가 앉아 있다. 문틈으로 위로 가는 계단이 보이고, 그 아래로도 계단이 어둠 속에 이어진다.",
         "choices": [
           { "label": "파수병의 이름을 전한다", "requires": { "flags": ["sentinel-word"] },
             "outcome": { "text": "문지기가 녹슨 이름을 듣고 오래 운다. 그리고 문 옆으로 비켜 앉는다.", "effects": [], "next": "stair" } },
@@ -35,7 +35,7 @@
     "start": "a",
     "steps": {
       "a": {
-        "text": "마침내 바닥이다. 벽을 따라 좁은 계단이 위로 감겨 오른다. 아래에서 지팡이 소리가 따라온다.",
+        "text": "바닥인 줄 알았다. 벽을 따라 좁은 계단이 위로 감겨 오른다. 아래에서 지팡이 소리가 따라온다.",
         "choices": [
           { "label": "살려 준 개를 부른다", "requires": { "flags": ["spared-dog"] },
             "outcome": { "text": "어둠에서 속 빈 개가 뛰어나와 앞장선다. 개는 지름길을 안다.", "effects": [], "next": null } },
@@ -73,7 +73,7 @@
     "start": "a",
     "steps": {
       "a": {
-        "text": "밑바닥에 검은 강이 흐른다. 거꾸로 위를 향해 흐르는 강이다. 나룻배의 뱃사공이 손을 내민다.",
+        "text": "문 앞에 검은 강이 흐른다. 거꾸로 위를 향해 흐르는 강이다. 나룻배의 뱃사공이 손을 내민다.",
         "choices": [
           { "label": "금화 스무 닢을 낸다", "requires": { "gold": 20 },
             "outcome": { "text": "뱃사공이 금화를 하나씩 세고 노를 든다. 배가 물길을 거슬러 오른다.", "effects": [{ "gold": -20 }], "next": null } },
@@ -93,7 +93,7 @@
     "start": "a",
     "steps": {
       "a": {
-        "text": "마지막 문에는 손잡이도 열쇠 구멍도 없다. 문에 가사 없는 악보가 새겨져 있다. 뒤에서 성가대의 노래가 다가온다.",
+        "text": "이 문에는 손잡이도 열쇠 구멍도 없다. 문에 가사 없는 악보가 새겨져 있다. 뒤에서 성가대의 노래가 다가온다.",
         "choices": [
           { "label": "물속 예배당의 노래를 부른다", "requires": { "flags": ["learned-hymn"] },
             "outcome": { "text": "문이 노래를 알아듣고 열린다. 위로 가는 바람이 얼굴에 닿는다.", "effects": [], "next": null } },

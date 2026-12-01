@@ -1,0 +1,797 @@
+[
+  {
+    "id": "f6-orchard-drip",
+    "title": "천장에서 떨어지는 단물",
+    "zones": [
+      6
+    ],
+    "path": "hanging-orchard",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "천장 가지마다 열매가 매달려 터질 듯 익었다. 단물이 바닥에 고여 발목을 적신다. 고인 물 밑에서 무언가 반짝인다.",
+        "choices": [
+          {
+            "label": "단물이 떨어지는 곳을 눈여겨본다",
+            "check": {
+              "stat": "per",
+              "dc": 15
+            },
+            "success": {
+              "text": "열매가 터지는 박자를 읽고 그 틈에 손을 넣는다. 끈적한 물 밑에서 금화 여덟 닢이 잡힌다.",
+              "effects": [
+                {
+                  "gold": 8
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "단물이 눈에 튄다. 눈꺼풀이 달라붙어 한참을 헤맨다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "물을 밟지 않고 벽을 따라 돈다",
+            "outcome": {
+              "text": "발목은 마르고 주머니도 그대로다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f6-orchard-gardener",
+    "title": "가지 치는 사람",
+    "zones": [
+      6
+    ],
+    "path": "hanging-orchard",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "천장에 거꾸로 매달린 사람이 가위를 놀려 열매 가지를 친다. 잘린 가지는 떨어지기 전에 다시 돋는다. 그가 고개를 돌리지도 않고 말한다, 너도 익었구나.",
+        "choices": [
+          {
+            "label": "가위 소리의 틈을 타 아래를 지난다",
+            "check": {
+              "stat": "agi",
+              "dc": 16
+            },
+            "success": {
+              "text": "가위가 닫히는 순간마다 한 걸음씩 옮긴다. 잘린 가지 하나가 뒤에서 떨어지지만 닿지 않는다.",
+              "effects": [
+                {
+                  "xp": 5
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "가위 날이 어깨를 스친다. 정원사가 천천히 몸을 뒤집어 내려온다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": {
+                "combat": "hanging-gardener",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "가위를 든 손을 향해 먼저 다가간다",
+            "outcome": {
+              "text": "정원사가 웃으며 가지를 놓고 손을 뻗는다. 손톱 밑에 흙이 가득하다.",
+              "effects": [],
+              "next": {
+                "combat": "hanging-gardener",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "말없이 고개를 숙이고 지나간다",
+            "outcome": {
+              "text": "가위 소리가 등 뒤에서 오래 따라온다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f6-orchard-rope-ladder",
+    "title": "매듭 지은 밧줄",
+    "zones": [
+      6
+    ],
+    "path": "hanging-orchard",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "높은 가지에서 밧줄 사다리가 늘어져 있다. 매듭마다 열매가 하나씩 묶여 있고, 맨 위에 술병이 걸려 있다.",
+        "choices": [
+          {
+            "label": "밧줄을 타고 올라 술병을 가져온다",
+            "check": {
+              "stat": "str",
+              "dc": 15
+            },
+            "success": {
+              "text": "매듭을 한 마디씩 움켜쥐고 올라 병을 낚아챈다. 병 속에서 단 술이 출렁인다.",
+              "effects": [
+                {
+                  "addItem": "orchard-cider"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "손아귀가 미끄러진다. 열매 몇 개를 으깨며 바닥에 떨어진다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "힘으로 밧줄 전체를 끌어내린다",
+            "requires": {
+              "stats": {
+                "str": 3
+              }
+            },
+            "outcome": {
+              "text": "굵은 팔이 밧줄을 당기자 가지째 꺾여 내려온다. 술병이 품에 떨어진다.",
+              "effects": [
+                {
+                  "addItem": "orchard-cider"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "열매 한 알만 따 먹고 간다",
+            "outcome": {
+              "text": "입안이 달다 못해 쓰다.",
+              "effects": [
+                {
+                  "hp": 1
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f6-orchard-graft",
+    "title": "접붙은 가지",
+    "zones": [
+      6
+    ],
+    "path": "hanging-orchard",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "나무 한 그루에 서로 다른 가지가 접붙어 있다. 어떤 가지는 뼈처럼 희고, 어떤 가지는 사람 머리카락처럼 늘어졌다. 접붙인 자리마다 끈이 감겨 있다.",
+        "choices": [
+          {
+            "label": "끈을 풀어 가지의 이름을 읽는다",
+            "check": {
+              "stat": "wil",
+              "dc": 16
+            },
+            "success": {
+              "text": "끈 안쪽에 이름이 적혀 있다. 이름을 소리 내자 나무가 한 번 몸을 떤다.",
+              "effects": [
+                {
+                  "xp": 4
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "이름이 입에 붙는 순간 머리가 어지럽다. 가지가 목덜미를 훑는다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "끈은 만지지 않고 돌아간다",
+            "outcome": {
+              "text": "나무가 가지를 거둔다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "가지 하나가 스스로 끈을 풀고 내 손에 떨어진다. 꺾어서 흙에 꽂으라는 뜻인 듯하다.",
+        "choices": [
+          {
+            "label": "가지를 꺾어 흙에 꽂는다",
+            "outcome": {
+              "text": "가지가 흙에 닿자마자 뿌리를 내린다. 어딘가에서 허락이 떨어지는 소리가 난다.",
+              "effects": [
+                {
+                  "setFlag": "orchard-grafted"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "가지를 제자리에 걸어 둔다",
+            "outcome": {
+              "text": "나무가 아쉬운 듯 잎을 떨군다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f6-orchard-wraith",
+    "title": "열매를 권하는 것",
+    "zones": [
+      6
+    ],
+    "path": "hanging-orchard",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "과수원 한가운데 사람 모양의 것이 열매 바구니를 들고 서 있다. 얼굴이 제대로 익지 않았다. 바구니를 내밀며 한 알만 받아 달라고 한다.",
+        "choices": [
+          {
+            "label": "열매를 거절하고 눈을 마주친다",
+            "check": {
+              "stat": "wil",
+              "dc": 17
+            },
+            "success": {
+              "text": "그것이 바구니를 내리고 한 걸음 물러선다. 이쪽의 뜻이 더 단단했다.",
+              "effects": [
+                {
+                  "xp": 6
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "혀가 먼저 열매를 기억한다. 그것이 소리 없이 바구니를 내려놓고 달려든다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": {
+                "combat": "fruit-wraith",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "바구니를 걷어찬다",
+            "outcome": {
+              "text": "열매가 쏟아져 구르고 그것이 목을 꺾어 이쪽을 본다.",
+              "effects": [],
+              "next": {
+                "combat": "fruit-wraith",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "열매를 받아 소매에 숨기고 지난다",
+            "outcome": {
+              "text": "그것이 만족한 듯 웃고, 소매 속이 무겁게 젖어 온다.",
+              "effects": [
+                {
+                  "hp": -1
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f6-orchard-press",
+    "title": "낡은 술틀",
+    "zones": [
+      6
+    ],
+    "path": "hanging-orchard",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "녹슨 술틀이 돌바닥에 박혀 있다. 틀 아래 통에는 아직 술이 한 말 남았고, 통 입구에 나무 막대가 걸려 있다.",
+        "choices": [
+          {
+            "label": "막대를 빼 술 흐름을 조절한다",
+            "check": {
+              "stat": "per",
+              "dc": 15
+            },
+            "success": {
+              "text": "막대를 한 뼘만 뺀다. 술이 병 하나를 채울 만큼만 흘러 나온다.",
+              "effects": [
+                {
+                  "addItem": "orchard-cider"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "막대가 확 빠져 술이 쏟아진다. 발을 적신 술에서 쓴 냄새가 올라온다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "금화 열 닢을 틀 위에 놓는다",
+            "requires": {
+              "gold": 10
+            },
+            "outcome": {
+              "text": "틀이 낮게 신음하며 술 한 병을 내놓는다.",
+              "effects": [
+                {
+                  "gold": -10
+                },
+                {
+                  "addItem": "orchard-cider"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "통 앞에 앉아 숨을 돌린다",
+            "outcome": {
+              "text": "단 냄새 속에서 잠깐 눈을 붙인다.",
+              "effects": [
+                {
+                  "hp": 2
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f6-orchard-scarecrow",
+    "title": "매달린 허수아비",
+    "zones": [
+      6
+    ],
+    "path": "hanging-orchard",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "가지에 허수아비가 목이 매달려 있다. 낡은 옷 속에 열매가 가득 채워져 있다. 바람이 없는데 몸이 천천히 돈다.",
+        "choices": [
+          {
+            "label": "열매를 하나씩 조심스레 빼낸다",
+            "check": {
+              "stat": "agi",
+              "dc": 16
+            },
+            "success": {
+              "text": "손이 빠르다. 터지지 않은 열매만 골라 금화 아홉 닢이 든 주머니와 함께 챙긴다.",
+              "effects": [
+                {
+                  "gold": 9
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "옷이 갑자기 찢어지며 안에서 시든 손들이 쏟아진다. 매달린 정원사가 따라 내려온다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": {
+                "combat": "hanging-gardener",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "허수아비 아래를 눈 감고 지난다",
+            "outcome": {
+              "text": "밧줄 삐걱거리는 소리가 멀어진다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f6-orchard-wasps",
+    "title": "벌 우는 열매",
+    "zones": [
+      6
+    ],
+    "path": "hanging-orchard",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "큰 열매 하나가 벌 우는 소리를 낸다. 껍질 틈으로 노란 것이 드나든다. 열매 아래에 꿀이 흘러내려 굳어 있다.",
+        "choices": [
+          {
+            "label": "벌 사이로 손을 넣어 꿀을 긁어낸다",
+            "check": {
+              "stat": "agi",
+              "dc": 15
+            },
+            "success": {
+              "text": "벌이 손등에 올라타도 움직임을 멈추지 않는다. 굳은 꿀 한 덩이를 얻는다.",
+              "effects": [
+                {
+                  "hp": 3
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "벌 떼가 소매 속으로 파고든다. 뛰어서 간신히 빠져나온다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "열매에서 멀리 돌아간다",
+            "outcome": {
+              "text": "소리가 한참 따라오다 끊긴다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f6-orchard-root-well",
+    "title": "뿌리 우물",
+    "zones": [
+      6
+    ],
+    "path": "hanging-orchard",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "가지들의 뿌리가 우물 하나를 칭칭 감고 있다. 우물 속에서 단 숨소리가 올라온다. 두레박줄이 뿌리와 한 몸이다.",
+        "choices": [
+          {
+            "label": "뿌리를 젖히고 우물 안을 들여다본다",
+            "check": {
+              "stat": "wil",
+              "dc": 16
+            },
+            "success": {
+              "text": "우물 바닥에 오래된 얼굴이 비친다. 눈을 피하지 않자 얼굴이 고개를 끄덕이고 사라진다.",
+              "effects": [
+                {
+                  "xp": 5
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "얼굴이 눈동자 속으로 번진다. 현기증이 나서 뿌리 위에 주저앉는다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "두레박줄을 건드리지 않고 지난다",
+            "outcome": {
+              "text": "우물이 깊게 숨을 내쉰다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "우물 가장자리 틈에 병 하나가 끼어 있다. 안에서 맑은 국물 냄새가 난다.",
+        "choices": [
+          {
+            "label": "병을 꺼내 챙긴다",
+            "outcome": {
+              "text": "소금기 섞인 국물이 병 안에서 찰랑인다.",
+              "effects": [
+                {
+                  "addItem": "salt-broth"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "우물을 향해 낮게 약속한다",
+            "requires": {
+              "stats": {
+                "wil": 2
+              }
+            },
+            "outcome": {
+              "text": "우물이 조용히 병을 밀어 올린다. 그 곁에서 숨 쉴 힘이 돌아온다.",
+              "effects": [
+                {
+                  "addItem": "salt-broth"
+                },
+                {
+                  "hp": 2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "병을 그대로 두고 간다",
+            "outcome": {
+              "text": "뿌리가 병 위로 덮인다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f6-orchard-salt-crate",
+    "title": "소금 낀 상자",
+    "zones": [
+      6
+    ],
+    "path": "hanging-orchard",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "가지에 걸린 소금 낀 상자가 반쯤 삭아 있다. 안에서 무거운 쇠가 쓸리는 소리가 난다. 뚜껑 위로 열매 꼭지가 덩굴처럼 얽혀 있다.",
+        "choices": [
+          {
+            "label": "덩굴을 힘껏 뜯고 뚜껑을 연다",
+            "check": {
+              "stat": "str",
+              "dc": 16
+            },
+            "success": {
+              "text": "덩굴이 뜯어지며 뚜껑이 벗겨진다. 소금 먹은 대검이 누워 있다.",
+              "effects": [
+                {
+                  "addItem": "brine-greatsword"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "덩굴이 손을 감아 비튼다. 뜯어낸 자리마다 피가 맺힌다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "덩굴을 풀고 상자 겉만 훑는다",
+            "outcome": {
+              "text": "틈에서 금화 몇 닢이 떨어진다.",
+              "effects": [
+                {
+                  "gold": 4
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f6-orchard-windfall",
+    "title": "떨어진 열매 무더기",
+    "zones": [
+      6
+    ],
+    "path": "hanging-orchard",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "바닥에 썩은 열매가 무더기로 쌓여 있다. 무더기 아래서 무언가 숨 쉬는 듯 부풀었다 가라앉는다.",
+        "choices": [
+          {
+            "label": "무더기를 헤치고 아래를 확인한다",
+            "check": {
+              "stat": "per",
+              "dc": 17
+            },
+            "success": {
+              "text": "무더기 밑에서 잠든 열매 귀신의 윤곽이 보인다. 숨을 죽이고 그 곁에서 금화를 챙긴다.",
+              "effects": [
+                {
+                  "gold": 10
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "발에 걸린 열매가 터지고 귀신이 눈을 뜬다. 입가가 달게 젖어 있다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": {
+                "combat": "fruit-wraith",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "무더기를 발로 걷어 흩어 버린다",
+            "outcome": {
+              "text": "썩은 열매가 사방으로 터지며 단내가 확 퍼진다. 무더기 밑의 숨소리가 비명을 지르며 가라앉는다.",
+              "effects": [
+                {
+                  "xp": 3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "냄새를 피해 멀리 돈다",
+            "outcome": {
+              "text": "바닥이 끈적여 신발이 한참 달라붙는다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f6-orchard-tally",
+    "title": "정원사의 장부",
+    "zones": [
+      6
+    ],
+    "path": "hanging-orchard",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "나무 둥치에 장부가 못 박혀 있다. 열매 하나마다 이름과 날짜가 적혀 있다. 아직 날짜가 비어 있는 칸이 몇 개 남았다.",
+        "choices": [
+          {
+            "label": "접붙인 가지의 인장을 장부에 찍는다",
+            "requires": {
+              "flags": [
+                "orchard-grafted"
+              ]
+            },
+            "outcome": {
+              "text": "장부가 인장을 알아본다. 내 칸 옆에 가지 문양이 붙고 열매 한 알이 떨어진다.",
+              "effects": [
+                {
+                  "xp": 6
+                },
+                {
+                  "addItem": "orchard-cider"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "장부를 읽고 비어 있는 칸을 찾는다",
+            "check": {
+              "stat": "per",
+              "dc": 15
+            },
+            "success": {
+              "text": "비어 있는 칸은 열매가 아직 익지 않은 사람들의 자리다. 그 곁에서 숨을 고를 힘이 난다.",
+              "effects": [
+                {
+                  "hp": 3
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "장부 글자가 눈에서 헤엄친다. 아무것도 얻지 못한다.",
+              "effects": [],
+              "next": null
+            }
+          },
+          {
+            "label": "장부에서 눈을 떼고 지나간다",
+            "outcome": {
+              "text": "못 자국이 오래 눈에 남는다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  }
+]

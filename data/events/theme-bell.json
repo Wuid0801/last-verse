@@ -66,5 +66,91 @@
         ]
       }
     }
+  },
+  {
+    "id": "t-bell-deep",
+    "title": "가지에 걸린 종들",
+    "zones": [
+      6
+    ],
+    "weight": 6,
+    "theme": "bell",
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "과수원 가지마다 작은 종이 열매처럼 매달려 바람도 없이 흔들린다. 허리의 작은 종이 같은 박자로 운다.",
+        "choices": [
+          {
+            "label": "작은 종을 빈 가지에 건다",
+            "outcome": {
+              "text": "작은 종을 빈 가지에 건다. 가지가 기뻐하듯 휘고, 아래로 과수원 술 한 병이 떨어진다.",
+              "effects": [
+                {
+                  "loseThemeItem": true
+                },
+                {
+                  "addItem": "orchard-cider"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "작은 종으로 박자를 맞춘다",
+            "requires": {
+              "items": [
+                "bell"
+              ]
+            },
+            "check": {
+              "stat": "per",
+              "dc": 17
+            },
+            "success": {
+              "text": "종들이 한꺼번에 잠잠해진다. 가지 사이로 길이 열리고 매달린 열매 속에서 금화가 나온다.",
+              "effects": [
+                {
+                  "gold": 15
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "박자가 어긋나 종들이 비명처럼 운다. 매달린 정원사가 가지를 타고 내려온다.",
+              "effects": [],
+              "next": {
+                "combat": "hanging-gardener",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "귀를 막고 지나간다",
+            "check": {
+              "stat": "wil",
+              "dc": 16
+            },
+            "success": {
+              "text": "소리가 머릿속에 닿기 전에 가지 밑을 빠져나온다.",
+              "effects": [
+                {
+                  "xp": 3
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "종소리가 머릿속에서 멎지 않는다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
   }
 ]

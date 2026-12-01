@@ -1,0 +1,106 @@
+[
+  {
+    "id": "gate-salt",
+    "title": "소금 문",
+    "zones": [
+      6
+    ],
+    "weight": 1,
+    "theme": null,
+    "gate": true,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "여섯 번째 문은 소금이 굳어 만든 것이다. 문 앞에 소금 입은 문지기가 서서 나를 내려다본다. 문틈으로 더 깊은 아래의 습기가 올라온다.",
+        "choices": [
+          {
+            "label": "초소 통행을 내민다",
+            "requires": {
+              "flags": [
+                "barracks-sentry-pass"
+              ]
+            },
+            "outcome": {
+              "text": "문지기가 통행패를 소금 묻은 손가락으로 쓸어본다. 병영의 인장이 맞다. 그가 비켜선다.",
+              "effects": [],
+              "next": "after"
+            }
+          },
+          {
+            "label": "종을 잠재운 일을 말한다",
+            "requires": {
+              "flags": [
+                "salt-bell-hushed"
+              ]
+            },
+            "outcome": {
+              "text": "문지기가 귀를 기울이다 낮게 한숨을 쉰다. 오래 울리던 소리가 멎은 것을 그도 알고 있었다. 문이 열린다.",
+              "effects": [],
+              "next": "after"
+            }
+          },
+          {
+            "label": "소금 굳은 문틈을 비집어 열어 본다",
+            "check": {
+              "stat": "wil",
+              "dc": 16
+            },
+            "success": {
+              "text": "문이 신음하며 벌어진다. 그 틈으로 몸을 밀어 넣는다.",
+              "effects": [],
+              "next": "after"
+            },
+            "failure": {
+              "text": "소금 가루가 눈과 목에 쏟아진다. 문지기가 몸을 일으킨다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": {
+                "combat": "salt-keeper",
+                "then": "after"
+              }
+            }
+          },
+          {
+            "label": "소금 입은 문지기에게 맞선다",
+            "outcome": {
+              "text": "문지기가 어깨의 소금을 털자 굵은 결정이 바닥에 우수수 떨어진다.",
+              "effects": [],
+              "next": {
+                "combat": "salt-keeper",
+                "then": "after"
+              }
+            }
+          }
+        ]
+      },
+      "after": {
+        "text": "문이 열린다. 문 너머로 계단이 아래로 이어지고, 습기가 더 차갑게 올라온다.",
+        "choices": [
+          {
+            "label": "문을 넘는다",
+            "outcome": {
+              "text": "발을 들인다. 소금 문이 등 뒤에서 조용히 닫힌다.",
+              "effects": [],
+              "next": null
+            }
+          },
+          {
+            "label": "소금을 털고 숨을 돌린 뒤 넘는다",
+            "outcome": {
+              "text": "옷깃의 소금을 털어낸다. 입안이 짜지만 숨은 돌아온다.",
+              "effects": [
+                {
+                  "hp": 2
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  }
+]

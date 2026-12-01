@@ -55,5 +55,94 @@
         ]
       }
     }
+  },
+  {
+    "id": "t-letter-deep",
+    "title": "이름 적힌 베갯머리",
+    "zones": [
+      6
+    ],
+    "weight": 6,
+    "theme": "letter",
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "잠든 병사들의 침상 머리맡마다 뜯지 않은 편지가 놓여 있다. 봉한 편지의 수취인 이름이 한 침상의 이름과 같다.",
+        "choices": [
+          {
+            "label": "봉한 편지를 빈 침상 머리맡에 놓는다",
+            "outcome": {
+              "text": "봉한 편지를 비어 있는 침상 머리맡에 놓는다. 곁에서 자던 병사가 긴 숨을 내쉬고, 그의 배낭에서 금화가 흘러내린다.",
+              "effects": [
+                {
+                  "loseThemeItem": true
+                },
+                {
+                  "gold": 15
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "봉한 편지를 소리 내어 읽어 준다",
+            "requires": {
+              "items": [
+                "letter"
+              ]
+            },
+            "check": {
+              "stat": "wil",
+              "dc": 16
+            },
+            "success": {
+              "text": "병사의 입술이 마지막 구절을 따라 움직인다. 베개 밑에서 붕대를 꺼내 쥐여 준다.",
+              "effects": [
+                {
+                  "hp": 4
+                },
+                {
+                  "addItem": "bandage"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "병사가 눈을 뜬다. 편지를 읽는 것이 내 목소리만은 아닌 듯하다.",
+              "effects": [],
+              "next": {
+                "combat": "sleeping-guard",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "발소리를 죽이고 지나간다",
+            "check": {
+              "stat": "agi",
+              "dc": 17
+            },
+            "success": {
+              "text": "병사들의 숨소리 사이로 미끄러지듯 지난다.",
+              "effects": [
+                {
+                  "xp": 3
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "침상 모서리에 정강이를 찧는다. 누군가 몸을 뒤척인다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
   }
 ]

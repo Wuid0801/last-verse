@@ -53,5 +53,91 @@
         ]
       }
     }
+  },
+  {
+    "id": "t-feather-deep",
+    "title": "소리만 있는 바다",
+    "zones": [
+      7
+    ],
+    "weight": 6,
+    "theme": "feather",
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "별 없는 기슭에서 바다는 소리로만 있다. 흰 깃털이 파도 소리가 닿는 쪽으로 곤두선다.",
+        "choices": [
+          {
+            "label": "흰 깃털을 검은 바람에 날려 보낸다",
+            "outcome": {
+              "text": "흰 깃털을 검은 바람에 놓는다. 깃털이 어둠 속에 하얀 선을 긋고, 그 끝에서 금화가 반짝인다.",
+              "effects": [
+                {
+                  "loseThemeItem": true
+                },
+                {
+                  "gold": 15
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "흰 깃털이 곤두서는 쪽으로 간다",
+            "requires": {
+              "items": [
+                "feather"
+              ]
+            },
+            "check": {
+              "stat": "per",
+              "dc": 17
+            },
+            "success": {
+              "text": "깃털이 선 쪽의 물가가 단단하다. 걷는 사이 숨이 고르게 돌아온다.",
+              "effects": [
+                {
+                  "hp": 4
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "깃털이 어지러이 떤다. 물결 걷는 자가 소리 없이 곁에 서 있다.",
+              "effects": [],
+              "next": {
+                "combat": "tide-walker",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "물소리만 따라 걷는다",
+            "check": {
+              "stat": "wil",
+              "dc": 16
+            },
+            "success": {
+              "text": "소리에 홀리지 않고 물가를 따라 걷는다.",
+              "effects": [
+                {
+                  "xp": 3
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "소리가 사방에서 들려 제자리를 돈다. 발이 젖어 한기가 든다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
   }
 ]

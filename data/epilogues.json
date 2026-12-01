@@ -26,6 +26,9 @@
   { "id": "deed-tucked-child", "slot": "사람들", "when": { "flags": ["tucked-child"] }, "text": "잠든 무리 사이, 비어 있던 아이의 자리에서 숨소리가 하나 늘었다." },
   { "id": "deed-pushed-faller", "slot": "사람들", "when": { "flags": ["pushed-faller"] }, "text": "계단 밖으로 밀려난 사람은 끝내 바닥 닿는 소리를 내지 않았다." },
   { "id": "deed-carved-name", "slot": "사람들", "when": { "flags": ["carved-name"] }, "text": "탑 계단에 새긴 이름은 지나가는 발길에 하루씩 닳아 갔다." },
+  { "id": "deed-barracks-lullaby", "slot": "사람들", "when": { "flags": ["barracks-lullaby"] }, "text": "자장가를 들은 병사의 주먹은 펴진 채로 남았다. 막사는 그날 밤도 깨지 않았다." },
+  { "id": "deed-shore-lit-lamp", "slot": "사람들", "when": { "flags": ["shore-lit-lamp"] }, "text": "등잔불이 켜진 기슭에는 길 하나가 그날 밤 내내 환했다." },
+  { "id": "deed-shore-floated-dead", "slot": "사람들", "when": { "flags": ["shore-floated-dead"] }, "text": "물에 띄운 배는 돌아오지 않았다. 파도만 따뜻하게 돌아왔다." },
   { "id": "class-exiled-knight", "slot": "사람들", "when": { "classId": "exiled-knight" }, "text": "쫓겨난 기사의 방패 자국이 문 앞 석판에 남았다." },
   { "id": "class-grave-robber", "slot": "사람들", "when": { "classId": "grave-robber" }, "text": "도굴꾼이 두고 간 뼈칼은 흙 속에서 천천히 녹슬었다." },
   { "id": "class-ash-pilgrim", "slot": "사람들", "when": { "classId": "ash-pilgrim" }, "text": "재의 순례자가 지나온 길마다 재가 얇게 앉았다." },
@@ -40,5 +43,8 @@
   { "id": "kept-giveup", "slot": "남은 것", "when": { "end": ["giveup"], "themeKept": true }, "text": "{주제 물건:은/는} 주저앉은 무릎 위에서 마지막까지 가만히 있었다." },
   { "id": "lost-theme", "slot": "남은 것", "when": { "end": ["death", "escape", "giveup"], "themeKept": false }, "text": "품었던 것은 어디선가 잃었다. 빈 손바닥만 길을 기억했다." },
   { "id": "start-top", "slot": "남은 것", "when": { "end": ["death", "escape", "giveup"], "start": "top" }, "text": "맨 위 문턱에서 한 칸씩 내려온 길이었다. 계단 수만큼의 발자국이 이어졌다." },
-  { "id": "start-deep", "slot": "남은 것", "when": { "end": ["death", "escape", "giveup"], "start": "deep" }, "text": "표석에서 시작한 길이었다. 그 위의 계단은 밟지 않았다." }
+  { "id": "start-deep", "slot": "남은 것", "when": { "end": ["death", "escape", "giveup"], "start": "deep" }, "text": "표석에서 시작한 길이었다. 그 위의 계단은 밟지 않았다." },
+  { "id": "death-deep-1", "slot": "그날", "when": { "end": ["death"], "minFloor": 51, "maxFloor": 70 }, "text": "그날 잊힌 왕국의 밑바닥에서 발소리 하나가 소금처럼 굳었다." },
+  { "id": "escape-deep-1", "slot": "그날", "when": { "end": ["escape"], "minFloor": 51, "maxFloor": 70 }, "text": "그날 올라온 이의 옷에서 소금과 재가 한참 떨어졌다." },
+  { "id": "giveup-deep-1", "slot": "그날", "when": { "end": ["giveup"], "minFloor": 51, "maxFloor": 70 }, "text": "그날 잠든 군대 곁에 한 사람이 앉았다. 아무도 깨지 않았다." }
 ]

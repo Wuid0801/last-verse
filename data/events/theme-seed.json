@@ -56,5 +56,91 @@
         ]
       }
     }
+  },
+  {
+    "id": "t-seed-deep",
+    "title": "검은 모래의 싹",
+    "zones": [
+      7
+    ],
+    "weight": 6,
+    "theme": "seed",
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "별 없는 기슭의 검은 모래가 발목을 먹는다. 품속의 씨앗이 모래 쪽으로 싹눈을 내민다.",
+        "choices": [
+          {
+            "label": "씨앗을 검은 모래에 묻는다",
+            "outcome": {
+              "text": "씨앗을 검은 모래에 묻는다. 흰 싹이 잠깐 솟았다 시들고, 뿌리 자리에서 흰 꿀 한 병이 나온다.",
+              "effects": [
+                {
+                  "loseThemeItem": true
+                },
+                {
+                  "addItem": "white-honey"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "씨앗을 쥐고 싹눈이 가리키는 쪽으로 걷는다",
+            "requires": {
+              "items": [
+                "seed"
+              ]
+            },
+            "check": {
+              "stat": "wil",
+              "dc": 17
+            },
+            "success": {
+              "text": "싹눈이 향한 곳마다 모래가 단단하다. 물가에 닿을 즈음 몸이 한결 가볍다.",
+              "effects": [
+                {
+                  "hp": 4
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "모래가 허리까지 끌어당긴다. 물결 위로 물결 걷는 자가 다가온다.",
+              "effects": [],
+              "next": {
+                "combat": "tide-walker",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "모래를 헤집어 단단한 곳을 찾는다",
+            "check": {
+              "stat": "per",
+              "dc": 16
+            },
+            "success": {
+              "text": "모래 밑 조개 틈에서 금화를 몇 닢 건진다.",
+              "effects": [
+                {
+                  "gold": 14
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "모래가 손을 물고 놓지 않는다. 겨우 빼낸 손등이 쓰리다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
   }
 ]

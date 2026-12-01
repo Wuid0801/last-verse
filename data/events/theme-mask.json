@@ -58,5 +58,91 @@
         ]
       }
     }
+  },
+  {
+    "id": "t-mask-deep",
+    "title": "얼굴 없는 투구",
+    "zones": [
+      6
+    ],
+    "weight": 6,
+    "theme": "mask",
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "병사들이 얼굴 없는 투구를 쓰고 잔다. 투구 밑으로 바랜 얼굴들이 어른거린다. 나무 가면이 얼굴에 달라붙을 듯 따끔거린다.",
+        "choices": [
+          {
+            "label": "나무 가면을 빈 투구 위에 씌운다",
+            "outcome": {
+              "text": "나무 가면을 얼굴 없는 투구 위에 씌운다. 병사가 가면의 웃음을 지으며 돌아눕고, 그의 꿈 한 자락이 몸으로 스민다.",
+              "effects": [
+                {
+                  "loseThemeItem": true
+                },
+                {
+                  "maxHp": 2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "나무 가면을 쓰고 병사들 사이를 걷는다",
+            "requires": {
+              "items": [
+                "mask"
+              ]
+            },
+            "check": {
+              "stat": "wil",
+              "dc": 17
+            },
+            "success": {
+              "text": "꿈꾸는 병사 하나가 같은 병사인 줄 알고 경례한다. 허리 쌈지를 풀어 건넨다.",
+              "effects": [
+                {
+                  "gold": 14
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "가면이 얼굴에 달라붙어 한참 뜯어낸다. 그사이 꿈꾸는 병사가 눈을 뜬다.",
+              "effects": [],
+              "next": {
+                "combat": "dream-soldier",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "투구 밑을 들춰 본다",
+            "check": {
+              "stat": "per",
+              "dc": 16
+            },
+            "success": {
+              "text": "투구 안쪽에 붕대 한 뭉치가 끼워져 있다.",
+              "effects": [
+                {
+                  "addItem": "bandage"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "투구가 굴러떨어져 쇳소리가 난다. 놀라 물러나다 넘어진다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
   }
 ]

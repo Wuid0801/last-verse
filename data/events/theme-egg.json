@@ -57,5 +57,94 @@
         ]
       }
     }
+  },
+  {
+    "id": "t-egg-deep",
+    "title": "비어 있는 둥지",
+    "zones": [
+      7
+    ],
+    "weight": 6,
+    "theme": "egg",
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "왕좌로 가는 길 한복판에 큰 둥지 터가 있다. 둥지는 비었고 재만 깔려 있다. 품속의 검은 알이 그쪽으로 구르려 한다.",
+        "choices": [
+          {
+            "label": "검은 알을 빈 둥지에 놓는다",
+            "outcome": {
+              "text": "검은 알을 빈 둥지에 놓는다. 알이 재와 함께 식어 가는 동안 둥지 틈에서 금화가 쏟아진다.",
+              "effects": [
+                {
+                  "loseThemeItem": true
+                },
+                {
+                  "gold": 16
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "검은 알을 품고 둥지 곁에 앉는다",
+            "requires": {
+              "items": [
+                "egg"
+              ]
+            },
+            "check": {
+              "stat": "wil",
+              "dc": 17
+            },
+            "success": {
+              "text": "알의 온기가 길 위의 한기를 밀어낸다. 앉아 있는 동안 몸이 단단해진다.",
+              "effects": [
+                {
+                  "maxHp": 1
+                },
+                {
+                  "hp": 2
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "둥지의 주인이 돌아온 듯 재가 일어선다. 빈 시종이 둥지를 지키려 다가선다.",
+              "effects": [],
+              "next": {
+                "combat": "empty-retainer",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "둥지를 피해 돌아간다",
+            "check": {
+              "stat": "agi",
+              "dc": 16
+            },
+            "success": {
+              "text": "재 한 줌 밟지 않고 돌아 나온다.",
+              "effects": [
+                {
+                  "xp": 3
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "돌아가는 길에 재가 발목을 덮는다. 빠져나오느라 기운이 빠진다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
   }
 ]

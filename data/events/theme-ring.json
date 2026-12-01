@@ -59,5 +59,94 @@
         ]
       }
     }
+  },
+  {
+    "id": "t-ring-deep",
+    "title": "손가락 없는 석상",
+    "zones": [
+      7
+    ],
+    "weight": 6,
+    "theme": "ring",
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "빈 왕좌로 가는 길가에 반지 끼던 손만 남은 석상들이 서 있다. 구리 반지가 한 석상의 손가락 자국과 꼭 맞는다.",
+        "choices": [
+          {
+            "label": "구리 반지를 석상의 빈 손가락에 끼운다",
+            "outcome": {
+              "text": "구리 반지를 석상의 빈 손가락에 끼운다. 석상이 내려앉으며 발치 돌 틈에서 금화 주머니가 드러난다.",
+              "effects": [
+                {
+                  "loseThemeItem": true
+                },
+                {
+                  "gold": 16
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "구리 반지 낀 손을 내민다",
+            "requires": {
+              "items": [
+                "ring"
+              ]
+            },
+            "check": {
+              "stat": "wil",
+              "dc": 16
+            },
+            "success": {
+              "text": "석상들이 한 걸음씩 물러나 길을 연다. 맨 끝 석상이 손바닥에 올린 해독약을 건넨다.",
+              "effects": [
+                {
+                  "hp": 2
+                },
+                {
+                  "addItem": "antidote"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "석상 하나가 반지를 알아보지 못한다. 빈 시종이 석상 뒤에서 눈을 뜬다.",
+              "effects": [],
+              "next": {
+                "combat": "empty-retainer",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "석상 사이로 몸을 낮춰 지나간다",
+            "check": {
+              "stat": "agi",
+              "dc": 17
+            },
+            "success": {
+              "text": "석상의 그림자만 밟고 지나간다.",
+              "effects": [
+                {
+                  "xp": 3
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "석상 팔에 어깨를 부딪친다. 돌 먼지와 함께 피가 번진다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
   }
 ]

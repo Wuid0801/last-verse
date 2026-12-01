@@ -52,5 +52,91 @@
         ]
       }
     }
+  },
+  {
+    "id": "t-book-deep",
+    "title": "글자 없는 낭독대",
+    "zones": [
+      6
+    ],
+    "weight": 6,
+    "theme": "book",
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "성당 낭독대에 큰 책이 놓여 있다. 쪽마다 소금이 앉아 글자가 없다. 빈 책이 그 곁에서 바스락거린다.",
+        "choices": [
+          {
+            "label": "빈 책을 낭독대에 올려 둔다",
+            "outcome": {
+              "text": "빈 책을 낭독대에 올려 둔다. 소금이 두 책 사이를 건너 흰 글씨가 채워지고, 낭독대 밑에서 소금 국물 병을 꺼낸다.",
+              "effects": [
+                {
+                  "loseThemeItem": true
+                },
+                {
+                  "addItem": "salt-broth"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "빈 책에 소금 글씨를 눌러 옮긴다",
+            "requires": {
+              "items": [
+                "book"
+              ]
+            },
+            "check": {
+              "stat": "per",
+              "dc": 17
+            },
+            "success": {
+              "text": "옮겨 적은 구절을 입으로 외자 기도가 몸에 스민다. 숨이 한결 깊어진다.",
+              "effects": [
+                {
+                  "maxHp": 1
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "소금 순례자가 글자를 빼앗으려 책을 움켜쥔다.",
+              "effects": [],
+              "next": {
+                "combat": "salt-pilgrim",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "낭독대 밑을 뒤진다",
+            "check": {
+              "stat": "per",
+              "dc": 16
+            },
+            "success": {
+              "text": "서랍 속에서 헌금 주머니를 찾는다.",
+              "effects": [
+                {
+                  "gold": 14
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "서랍에서 소금 가시가 튄다. 손가락이 베인다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
   }
 ]

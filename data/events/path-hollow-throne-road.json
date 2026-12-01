@@ -1,0 +1,818 @@
+[
+  {
+    "id": "f7-throne-red-cloth",
+    "title": "붉은 천",
+    "zones": [
+      7
+    ],
+    "path": "hollow-throne-road",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "붉은 천이 길 끝까지 깔려 있다. 먼지 하나 앉지 않았다. 누가 오늘 아침에 펼친 것처럼.",
+        "choices": [
+          {
+            "label": "천의 결을 따라 눈으로 훑는다",
+            "check": {
+              "stat": "per",
+              "dc": 17
+            },
+            "success": {
+              "text": "올 사이에 금실이 한 가닥 숨어 있다. 끝에 작은 매듭이 있다.",
+              "effects": [],
+              "next": "b"
+            },
+            "failure": {
+              "text": "결이 눈을 어지럽힌다. 헛디뎌 무릎을 찧는다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "천 가장자리 맨바닥으로 걷는다",
+            "outcome": {
+              "text": "돌바닥이 차갑다. 천은 말없이 나란히 따라온다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "매듭을 풀자 천 한 자락이 손에 감긴다. 따뜻하다.",
+        "choices": [
+          {
+            "label": "천을 어깨에 두르고 간다",
+            "outcome": {
+              "text": "천이 어깨에 앉는다. 길이 나를 알아보는 듯 한 걸음 가까워진다.",
+              "effects": [
+                {
+                  "setFlag": "throne-red-cloth"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "금실만 뽑아 판다",
+            "outcome": {
+              "text": "금실이 손바닥에서 금화로 변한다. 금화 열 닢이다.",
+              "effects": [
+                {
+                  "gold": 10
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f7-throne-retainer",
+    "title": "빈 시종",
+    "zones": [
+      7
+    ],
+    "path": "hollow-throne-road",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "갑옷 한 벌이 길 가운데 서 있다. 안은 비었는데 두 손은 무언가를 받쳐 든 모양으로 굳어 있다.",
+        "choices": [
+          {
+            "label": "받쳐 든 손 앞에 시선을 고정하고 비키라 한다",
+            "check": {
+              "stat": "wil",
+              "dc": 17
+            },
+            "success": {
+              "text": "갑옷이 한 발 물러선다. 빈 투구 속에서 한숨 비슷한 것이 샌다.",
+              "effects": [
+                {
+                  "xp": 6
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "투구 속 어둠이 이쪽을 향한다. 갑옷이 팔을 내리친다.",
+              "effects": [],
+              "next": {
+                "combat": "empty-retainer",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "두 손에 쥐여 줄 것이 없어 돌아선다",
+            "outcome": {
+              "text": "갑옷은 돌아서는 나를 쫓지 않는다.",
+              "effects": [],
+              "next": null
+            }
+          },
+          {
+            "label": "갑옷 가슴판을 힘으로 뜯어낸다",
+            "requires": {
+              "stats": {
+                "str": 3
+              }
+            },
+            "outcome": {
+              "text": "가슴판 뒤에 대검이 끼워져 있다. 소금이 하얗게 앉은 칼이다.",
+              "effects": [
+                {
+                  "addItem": "brine-greatsword"
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f7-throne-feast",
+    "title": "빈 연회",
+    "zones": [
+      7
+    ],
+    "path": "hollow-throne-road",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "긴 식탁에 접시가 가지런하다. 음식은 없다. 의자마다 누군가 막 일어난 듯 따뜻하다.",
+        "choices": [
+          {
+            "label": "의자 사이를 소리 없이 빠져나간다",
+            "check": {
+              "stat": "agi",
+              "dc": 16
+            },
+            "success": {
+              "text": "접시 하나 건드리지 않고 식탁 끝에 닿는다. 누군가 박수 없는 박수를 친다.",
+              "effects": [
+                {
+                  "xp": 5
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "소맷자락이 접시를 쓸어 떨어뜨린다. 재 묻은 붓이 허공에서 일어선다.",
+              "effects": [],
+              "next": {
+                "combat": "ash-scribe",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "빈 접시에 금화 세 닢을 올린다",
+            "requires": {
+              "gold": 3
+            },
+            "outcome": {
+              "text": "접시가 금화를 삼키고 따뜻한 국물 단지를 돌려준다.",
+              "effects": [
+                {
+                  "gold": -3
+                },
+                {
+                  "addItem": "salt-broth"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "식탁을 돌아 간다",
+            "outcome": {
+              "text": "식탁이 길다. 한참을 돌아 걷는다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f7-throne-herald",
+    "title": "소리 없는 전령",
+    "zones": [
+      7
+    ],
+    "path": "hollow-throne-road",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "전령이 입을 벌려 외친다. 아무 소리도 나지 않는다. 그러나 발밑 돌이 그 말에 맞춰 떨린다.",
+        "choices": [
+          {
+            "label": "입 모양을 읽어 내려 한다",
+            "check": {
+              "stat": "per",
+              "dc": 17
+            },
+            "success": {
+              "text": "입 모양이 같은 말을 되풀이한다. 왕은 오지 않는다, 오지 않는다. 그 말을 알고 나니 떨림이 멎는다.",
+              "effects": [
+                {
+                  "xp": 6
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "입 모양 대신 떨림이 이마로 번진다. 전령이 달려든다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": {
+                "combat": "empty-retainer",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "귀를 막고 곁을 지난다",
+            "outcome": {
+              "text": "돌의 떨림이 무릎까지 올라왔다 가라앉는다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f7-throne-nine-steps",
+    "title": "아홉 단",
+    "zones": [
+      7
+    ],
+    "path": "hollow-throne-road",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "왕좌로 오르는 계단이 아홉 단이다. 단마다 발자국이 파여 있는데 모두 내려가는 쪽을 향한다.",
+        "choices": [
+          {
+            "label": "내려가는 발자국을 피해 디딘다",
+            "check": {
+              "stat": "per",
+              "dc": 18
+            },
+            "success": {
+              "text": "아무도 밟지 않은 곳을 골라 한 단씩 오른다. 아홉 번째 단 모서리에서 반짝이는 것을 줍는다.",
+              "effects": [
+                {
+                  "gold": 11
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "발자국 속에 발이 들어간다. 발목이 돌에 붙들린다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "발자국 따라 내려간다",
+            "outcome": {
+              "text": "내려가는 길은 쉽다. 오래 걸어도 같은 층이다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f7-throne-banner",
+    "title": "찢긴 깃발",
+    "zones": [
+      7
+    ],
+    "path": "hollow-throne-road",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "깃대에 찢긴 깃발이 매달려 있다. 바람은 없는데 깃발이 앞으로 기운다.",
+        "choices": [
+          {
+            "label": "깃대를 뽑아 깃발을 걷는다",
+            "check": {
+              "stat": "str",
+              "dc": 16
+            },
+            "success": {
+              "text": "깃대가 뽑히며 돌가루가 쏟아진다. 깃발 속에 접힌 천 주머니가 있다.",
+              "effects": [
+                {
+                  "gold": 8
+                },
+                {
+                  "xp": 3
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "깃대가 부러져 팔뚝을 긋는다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "두른 붉은 천을 깃발 아래 펼친다",
+            "requires": {
+              "flags": [
+                "throne-red-cloth"
+              ]
+            },
+            "outcome": {
+              "text": "깃발이 천을 알아본 듯 내려앉는다. 깃발 속에서 술병 하나가 굴러 나온다.",
+              "effects": [
+                {
+                  "addItem": "orchard-cider"
+                },
+                {
+                  "xp": 4
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "깃발 아래를 지나친다",
+            "outcome": {
+              "text": "깃발의 그림자가 어깨를 훑고 지나간다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f7-throne-wretch",
+    "title": "왕좌 길의 허기",
+    "zones": [
+      7
+    ],
+    "path": "hollow-throne-road",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "길가 얕은 웅덩이에서 검은 물이 기어 나온다. 빛 없는 바다의 허기가 이 길까지 따라 올라왔다.",
+        "choices": [
+          {
+            "label": "웅덩이를 뛰어넘는다",
+            "check": {
+              "stat": "agi",
+              "dc": 17
+            },
+            "success": {
+              "text": "물이 발뒤꿈치를 놓친다. 웅덩이가 뒤에서 철벅거린다.",
+              "effects": [
+                {
+                  "xp": 5
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "물이 발목을 감아 끌어당긴다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": {
+                "combat": "tide-wretch",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "웅덩이에 해독약을 쏟아 쫓는다",
+            "requires": {
+              "items": [
+                "antidote"
+              ]
+            },
+            "outcome": {
+              "text": "물이 쓴맛에 움찔하며 물러난다.",
+              "effects": [
+                {
+                  "removeItem": "antidote"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "웅덩이를 등지고 달린다",
+            "outcome": {
+              "text": "철벅거리는 소리가 한참 따라오다 끊긴다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f7-throne-scribe",
+    "title": "재 묻은 서기",
+    "zones": [
+      7
+    ],
+    "path": "hollow-throne-road",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "길가 낮은 책상에서 필경사가 한 줄 쓰고 한 줄 태운다. 내가 지나가자 붓이 내 이름 자리를 비워 둔다.",
+        "choices": [
+          {
+            "label": "붓끝을 피해 이름을 되찾으려 한다",
+            "check": {
+              "stat": "wil",
+              "dc": 16
+            },
+            "success": {
+              "text": "붓이 멈추고 재 속에서 내 이름 한 글자를 건진다. 어딘가 가벼워진다.",
+              "effects": [
+                {
+                  "xp": 6
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "붓끝이 손등을 긋는다. 필경사가 일어선다.",
+              "effects": [
+                {
+                  "hp": -1
+                }
+              ],
+              "next": {
+                "combat": "ash-scribe",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "책상 옆에 금화를 놓고 지나친다",
+            "requires": {
+              "gold": 4
+            },
+            "outcome": {
+              "text": "필경사가 금화를 재 밑에 묻는다. 대신 빈 서판 한 장을 내민다.",
+              "effects": [
+                {
+                  "gold": -4
+                },
+                {
+                  "xp": 5
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "책상을 걷어찬다",
+            "outcome": {
+              "text": "재가 일어나 눈을 가린다. 필경사가 붓을 들고 일어선다.",
+              "effects": [],
+              "next": {
+                "combat": "ash-scribe",
+                "then": null
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f7-throne-empty-chair",
+    "title": "비어 있는 의자",
+    "zones": [
+      7
+    ],
+    "path": "hollow-throne-road",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "계단 끝에 의자가 하나 놓여 있다. 팔걸이는 닳았는데 앉은 자는 없다. 의자 앞에 무릎 자국이 깊다.",
+        "choices": [
+          {
+            "label": "의자를 똑바로 바라본다",
+            "check": {
+              "stat": "wil",
+              "dc": 17
+            },
+            "success": {
+              "text": "의자가 오래 나를 시험한다. 시선을 거두지 않는다. 의자 쪽이 먼저 고개를 숙인 듯하다.",
+              "effects": [
+                {
+                  "xp": 6
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "눈앞이 붉어진다. 눈을 감고 비틀거린다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "무릎 꿇고 맹세한다",
+            "outcome": {
+              "text": "무릎이 자국에 꼭 맞는다. 이름 없는 왕에게 입으로만 맹세한다. 손등이 따끔하다.",
+              "effects": [
+                {
+                  "hp": -1
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "의자 곁을 돌아 지난다",
+            "outcome": {
+              "text": "의자는 그대로다. 등 뒤에서 팔걸이 삐걱이는 소리가 난다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f7-throne-crown",
+    "title": "먼지 앉은 관",
+    "zones": [
+      7
+    ],
+    "path": "hollow-throne-road",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "계단 한 단에 관이 놓여 있다. 쓴 자의 머리 모양만큼 눌린 자국이 있다.",
+        "choices": [
+          {
+            "label": "관 안쪽의 글을 읽는다",
+            "check": {
+              "stat": "per",
+              "dc": 16
+            },
+            "success": {
+              "text": "관 안쪽에 작은 글씨가 있다. 왕은 이 길의 끝이 아니라 처음에 있었다고 한다.",
+              "effects": [
+                {
+                  "xp": 7
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "글씨가 눈에 박힌다. 눈앞이 흐려지고 한참 서 있는다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "관을 머리에 올려 본다",
+            "requires": {
+              "stats": {
+                "wil": 2
+              }
+            },
+            "outcome": {
+              "text": "관이 머리에 맞는다. 맞으면 안 되니 서둘러 내려놓는다. 빈 시종 하나가 허리를 숙인다.",
+              "effects": [
+                {
+                  "xp": 5
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "관을 두고 간다",
+            "outcome": {
+              "text": "관은 올린 자 없이 먼지를 쓴다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f7-throne-walker",
+    "title": "왕의 문 앞 물결",
+    "zones": [
+      7
+    ],
+    "path": "hollow-throne-road",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "왕좌 앞 마지막 계단에 물이 고여 있다. 물 위를 걷는 자가 그 위에 서서 길을 막는다.",
+        "choices": [
+          {
+            "label": "어깨로 밀고 지난다",
+            "check": {
+              "stat": "str",
+              "dc": 17
+            },
+            "success": {
+              "text": "어깨로 밀자 물이 갈라진다. 걷는 자가 한 걸음 물러난다.",
+              "effects": [
+                {
+                  "xp": 6
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "물이 어깨를 되받는다. 걷는 자가 발끝으로 물을 밀어 낸다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": {
+                "combat": "tide-walker",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "소금 국물을 물에 흘려 준다",
+            "requires": {
+              "items": [
+                "salt-broth"
+              ]
+            },
+            "outcome": {
+              "text": "걷는 자가 몸을 숙여 국물에 입을 댄다. 길이 비켜진다.",
+              "effects": [
+                {
+                  "removeItem": "salt-broth"
+                },
+                {
+                  "xp": 5
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "물가를 따라 돈다",
+            "outcome": {
+              "text": "돌아가는 길이 길다. 물결 소리가 따라온다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f7-throne-retainer-hall",
+    "title": "시종의 방",
+    "zones": [
+      7
+    ],
+    "path": "hollow-throne-road",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "작은 방에 침상이 하나 있다. 침상 곁에 갑옷이 앉아 졸고 있다. 베개 밑에서 바늘 끝이 반짝인다.",
+        "choices": [
+          {
+            "label": "갑옷이 졸 때 바늘을 가져온다",
+            "check": {
+              "stat": "agi",
+              "dc": 18
+            },
+            "success": {
+              "text": "갑옷 어깨가 한 번 들썩일 뿐이다. 베개 밑 바늘이 손에 들어온다.",
+              "effects": [
+                {
+                  "addItem": "dream-needle"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "발끝이 침상에 걸린다. 갑옷이 일어나 투구를 돌린다.",
+              "effects": [],
+              "next": "b"
+            }
+          },
+          {
+            "label": "방문을 닫고 돌아선다",
+            "outcome": {
+              "text": "문이 닫히며 갑옷의 숨소리가 끊긴다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "갑옷이 천천히 칼을 뽑는다. 방이 좁다.",
+        "choices": [
+          {
+            "label": "맞선다",
+            "outcome": {
+              "text": "칼이 낮게 스친다. 피할 곳이 없다.",
+              "effects": [],
+              "next": {
+                "combat": "empty-retainer",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "몸을 구부려 문틈으로 빠진다",
+            "outcome": {
+              "text": "문틈이 좁아 옷깃이 찢긴다. 갑옷은 쫓아오지 않는다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  }
+]

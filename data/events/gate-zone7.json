@@ -1,0 +1,106 @@
+[
+  {
+    "id": "gate-hollow",
+    "title": "재 입은 문",
+    "zones": [
+      7
+    ],
+    "weight": 1,
+    "theme": null,
+    "gate": true,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "일곱 번째 문은 재로 덮여 있다. 문턱에 재 입은 문지기가 서 있다. 그가 움직일 때마다 재가 눈처럼 내린다.",
+        "choices": [
+          {
+            "label": "나루 표를 내민다",
+            "requires": {
+              "flags": [
+                "shore-ferry-pass"
+              ]
+            },
+            "outcome": {
+              "text": "문지기가 표를 받아 재 위에 놓는다. 표 위로 물결 무늬가 번진다. 그가 길을 비킨다.",
+              "effects": [],
+              "next": "after"
+            }
+          },
+          {
+            "label": "서고의 색인을 읽어 준다",
+            "requires": {
+              "flags": [
+                "archive-index"
+              ]
+            },
+            "outcome": {
+              "text": "문지기가 귀를 기울인다. 읽을수록 그의 몸에서 재가 떨어진다. 문이 열린다.",
+              "effects": [],
+              "next": "after"
+            }
+          },
+          {
+            "label": "재를 헤치고 문을 어깨로 민다",
+            "check": {
+              "stat": "str",
+              "dc": 18
+            },
+            "success": {
+              "text": "재가 흩어지고 문짝이 어긋난다. 문지기가 비켜선다.",
+              "effects": [],
+              "next": "after"
+            },
+            "failure": {
+              "text": "재가 눈에 들어가고 문지기가 걸어 나온다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": {
+                "combat": "ash-keeper",
+                "then": "after"
+              }
+            }
+          },
+          {
+            "label": "재 입은 문지기에게 맞선다",
+            "outcome": {
+              "text": "문지기가 재를 털고 일어선다. 투구 속이 비어 있다.",
+              "effects": [],
+              "next": {
+                "combat": "ash-keeper",
+                "then": "after"
+              }
+            }
+          }
+        ]
+      },
+      "after": {
+        "text": "문이 열린다. 문 너머에서 더 깊은 숨이 올라온다.",
+        "choices": [
+          {
+            "label": "문을 넘는다",
+            "outcome": {
+              "text": "발을 들인다. 재가 등 뒤에서 조용히 닫힌다.",
+              "effects": [],
+              "next": null
+            }
+          },
+          {
+            "label": "재를 털고 숨을 돌린 뒤 넘는다",
+            "outcome": {
+              "text": "재를 털어낸다. 어깨가 한결 가볍다.",
+              "effects": [
+                {
+                  "hp": 2
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  }
+]
