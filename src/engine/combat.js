@@ -4,6 +4,7 @@ const { restoreRng } = require('./rng');
 const { endRun } = require('./ending');
 const { gainXp } = require('./growth');
 const { STATUSES, applyStatus, resistChance, weakened, endOfRound } = require('./status');
+const { zoneOf } = require('./story');
 const { skillsOf, turnsLeft, cleanse, selfNote } = require('./skills');
 const { traitsOf, hasTrait, regenOf, heavyOf, startHeavy } = require('./traits');
 
@@ -113,7 +114,7 @@ function combatChoices(story, run) {
     ...skillsOf(story, run).filter(s => !isLocked(run.at.combat, s)).map(skillRow),
     { label: '방어', chance: pct(dodgeChance(agi + 5, dc)), action: 'defend', note: `피하면 반격 ${COUNTER} 피해` },
     ...(consumables(story, run).length ? [{ label: '아이템', chance: null, action: 'item' }] : []),
-    { label: '도망', chance: pct(dodgeChance(agi, dc)), action: 'flee' },
+    ...(run.at.combat.enemy.noFlee || story.events.find(e => e.id === run.at.combat.event)?.gate ? [] : [{ label: '도망', chance: pct(dodgeChance(agi, dc)), action: 'flee' }]), // 문지기와 문 사건의 싸움에서는 도망칠 수 없다(도망이 문 통과가 되면 안 된다)
   ];
 }
 
@@ -245,7 +246,7 @@ function combatTurn(story, run, action) {
   const telegraphed = foeActs && !wasTele && !!(r.at.combat.heavy && r.at.combat.heavy.tele); // 예고 차례는 공격이 아니다
   if (r.at.combat.hp <= 0) return done(win(story, r, rng)); // 반격으로 쓰러뜨렸다
   if (r.hp <= 0) return done(endRun(story, r, 'death'));
-  const end = endOfRound(r.at.combat, r.floor, { me: !!swing, foe: foeActs && !telegraphed }, regenOf(story, enemy)); // 출혈은 공격한 쪽만 아프다. 판정 없는 기술은 공격이 아니다
+  const end = endOfRound(r.at.combat, zoneOf(r.floor), { me: !!swing, foe: foeActs && !telegraphed }, regenOf(story, enemy)); // 출혈은 공격한 쪽만 아프다. 판정 없는 기술은 공격이 아니다
   r = { ...r, hp: r.hp - end.meDamage, at: { combat: { ...end.combat, cooldown: Math.max(0, end.combat.cooldown - 1) } } }; // 쿨타임은 라운드 끝마다 1씩
   for (const line of end.lines) r = say(story, r, 'sys', line);
   if (r.hp <= 0) return done(endRun(story, r, 'death'));

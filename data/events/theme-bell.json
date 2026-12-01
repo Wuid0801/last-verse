@@ -1,6 +1,6 @@
 [
   {
-    "id": "t-bell-fork", "title": "세 갈래 길", "floors": [1, 2], "weight": 6, "theme": "bell", "exit": false,
+    "id": "t-bell-fork", "title": "세 갈래 길", "zones": [1, 2], "weight": 6, "theme": "bell",
     "start": "a",
     "steps": {
       "a": {
@@ -18,7 +18,7 @@
     }
   },
   {
-    "id": "t-bell-echo", "title": "대답하는 종소리", "floors": [3], "weight": 6, "theme": "bell", "exit": false,
+    "id": "t-bell-echo", "title": "대답하는 종소리", "zones": [3], "weight": 6, "theme": "bell",
     "start": "a",
     "steps": {
       "a": {
@@ -47,7 +47,7 @@
     }
   },
   {
-    "id": "t-bell-lost-way", "title": "길 잃은 자리", "floors": [4, 5], "weight": 6, "theme": "bell", "exit": false,
+    "id": "t-bell-lost-way", "title": "길 잃은 자리", "zones": [4, 5], "weight": 6, "theme": "bell",
     "start": "a",
     "steps": {
       "a": {

@@ -5,8 +5,8 @@ const LEVEL_HP = 3; // 레벨업마다 최대·현재 체력
 const WIL_HP = 2;   // 의지 보정 1당 최대 체력(0 이하는 없음)
 
 // XP_TO_NEXT[L] = 레벨 L에서 L+1로 가는 데 필요한 경험치. 대략 층마다 한 번 오른다(scripts/simulate.js로 맞춤: 5층 도착 때 평균 레벨 4.5).
-const XP_TO_NEXT = [0, 10, 14, 18, 23, 28, 34, 40, 47, 54, 62];
-const CHECK_XP_PER_FLOOR = 2; // 판정 성공 한 번의 경험치 = 이 값 × 층
+const XP_TO_NEXT = [0, 25, 35, 46, 58, 71, 86, 100, 118, 136, 155];
+const CHECK_XP_PER_ZONE = 2; // 판정 성공 한 번의 경험치 = 이 값 × 구역
 
 const need = level => XP_TO_NEXT[Math.min(level, XP_TO_NEXT.length - 1)];
 
@@ -34,4 +34,4 @@ function levelUp(run, stat) {
   return r;
 }
 
-module.exports = { STAT_CAP, STAT_FLOOR, LEVEL_HP, WIL_HP, XP_TO_NEXT, CHECK_XP_PER_FLOOR, gainXp, canRaise, levelUp, wilBonus, need };
+module.exports = { STAT_CAP, STAT_FLOOR, LEVEL_HP, WIL_HP, XP_TO_NEXT, CHECK_XP_PER_ZONE, gainXp, canRaise, levelUp, wilBonus, need };

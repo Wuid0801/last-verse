@@ -1,6 +1,6 @@
 [
   {
-    "id": "f4-hunting-horn", "title": "사냥 나팔", "floors": [4], "path": "rust-hunt", "weight": 1, "theme": null, "exit": false,
+    "id": "f4-hunting-horn", "title": "사냥 나팔", "zones": [4], "path": "rust-hunt", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -41,7 +41,7 @@
     }
   },
   {
-    "id": "f4-taxidermy-room", "title": "박제 방", "floors": [4], "path": "rust-hunt", "weight": 1, "theme": null, "exit": false,
+    "id": "f4-taxidermy-room", "title": "박제 방", "zones": [4], "path": "rust-hunt", "weight": 1, "theme": null,
     "variants": [
       { "id": "bottle", "item": "bitter-tonic", "phrase": "품에 병 하나를 안고 선 사람 박제가 섞여 있다" },
       { "id": "belt", "item": "funeral-wine", "phrase": "허리춤에 병을 찬 사람 박제가 섞여 있다" },
@@ -69,7 +69,7 @@
     }
   },
   {
-    "id": "f4-rust-worms", "title": "녹 먹는 벌레", "floors": [4], "path": "rust-hunt", "weight": 1, "theme": null, "exit": false,
+    "id": "f4-rust-worms", "title": "녹 먹는 벌레", "zones": [4], "path": "rust-hunt", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -86,7 +86,7 @@
     }
   },
   {
-    "id": "f4-boiling-hut", "title": "끓는 솥이 있는 움막", "floors": [4], "path": "rust-hunt", "weight": 1, "theme": null, "exit": false,
+    "id": "f4-boiling-hut", "title": "끓는 솥이 있는 움막", "zones": [4], "path": "rust-hunt", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {

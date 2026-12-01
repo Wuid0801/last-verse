@@ -16,10 +16,10 @@ const weakened = (statuses, damage) => (statuses.weak ? Math.ceil(damage / 2) : 
 
 // 한 쪽의 라운드 끝: 독(방어 무시)·출혈(이번 라운드에 공격한 쪽만) 피해를 모으고 지속을 1 줄인다.
 // 기절은 차례를 건너뛸 때 따로 소비하므로 여기서 줄이지 않는다.
-function tick(statuses, floor, attacked) {
+function tick(statuses, zone, attacked) {
   const parts = [];
   let damage = 0;
-  if (statuses.poison) { const d = Math.min(3, Math.ceil(floor / 2)); damage += d; parts.push(`독 −${d}`); }
+  if (statuses.poison) { const d = Math.min(5, Math.ceil(zone / 2)); damage += d; parts.push(`독 −${d}`); }
   if (statuses.bleed && attacked) { damage += BLEED; parts.push(`출혈 −${BLEED}`); }
   const left = {};
   for (const [id, n] of Object.entries(statuses)) if (id === 'stun' || n > 1) left[id] = id === 'stun' ? n : n - 1;
@@ -27,9 +27,9 @@ function tick(statuses, floor, attacked) {
 }
 
 // acted = { me, foe }: 이번 라운드에 실제로 공격했는가. meDamage는 호출한 쪽이 내 체력에서 뺀다.
-function endOfRound(combat, floor, acted, regen = 0) {
-  const me = tick(combat.meStatus, floor, acted.me);
-  const foe = tick(combat.foeStatus, floor, acted.foe);
+function endOfRound(combat, zone, acted, regen = 0) {
+  const me = tick(combat.meStatus, zone, acted.me);
+  const foe = tick(combat.foeStatus, zone, acted.foe);
   const hp = combat.hp - foe.damage;
   const healed = regen && hp > 0 ? Math.max(0, Math.min(regen, combat.enemy.hp - hp)) : 0; // 쓰러지면 재생도 없다
   const parts = [...me.parts, ...foe.parts.map(p => `적 ${p}`), ...(healed ? [`적 재생 +${healed}`] : [])];

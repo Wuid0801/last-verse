@@ -1,6 +1,6 @@
 [
   {
-    "id": "f2-warden-keyring", "title": "간수의 열쇠 꾸러미", "floors": [2], "path": "chain-hall", "weight": 1, "theme": null, "exit": false,
+    "id": "f2-warden-keyring", "title": "간수의 열쇠 꾸러미", "zones": [2], "path": "chain-hall", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -24,7 +24,7 @@
     }
   },
   {
-    "id": "f2-shackle-trail", "title": "족쇄 자국", "floors": [2], "path": "chain-hall", "weight": 1, "theme": null, "exit": false,
+    "id": "f2-shackle-trail", "title": "족쇄 자국", "zones": [2], "path": "chain-hall", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -51,7 +51,7 @@
     }
   },
   {
-    "id": "f2-winding-rack", "title": "혼자 감기는 고문대", "floors": [2], "path": "chain-hall", "weight": 1, "theme": null, "exit": false,
+    "id": "f2-winding-rack", "title": "혼자 감기는 고문대", "zones": [2], "path": "chain-hall", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -69,7 +69,7 @@
     }
   },
   {
-    "id": "f2-prison-gruel", "title": "감옥 죽솥", "floors": [2], "path": "chain-hall", "weight": 1, "theme": null, "exit": false,
+    "id": "f2-prison-gruel", "title": "감옥 죽솥", "zones": [2], "path": "chain-hall", "weight": 1, "theme": null,
     "variants": [
       { "id": "bowls", "phrase": "빈 그릇을 든" },
       { "id": "hands", "phrase": "숟갈 없이 두 손을 모은" },
@@ -102,7 +102,7 @@
     }
   },
   {
-    "id": "f2-wall-map", "title": "벽에 그린 지도", "floors": [2], "path": "chain-hall", "weight": 1, "theme": null, "exit": false,
+    "id": "f2-wall-map", "title": "벽에 그린 지도", "zones": [2], "path": "chain-hall", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -128,7 +128,7 @@
     }
   },
   {
-    "id": "f2-cell-whispers", "title": "감방 문틈의 속삭임", "floors": [2], "path": "chain-hall", "weight": 1, "theme": null, "exit": false,
+    "id": "f2-cell-whispers", "title": "감방 문틈의 속삭임", "zones": [2], "path": "chain-hall", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -161,7 +161,7 @@
     }
   },
   {
-    "id": "f2-sleeping-jailer", "title": "졸고 있는 간수", "floors": [2], "path": "chain-hall", "weight": 1, "theme": null, "exit": false,
+    "id": "f2-sleeping-jailer", "title": "졸고 있는 간수", "zones": [2], "path": "chain-hall", "weight": 1, "theme": null,
     "variants": [
       { "id": "helm", "phrase": "투구가 벗겨진" },
       { "id": "club", "phrase": "한 손에 곤봉을 쥔" },
@@ -183,7 +183,7 @@
     }
   },
   {
-    "id": "f2-iron-collars", "title": "빈 쇠목걸이", "floors": [2], "path": "chain-hall", "weight": 1, "theme": null, "exit": false,
+    "id": "f2-iron-collars", "title": "빈 쇠목걸이", "zones": [2], "path": "chain-hall", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {

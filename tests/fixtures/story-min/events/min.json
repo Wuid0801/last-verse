@@ -3,12 +3,11 @@
     "id": "f1-rusty-door",
     "path": "f1-west",
     "title": "녹슨 철문",
-    "floors": [
+    "zones": [
       1
     ],
     "weight": 3,
     "theme": null,
-    "exit": false,
     "start": "door",
     "steps": {
       "door": {
@@ -77,12 +76,11 @@
     "id": "f1-dripping-hall",
     "path": "f1-west",
     "title": "물 떨어지는 복도",
-    "floors": [
+    "zones": [
       1
     ],
     "weight": 1,
     "theme": null,
-    "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -112,12 +110,11 @@
     "id": "f1-bone-pile",
     "path": "f1-east",
     "title": "뼈 더미",
-    "floors": [
+    "zones": [
       1
     ],
     "weight": 1,
     "theme": null,
-    "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -151,12 +148,11 @@
     "id": "f1-rats",
     "path": "f1-west",
     "title": "굴쥐 떼",
-    "floors": [
+    "zones": [
       1
     ],
     "weight": 1,
     "theme": null,
-    "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -189,12 +185,11 @@
     "id": "f1-whisper-wall",
     "path": "f1-east",
     "title": "속삭이는 벽",
-    "floors": [
+    "zones": [
       1
     ],
     "weight": 1,
     "theme": null,
-    "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -233,12 +228,11 @@
     "id": "f1-west-moss",
     "path": "f1-west",
     "title": "젖은 이끼",
-    "floors": [
+    "zones": [
       1
     ],
     "weight": 1,
     "theme": null,
-    "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -268,12 +262,11 @@
     "id": "f1-east-ash",
     "path": "f1-east",
     "title": "마른 재",
-    "floors": [
+    "zones": [
       1
     ],
     "weight": 1,
     "theme": null,
-    "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -303,12 +296,11 @@
     "id": "f1-east-bones",
     "path": "f1-east",
     "title": "흩어진 뼈",
-    "floors": [
+    "zones": [
       1
     ],
     "weight": 1,
     "theme": null,
-    "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -338,12 +330,11 @@
     "id": "f2-broken-bridge",
     "path": "f2-way",
     "title": "부서진 다리",
-    "floors": [
+    "zones": [
       2
     ],
     "weight": 1,
     "theme": null,
-    "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -390,12 +381,11 @@
     "id": "f2-shrine",
     "path": "f2-way",
     "title": "이끼 낀 제단",
-    "floors": [
+    "zones": [
       2
     ],
     "weight": 1,
     "theme": null,
-    "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -432,12 +422,11 @@
     "id": "f2-candle-room",
     "path": "f2-way",
     "title": "촛농의 방",
-    "floors": [
+    "zones": [
       2
     ],
     "weight": 1,
     "theme": null,
-    "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -476,12 +465,11 @@
     "id": "f2-rats-again",
     "path": "f2-way",
     "title": "다시 굴쥐 떼",
-    "floors": [
+    "zones": [
       2
     ],
     "weight": 1,
     "theme": null,
-    "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -531,12 +519,11 @@
     "id": "f2-dry-well",
     "path": "f2-way",
     "title": "마른 우물",
-    "floors": [
+    "zones": [
       2
     ],
     "weight": 1,
     "theme": null,
-    "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -569,12 +556,11 @@
   {
     "id": "f3-collapsed-hall",
     "title": "무너진 회랑",
-    "floors": [
+    "zones": [
       3
     ],
     "weight": 1,
     "theme": null,
-    "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -626,12 +612,11 @@
     "id": "f3-black-pool",
     "path": "f3-way",
     "title": "검은 웅덩이",
-    "floors": [
+    "zones": [
       3
     ],
     "weight": 1,
     "theme": null,
-    "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -665,12 +650,11 @@
     "id": "f3-old-grave",
     "path": "f3-way",
     "title": "이름 없는 무덤",
-    "floors": [
+    "zones": [
       3
     ],
     "weight": 1,
     "theme": null,
-    "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -727,12 +711,11 @@
     "id": "f3-scratch-marks",
     "path": "f3-way",
     "title": "긁힌 자국",
-    "floors": [
+    "zones": [
       3
     ],
     "weight": 1,
     "theme": null,
-    "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -779,12 +762,11 @@
     "id": "f3-hollow-voice",
     "path": "f3-way",
     "title": "빈 목소리",
-    "floors": [
+    "zones": [
       3
     ],
     "weight": 1,
     "theme": null,
-    "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -827,12 +809,11 @@
     "id": "f4-collapsed-hall",
     "path": "f4-way",
     "title": "무너진 회랑",
-    "floors": [
+    "zones": [
       4
     ],
     "weight": 1,
     "theme": null,
-    "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -878,12 +859,11 @@
   {
     "id": "f4-black-pool",
     "title": "검은 웅덩이",
-    "floors": [
+    "zones": [
       4
     ],
     "weight": 1,
     "theme": null,
-    "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -922,12 +902,11 @@
     "id": "f4-old-grave",
     "path": "f4-way",
     "title": "이름 없는 무덤",
-    "floors": [
+    "zones": [
       4
     ],
     "weight": 1,
     "theme": null,
-    "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -961,12 +940,11 @@
     "id": "f4-scratch-marks",
     "path": "f4-way",
     "title": "긁힌 자국",
-    "floors": [
+    "zones": [
       4
     ],
     "weight": 1,
     "theme": null,
-    "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -1013,12 +991,11 @@
     "id": "f4-hollow-voice",
     "path": "f4-way",
     "title": "빈 목소리",
-    "floors": [
+    "zones": [
       4
     ],
     "weight": 1,
     "theme": null,
-    "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -1061,12 +1038,11 @@
     "id": "f5-collapsed-hall",
     "path": "f5-way",
     "title": "무너진 회랑",
-    "floors": [
+    "zones": [
       5
     ],
     "weight": 1,
     "theme": null,
-    "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -1113,12 +1089,11 @@
     "id": "f5-black-pool",
     "path": "f5-way",
     "title": "검은 웅덩이",
-    "floors": [
+    "zones": [
       5
     ],
     "weight": 1,
     "theme": null,
-    "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -1152,12 +1127,11 @@
     "id": "f5-old-grave",
     "path": "f5-way",
     "title": "이름 없는 무덤",
-    "floors": [
+    "zones": [
       5
     ],
     "weight": 1,
     "theme": null,
-    "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -1191,12 +1165,11 @@
     "id": "f5-scratch-marks",
     "path": "f5-way",
     "title": "긁힌 자국",
-    "floors": [
+    "zones": [
       5
     ],
     "weight": 1,
     "theme": null,
-    "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -1243,12 +1216,11 @@
     "id": "f5-hollow-voice",
     "path": "f5-way",
     "title": "빈 목소리",
-    "floors": [
+    "zones": [
       5
     ],
     "weight": 1,
     "theme": null,
-    "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -1290,12 +1262,11 @@
   {
     "id": "f5-last-stair",
     "title": "마지막 계단",
-    "floors": [
+    "zones": [
       5
     ],
     "weight": 1,
     "theme": null,
-    "exit": true,
     "start": "a",
     "steps": {
       "a": {
@@ -1306,19 +1277,18 @@
             "outcome": {
               "text": "{무기:을/를} 꽉 쥐고 빛 속으로 걸어 나간다.",
               "effects": [],
-              "next": {
-                "end": "escape"
-              }
+              "next": null
             }
           }
         ]
       }
-    }
+    },
+    "gate": true
   },
   {
     "id": "lantern-gust",
     "title": "꺼져 가는 불",
-    "floors": [
+    "zones": [
       1,
       2,
       3,
@@ -1327,7 +1297,6 @@
     ],
     "weight": 1,
     "theme": "lantern",
-    "exit": false,
     "start": "a",
     "steps": {
       "a": {
@@ -1354,6 +1323,110 @@
                   "loseThemeItem": true
                 }
               ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gate-1",
+    "title": "첫 문",
+    "zones": [
+      1
+    ],
+    "weight": 1,
+    "theme": null,
+    "gate": true,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "첫 문이 닫혀 있다.",
+        "choices": [
+          {
+            "label": "문을 민다",
+            "outcome": {
+              "text": "문이 열린다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gate-2",
+    "title": "둘째 문",
+    "zones": [
+      2
+    ],
+    "weight": 1,
+    "theme": null,
+    "gate": true,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "둘째 문이 닫혀 있다.",
+        "choices": [
+          {
+            "label": "문을 민다",
+            "outcome": {
+              "text": "문이 열린다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gate-3",
+    "title": "셋째 문",
+    "zones": [
+      3
+    ],
+    "weight": 1,
+    "theme": null,
+    "gate": true,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "셋째 문이 닫혀 있다.",
+        "choices": [
+          {
+            "label": "문을 민다",
+            "outcome": {
+              "text": "문이 열린다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gate-4",
+    "title": "넷째 문",
+    "zones": [
+      4
+    ],
+    "weight": 1,
+    "theme": null,
+    "gate": true,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "넷째 문이 닫혀 있다.",
+        "choices": [
+          {
+            "label": "문을 민다",
+            "outcome": {
+              "text": "문이 열린다.",
+              "effects": [],
               "next": null
             }
           }

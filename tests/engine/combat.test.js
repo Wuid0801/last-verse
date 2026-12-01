@@ -32,6 +32,22 @@ test('combat choices show chances', () => {
   assert.deepEqual(combatChoices(story, { ...r, bag: ['short-sword'] }).map(c => c.label), ['공격', '강타', '방패 밀치기', '방어', '도망']);
 });
 
+test('a noFlee foe offers no 도망', () => {
+  const r = inFight();
+  const keeper = { ...r, at: { combat: { ...r.at.combat, enemy: { ...rat, noFlee: true } } } };
+  assert.ok(combatChoices(story, keeper).every(c => c.action !== 'flee'));
+  assert.ok(combatChoices(story, r).some(c => c.action === 'flee'));
+});
+
+test('a fight started from a gate event offers no 도망, even against an ordinary foe', () => {
+  const gateId = story.events.find(e => e.gate).id;
+  const r = inFight();
+  const inGate = { ...r, at: { combat: { ...r.at.combat, event: gateId } } };
+  assert.ok(!rat.noFlee);
+  assert.ok(combatChoices(story, inGate).every(c => c.action !== 'flee'));
+  assert.ok(combatChoices(story, r).some(c => c.action === 'flee')); // 일반 사건에서는 그대로
+});
+
 test('an attack that hits reduces enemy hp and logs me, roll, result', () => {
   const r = inFight({ stats: always });
   const out = combatTurn(story, r, 'attack');
@@ -71,7 +87,7 @@ test('flee success ends event', () => {
   const out = combatTurn(story, r, 'flee');
   assert.ok(!out.at.combat);
   assert.equal(out.transcript.at(-1).who, 'gm');
-  assert.equal(out.eventsOnFloor, r.eventsOnFloor + 1);
+  assert.equal(out.floor, r.floor + 1); // 사건이 끝나 다음 층으로
   assert.notDeepEqual(out.at, { event: 'f2-rats-again', step: 'a' });
 });
 
@@ -90,7 +106,7 @@ test('enemy defeat moves to then', () => {
   assert.equal(out.hp, r.hp);
   assert.ok(out.transcript.some(l => /쓰러졌다/.test(l.text)));
   const done = combatTurn(story, { ...weak, at: { combat: { ...weak.at.combat, then: null } } }, 'attack');
-  assert.equal(done.eventsOnFloor, 1);
+  assert.equal(done.floor, 2);
 });
 
 test('death in combat ends run', () => {

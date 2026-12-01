@@ -1,6 +1,6 @@
 [
   {
-    "id": "t-mirror-behind", "title": "등 뒤의 발소리", "floors": [1, 2], "weight": 6, "theme": "mirror", "exit": false,
+    "id": "t-mirror-behind", "title": "등 뒤의 발소리", "zones": [1, 2], "weight": 6, "theme": "mirror",
     "start": "a",
     "steps": {
       "a": {
@@ -18,7 +18,7 @@
     }
   },
   {
-    "id": "t-mirror-faceless", "title": "얼굴을 잃은 곡꾼", "floors": [3], "weight": 6, "theme": "mirror", "exit": false,
+    "id": "t-mirror-faceless", "title": "얼굴을 잃은 곡꾼", "zones": [3], "weight": 6, "theme": "mirror",
     "start": "a",
     "steps": {
       "a": {
@@ -36,7 +36,7 @@
     }
   },
   {
-    "id": "t-mirror-pool", "title": "물속 계단", "floors": [4, 5], "weight": 6, "theme": "mirror", "exit": false,
+    "id": "t-mirror-pool", "title": "물속 계단", "zones": [4, 5], "weight": 6, "theme": "mirror",
     "start": "a",
     "steps": {
       "a": {

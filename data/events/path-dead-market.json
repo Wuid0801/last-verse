@@ -2,13 +2,13 @@
   {
     "id": "f2-scale-seller",
     "title": "저울 장수",
-    "floors": [
+    "zones": [
       2
     ],
     "path": "dead-market",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -89,13 +89,13 @@
   {
     "id": "f2-no-credit-stall",
     "title": "외상 안 받는 좌판",
-    "floors": [
+    "zones": [
       2
     ],
     "path": "dead-market",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -185,13 +185,13 @@
   {
     "id": "f2-light-purse",
     "title": "가벼워진 주머니",
-    "floors": [
+    "zones": [
       2
     ],
     "path": "dead-market",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -261,13 +261,13 @@
   {
     "id": "f2-shadow-auction",
     "title": "그림자 경매",
-    "floors": [
+    "zones": [
       2
     ],
     "path": "dead-market",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -357,13 +357,13 @@
   {
     "id": "f2-debt-ledger",
     "title": "빚 장부",
-    "floors": [
+    "zones": [
       2
     ],
     "path": "dead-market",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -452,13 +452,13 @@
   {
     "id": "f2-quack",
     "title": "약장수",
-    "floors": [
+    "zones": [
       2
     ],
     "path": "dead-market",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -529,13 +529,13 @@
   {
     "id": "f2-coin-well",
     "title": "동전 우물",
-    "floors": [
+    "zones": [
       2
     ],
     "path": "dead-market",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -638,13 +638,13 @@
   {
     "id": "f2-lost-weight",
     "title": "잃어버린 저울추",
-    "floors": [
+    "zones": [
       2
     ],
     "path": "dead-market",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "variants": [
       {
         "id": "low",
@@ -733,13 +733,13 @@
   {
     "id": "f2-bone-dice",
     "title": "뼈 주사위판",
-    "floors": [
+    "zones": [
       2
     ],
     "path": "dead-market",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -886,13 +886,13 @@
   {
     "id": "f2-closed-eatery",
     "title": "문 닫은 밥집",
-    "floors": [
+    "zones": [
       2
     ],
     "path": "dead-market",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "variants": [
       {
         "id": "grain",
@@ -979,13 +979,13 @@
   {
     "id": "f2-toll-overseer",
     "title": "통행세 걷는 감독관",
-    "floors": [
+    "zones": [
       2
     ],
     "path": "dead-market",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -1062,13 +1062,13 @@
   {
     "id": "f2-broken-carts",
     "title": "부서진 수레들",
-    "floors": [
+    "zones": [
       2
     ],
     "path": "dead-market",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "variants": [
       {
         "id": "wheels",

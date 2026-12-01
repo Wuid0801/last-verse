@@ -1,6 +1,6 @@
 // renderer/app.js — 메인이 보낸 View를 그리고, 키·클릭을 메인에 보낸다. 게임 규칙은 여기 없다.
 const $ = (id) => document.getElementById(id);
-const END_NAMES = { death: '죽음', escape: '탈출', giveup: '포기' };
+const END_NAMES = { death: '죽음', escape: '귀환', giveup: '포기' };
 
 let covered = false; // 덮개가 떠 있는 동안(숨기는 중·숨긴 뒤) 입력은 무시한다
 let busy = false;    // 답이 오기 전의 연타는 버린다 — 다음 선택지에 같은 번호가 있으면 원치 않게 골라진다
@@ -155,7 +155,7 @@ async function fillRecords() {
   const list = await api.records(); // 최신순
   $('records').replaceChildren(...(list.length ? list.map((r) => {
     const box = el('div', 'rec');
-    const meta = `${new Date(r.date).toLocaleDateString('ko-KR')} · 지하 ${r.floor}층 · ${END_NAMES[r.end]}`;
+    const meta = `${new Date(r.date).toLocaleDateString('ko-KR')} · 지하 ${r.floor}층 · ${END_NAMES[r.end]}${r.start > 1 ? ` · ${r.start}층부터` : ''}`;
     box.append(el('p', 'first', r.first), el('p', 'last', r.last), el('small', '', meta));
     return box;
   }) : [el('p', 'empty', '아직 남은 기록이 없다.')]));

@@ -2,13 +2,13 @@
   {
     "id": "f2-unfired-dolls",
     "title": "굽다 만 인형들",
-    "floors": [
+    "zones": [
       2
     ],
     "path": "kiln-row",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -78,13 +78,13 @@
   {
     "id": "f2-hot-kiln",
     "title": "아직 뜨거운 가마",
-    "floors": [
+    "zones": [
       2
     ],
     "path": "kiln-row",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -178,13 +178,13 @@
   {
     "id": "f2-potter-wheel",
     "title": "물레 앞의 도공",
-    "floors": [
+    "zones": [
       2
     ],
     "path": "kiln-row",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -297,13 +297,13 @@
   {
     "id": "f2-shard-heap",
     "title": "깨진 항아리 더미",
-    "floors": [
+    "zones": [
       2
     ],
     "path": "kiln-row",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "variants": [
       {
         "id": "jars",
@@ -386,13 +386,13 @@
   {
     "id": "f2-dying-ember",
     "title": "꺼져 가는 불씨",
-    "floors": [
+    "zones": [
       2
     ],
     "path": "kiln-row",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "variants": [
       {
         "id": "ash-heap",
@@ -488,13 +488,13 @@
   {
     "id": "f2-glaze-pool",
     "title": "유약 웅덩이",
-    "floors": [
+    "zones": [
       2
     ],
     "path": "kiln-row",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "variants": [
       {
         "id": "blue",
@@ -569,13 +569,13 @@
   {
     "id": "f2-clay-village",
     "title": "손바닥만 한 마을",
-    "floors": [
+    "zones": [
       2
     ],
     "path": "kiln-row",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -667,13 +667,13 @@
   {
     "id": "f2-bone-kiln",
     "title": "뼈 굽던 가마",
-    "floors": [
+    "zones": [
       2
     ],
     "path": "kiln-row",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -744,13 +744,13 @@
   {
     "id": "f2-same-name-brick",
     "title": "같은 이름의 벽돌",
-    "floors": [
+    "zones": [
       2
     ],
     "path": "kiln-row",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -857,13 +857,13 @@
   {
     "id": "f2-soot-chimney",
     "title": "그을린 굴뚝",
-    "floors": [
+    "zones": [
       2
     ],
     "path": "kiln-row",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -992,13 +992,13 @@
   {
     "id": "f2-earth-eater",
     "title": "흙 먹는 아이",
-    "floors": [
+    "zones": [
       2
     ],
     "path": "kiln-row",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -1089,13 +1089,13 @@
   {
     "id": "f2-kiln-god-altar",
     "title": "가마 신의 제단",
-    "floors": [
+    "zones": [
       2
     ],
     "path": "kiln-row",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {

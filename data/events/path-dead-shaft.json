@@ -1,6 +1,6 @@
 [
   {
-    "id": "f1-stalled-cart", "title": "멈춘 광차", "floors": [1], "path": "dead-shaft", "weight": 1, "theme": null, "exit": false,
+    "id": "f1-stalled-cart", "title": "멈춘 광차", "zones": [1], "path": "dead-shaft", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -27,7 +27,7 @@
     }
   },
   {
-    "id": "f1-falling-ceiling", "title": "무너지는 천장", "floors": [1], "path": "dead-shaft", "weight": 1, "theme": null, "exit": false,
+    "id": "f1-falling-ceiling", "title": "무너지는 천장", "zones": [1], "path": "dead-shaft", "weight": 1, "theme": null,
     "variants": [
       { "id": "dust", "gold": 3, "phrase": "머리 위에서 돌가루가 가늘게 떨어진다" },
       { "id": "beam", "gold": 4, "phrase": "버팀목이 삐걱거리며 휘어든다" },
@@ -50,7 +50,7 @@
     }
   },
   {
-    "id": "f1-wall-song", "title": "벽 너머의 노래", "floors": [1], "path": "dead-shaft", "weight": 1, "theme": null, "exit": false,
+    "id": "f1-wall-song", "title": "벽 너머의 노래", "zones": [1], "path": "dead-shaft", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -67,7 +67,7 @@
     }
   },
   {
-    "id": "f1-yellow-cage", "title": "노란 새의 새장", "floors": [1], "path": "dead-shaft", "weight": 1, "theme": null, "exit": false,
+    "id": "f1-yellow-cage", "title": "노란 새의 새장", "zones": [1], "path": "dead-shaft", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -83,7 +83,7 @@
     }
   },
   {
-    "id": "f1-gold-vein", "title": "금빛 줄", "floors": [1], "path": "dead-shaft", "weight": 1, "theme": null, "exit": false,
+    "id": "f1-gold-vein", "title": "금빛 줄", "zones": [1], "path": "dead-shaft", "weight": 1, "theme": null,
     "variants": [
       { "id": "thin", "gold": 6, "phrase": "벽에 가느다란 금빛 줄이 드러나 있다" },
       { "id": "thick", "gold": 8, "phrase": "벽 한 면이 금빛으로 번들거린다" }
@@ -112,7 +112,7 @@
     }
   },
   {
-    "id": "f1-buried-miner", "title": "묻힌 광부", "floors": [1], "path": "dead-shaft", "weight": 1, "theme": null, "exit": false,
+    "id": "f1-buried-miner", "title": "묻힌 광부", "zones": [1], "path": "dead-shaft", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {

@@ -1,6 +1,6 @@
 [
   {
-    "id": "f1-hollow-dog", "title": "속 빈 개", "floors": [1], "path": "dead-shaft", "weight": 3, "theme": null, "exit": false,
+    "id": "f1-hollow-dog", "title": "속 빈 개", "zones": [1], "path": "dead-shaft", "weight": 3, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -26,7 +26,7 @@
     }
   },
   {
-    "id": "f1-name-wall", "title": "이름 새긴 벽", "floors": [1], "path": "grave-lane", "weight": 1, "theme": null, "exit": false,
+    "id": "f1-name-wall", "title": "이름 새긴 벽", "zones": [1], "path": "grave-lane", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -45,7 +45,7 @@
     }
   },
   {
-    "id": "f1-sealed-coffin", "title": "봉인된 관", "floors": [1], "path": "grave-lane", "weight": 3, "theme": null, "exit": false,
+    "id": "f1-sealed-coffin", "title": "봉인된 관", "zones": [1], "path": "grave-lane", "weight": 3, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -72,7 +72,7 @@
     }
   },
   {
-    "id": "f1-well-bucket", "title": "두레박 우물", "floors": [1], "path": "dead-shaft", "weight": 1, "theme": null, "exit": false,
+    "id": "f1-well-bucket", "title": "두레박 우물", "zones": [1], "path": "dead-shaft", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -90,7 +90,7 @@
     }
   },
   {
-    "id": "f1-ash-altar", "title": "재 덮인 제단", "floors": [1], "path": "grave-lane", "weight": 1, "theme": null, "exit": false,
+    "id": "f1-ash-altar", "title": "재 덮인 제단", "zones": [1], "path": "grave-lane", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -107,7 +107,7 @@
     }
   },
   {
-    "id": "f1-toll-crone", "title": "계단참의 노파", "floors": [1], "path": "dead-shaft", "weight": 3, "theme": null, "exit": false,
+    "id": "f1-toll-crone", "title": "계단참의 노파", "zones": [1], "path": "dead-shaft", "weight": 3, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -125,7 +125,7 @@
     }
   },
   {
-    "id": "f1-moth-lamp", "title": "나방 붙은 등잔", "floors": [1], "path": "dead-shaft", "weight": 1, "theme": null, "exit": false,
+    "id": "f1-moth-lamp", "title": "나방 붙은 등잔", "zones": [1], "path": "dead-shaft", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -149,7 +149,7 @@
     }
   },
   {
-    "id": "f1-crawling-dead", "title": "기어 오는 시체", "floors": [1], "path": "grave-lane", "weight": 1, "theme": null, "exit": false,
+    "id": "f1-crawling-dead", "title": "기어 오는 시체", "zones": [1], "path": "grave-lane", "weight": 1, "theme": null,
     "variants": [
       { "id": "gnawer", "foe": "gnawing-dead", "item": "stale-bread", "phrase": "턱만 성한 시체가 바닥을 기어 다가온다" },
       { "id": "moth-shroud", "foe": "ash-moths", "item": "grave-moss", "phrase": "수의 자락에 잿빛 나방이 끓는 시체가 바닥을 기어 다가온다" },
@@ -177,7 +177,7 @@
     }
   },
   {
-    "id": "f1-moss-graves", "title": "이끼 낀 무덤들", "floors": [1], "path": "grave-lane", "weight": 1, "theme": null, "exit": false,
+    "id": "f1-moss-graves", "title": "이끼 낀 무덤들", "zones": [1], "path": "grave-lane", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -196,7 +196,7 @@
     }
   },
   {
-    "id": "f1-cracked-floor", "title": "갈라진 바닥", "floors": [1], "path": "dead-shaft", "weight": 1, "theme": null, "exit": false,
+    "id": "f1-cracked-floor", "title": "갈라진 바닥", "zones": [1], "path": "dead-shaft", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -215,7 +215,7 @@
     }
   },
   {
-    "id": "f1-weeping-child", "title": "벽을 보는 아이", "floors": [1], "path": "grave-lane", "weight": 1, "theme": null, "exit": false,
+    "id": "f1-weeping-child", "title": "벽을 보는 아이", "zones": [1], "path": "grave-lane", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -231,7 +231,7 @@
     }
   },
   {
-    "id": "f1-collapsed-pantry", "title": "무너진 곳간", "floors": [1], "path": "dead-shaft", "weight": 1, "theme": null, "exit": false,
+    "id": "f1-collapsed-pantry", "title": "무너진 곳간", "zones": [1], "path": "dead-shaft", "weight": 1, "theme": null,
     "variants": [
       { "id": "bread", "foe": "gnawing-dead", "item": "stale-bread", "gold": 4, "phrase": "썩은 냄새 속에 빵 냄새가 섞여 있다" },
       { "id": "herbs", "foe": "gnawing-dead", "item": "grave-moss", "gold": 6, "phrase": "젖은 흙냄새 속에 쓴 풀 냄새가 섞여 있다" },
@@ -254,7 +254,7 @@
     }
   },
   {
-    "id": "f1-miner-camp", "title": "버려진 야영지", "floors": [2], "path": "chain-hall", "weight": 1, "theme": null, "exit": false,
+    "id": "f1-miner-camp", "title": "버려진 야영지", "zones": [2], "path": "chain-hall", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -271,7 +271,7 @@
     }
   },
   {
-    "id": "f1-offering-bowl", "title": "얼굴 없는 석상", "floors": [1], "path": "grave-lane", "weight": 3, "theme": null, "exit": false,
+    "id": "f1-offering-bowl", "title": "얼굴 없는 석상", "zones": [1], "path": "grave-lane", "weight": 3, "theme": null,
     "start": "a",
     "steps": {
       "a": {

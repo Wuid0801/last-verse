@@ -2,13 +2,13 @@
   {
     "id": "f5-named-steps",
     "title": "계단마다 이름",
-    "floors": [
+    "zones": [
       5
     ],
     "path": "sunken-spire",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "variants": [
       {
         "id": "chisel",
@@ -96,13 +96,13 @@
   {
     "id": "f5-hanging-banners",
     "title": "아래로 늘어진 깃발들",
-    "floors": [
+    "zones": [
       5
     ],
     "path": "sunken-spire",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -170,13 +170,13 @@
   {
     "id": "f5-window-down",
     "title": "땅을 향한 창",
-    "floors": [
+    "zones": [
       5
     ],
     "path": "sunken-spire",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -264,13 +264,13 @@
   {
     "id": "f5-warden-question",
     "title": "탑지기의 물음",
-    "floors": [
+    "zones": [
       5
     ],
     "path": "sunken-spire",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -333,13 +333,13 @@
   {
     "id": "f5-falling-person",
     "title": "떨어지는 사람",
-    "floors": [
+    "zones": [
       5
     ],
     "path": "sunken-spire",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -451,13 +451,13 @@
   {
     "id": "f5-stone-heart",
     "title": "돌 심장",
-    "floors": [
+    "zones": [
       5
     ],
     "path": "sunken-spire",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -520,13 +520,13 @@
   {
     "id": "f5-counting-child",
     "title": "계단 세는 아이",
-    "floors": [
+    "zones": [
       5
     ],
     "path": "sunken-spire",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "variants": [
       {
         "id": "barefoot",
@@ -617,13 +617,13 @@
   {
     "id": "f5-crumbling-landing",
     "title": "무너지는 층계참",
-    "floors": [
+    "zones": [
       5
     ],
     "path": "sunken-spire",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -669,13 +669,13 @@
   {
     "id": "f5-echo-room",
     "title": "메아리 방",
-    "floors": [
+    "zones": [
       5
     ],
     "path": "sunken-spire",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -745,13 +745,13 @@
   {
     "id": "f5-same-pack",
     "title": "똑같은 짐",
-    "floors": [
+    "zones": [
       5
     ],
     "path": "sunken-spire",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "variants": [
       {
         "id": "knot",
@@ -829,13 +829,13 @@
   {
     "id": "f5-open-summit",
     "title": "열린 꼭대기",
-    "floors": [
+    "zones": [
       5
     ],
     "path": "sunken-spire",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -947,13 +947,13 @@
   {
     "id": "f5-eyes-for-stars",
     "title": "별 대신 눈",
-    "floors": [
+    "zones": [
       5
     ],
     "path": "sunken-spire",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {

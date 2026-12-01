@@ -1,0 +1,6 @@
+[
+  { "gate": 10, "level": 2, "gold": 13 },
+  { "gate": 20, "level": 3, "gold": 20 },
+  { "gate": 30, "level": 4, "gold": 22 },
+  { "gate": 40, "level": 5, "gold": 25 }
+]

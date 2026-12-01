@@ -2,13 +2,13 @@
   {
     "id": "f3-spat-heap",
     "title": "뱉어 낸 무더기",
-    "floors": [
+    "zones": [
       3
     ],
     "path": "stone-gut",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "variants": [
       {
         "id": "blade",
@@ -78,13 +78,13 @@
   {
     "id": "f3-salt-pillar",
     "title": "소금 기둥",
-    "floors": [
+    "zones": [
       3
     ],
     "path": "stone-gut",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "variants": [
       {
         "id": "man",
@@ -190,13 +190,13 @@
   {
     "id": "f3-breathing-wall",
     "title": "숨 쉬는 벽",
-    "floors": [
+    "zones": [
       3
     ],
     "path": "stone-gut",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -259,13 +259,13 @@
   {
     "id": "f3-sour-road",
     "title": "시큼한 길",
-    "floors": [
+    "zones": [
       3
     ],
     "path": "stone-gut",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -402,13 +402,13 @@
   {
     "id": "f3-face-carving",
     "title": "얼굴 새기는 소리",
-    "floors": [
+    "zones": [
       3
     ],
     "path": "stone-gut",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -493,13 +493,13 @@
   {
     "id": "f3-salt-vendor",
     "title": "소금 장수",
-    "floors": [
+    "zones": [
       3
     ],
     "path": "stone-gut",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {

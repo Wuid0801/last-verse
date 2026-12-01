@@ -2,7 +2,7 @@
   {
     "id": "f1-west",
     "name": "서쪽 굴",
-    "floors": [
+    "zones": [
       1
     ],
     "text": "물 떨어지는 소리가 난다"
@@ -10,7 +10,7 @@
   {
     "id": "f1-east",
     "name": "동쪽 굴",
-    "floors": [
+    "zones": [
       1
     ],
     "text": "마른 바람이 분다"
@@ -18,7 +18,7 @@
   {
     "id": "f2-way",
     "name": "둘째 길",
-    "floors": [
+    "zones": [
       2
     ],
     "text": "좁은 길이 이어진다"
@@ -26,7 +26,7 @@
   {
     "id": "f3-way",
     "name": "셋째 길",
-    "floors": [
+    "zones": [
       3
     ],
     "text": "좁은 길이 이어진다"
@@ -34,7 +34,7 @@
   {
     "id": "f4-way",
     "name": "넷째 길",
-    "floors": [
+    "zones": [
       4
     ],
     "text": "좁은 길이 이어진다"
@@ -42,7 +42,7 @@
   {
     "id": "f5-way",
     "name": "다섯째 길",
-    "floors": [
+    "zones": [
       5
     ],
     "text": "좁은 길이 이어진다"

@@ -1,6 +1,6 @@
 [
   {
-    "id": "f2-old-chandler", "title": "초 만드는 노인", "floors": [2], "path": "tallow-road", "weight": 1, "theme": null, "exit": false,
+    "id": "f2-old-chandler", "title": "초 만드는 노인", "zones": [2], "path": "tallow-road", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -27,7 +27,7 @@
     }
   },
   {
-    "id": "f2-melted-door", "title": "녹아 붙은 문", "floors": [2], "path": "tallow-road", "weight": 1, "theme": null, "exit": false,
+    "id": "f2-melted-door", "title": "녹아 붙은 문", "zones": [2], "path": "tallow-road", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -53,7 +53,7 @@
     }
   },
   {
-    "id": "f2-wax-faces", "title": "벽의 밀랍 얼굴들", "floors": [2], "path": "tallow-road", "weight": 1, "theme": null, "exit": false,
+    "id": "f2-wax-faces", "title": "벽의 밀랍 얼굴들", "zones": [2], "path": "tallow-road", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -71,7 +71,7 @@
     }
   },
   {
-    "id": "f2-incense-room", "title": "향 연기 방", "floors": [2], "path": "tallow-road", "weight": 1, "theme": null, "exit": false,
+    "id": "f2-incense-room", "title": "향 연기 방", "zones": [2], "path": "tallow-road", "weight": 1, "theme": null,
     "variants": [
       { "id": "sweet", "phrase": "달고 매운 향이 눈을 찌른다" },
       { "id": "aloes", "phrase": "묵은 침향 연기가 천장까지 들어찼다" },
@@ -94,7 +94,7 @@
     }
   },
   {
-    "id": "f2-hundred-candles", "title": "백 개의 촛불", "floors": [2], "path": "tallow-road", "weight": 1, "theme": null, "exit": false,
+    "id": "f2-hundred-candles", "title": "백 개의 촛불", "zones": [2], "path": "tallow-road", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -130,7 +130,7 @@
     }
   },
   {
-    "id": "f2-melted-saint", "title": "녹아내린 성자상", "floors": [2], "path": "tallow-road", "weight": 1, "theme": null, "exit": false,
+    "id": "f2-melted-saint", "title": "녹아내린 성자상", "zones": [2], "path": "tallow-road", "weight": 1, "theme": null,
     "variants": [
       { "id": "salve", "item": "ash-salve", "phrase": "굳은 헝겊에 싼 고약 단지" },
       { "id": "moss", "item": "grave-moss", "phrase": "말린 이끼 뭉치" },
@@ -152,7 +152,7 @@
     }
   },
   {
-    "id": "f2-wick-thief", "title": "심지 도둑", "floors": [2], "path": "tallow-road", "weight": 1, "theme": null, "exit": false,
+    "id": "f2-wick-thief", "title": "심지 도둑", "zones": [2], "path": "tallow-road", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {

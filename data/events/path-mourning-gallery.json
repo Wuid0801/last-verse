@@ -1,6 +1,6 @@
 [
   {
-    "id": "f3-hanging-cocoon", "title": "매달린 고치", "floors": [3], "path": "mourning-gallery", "weight": 1, "theme": null, "exit": false,
+    "id": "f3-hanging-cocoon", "title": "매달린 고치", "zones": [3], "path": "mourning-gallery", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -25,7 +25,7 @@
     }
   },
   {
-    "id": "f3-shroud-room", "title": "수의 짓는 방", "floors": [3], "path": "mourning-gallery", "weight": 1, "theme": null, "exit": false,
+    "id": "f3-shroud-room", "title": "수의 짓는 방", "zones": [3], "path": "mourning-gallery", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -49,7 +49,7 @@
     }
   },
   {
-    "id": "f3-single-thread", "title": "실 한 가닥", "floors": [3], "path": "mourning-gallery", "weight": 1, "theme": null, "exit": false,
+    "id": "f3-single-thread", "title": "실 한 가닥", "zones": [3], "path": "mourning-gallery", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -66,7 +66,7 @@
     }
   },
   {
-    "id": "f3-wail-jars", "title": "울음 항아리", "floors": [3], "path": "mourning-gallery", "weight": 1, "theme": null, "exit": false,
+    "id": "f3-wail-jars", "title": "울음 항아리", "zones": [3], "path": "mourning-gallery", "weight": 1, "theme": null,
     "variants": [
       { "id": "child", "phrase": "아이 울음이 스며 나오는" },
       { "id": "elder", "phrase": "늙은이 울음이 스며 나오는" }
@@ -85,7 +85,7 @@
     }
   },
   {
-    "id": "f3-proxy-weeper", "title": "대신 우는 곡꾼", "floors": [3], "path": "mourning-gallery", "weight": 1, "theme": null, "exit": false,
+    "id": "f3-proxy-weeper", "title": "대신 우는 곡꾼", "zones": [3], "path": "mourning-gallery", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -102,7 +102,7 @@
     }
   },
   {
-    "id": "f3-snared-shadow", "title": "실에 걸린 그림자", "floors": [3], "path": "mourning-gallery", "weight": 1, "theme": null, "exit": false,
+    "id": "f3-snared-shadow", "title": "실에 걸린 그림자", "zones": [3], "path": "mourning-gallery", "weight": 1, "theme": null,
     "variants": [
       { "id": "high", "phrase": "높이 쳐진" },
       { "id": "low", "phrase": "바닥에 낮게 깔린" }

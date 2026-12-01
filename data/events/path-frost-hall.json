@@ -2,13 +2,13 @@
   {
     "id": "f4-wall-person",
     "title": "얼음벽 속 사람",
-    "floors": [
+    "zones": [
       4
     ],
     "path": "frost-hall",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -107,13 +107,13 @@
   {
     "id": "f4-cold-campfire",
     "title": "식은 화톳불",
-    "floors": [
+    "zones": [
       4
     ],
     "path": "frost-hall",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "variants": [
       {
         "id": "char",
@@ -216,13 +216,13 @@
   {
     "id": "f4-cracked-bridge",
     "title": "금 간 얼음 다리",
-    "floors": [
+    "zones": [
       4
     ],
     "path": "frost-hall",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -293,13 +293,13 @@
   {
     "id": "f4-wolf-pack",
     "title": "흰 늑대 무리",
-    "floors": [
+    "zones": [
       4
     ],
     "path": "frost-hall",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "variants": [
       {
         "id": "blue",
@@ -418,13 +418,13 @@
   {
     "id": "f4-frozen-scout",
     "title": "품은 채 언 탐색꾼",
-    "floors": [
+    "zones": [
       4
     ],
     "path": "frost-hall",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -489,13 +489,13 @@
   {
     "id": "f4-icicle-ceiling",
     "title": "고드름 천장",
-    "floors": [
+    "zones": [
       4
     ],
     "path": "frost-hall",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -581,13 +581,13 @@
   {
     "id": "f4-lake-below",
     "title": "언 호수 밑",
-    "floors": [
+    "zones": [
       4
     ],
     "path": "frost-hall",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -686,13 +686,13 @@
   {
     "id": "f4-blackening-fingers",
     "title": "검어지는 손끝",
-    "floors": [
+    "zones": [
       4
     ],
     "path": "frost-hall",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -758,13 +758,13 @@
   {
     "id": "f4-underground-snow",
     "title": "땅속 눈보라",
-    "floors": [
+    "zones": [
       4
     ],
     "path": "frost-hall",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "variants": [
       {
         "id": "powder",
@@ -857,13 +857,13 @@
   {
     "id": "f4-frozen-meat",
     "title": "언 고기 창고",
-    "floors": [
+    "zones": [
       4
     ],
     "path": "frost-hall",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -925,13 +925,13 @@
   {
     "id": "f4-cold-priest",
     "title": "추위를 섬기는 사제",
-    "floors": [
+    "zones": [
       4
     ],
     "path": "frost-hall",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -1070,13 +1070,13 @@
   {
     "id": "f4-thaw-sound",
     "title": "녹는 소리",
-    "floors": [
+    "zones": [
       4
     ],
     "path": "frost-hall",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "variants": [
       {
         "id": "hand",

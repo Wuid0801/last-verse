@@ -2,11 +2,11 @@
   {
     "id": "f1-keeper-hut",
     "title": "묘지기의 오두막",
-    "floors": [1],
+    "zones": [1],
     "path": "grave-lane",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -93,11 +93,11 @@
   {
     "id": "f1-coffin-maker",
     "title": "관 짜는 소리",
-    "floors": [1],
+    "zones": [1],
     "path": "grave-lane",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -182,11 +182,11 @@
   {
     "id": "f1-set-table",
     "title": "차려 둔 제삿밥",
-    "floors": [1],
+    "zones": [1],
     "path": "grave-lane",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -292,11 +292,11 @@
   {
     "id": "f1-upside-down-grave",
     "title": "거꾸로 묻힌 자",
-    "floors": [1],
+    "zones": [1],
     "path": "grave-lane",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "variants": [
       { "id": "soles", "item": "stale-bread", "phrase": "두 발만 땅 위로 솟아 있다. 발바닥이 하늘을 향해 굳어 있다" },
       { "id": "cord", "item": "grave-moss", "phrase": "무덤 위로 두 발이 삐죽 나와 있다. 발목에 삼끈이 감겨 있다" },
@@ -344,11 +344,11 @@
   {
     "id": "f1-grave-dogs",
     "title": "묘비 사이의 개떼",
-    "floors": [1],
+    "zones": [1],
     "path": "grave-lane",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {

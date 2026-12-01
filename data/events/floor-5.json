@@ -1,6 +1,6 @@
 [
   {
-    "id": "f5-nameless-choir", "title": "이름 없는 성가대", "floors": [5], "path": "pale-pasture", "weight": 1, "theme": null, "exit": false,
+    "id": "f5-nameless-choir", "title": "이름 없는 성가대", "zones": [5], "path": "pale-pasture", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -27,7 +27,7 @@
     }
   },
   {
-    "id": "f5-deep-shepherd", "title": "깊은 곳의 목자", "floors": [5], "path": "pale-pasture", "weight": 1, "theme": null, "exit": false,
+    "id": "f5-deep-shepherd", "title": "깊은 곳의 목자", "zones": [5], "path": "pale-pasture", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -53,7 +53,7 @@
     }
   },
   {
-    "id": "f5-pale-flock", "title": "창백한 무리", "floors": [5], "path": "pale-pasture", "weight": 1, "theme": null, "exit": false,
+    "id": "f5-pale-flock", "title": "창백한 무리", "zones": [5], "path": "pale-pasture", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -73,7 +73,7 @@
     }
   },
   {
-    "id": "f5-ossuary", "title": "성자의 납골당", "floors": [5], "path": "bone-court", "weight": 1, "theme": null, "exit": false,
+    "id": "f5-ossuary", "title": "성자의 납골당", "zones": [5], "path": "bone-court", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -91,7 +91,7 @@
     }
   },
   {
-    "id": "f5-hanging-roots", "title": "내려온 뿌리", "floors": [5], "path": "bone-court", "weight": 1, "theme": null, "exit": false,
+    "id": "f5-hanging-roots", "title": "내려온 뿌리", "zones": [5], "path": "bone-court", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -111,7 +111,7 @@
     }
   },
   {
-    "id": "f5-bottomless-gap", "title": "바닥 없는 틈", "floors": [5], "path": "bone-court", "weight": 1, "theme": null, "exit": false,
+    "id": "f5-bottomless-gap", "title": "바닥 없는 틈", "zones": [5], "path": "bone-court", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -129,7 +129,7 @@
     }
   },
   {
-    "id": "f5-own-corpse", "title": "내 얼굴의 시체", "floors": [5], "path": "pale-pasture", "weight": 1, "theme": null, "exit": false,
+    "id": "f5-own-corpse", "title": "내 얼굴의 시체", "zones": [5], "path": "pale-pasture", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -147,7 +147,7 @@
     }
   },
   {
-    "id": "f5-last-fire", "title": "마지막 모닥불", "floors": [5], "path": "bone-court", "weight": 1, "theme": null, "exit": false,
+    "id": "f5-last-fire", "title": "마지막 모닥불", "zones": [5], "path": "bone-court", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -165,7 +165,7 @@
     }
   },
   {
-    "id": "f5-quiet-hall", "title": "소리 없는 회랑", "floors": [5], "path": "pale-pasture", "weight": 1, "theme": null, "exit": false,
+    "id": "f5-quiet-hall", "title": "소리 없는 회랑", "zones": [5], "path": "pale-pasture", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -186,7 +186,7 @@
     }
   },
   {
-    "id": "f5-black-pool", "title": "검은 웅덩이", "floors": [5], "path": "pale-pasture", "weight": 1, "theme": null, "exit": false,
+    "id": "f5-black-pool", "title": "검은 웅덩이", "zones": [5], "path": "pale-pasture", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -204,7 +204,7 @@
     }
   },
   {
-    "id": "f5-bone-throne", "title": "빈 뼈 왕좌", "floors": [5], "path": "bone-court", "weight": 1, "theme": null, "exit": false,
+    "id": "f5-bone-throne", "title": "빈 뼈 왕좌", "zones": [5], "path": "bone-court", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -222,7 +222,7 @@
     }
   },
   {
-    "id": "f5-calling-dark", "title": "이름 부르는 어둠", "floors": [5], "path": "pale-pasture", "weight": 1, "theme": null, "exit": false,
+    "id": "f5-calling-dark", "title": "이름 부르는 어둠", "zones": [5], "path": "pale-pasture", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -240,7 +240,7 @@
     }
   },
   {
-    "id": "f5-blind-smith", "title": "눈먼 대장장이", "floors": [5], "path": "bone-court", "weight": 1, "theme": null, "exit": false,
+    "id": "f5-blind-smith", "title": "눈먼 대장장이", "zones": [5], "path": "bone-court", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -259,7 +259,7 @@
     }
   },
   {
-    "id": "f5-false-ladder", "title": "위로 난 사다리", "floors": [5], "path": "bone-court", "weight": 1, "theme": null, "exit": false,
+    "id": "f5-false-ladder", "title": "위로 난 사다리", "zones": [5], "path": "bone-court", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -277,7 +277,7 @@
     }
   },
   {
-    "id": "f5-bowl-owner", "title": "그릇의 주인", "floors": [5], "weight": 3, "theme": null, "exit": false,
+    "id": "f5-bowl-owner", "title": "그릇의 주인", "zones": [5], "weight": 3, "theme": null,
     "requires": { "flags": ["stole-offering"] },
     "start": "a",
     "steps": {

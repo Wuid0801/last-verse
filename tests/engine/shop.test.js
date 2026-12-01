@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const { loadStory, BAG_SIZE } = require('../../src/engine/story');
 const { startRun, beginDescent, viewOf, choose, resumeRun, useItem } = require('../../src/engine/run');
-const { buyPrice, sellPrice, stockFor, SHOP_STOCK, MAX_DISCOUNT } = require('../../src/engine/shop');
+const { buyPrice, sellPrice, stockFor, shopZone, SHOP_STOCK, MAX_DISCOUNT } = require('../../src/engine/shop');
 
 // 픽스처: 상인 둘(등짐장수 — 무엇이든, 외눈 대장장이 — 무기·방어구), 값이 있는 아이템 다섯(짧은 검 6, 단검 5, 물약 4, 자물쇠 따개 3, 가죽 덧옷 7)
 const story = loadStory(path.join(__dirname, '..', 'fixtures', 'story-min'));
@@ -12,25 +12,38 @@ const inEvent = (eventId, over = {}) => {
   const ev = story.events.find(e => e.id === eventId);
   return { ...picked(), usedEvents: [eventId], at: { event: eventId, step: ev.start }, ...over };
 };
-// f1-dripping-hall의 '물러선다'(2번)로 층의 네 번째 사건을 끝내 계단참에 선다
-const atLanding = (over = {}) => choose(story, inEvent('f1-dripping-hall', { eventsOnFloor: 3, ...over }), '2');
+// f1-dripping-hall의 '물러선다'(2번)로 4층의 사건을 끝내 5층 쉼터에 선다
+const atLanding = (over = {}) => choose(story, inEvent('f1-dripping-hall', { floor: 4, ...over }), '2');
+// 1구역 문 사건을 끝내고 '내려간다'를 골라 문 너머에 선다
+const beyondGate = (over = {}) => choose(story, choose(story, inEvent('gate-1', { floor: 10, ...over }), '1'), '1');
 const idOf = (run, label) => viewOf(story, run).choices.find(c => c.label === label).id;
 const roundTrip = r => JSON.parse(JSON.stringify(r));
 
-test('the fourth event of floors 1-4 opens a shop; floor 5 does not', () => {
+test('floor 5 of a zone is the rest shop; the shop beyond the gate follows going down', () => {
   const shop = atLanding();
-  assert.equal(shop.floor, 1);
+  assert.equal(shop.floor, 5);
   assert.ok(story.merchants.some(m => m.id === shop.at.shop.merchant));
   const merchant = story.merchants.find(m => m.id === shop.at.shop.merchant);
   assert.equal(shop.at.shop.stock.length, Math.min(SHOP_STOCK, stockFor(story, merchant, 2).length));
   assert.equal(new Set(shop.at.shop.stock).size, shop.at.shop.stock.length);
   assert.deepEqual(shop.transcript.slice(-2).map(l => l.who), ['sys', 'gm']);
-  assert.equal(shop.transcript.at(-2).text, '— 계단참 —');
+  assert.equal(shop.transcript.at(-2).text, '— 쉼터 —');
   const v = viewOf(story, shop);
-  assert.deepEqual([v.header.place, v.gold], ['계단참', 0]);
+  assert.deepEqual([v.header.place, v.gold], ['쉼터', 0]);
   assert.deepEqual(v.choices.slice(-2).map(c => c.label), ['떠난다', '가방 보기']);
-  const f5 = choose(story, inEvent('f5-hollow-voice', { floor: 5, eventsOnFloor: 3 }), '2');
-  assert.equal(f5.ended.end, 'escape');
+  assert.equal(choose(story, inEvent('f1-dripping-hall', { floor: 3 }), '2').at.shop, undefined); // 다른 층의 사건은 상점으로 가지 않는다
+  const beyond = beyondGate();
+  assert.deepEqual([beyond.floor, viewOf(story, beyond).header.place, beyond.transcript.at(-2).text], [10, '문 너머', '— 문 너머 —']);
+  const seller = story.merchants.find(m => m.id === beyond.at.shop.merchant);
+  assert.equal(beyond.at.shop.stock.length, Math.min(SHOP_STOCK, stockFor(story, seller, 2).length));
+});
+
+test('the rest shop in zone 1 stocks zone 2 items and the bottom zone stocks its own', () => {
+  assert.deepEqual([5, 10, 11, 49, 50].map(f => shopZone(story, f)), [2, 2, 3, 5, 5]);
+  const shop = atLanding();
+  const merchant = story.merchants.find(m => m.id === shop.at.shop.merchant);
+  const pool = stockFor(story, merchant, shopZone(story, 5)).map(i => i.id);
+  assert.ok(shop.at.shop.stock.every(id => pool.includes(id)));
 });
 
 test('prices use the perception discount up to 30 percent and sell for half', () => {
@@ -48,7 +61,7 @@ test('buying moves gold and the item, and removes it from the stock', () => {
   const price = buyPrice(story, shop, target);
   assert.deepEqual([out.gold, out.bag, out.at.shop.stock.includes(target)], [20 - price, ['short-sword', target], false]);
   assert.equal(out.transcript.at(-1).text.endsWith(`샀다. 금화 -${price}`), true);
-  assert.equal(out.floor, 1); // 사고파는 동안 턴도 층도 그대로
+  assert.equal(out.floor, 5); // 사고파는 동안 턴도 층도 그대로
 });
 
 test('full bag locks buying until something is sold', () => {
@@ -74,10 +87,16 @@ test('not enough gold is shown as locked with price, effect and the reason', () 
   assert.deepEqual(v.choices.map(c => c.label).filter(l => l !== '판다'), ['떠난다', '가방 보기']);
 });
 
-test('leaving the shop goes down a floor onto its path', () => { // 픽스처 2층은 길이 하나라 갈림길 없이 들어간다
-  const shop = atLanding();
+test('leaving the rest shop goes to floor 6, the second fork (one path left: straight in)', () => {
+  const shop = atLanding({ zonePaths: ['f1-west'] });
   const out = choose(story, shop, idOf(shop, '떠난다'));
-  assert.deepEqual([out.floor, out.eventsOnFloor, out.path, !!out.at.event], [2, 0, 'f2-way', true]);
+  assert.deepEqual([out.floor, out.path, out.zonePaths, !!out.at.event], [6, 'f1-east', ['f1-west', 'f1-east'], true]);
+});
+
+test('leaving the shop beyond the gate goes to the next zone', () => { // 픽스처 2구역은 길이 하나라 갈림길 없이 들어간다
+  const beyond = beyondGate();
+  const out = choose(story, beyond, idOf(beyond, '떠난다'));
+  assert.deepEqual([out.floor, out.path, out.zonePaths, !!out.at.event], [11, 'f2-way', ['f2-way'], true]);
 });
 
 test('the next landing prefers a merchant not met yet', () => {

@@ -1,0 +1,426 @@
+[
+  {
+    "id": "gate-threshold",
+    "title": "문턱",
+    "zones": [
+      1
+    ],
+    "weight": 1,
+    "theme": null,
+    "gate": true,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "첫 문이다. 문턱에 닳아 빠진 사내가 앉아 있다. 문턱이 곧 그의 몸이다.",
+        "choices": [
+          {
+            "label": "아래에서 갚겠다던 말을 꺼낸다",
+            "requires": {
+              "flags": [
+                "promised-toll"
+              ]
+            },
+            "outcome": {
+              "text": "문턱 지기가 손등의 금을 본다. 같은 금이 제 손등에도 있다. 그가 말없이 다리를 접는다.",
+              "effects": [],
+              "next": "after"
+            }
+          },
+          {
+            "label": "문턱을 뛰어넘는다",
+            "check": {
+              "stat": "agi",
+              "dc": 12
+            },
+            "success": {
+              "text": "발끝이 문턱을 스친다. 등 뒤에서 마른 손이 허공을 움켜쥔다.",
+              "effects": [],
+              "next": "after"
+            },
+            "failure": {
+              "text": "발목이 걸려 넘어진다. 문턱 지기가 천천히 몸을 일으킨다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": {
+                "combat": "threshold-keeper",
+                "then": "after"
+              }
+            }
+          },
+          {
+            "label": "금화 아홉 닢을 문턱에 놓는다",
+            "requires": {
+              "gold": 9
+            },
+            "outcome": {
+              "text": "문턱 지기가 금화를 세지도 않고 삼킨다. 문이 삐걱 열린다.",
+              "effects": [
+                {
+                  "gold": -9
+                }
+              ],
+              "next": "after"
+            }
+          },
+          {
+            "label": "문턱 지기에게 맞선다",
+            "outcome": {
+              "text": "사내가 일어서자 문턱이 함께 들린다. 그의 손톱이 길다.",
+              "effects": [],
+              "next": {
+                "combat": "threshold-keeper",
+                "then": "after"
+              }
+            }
+          }
+        ]
+      },
+      "after": {
+        "text": "문이 열린다. 문 너머에서 더 깊은 냄새가 올라온다.",
+        "choices": [
+          {
+            "label": "문을 넘는다",
+            "outcome": {
+              "text": "발을 들인다. 문턱이 등 뒤에서 조용히 닫힌다.",
+              "effects": [],
+              "next": null
+            }
+          },
+          {
+            "label": "숨을 고르고 넘는다",
+            "outcome": {
+              "text": "문턱에 앉아 숨을 돌린다. 돌이 아직 따뜻하다.",
+              "effects": [
+                {
+                  "hp": 2
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gate-scale",
+    "title": "저울 문",
+    "zones": [
+      2
+    ],
+    "weight": 1,
+    "theme": null,
+    "gate": true,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "두 번째 문 앞에 저울이 걸려 있다. 한쪽 접시에 사슬이 쌓여 있고, 저울지기가 접시를 기울여 나를 올려다본다.",
+        "choices": [
+          {
+            "label": "꺼내 준 사내의 갚음을 청한다",
+            "requires": {
+              "flags": [
+                "freed-captive"
+              ]
+            },
+            "outcome": {
+              "text": "저울지기가 접시에서 사슬 하나를 덜어낸다. 갚음이 내 몫의 무게를 대신 단다.",
+              "effects": [],
+              "next": "after"
+            }
+          },
+          {
+            "label": "저울의 눈금을 속인다",
+            "check": {
+              "stat": "per",
+              "dc": 13
+            },
+            "success": {
+              "text": "눈금 사이의 틈을 찾아 추를 바꿔 놓는다. 저울이 내 쪽으로 기운다.",
+              "effects": [],
+              "next": "after"
+            },
+            "failure": {
+              "text": "저울지기가 추를 흔들어 본다. 속임수가 들통난다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": {
+                "combat": "scale-keeper",
+                "then": "after"
+              }
+            }
+          },
+          {
+            "label": "금화 열네 닢으로 무게를 맞춘다",
+            "requires": {
+              "gold": 14
+            },
+            "outcome": {
+              "text": "접시에 금화가 쌓이고 저울이 평평해진다. 저울지기가 고개를 끄덕인다.",
+              "effects": [
+                {
+                  "gold": -14
+                }
+              ],
+              "next": "after"
+            }
+          },
+          {
+            "label": "저울지기에게 맞선다",
+            "outcome": {
+              "text": "저울지기가 접시를 내려놓고 사슬을 휘감는다. 균형이 깨진다.",
+              "effects": [],
+              "next": {
+                "combat": "scale-keeper",
+                "then": "after"
+              }
+            }
+          }
+        ]
+      },
+      "after": {
+        "text": "저울이 비워지고 문이 열린다. 문 너머에서 빈 장터의 바람이 분다.",
+        "choices": [
+          {
+            "label": "문을 지난다",
+            "outcome": {
+              "text": "문을 지난다. 등 뒤에서 저울이 아직 흔들린다.",
+              "effects": [],
+              "next": null
+            }
+          },
+          {
+            "label": "추 하나를 쥐고 지난다",
+            "outcome": {
+              "text": "추 하나를 주머니에 넣고 지난다. 묵직한 것이 의외로 든든하다.",
+              "effects": [
+                {
+                  "hp": 2
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gate-blind-loom",
+    "title": "눈먼 문",
+    "zones": [
+      3
+    ],
+    "weight": 1,
+    "theme": null,
+    "gate": true,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "세 번째 문은 실로 짠 장막이다. 장막 뒤에서 눈먼 문지기가 실을 감는다. 곡소리가 실을 타고 흘러온다.",
+        "choices": [
+          {
+            "label": "밝혀 둔 불을 문지기에게 보인다",
+            "requires": {
+              "flags": [
+                "lit-brazier"
+              ]
+            },
+            "outcome": {
+              "text": "문지기가 불빛 쪽으로 얼굴을 돌린다. 오래 잊은 따뜻함에 손이 멎는다. 장막이 갈라진다.",
+              "effects": [],
+              "next": "after"
+            }
+          },
+          {
+            "label": "실을 끊지 않고 풀어 헤친다",
+            "check": {
+              "stat": "wil",
+              "dc": 14
+            },
+            "success": {
+              "text": "실마다 한 가닥씩 놓아준다. 울음이 가라앉고 장막이 풀린다.",
+              "effects": [],
+              "next": "after"
+            },
+            "failure": {
+              "text": "실이 손목을 감는다. 문지기가 소리 나는 쪽으로 몸을 돌린다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": {
+                "combat": "blind-keeper",
+                "then": "after"
+              }
+            }
+          },
+          {
+            "label": "금화 열여덟 닢을 실패에 감아 준다",
+            "requires": {
+              "gold": 18
+            },
+            "outcome": {
+              "text": "문지기가 금화를 실처럼 감아 쥔다. 장막이 한쪽으로 쏠린다.",
+              "effects": [
+                {
+                  "gold": -18
+                }
+              ],
+              "next": "after"
+            }
+          },
+          {
+            "label": "눈먼 문지기에게 맞선다",
+            "outcome": {
+              "text": "문지기가 실패를 내려놓는다. 손끝이 소리를 더듬는다.",
+              "effects": [],
+              "next": {
+                "combat": "blind-keeper",
+                "then": "after"
+              }
+            }
+          }
+        ]
+      },
+      "after": {
+        "text": "장막이 걷히고 문이 드러난다. 문 너머가 가까워진다.",
+        "choices": [
+          {
+            "label": "문을 연다",
+            "outcome": {
+              "text": "문을 연다. 먼지와 잔 실밥이 날린다.",
+              "effects": [],
+              "next": null
+            }
+          },
+          {
+            "label": "풀린 실로 상처를 감는다",
+            "outcome": {
+              "text": "풀린 실을 상처에 감는다. 이상하게 따뜻하다.",
+              "effects": [
+                {
+                  "hp": 2
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gate-frost",
+    "title": "서리 문",
+    "zones": [
+      4
+    ],
+    "weight": 1,
+    "theme": null,
+    "gate": true,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "네 번째 문은 얼음에 잠겨 있다. 얼음 속에서 서리 입은 문지기가 눈을 뜬다. 숨이 하얗게 얼어 떨어진다.",
+        "choices": [
+          {
+            "label": "물속 예배당의 노래를 부른다",
+            "requires": {
+              "flags": [
+                "learned-hymn"
+              ]
+            },
+            "outcome": {
+              "text": "노래가 얼음을 타고 번진다. 문지기가 따라 입술을 달싹이다 눈을 감는다. 얼음이 열린다.",
+              "effects": [],
+              "next": "after"
+            }
+          },
+          {
+            "label": "얼음을 몸으로 깬다",
+            "check": {
+              "stat": "str",
+              "dc": 15
+            },
+            "success": {
+              "text": "어깨로 얼음을 받아 깬다. 균열이 문짝까지 달린다.",
+              "effects": [],
+              "next": "after"
+            },
+            "failure": {
+              "text": "얼음이 어깨를 되받아친다. 문지기가 얼음 속에서 걸어 나온다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": {
+                "combat": "frost-keeper",
+                "then": "after"
+              }
+            }
+          },
+          {
+            "label": "금화 스물세 닢을 얼음 틈에 밀어 넣는다",
+            "requires": {
+              "gold": 23
+            },
+            "outcome": {
+              "text": "금화가 얼음에 박히며 빛난다. 문지기가 그쪽으로 몸을 돌리고, 그 틈에 문이 열린다.",
+              "effects": [
+                {
+                  "gold": -23
+                }
+              ],
+              "next": "after"
+            }
+          },
+          {
+            "label": "서리 입은 문지기에게 맞선다",
+            "outcome": {
+              "text": "문지기가 얼음을 털어내고 일어선다. 입김이 칼날 같다.",
+              "effects": [],
+              "next": {
+                "combat": "frost-keeper",
+                "then": "after"
+              }
+            }
+          }
+        ]
+      },
+      "after": {
+        "text": "얼음이 녹아내리고 문이 열린다. 문 너머에서 더 깊은 바람이 올라온다.",
+        "choices": [
+          {
+            "label": "문을 넘는다",
+            "outcome": {
+              "text": "얼어붙은 문턱을 넘는다. 발자국마다 서리가 핀다.",
+              "effects": [],
+              "next": null
+            }
+          },
+          {
+            "label": "언 손을 녹이고 넘는다",
+            "outcome": {
+              "text": "언 손을 입김으로 녹인다. 감각이 천천히 돌아온다.",
+              "effects": [
+                {
+                  "hp": 2
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  }
+]

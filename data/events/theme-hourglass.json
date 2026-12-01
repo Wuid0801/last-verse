@@ -1,6 +1,6 @@
 [
   {
-    "id": "t-hourglass-quiet", "title": "모래 소리만 나는 방", "floors": [1, 2], "weight": 6, "theme": "hourglass", "exit": false,
+    "id": "t-hourglass-quiet", "title": "모래 소리만 나는 방", "zones": [1, 2], "weight": 6, "theme": "hourglass",
     "start": "a",
     "steps": {
       "a": {
@@ -17,7 +17,7 @@
     }
   },
   {
-    "id": "t-hourglass-trade", "title": "모래 맛을 아는 자", "floors": [3], "weight": 6, "theme": "hourglass", "exit": false,
+    "id": "t-hourglass-trade", "title": "모래 맛을 아는 자", "zones": [3], "weight": 6, "theme": "hourglass",
     "start": "a",
     "steps": {
       "a": {
@@ -36,7 +36,7 @@
     }
   },
   {
-    "id": "t-hourglass-still", "title": "멈춘 방", "floors": [4, 5], "weight": 6, "theme": "hourglass", "exit": false,
+    "id": "t-hourglass-still", "title": "멈춘 방", "zones": [4, 5], "weight": 6, "theme": "hourglass",
     "start": "a",
     "steps": {
       "a": {

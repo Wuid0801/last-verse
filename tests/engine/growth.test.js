@@ -38,9 +38,9 @@ test('class pick adds the starting wil bonus', () => {
   assert.deepEqual([r.hp, r.maxHp], [26, 26]);
 });
 
-test('xp effect feeds gainXp, and a new run starts at level 1 with version 4', () => {
+test('xp effect feeds gainXp, and a new run starts at level 1 with version 5', () => {
   const r = startRun(story, { seed: 1, unlockedClassIds: ['sellsword'] });
-  assert.deepEqual([r.version, r.level, r.xp, r.pendingLevels, r.variant, r.path], [4, 1, 0, 0, null, null]);
+  assert.deepEqual([r.version, r.level, r.xp, r.pendingLevels, r.variant, r.path], [5, 1, 0, 0, null, null]);
   const s = structuredClone(story);
   const ev = s.events.find(e => e.id === 'f1-dripping-hall');
   const open = ev.steps.a.choices.find(c => !c.requires && c.outcome);

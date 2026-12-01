@@ -1,6 +1,6 @@
 [
   {
-    "id": "f3-veiled-mourner", "title": "너울 쓴 곡꾼", "floors": [3], "path": "mourning-gallery", "weight": 1, "theme": null, "exit": false,
+    "id": "f3-veiled-mourner", "title": "너울 쓴 곡꾼", "zones": [3], "path": "mourning-gallery", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -26,7 +26,7 @@
     }
   },
   {
-    "id": "f3-thread-mother", "title": "떨리는 실", "floors": [3], "path": "mourning-gallery", "weight": 1, "theme": null, "exit": false,
+    "id": "f3-thread-mother", "title": "떨리는 실", "zones": [3], "path": "mourning-gallery", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -53,7 +53,7 @@
     }
   },
   {
-    "id": "f3-stone-eater", "title": "돌 씹는 소리", "floors": [3], "path": "stone-gut", "weight": 1, "theme": null, "exit": false,
+    "id": "f3-stone-eater", "title": "돌 씹는 소리", "zones": [3], "path": "stone-gut", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -80,7 +80,7 @@
     }
   },
   {
-    "id": "f3-thief-scent", "title": "금화 냄새", "floors": [3], "weight": 3, "theme": null, "exit": false,
+    "id": "f3-thief-scent", "title": "금화 냄새", "zones": [3], "weight": 3, "theme": null,
     "requires": { "flags": ["stole-offering"] },
     "start": "a",
     "steps": {
@@ -99,7 +99,7 @@
     }
   },
   {
-    "id": "f3-crone-returns", "title": "빚 받으러 온 노파", "floors": [3], "weight": 3, "theme": null, "exit": false,
+    "id": "f3-crone-returns", "title": "빚 받으러 온 노파", "zones": [3], "weight": 3, "theme": null,
     "requires": { "flags": ["promised-toll"] },
     "start": "a",
     "steps": {
@@ -118,7 +118,7 @@
     }
   },
   {
-    "id": "f3-freed-returns", "title": "다시 만난 사내", "floors": [3], "weight": 3, "theme": null, "exit": false,
+    "id": "f3-freed-returns", "title": "다시 만난 사내", "zones": [3], "weight": 3, "theme": null,
     "requires": { "flags": ["freed-captive"] },
     "start": "a",
     "steps": {
@@ -135,7 +135,7 @@
     }
   },
   {
-    "id": "f3-hair-loom", "title": "혼자 도는 베틀", "floors": [3], "path": "mourning-gallery", "weight": 1, "theme": null, "exit": false,
+    "id": "f3-hair-loom", "title": "혼자 도는 베틀", "zones": [3], "path": "mourning-gallery", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -155,7 +155,7 @@
     }
   },
   {
-    "id": "f3-salt-well", "title": "소금 우물", "floors": [3], "path": "stone-gut", "weight": 1, "theme": null, "exit": false,
+    "id": "f3-salt-well", "title": "소금 우물", "zones": [3], "path": "stone-gut", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -174,7 +174,7 @@
     }
   },
   {
-    "id": "f3-sleeping-mourners", "title": "잠든 곡꾼들", "floors": [3], "path": "mourning-gallery", "weight": 1, "theme": null, "exit": false,
+    "id": "f3-sleeping-mourners", "title": "잠든 곡꾼들", "zones": [3], "path": "mourning-gallery", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -193,7 +193,7 @@
     }
   },
   {
-    "id": "f3-mouth-door", "title": "입 달린 문", "floors": [3], "path": "stone-gut", "weight": 1, "theme": null, "exit": false,
+    "id": "f3-mouth-door", "title": "입 달린 문", "zones": [3], "path": "stone-gut", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -219,7 +219,7 @@
     }
   },
   {
-    "id": "f3-bone-bridge", "title": "뼈 다리", "floors": [3], "path": "stone-gut", "weight": 1, "theme": null, "exit": false,
+    "id": "f3-bone-bridge", "title": "뼈 다리", "zones": [3], "path": "stone-gut", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -238,7 +238,7 @@
     }
   },
   {
-    "id": "f3-stone-garden", "title": "돌이 된 사람들", "floors": [3], "path": "stone-gut", "weight": 1, "theme": null, "exit": false,
+    "id": "f3-stone-garden", "title": "돌이 된 사람들", "zones": [3], "path": "stone-gut", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -255,7 +255,7 @@
     }
   },
   {
-    "id": "f3-candle-niche", "title": "녹지 않는 초", "floors": [3], "path": "mourning-gallery", "weight": 1, "theme": null, "exit": false,
+    "id": "f3-candle-niche", "title": "녹지 않는 초", "zones": [3], "path": "mourning-gallery", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -275,7 +275,7 @@
     }
   },
   {
-    "id": "f3-lost-miner", "title": "길 잃은 광부", "floors": [3], "path": "stone-gut", "weight": 1, "theme": null, "exit": false,
+    "id": "f3-lost-miner", "title": "길 잃은 광부", "zones": [3], "path": "stone-gut", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {

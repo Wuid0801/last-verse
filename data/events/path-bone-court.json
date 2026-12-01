@@ -2,13 +2,13 @@
   {
     "id": "f5-bone-servant",
     "title": "뼈 시종",
-    "floors": [
+    "zones": [
       5
     ],
     "path": "bone-court",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "variants": [
       {
         "id": "wine",
@@ -97,13 +97,13 @@
   {
     "id": "f5-skull-king",
     "title": "왕이라는 해골",
-    "floors": [
+    "zones": [
       5
     ],
     "path": "bone-court",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -203,13 +203,13 @@
   {
     "id": "f5-bone-feast",
     "title": "뼈들의 연회",
-    "floors": [
+    "zones": [
       5
     ],
     "path": "bone-court",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -363,13 +363,13 @@
   {
     "id": "f5-guard-parade",
     "title": "근위대 사열",
-    "floors": [
+    "zones": [
       5
     ],
     "path": "bone-court",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -442,13 +442,13 @@
   {
     "id": "f5-sleeping-vault",
     "title": "잠든 보물고",
-    "floors": [
+    "zones": [
       5
     ],
     "path": "bone-court",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {

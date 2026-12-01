@@ -26,7 +26,7 @@ async function until(fn, ms = 4000) {
 
 // 시드 8: 용병을 고르면 갈림길의 2번이 '서쪽 굴'이고 그 길의 첫 사건이 '굴쥐 떼'라, '1'(용병) → '2'(서쪽 굴) → '1'(맞선다)이면 전투에 들어간다.
 // over: 용병을 고른 뒤의 판에 덮어쓸 값으로 시작한다(예: { hp: 10 }, { at: { event, step } }).
-async function boot(t, { seed = 8, settings = { captureProtection: true }, over } = {}) {
+async function boot(t, { seed = 8, settings = { captureProtection: true }, over, records = [] } = {}) {
   const fresh = () => startRun(story, { seed, unlockedClassIds: ['sellsword'] });
   let run = over ? { ...beginDescent(story, fresh(), 'sellsword'), ...over } : fresh();
   const calls = [];
@@ -45,7 +45,7 @@ async function boot(t, { seed = 8, settings = { captureProtection: true }, over 
     },
     giveUp: async () => { run = giveUp(story, run); return view(); },
     useItem: async (n) => { calls.push(`use:${n}`); run = useItem(story, run, Number(n)); return view(); },
-    records: async () => [],
+    records: async () => records,
     settings: async () => settings,
     setSettings: async (patch) => Object.assign(settings, patch),
     hide: () => { calls.push('hide'); onCover(); }, // 메인이 'ui:cover'를 보내는 것까지 흉내 낸다
@@ -94,13 +94,13 @@ test('a level-up screen lists stats with their current value and locks capped on
   assert.deepEqual(texts(s, '.choice .note'), ['지금 +1', '지금 +0', '지금 +0']);
   assert.deepEqual(texts(s, '.locked'), ['힘 +1상한 +20']);
   await s.key('1'); // 민첩 +1 → 같은 길의 다음 사건
-  assert.match(s.$('place').textContent, /^지하 1층 · .+/);
+  assert.match(s.$('place').textContent, /^지하 2층 · .+/); // 사건이 끝난 것으로 치고 다음 층
   assert.notEqual(s.$('place').textContent, '지하 1층 · 갈림길');
 });
 
 test('the shop lists prices, shows gold at the bottom right, and locks what cannot be bought', async (t) => {
-  const s = await boot(t, { over: { at: { shop: { merchant: 'peddler', stock: ['leather-vest', 'dagger'], selling: false } }, gold: 6 } });
-  assert.equal(s.$('place').textContent, '지하 1층 · 계단참');
+  const s = await boot(t, { over: { at: { shop: { merchant: 'peddler', stock: ['leather-vest', 'dagger'], selling: false } }, gold: 6, floor: 5 } });
+  assert.equal(s.$('place').textContent, '지하 5층 · 쉼터');
   assert.deepEqual(texts(s, '.choice .label'), ['1. 단검', '2. 판다', '3. 떠난다', '0. 가방 보기']);
   assert.equal(texts(s, '.choice .note')[0], '5닢 · 피해 3 · 민첩');
   assert.deepEqual(texts(s, '.locked'), ['가죽 덧옷7닢 · 받는 피해 -1 · 금화가 모자라다']);
@@ -213,6 +213,17 @@ test('at full health or in a fight the bag popup shows why the item cannot be us
   await s.key('0');
   assert.equal(s.all('#sheet .use').length, 0);
   assert.deepEqual(texts(s, '#sheet .blocked'), ['싸움 중에는 전투의 아이템으로 쓴다']);
+});
+
+test('escape ends as 귀환, and records show the start floor only when deeper than 1', async (t) => {
+  const rec = (floor, start) => ({ first: 'a', last: 'b', end: 'escape', floor, date: '2026-11-30T00:00:00Z', ...(start ? { start } : {}) });
+  const s = await boot(t, { records: [rec(12, 11), rec(3, 1), rec(2)] });
+  await s.click('recordsBtn');
+  await until(() => s.all('#records small').length === 3);
+  const metas = s.all('#records small').map(e => e.textContent);
+  assert.ok(metas[0].endsWith('지하 12층 · 귀환 · 11층부터'), metas[0]);
+  assert.ok(metas[1].endsWith('지하 3층 · 귀환'), metas[1]);
+  assert.ok(metas[2].endsWith('지하 2층 · 귀환'), metas[2]);
 });
 
 test('Esc hides even with a panel open, and input is ignored while covered', async (t) => {

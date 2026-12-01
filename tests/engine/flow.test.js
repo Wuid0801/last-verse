@@ -1,11 +1,11 @@
-// 사건이 끝난 뒤의 흐름: 갈림길, 레벨업 화면, 탈출. (상점은 shop.test.js)
+// 사건이 끝난 뒤의 흐름: 구역(갈림길 둘, 쉼터, 문), 레벨업 화면, 귀환. (상점은 shop.test.js)
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const { loadStory } = require('../../src/engine/story');
-const { startRun, beginDescent, viewOf, choose, resumeRun, useItem, drawEvent } = require('../../src/engine/run');
+const { startRun, beginDescent, viewOf, choose, resumeRun, useItem, drawEvent, descend } = require('../../src/engine/run');
 const { createRng } = require('../../src/engine/rng');
-const { XP_TO_NEXT, CHECK_XP_PER_FLOOR, STAT_CAP } = require('../../src/engine/growth');
+const { XP_TO_NEXT, CHECK_XP_PER_ZONE, STAT_CAP } = require('../../src/engine/growth');
 
 const story = loadStory(path.join(__dirname, '..', 'fixtures', 'story-min'));
 const fresh = (seed = 8) => startRun(story, { seed, unlockedClassIds: ['sellsword'] });
@@ -41,39 +41,147 @@ test('choosing a path names it and starts one of its events', () => {
   assert.deepEqual(out.transcript.slice(-3, -1).map(l => [l.who, l.text]), [['me', name], ['sys', `— ${name} —`]]);
   const ev = story.events.find(e => e.id === out.at.event);
   assert.ok(ev.path === pathId || ev.theme, ev.id);
-  assert.equal(out.eventsOnFloor, 0); // 갈림길은 사건으로 세지 않는다
+  assert.deepEqual(out.zonePaths, [pathId]); // 이번 구역에서 간 길로 적힌다
+  assert.equal(out.floor, 1); // 갈림길은 층을 쓰지 않는다
 });
 
 test('events inside a path follow one another without a fork', () => {
-  const out = choose(story, inEvent('f1-dripping-hall', { eventsOnFloor: 1, themeItemKept: false }), '2'); // 물러선다
+  const out = choose(story, inEvent('f1-dripping-hall', { floor: 2, themeItemKept: false }), '2'); // 물러선다
   assert.equal(out.at.fork, undefined);
-  assert.equal(out.eventsOnFloor, 2);
+  assert.equal(out.floor, 3);
   assert.equal(out.path, 'f1-west');
   assert.equal(pathOf(out.at.event), 'f1-west');
   assert.notEqual(out.at.event, 'f1-dripping-hall');
 });
 
-test('a floor with one path enters it without a fork', () => {
-  const shop = choose(story, inEvent('f1-dripping-hall', { eventsOnFloor: 3 }), '2'); // 층의 네 번째 사건이 끝나 계단참
-  const leave = viewOf(story, shop).choices.find(c => c.label === '떠난다').id;
-  const out = choose(story, shop, leave);
-  assert.deepEqual([out.floor, out.eventsOnFloor, out.path, out.at.fork], [2, 0, 'f2-way', undefined]);
-  assert.ok(out.transcript.some(l => l.who === 'sys' && l.text === '— 둘째 길 —'));
-  assert.ok(pathOf(out.at.event) === 'f2-way' || story.events.find(e => e.id === out.at.event).theme);
+test('a zone with one path enters it twice without a fork', () => {
+  const first = descend(story, { ...picked(), floor: 10 }, createRng(3)); // 2구역 첫 층
+  assert.deepEqual([first.floor, first.path, first.zonePaths, first.at.fork], [11, 'f2-way', ['f2-way'], undefined]);
+  assert.ok(first.transcript.some(l => l.who === 'sys' && l.text === '— 둘째 길 —'));
+  assert.ok(pathOf(first.at.event) === 'f2-way' || story.events.find(e => e.id === first.at.event).theme);
+  const second = descend(story, { ...first, floor: 15 }, createRng(3)); // 남은 길이 없으면 구역의 모든 길
+  assert.deepEqual([second.floor, second.path, second.zonePaths, second.at.fork], [16, 'f2-way', ['f2-way', 'f2-way'], undefined]);
 });
 
-test('floor 5 last slot draws an exit event whatever the path', () => {
-  const exit = story.events.find(e => e.exit);
+test('the gate slot draws a gate event whatever the path', () => {
   for (const p of ['f5-way', null]) {
-    const out = choose(story, { ...inEvent('f5-hollow-voice'), floor: 5, eventsOnFloor: 2, path: p }, '2'); // 물러선다
-    assert.equal(out.at.event, exit.id);
+    const out = choose(story, { ...inEvent('f5-hollow-voice'), floor: 49, path: p }, '2'); // 물러선다
+    assert.deepEqual([out.floor, out.at.event, out.path], [50, 'f5-last-stair', null]);
   }
+});
+
+// 길 셋짜리 1구역: 북쪽 굴은 동쪽 굴의 사건을 베낀 것
+const threePaths = () => {
+  const s = structuredClone(story);
+  s.paths.push({ id: 'f1-north', name: '북쪽 굴', zones: [1], text: '찬 바람이 분다' });
+  for (const e of s.events.filter(x => x.path === 'f1-east')) s.events.push({ ...structuredClone(e), id: `n-${e.id}`, path: 'f1-north' });
+  return s;
+};
+
+test('the second fork never offers the path already taken', () => {
+  const s = threePaths();
+  for (let seed = 1; seed <= 20; seed++) {
+    const r = descend(s, { ...picked(seed), floor: 5, path: null, zonePaths: ['f1-west'] }, createRng(seed));
+    assert.equal(r.floor, 6);
+    assert.deepEqual([...r.at.fork.paths].sort(), ['f1-east', 'f1-north'], `seed ${seed}`);
+  }
+});
+
+// 구역 하나를 끝까지: 각 층에서 본 것을 적는다. 싸움은 센 캐릭터로 이기고, 레벨업은 첫 능력치를 고른다.
+function walkZone(s, seed) {
+  const seen = {};
+  let r = { ...picked(seed), hp: 999, maxHp: 999, stats: { str: 40, agi: 40, per: 0, wil: 0 } };
+  for (let step = 0; step < 400 && !r.at.gate && !r.ended; step++) {
+    const v = viewOf(s, r);
+    const kind = r.at.fork ? 'fork' : r.at.shop ? 'shop' : r.at.event ? 'event' : r.at.combat ? 'combat' : 'levelUp';
+    (seen[r.floor] = seen[r.floor] || []).push(kind === 'event' ? `event:${r.at.event}:${r.path}` : kind);
+    const ids = v.choices.filter(c => c.id !== '0');
+    const pick = r.at.shop ? ids.find(c => c.label === '떠난다') : r.at.combat || r.at.levelUp ? ids[0] : ids.at(-1);
+    r = choose(s, r, pick.id);
+  }
+  return { r, seen };
+}
+
+test('a zone runs 4 path events, a rest shop, 4 path events, then the gate', () => {
+  const { r, seen } = walkZone(story, 8);
+  assert.equal(r.floor, 10);
+  assert.equal(r.at.event, undefined);
+  assert.deepEqual([r.gate, r.at.gate], [10, true]); // 문 사건이 끝나 표석이 이 층으로
+  assert.equal(r.transcript.filter(l => l.who === 'sys' && l.text.startsWith('— 지하')).length, 10); // 층마다 한 줄
+  const eventsAt = f => (seen[f] || []).filter(k => k.startsWith('event:'));
+  const pathAt = f => eventsAt(f)[0].split(':')[2];
+  for (const f of [1, 2, 3, 4, 6, 7, 8, 9]) assert.ok(eventsAt(f).length >= 1, `floor ${f}`);
+  assert.deepEqual(seen[5].filter(k => k !== 'shop'), []); // 쉼터에는 사건이 없다
+  assert.ok(r.transcript.some(l => l.text === '— 쉼터 —'));
+  assert.ok(seen[5].includes('shop'));
+  assert.equal(seen[1][0], 'fork'); // 구역의 첫 층은 갈림길
+  assert.equal(new Set([2, 3, 4].map(pathAt)).size, 1); // 2~4층은 같은 길
+  assert.equal(new Set([7, 8, 9].map(pathAt)).size, 1);
+  assert.notEqual(pathAt(4), pathAt(7)); // 6층에서 다른 길로 갈린다
+  assert.deepEqual(r.zonePaths.length, 2);
+  assert.equal(eventsAt(10)[0].split(':')[1], 'gate-1'); // 문 사건
+});
+
+test('the gate offers 내려간다 and 올라간다, and only 올라간다 at the bottom', () => {
+  const gate = choose(story, inEvent('gate-1', { floor: 10 }), '1');
+  assert.deepEqual([gate.at.gate, gate.gate, viewOf(story, gate).header.place], [true, 10, '문']);
+  assert.deepEqual(viewOf(story, gate).choices.map(c => c.label), ['내려간다', '올라간다', '가방 보기']);
+  assert.ok(story.lines.gate.includes(gate.transcript.at(-1).text));
+  const bottom = choose(story, inEvent('f5-last-stair', { floor: 50 }), '1');
+  assert.deepEqual(viewOf(story, bottom).choices.map(c => c.label), ['올라간다', '가방 보기']);
+});
+
+test('올라간다 ends the run as escape at that floor', () => {
+  const gate = choose(story, inEvent('gate-1', { floor: 10 }), '1');
+  const out = choose(story, gate, '2');
+  assert.deepEqual([out.ended.end, out.floor, out.gate], ['escape', 10, 10]);
+  assert.deepEqual(out.transcript.find(l => l.text === '올라간다'), { who: 'me', text: '올라간다' });
+});
+
+test('내려간다 opens 문 너머 and leaving goes to the next zone', () => {
+  const gate = choose(story, inEvent('gate-1', { floor: 10 }), '1');
+  const beyond = choose(story, gate, '1');
+  assert.deepEqual([!!beyond.at.shop, viewOf(story, beyond).header.place, beyond.floor], [true, '문 너머', 10]);
+  const out = choose(story, beyond, viewOf(story, beyond).choices.find(c => c.label === '떠난다').id);
+  assert.deepEqual([out.floor, out.zonePaths, out.path], [11, ['f2-way'], 'f2-way']);
+  assert.ok(out.transcript.some(l => l.text === '— 지하 11층 —'));
+});
+
+test('dying at the gate does not pass it', () => {
+  const s = structuredClone(story);
+  s.events.find(e => e.id === 'gate-1').steps.a.choices[0].outcome.next = { combat: 'cave-rat', then: null };
+  let r = { ...inEvent('gate-1', { floor: 10, hp: 1, stats: { str: -20, agi: -20, per: 0, wil: 0 } }) };
+  r = choose(s, r, '1'); // 문지기와의 싸움
+  for (let i = 0; i < 200 && !r.ended; i++) r = choose(s, r, '1'); // 공격: 맞지 않고 맞는다
+  assert.deepEqual([r.ended.end, r.gate, r.floor], ['death', 0, 10]);
+});
+
+test('the gate, the rest shop and the second fork survive a save round trip', () => {
+  const s = threePaths();
+  const gate = choose(story, inEvent('gate-1', { floor: 10 }), '1');
+  const beyond = choose(story, gate, '1');
+  const rest = descend(story, { ...picked(), floor: 4 }, createRng(2));
+  const fork2 = descend(s, { ...picked(), floor: 5, path: null, zonePaths: ['f1-west'] }, createRng(2));
+  assert.ok(rest.at.shop && fork2.at.fork);
+  for (const [st, r] of [[story, gate], [story, beyond], [story, rest], [s, fork2]]) assert.deepEqual(resumeRun(st, roundTrip(r)), r);
+  const bad = o => resumeRun(story, { ...roundTrip(gate), ...o });
+  assert.equal(bad({ gate: 0 }), null); // 문을 지나지 않았는데 문 선택
+  assert.equal(bad({ floor: 9, gate: 0 }), null); // 문 자리가 아니다
+  assert.equal(bad({ gate: 5 }), null);
+  assert.equal(bad({ gate: 20 }), null); // 층보다 깊은 표석
+  assert.equal(bad({ start: 5 }), null);
+  assert.equal(bad({ zonePaths: ['f2-way'] }), null); // 다른 구역의 길
+  assert.equal(bad({ zonePaths: 'f1-west' }), null);
+});
+
+test('a version 4 save starts a new run', () => { // 엔진은 받지 않고, 저장소가 새 판을 시작한다
+  assert.equal(resumeRun(story, { ...roundTrip(picked()), version: 4 }), null);
 });
 
 test('follow-up events appear on any path once their flag is set', () => {
   const s = structuredClone(story);
-  s.paths.push({ id: 'f3-alt', name: '다른 길', floors: [3], text: '다른 길이다' });
-  const base = { ...picked(), floor: 3, at: { event: 'f3-black-pool', step: 'a' }, themeItemKept: false, usedEvents: s.events.filter(e => e.path === 'f3-way').map(e => e.id) };
+  s.paths.push({ id: 'f3-alt', name: '다른 길', zones: [3], text: '다른 길이다' });
+  const base = { ...picked(), floor: 21, at: { event: 'f3-black-pool', step: 'a' }, themeItemKept: false, usedEvents: s.events.filter(e => e.path === 'f3-way').map(e => e.id) };
   for (const p of ['f3-way', 'f3-alt']) {
     assert.equal(drawEvent(s, { ...base, path: p, flags: ['prayed'] }, createRng(1)).id, 'f3-collapsed-hall', p);
     assert.notEqual(drawEvent(s, { ...base, path: p, flags: [] }, createRng(1))?.id, 'f3-collapsed-hall', p);
@@ -97,7 +205,7 @@ test('a path with no fresh events reuses its events', () => {
 
 test('path fork and the current path survive a save round trip', () => {
   const fork = picked();
-  const mid = choose(story, inEvent('f1-dripping-hall', { eventsOnFloor: 1 }), '2');
+  const mid = choose(story, inEvent('f1-dripping-hall', { floor: 2 }), '2');
   assert.equal(mid.path, 'f1-west');
   for (const r of [fork, mid]) assert.deepEqual(resumeRun(story, roundTrip(r)), r);
   assert.equal(resumeRun(story, { ...roundTrip(fork), at: { fork: { paths: ['f1-west', 'gone'] } } }), null);
@@ -105,8 +213,8 @@ test('path fork and the current path survive a save round trip', () => {
   assert.equal(resumeRun(story, { ...roundTrip(mid), path: 'gone' }), null);
 });
 
-test('resumeRun refuses a path or fork that does not cover the current floor', () => { // 이야기가 바뀐 뒤의 저장 판
-  const mid = choose(story, inEvent('f1-dripping-hall', { eventsOnFloor: 1 }), '2');
+test('resumeRun refuses a path or fork that does not cover the current zone', () => { // 이야기가 바뀐 뒤의 저장 판
+  const mid = choose(story, inEvent('f1-dripping-hall', { floor: 2 }), '2');
   assert.equal(resumeRun(story, { ...roundTrip(mid), path: 'f2-way' }), null);
   assert.equal(resumeRun(story, { ...roundTrip(picked()), at: { fork: { paths: ['f1-west', 'f2-way'] } } }), null);
 });
@@ -115,7 +223,7 @@ test('resumeRun refuses a version 3 save', () => {
   assert.equal(resumeRun(story, { ...roundTrip(picked()), version: 3 }), null);
 });
 
-test('forks per full run are at most one per floor', () => {
+test('forks per full run are at most two per zone', () => {
   for (const seed of [1, 2, 3, 4, 5, 6, 7, 8]) {
     const pick = createRng(seed * 31);
     let r = picked(seed); let forks = 0;
@@ -125,7 +233,7 @@ test('forks per full run are at most one per floor', () => {
       r = choose(story, r, ids[Math.floor(pick.next() * ids.length)]);
     }
     assert.ok(r.ended, `seed ${seed} did not end`);
-    assert.ok(forks >= 1 && forks <= 5, `seed ${seed}: ${forks} forks`);
+    assert.ok(forks >= 1 && forks <= 10, `seed ${seed}: ${forks} forks`);
   }
 });
 
@@ -161,11 +269,12 @@ test('a level-up with nothing to choose continues on its own', () => {
   assert.ok(out.transcript.some(l => l.text === '— 레벨 2 — 최대 체력 +3'));
 });
 
-test('escape at the end of floor 5 skips a pending level-up', () => {
-  const r = { ...inEvent('f5-hollow-voice'), floor: 5, eventsOnFloor: 3, pendingLevels: 1 };
-  const out = choose(story, r, '2'); // 물러선다: 5층 네 번째 사건이 끝난다
-  assert.equal(out.ended.end, 'escape');
-  assert.equal(out.level, 1);
+test('a pending level-up is asked before the gate', () => {
+  const r = { ...inEvent('f5-last-stair'), floor: 50, pendingLevels: 1 };
+  const lv = choose(story, r, '1'); // 문 사건이 끝난다
+  assert.deepEqual([!!lv.at.levelUp, lv.gate], [true, 0]);
+  const gate = choose(story, lv, '1');
+  assert.deepEqual([!!gate.at.gate, gate.gate, gate.level], [true, 50, 2]);
 });
 
 test('level-up state survives a save round trip', () => {
@@ -174,11 +283,12 @@ test('level-up state survives a save round trip', () => {
   assert.equal(resumeRun(story, { ...roundTrip(level), pendingLevels: 0 }), null);
 });
 
-test('a successful check gives xp by floor', () => {
+test('check success xp is 2 × zone', () => {
   const always = { str: 0, agi: 100, per: 0, wil: 0 };
-  const r = { ...inEvent('f2-broken-bridge'), floor: 2, stats: always };
+  const r = { ...inEvent('f2-broken-bridge'), floor: 11, stats: always };
   const out = choose(story, r, '1');
-  assert.equal(out.xp + XP_TO_NEXT[1] * out.pendingLevels, CHECK_XP_PER_FLOOR * 2);
+  assert.equal(out.xp + XP_TO_NEXT[1] * out.pendingLevels, CHECK_XP_PER_ZONE * 2);
+  assert.equal(CHECK_XP_PER_ZONE * 2, 4);
 });
 
 test('the bag popup can use a potion at a fork and at a level-up', () => {

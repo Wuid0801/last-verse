@@ -5,9 +5,15 @@ const { STATUSES } = require('./status');
 const { SELF_KEYS } = require('./skills');
 const { TRAIT_KEYS } = require('./traits');
 
-const FLOORS = 5;
-const EVENTS_PER_FLOOR = 4;
+const ZONE_SIZE = 10; // 구역 하나는 열 층이다
+const REST_POS = 5;   // 구역 안 다섯 번째 층: 쉼터 상인
+const GATE_POS = 10;  // 구역 안 마지막 층: 문 사건
+const PATH_EVENTS = 4; // 길이 한 구역에서 갈림길 한 번에 지나가는 사건 수
 const BAG_SIZE = 6;
+const zoneOf = floor => Math.ceil(floor / ZONE_SIZE);
+const posOf = floor => floor - ZONE_SIZE * (zoneOf(floor) - 1);
+// 길 데이터가 닿는 가장 깊은 구역. 글을 늘리면 코드를 고치지 않아도 게임이 깊어진다.
+const bottomZone = story => Math.max(0, ...story.paths.flatMap(p => (Array.isArray(p.zones) ? p.zones : [])));
 const STATS = ['str', 'agi', 'per', 'wil'];
 const EFFECT_KEYS = ['hp', 'maxHp', 'gold', 'addItem', 'removeItem', 'setFlag', 'clearFlag', 'loseThemeItem', 'xp', 'stat'];
 
@@ -42,25 +48,27 @@ function loadStory(dir) {
     events: eventFiles.flatMap(f => readArray(path.join(eventsDir, f))),
     openings: readArray(path.join(dir, 'openings.json')),
     endings: readArray(path.join(dir, 'endings.json')),
-    lines: { fork: [], levelUp: [], ...readJson(path.join(dir, 'lines.json'), {}) }, // 갈림길·레벨업 문장
+    lines: { fork: [], levelUp: [], gate: [], ...readJson(path.join(dir, 'lines.json'), {}) }, // 갈림길·레벨업·문 문장
     merchants: readArray(path.join(dir, 'merchants.json')),
-    paths: readArray(path.join(dir, 'paths.json')), // 층마다 고르는 길
+    waypoints: readArray(path.join(dir, 'waypoints.json')), // 표석 시작 캐릭터의 레벨·금화
+    paths: readArray(path.join(dir, 'paths.json')), // 구역마다 고르는 길
     skills: byId(readArray(path.join(dir, 'skills.json')), 'skills', loadErrors), // 강타와 직업 기술
     traits: byId(readArray(path.join(dir, 'traits.json')), 'traits', loadErrors), // 적의 특징
     loadErrors,
   };
 }
 
-const isPlain = (e) => !e.theme && !e.exit && !hasRequires(e.requires);
+const isPlain = (e) => !e.theme && !e.gate && !hasRequires(e.requires);
 function hasRequires(r) {
   return !!r && ((r.flags || []).length > 0 || (r.notFlags || []).length > 0
-    || (r.items || []).length > 0 || Object.keys(r.stats || {}).length > 0 || r.gold > 0);
+    || (r.items || []).length > 0 || Object.keys(r.stats || {}).length > 0 || r.gold > 0 || r.fromTop !== undefined);
 }
 
 function validateStory(story) {
   const errs = [...(story.loadErrors || [])];
   const err = (msg) => errs.push(msg);
   const hasItem = (id) => !!story.items[id];
+  const bottom = bottomZone(story);
 
   const checkText = (where, text) => {
     if (typeof text !== 'string') return err(`${where}: 글이 없다`);
@@ -73,6 +81,7 @@ function validateStory(story) {
     if (!r) return;
     for (const id of r.items || []) if (!hasItem(id)) err(`${where}: 없는 아이템 '${id}' (requires)`);
     for (const k of Object.keys(r.stats || {})) if (!STATS.includes(k)) err(`${where}: 알 수 없는 능력치 '${k}' (requires)`);
+    if (r.fromTop !== undefined && r.fromTop !== true) err(`${where}: fromTop은 true만 쓴다 (requires)`);
     if (r.gold !== undefined && !(Number.isInteger(r.gold) && r.gold >= 0)) err(`${where}: 잘못된 금화 조건 'gold: ${r.gold}' (requires)`);
   };
 
@@ -128,8 +137,8 @@ function validateStory(story) {
     }
     if (i.kind === 'armor' && !count(i.armor, 1, 3)) err(`items ${i.id}: 방어구의 armor는 1~3이다 ('${i.armor}')`);
     if (i.kind !== 'theme' && !count(i.price, 1)) err(`items ${i.id}: 값 price가 없다`);
-    if (i.shop !== undefined && !(Array.isArray(i.shop) && i.shop.length === 2 && count(i.shop[0], 2, FLOORS) && count(i.shop[1], i.shop[0], FLOORS))) {
-      err(`items ${i.id}: shop은 [들어갈 층 from, to] (2 ≤ from ≤ to ≤ ${FLOORS})`);
+    if (i.shop !== undefined && !(Array.isArray(i.shop) && i.shop.length === 2 && count(i.shop[0], 2, bottom) && count(i.shop[1], i.shop[0], bottom))) {
+      err(`items ${i.id}: shop은 [들어갈 구역 from, to] (2 ≤ from ≤ to ≤ ${bottom})`);
     }
   }
   const { SHOP_KINDS, SHOP_STOCK_MIN, stockFor } = require('./shop'); // shop.js가 이 파일을 쓰므로 여기서 부른다
@@ -141,14 +150,15 @@ function validateStory(story) {
     if (typeof m.name !== 'string' || !m.name) err(`merchant ${m.id}: 이름이 없다`);
     checkText(`merchant ${m.id}`, m.text);
     if (!Array.isArray(m.kinds) || !m.kinds.length || !m.kinds.every(k => SHOP_KINDS.includes(k))) err(`merchant ${m.id}: kinds는 ${SHOP_KINDS.join('/')} 중에서`);
-    else for (let f = 2; f <= FLOORS; f++) {
+    else for (let f = 2; f <= bottom; f++) {
       const n = stockFor(story, m, f).length;
-      if (n < SHOP_STOCK_MIN) err(`merchant ${m.id}: ${f}층으로 내려가는 계단참 진열 후보 ${n}개 (최소 ${SHOP_STOCK_MIN}개)`);
+      if (n < SHOP_STOCK_MIN) err(`merchant ${m.id}: ${f}구역으로 내려가는 상점 진열 후보 ${n}개 (최소 ${SHOP_STOCK_MIN}개)`);
     }
   }
   for (const e of Object.values(story.enemies)) {
     if (!count(e.xp)) err(`enemies ${e.id}: 경험치 xp가 없다`);
     if (!count(e.gold)) err(`enemies ${e.id}: 금화 gold가 없다`);
+    if (e.noFlee !== undefined && typeof e.noFlee !== 'boolean') err(`enemies ${e.id}: noFlee는 true/false`);
     for (const id of e.traits || []) if (!story.traits[id]) err(`enemies ${e.id}: 없는 특징 '${id}'`);
   }
 
@@ -186,29 +196,40 @@ function validateStory(story) {
     for (const f of [...(r?.flags || []), ...(r?.notFlags || [])]) if (!setFlags.has(f)) err(`${where}: 어떤 사건도 세우지 않는 표시 '${f}'`);
   };
 
-  const floorsOf = p => (Array.isArray(p.floors) ? p.floors : []);
+  const zonesOf = p => (Array.isArray(p.zones) ? p.zones : []);
+  const badZone = z => !Number.isInteger(z) || z < 1;
   const pathIds = new Set();
   for (const p of story.paths) {
     if (pathIds.has(p.id)) err(`path ${p.id}: 중복 id`);
     pathIds.add(p.id);
     for (const k of ['name', 'text']) if (!(typeof p[k] === 'string' && p[k].trim())) err(`path ${p.id}: ${k}이 없다`);
     if (typeof p.text === 'string' && p.text.includes('{')) err(`path ${p.id}: 설명에 '{'를 쓸 수 없다`);
-    if (!floorsOf(p).length || floorsOf(p).some(f => !Number.isInteger(f) || f < 1 || f > FLOORS)) err(`path ${p.id}: floors는 1~${FLOORS} 정수 배열이어야 한다`);
+    if (!zonesOf(p).length || zonesOf(p).some(badZone)) err(`path ${p.id}: zones는 1 이상의 정수 배열이어야 한다`);
+  }
+
+  // 표석: 맨 밑 구역 위의 문마다 한 줄씩
+  const wps = story.waypoints || [];
+  for (let g = ZONE_SIZE; g < bottom * ZONE_SIZE; g += ZONE_SIZE) {
+    if (wps.filter(w => w.gate === g).length !== 1) err(`waypoints: 표석 ${g}이 한 줄이어야 한다`);
+  }
+  for (const w of wps) {
+    if (!(Number.isInteger(w.level) && w.level >= 1)) err(`waypoints ${w.gate}: level은 1 이상의 정수 ('${w.level}')`);
+    if (!(Number.isInteger(w.gold) && w.gold >= 0)) err(`waypoints ${w.gate}: gold는 0 이상의 정수 ('${w.gold}')`);
   }
 
   const eventIds = new Set();
   for (const ev of story.events) {
     if (eventIds.has(ev.id)) err(`event ${ev.id}: 중복 id`);
     eventIds.add(ev.id);
-    for (const f of ev.floors || []) if (!Number.isInteger(f) || f < 1 || f > FLOORS) err(`event ${ev.id}: 잘못된 층 ${f}`);
+    if (!Array.isArray(ev.zones) || !ev.zones.length || ev.zones.some(badZone)) err(`event ${ev.id}: zones는 1 이상의 정수 배열이어야 한다`);
     checkRequires(`event ${ev.id}`, ev.requires);
     checkFlags(`event ${ev.id}`, ev.requires);
     if (ev.theme && !story.openings.some(o => o.theme === ev.theme)) err(`event ${ev.id}: 첫 문장에 없는 주제 '${ev.theme}'`);
     const evPath = story.paths.find(p => p.id === ev.path);
-    // 후속 사건(사건에 requires가 붙은 것)은 앞선 선택을 받으므로 주제·탈출 사건처럼 어느 길에서나 나온다.
-    if (ev.theme || ev.exit || hasRequires(ev.requires)) { if (ev.path !== undefined) err(`event ${ev.id}: 주제·탈출·후속 사건에는 길(path)이 없어야 한다`); }
+    // 후속 사건(사건에 requires가 붙은 것)은 앞선 선택을 받으므로 주제·문 사건처럼 어느 길에서나 나온다.
+    if (ev.theme || ev.gate || hasRequires(ev.requires)) { if (ev.path !== undefined) err(`event ${ev.id}: 주제·문·후속 사건에는 길(path)이 없어야 한다`); }
     else if (!evPath) err(`event ${ev.id}: 없는 길 '${ev.path}'`);
-    else for (const f of ev.floors || []) if (!floorsOf(evPath).includes(f)) err(`event ${ev.id}: ${f}층은 길 ${evPath.id}의 층이 아니다`);
+    else for (const z of ev.zones || []) if (!zonesOf(evPath).includes(z)) err(`event ${ev.id}: ${z}구역은 길 ${evPath.id}의 구역이 아니다`);
     if (!ev.steps || !ev.steps[ev.start]) err(`event ${ev.id}: 없는 시작 step '${ev.start}'`);
 
     const steps = ev.steps || {};
@@ -220,8 +241,8 @@ function validateStory(story) {
         if (!steps[next]) err(`${where}: 없는 step '${next}'`);
         return edges.push([from, next]);
       }
-      if (next.end) {
-        if (next.end !== 'escape') err(`${where}: end는 'escape'뿐이다 ('${next.end}')`);
+      if (next.end) { // 판은 문에서 끝난다. 사건 안에서는 끝내지 않는다
+        err(`${where}: 사건 안에서 판을 끝낼 수 없다 (end '${next.end}')`);
         return ends.add(from);
       }
       if (next.combat) {
@@ -271,17 +292,16 @@ function validateStory(story) {
     checkVariants(ev);
   }
 
-  // 길마다 그 층의 사건을 겹치지 않고 채울 수 있어야 한다(5층은 마지막 자리가 탈출 사건).
-  for (let f = 1; f <= FLOORS; f++) {
-    const paths = story.paths.filter(p => floorsOf(p).includes(f));
-    if (!paths.length) err(`${f}층: 길이 없다`);
-    const need = f === FLOORS ? EVENTS_PER_FLOOR - 1 : EVENTS_PER_FLOOR;
+  // 구역마다 길과 문 사건이 있어야 하고, 길마다 갈림길 한 번에 쓸 사건을 겹치지 않고 채울 수 있어야 한다.
+  for (let z = 1; z <= bottom; z++) {
+    const paths = story.paths.filter(p => zonesOf(p).includes(z));
+    if (!paths.length) err(`${z}구역: 길이 없다`);
+    if (!story.events.some(e => e.gate && (e.zones || []).includes(z))) err(`${z}구역에 문 사건이 없다`);
     for (const p of paths) {
-      const n = story.events.filter(e => isPlain(e) && e.path === p.id && (e.floors || []).includes(f)).length;
-      if (n < need) err(`path ${p.id}: ${f}층에 조건 없는 일반 사건 ${n}개 (최소 ${need}개)`);
+      const n = story.events.filter(e => isPlain(e) && e.path === p.id && (e.zones || []).includes(z)).length;
+      if (n < PATH_EVENTS) err(`path ${p.id}: ${z}구역에 조건 없는 일반 사건 ${n}개 (최소 ${PATH_EVENTS}개)`);
     }
   }
-  if (!story.events.some(e => e.exit && (e.floors || []).includes(FLOORS))) err(`${FLOORS}층에 exit 사건이 없다`);
 
   const openingIds = new Set();
   const themes = new Set();
@@ -293,7 +313,7 @@ function validateStory(story) {
     if (!hasItem(o.themeItem) || story.items[o.themeItem].kind !== 'theme') err(`opening ${o.id}: themeItem '${o.themeItem}'이 theme 아이템이 아니다`);
   }
   story.endings.forEach((e, n) => checkText(`ending ${n + 1} (${e.theme}/${e.end})`, e.text));
-  for (const kind of ['fork', 'levelUp']) {
+  for (const kind of ['fork', 'levelUp', 'gate']) {
     const list = (story.lines || {})[kind];
     if (!Array.isArray(list) || !list.length) err(`lines: ${kind} 문장이 없다`);
     else list.forEach((t, n) => checkText(`lines ${kind} ${n + 1}`, t));
@@ -308,4 +328,4 @@ function validateStory(story) {
   return errs;
 }
 
-module.exports = { loadStory, validateStory, FLOORS, EVENTS_PER_FLOOR, BAG_SIZE, STATS };
+module.exports = { loadStory, validateStory, ZONE_SIZE, REST_POS, GATE_POS, zoneOf, posOf, bottomZone, BAG_SIZE, STATS };

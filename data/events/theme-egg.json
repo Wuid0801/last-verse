@@ -1,6 +1,6 @@
 [
   {
-    "id": "t-egg-cold", "title": "식어 가는 알", "floors": [1, 2], "weight": 6, "theme": "egg", "exit": false,
+    "id": "t-egg-cold", "title": "식어 가는 알", "zones": [1, 2], "weight": 6, "theme": "egg",
     "start": "a",
     "steps": {
       "a": {
@@ -17,7 +17,7 @@
     }
   },
   {
-    "id": "t-egg-mother", "title": "제 것이라는 어미", "floors": [3], "weight": 6, "theme": "egg", "exit": false,
+    "id": "t-egg-mother", "title": "제 것이라는 어미", "zones": [3], "weight": 6, "theme": "egg",
     "start": "a",
     "steps": {
       "a": {
@@ -37,7 +37,7 @@
     }
   },
   {
-    "id": "t-egg-warmth", "title": "온기를 쫓는 것", "floors": [4, 5], "weight": 6, "theme": "egg", "exit": false,
+    "id": "t-egg-warmth", "title": "온기를 쫓는 것", "zones": [4, 5], "weight": 6, "theme": "egg",
     "start": "a",
     "steps": {
       "a": {

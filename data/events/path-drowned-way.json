@@ -2,13 +2,13 @@
   {
     "id": "f4-poleman",
     "title": "삿대 든 뱃사람",
-    "floors": [
+    "zones": [
       4
     ],
     "path": "drowned-way",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -134,13 +134,13 @@
   {
     "id": "f4-roof-village",
     "title": "물 위의 지붕",
-    "floors": [
+    "zones": [
       4
     ],
     "path": "drowned-way",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "variants": [
       {
         "id": "man",
@@ -230,13 +230,13 @@
   {
     "id": "f4-held-breath",
     "title": "빨려 드는 물살",
-    "floors": [
+    "zones": [
       4
     ],
     "path": "drowned-way",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -297,13 +297,13 @@
   {
     "id": "f4-offered-hand",
     "title": "물 먹은 노파",
-    "floors": [
+    "zones": [
       4
     ],
     "path": "drowned-way",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -367,13 +367,13 @@
   {
     "id": "f4-black-eel",
     "title": "검은 물뱀",
-    "floors": [
+    "zones": [
       4
     ],
     "path": "drowned-way",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "variants": [
       {
         "id": "calm",

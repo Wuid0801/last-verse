@@ -1,6 +1,6 @@
-// 계단참 상점: 층의 네 번째 사건이 끝나고 다음 층으로 내려가기 전에 상인을 만난다. 사고파는 동안 턴은 지나지 않는다.
+// 쉼터(구역의 5번째 층)와 문 너머(문을 내려가기로 한 뒤)의 상점: 상인을 만난다. 사고파는 동안 턴은 지나지 않는다.
 const { withJosa } = require('./korean');
-const { BAG_SIZE } = require('./story');
+const { BAG_SIZE, REST_POS, zoneOf, posOf, bottomZone } = require('./story');
 
 // run.js가 이 파일을 쓰고 이 파일도 run.js를 쓰므로, 함수 안에서 늦게 불러 빈 export를 피한다.
 const runModule = () => require('./run');
@@ -15,9 +15,12 @@ const discount = run => Math.min(MAX_DISCOUNT, PER_DISCOUNT * Math.max(0, run.st
 const buyPrice = (story, run, itemId) => Math.ceil(story.items[itemId].price * (1 - discount(run)));
 const sellPrice = (story, itemId) => Math.floor(story.items[itemId].price / 2);
 
-// 상인이 '들어갈 층'에 진열할 수 있는 물건
-const stockFor = (story, merchant, floor) => Object.values(story.items).filter(i => merchant.kinds.includes(i.kind)
-  && Array.isArray(i.shop) && i.shop[0] <= floor && floor <= i.shop[1]);
+// 상점이 진열하는 구역: 다음 구역의 물건(맨 밑이면 맨 밑 구역의 것)
+const shopZone = (story, floor) => Math.min(zoneOf(floor) + 1, bottomZone(story));
+
+// 상인이 '들어갈 구역'에 진열할 수 있는 물건
+const stockFor = (story, merchant, zone) => Object.values(story.items).filter(i => merchant.kinds.includes(i.kind)
+  && Array.isArray(i.shop) && i.shop[0] <= zone && zone <= i.shop[1]);
 
 const pick = (rng, list) => list[Math.floor(rng.next() * list.length)];
 
@@ -27,11 +30,11 @@ function openShop(story, run, rng) {
   const met = run.merchantsMet || [];
   const fresh = story.merchants.filter(m => !met.includes(m.id));
   const merchant = pick(rng, fresh.length ? fresh : story.merchants);
-  const pool = stockFor(story, merchant, run.floor + 1);
+  const pool = stockFor(story, merchant, shopZone(story, run.floor));
   const stock = [];
   while (stock.length < Math.min(SHOP_STOCK, pool.length)) stock.push(pick(rng, pool.filter(i => !stock.includes(i.id))).id);
   const r = { ...run, merchantsMet: [...met, merchant.id], at: { shop: { merchant: merchant.id, stock, selling: false } } };
-  return say(story, say(story, r, 'sys', '— 계단참 —'), 'gm', merchant.text);
+  return say(story, say(story, r, 'sys', posOf(run.floor) === REST_POS ? '— 쉼터 —' : '— 문 너머 —'), 'gm', merchant.text);
 }
 
 // 상점 화면의 선택지. 각 선택지의 action은 shopChoose가 쓰고 viewOf가 떼어 낸다.
@@ -81,5 +84,5 @@ function shopChoose(story, run, n, rng) {
 
 module.exports = {
   SHOP_STOCK, SHOP_STOCK_MIN, PER_DISCOUNT, MAX_DISCOUNT, SHOP_KINDS,
-  buyPrice, sellPrice, stockFor, openShop, shopView, shopChoose,
+  buyPrice, sellPrice, stockFor, shopZone, openShop, shopView, shopChoose,
 };

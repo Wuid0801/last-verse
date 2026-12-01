@@ -1,6 +1,6 @@
 [
   {
-    "id": "t-letter-scent", "title": "편지 냄새", "floors": [1, 2], "weight": 6, "theme": "letter", "exit": false,
+    "id": "t-letter-scent", "title": "편지 냄새", "zones": [1, 2], "weight": 6, "theme": "letter",
     "start": "a",
     "steps": {
       "a": {
@@ -18,7 +18,7 @@
     }
   },
   {
-    "id": "t-letter-claimant", "title": "받을 사람이라는 자", "floors": [3], "weight": 6, "theme": "letter", "exit": false,
+    "id": "t-letter-claimant", "title": "받을 사람이라는 자", "zones": [3], "weight": 6, "theme": "letter",
     "start": "a",
     "steps": {
       "a": {
@@ -36,7 +36,7 @@
     }
   },
   {
-    "id": "t-letter-toll", "title": "봉인을 보는 사제", "floors": [4, 5], "weight": 6, "theme": "letter", "exit": false,
+    "id": "t-letter-toll", "title": "봉인을 보는 사제", "zones": [4, 5], "weight": 6, "theme": "letter",
     "start": "a",
     "steps": {
       "a": {

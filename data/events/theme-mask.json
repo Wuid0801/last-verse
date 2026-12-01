@@ -1,6 +1,6 @@
 [
   {
-    "id": "t-mask-sniff", "title": "얼굴을 맡는 개", "floors": [1, 2], "weight": 6, "theme": "mask", "exit": false,
+    "id": "t-mask-sniff", "title": "얼굴을 맡는 개", "zones": [1, 2], "weight": 6, "theme": "mask",
     "start": "a",
     "steps": {
       "a": {
@@ -19,7 +19,7 @@
     }
   },
   {
-    "id": "t-mask-faceless", "title": "얼굴 없는 곡꾼들", "floors": [3], "weight": 6, "theme": "mask", "exit": false,
+    "id": "t-mask-faceless", "title": "얼굴 없는 곡꾼들", "zones": [3], "weight": 6, "theme": "mask",
     "start": "a",
     "steps": {
       "a": {
@@ -38,7 +38,7 @@
     }
   },
   {
-    "id": "t-mask-calling", "title": "이름을 부르는 어둠", "floors": [4, 5], "weight": 6, "theme": "mask", "exit": false,
+    "id": "t-mask-calling", "title": "이름을 부르는 어둠", "zones": [4, 5], "weight": 6, "theme": "mask",
     "start": "a",
     "steps": {
       "a": {

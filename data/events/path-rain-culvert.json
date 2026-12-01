@@ -2,13 +2,13 @@
   {
     "id": "f1-drifted-cart",
     "title": "떠내려온 수레",
-    "floors": [
+    "zones": [
       1
     ],
     "path": "rain-culvert",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "variants": [
       {
         "id": "bread",
@@ -88,13 +88,13 @@
   {
     "id": "f1-writhing-puddle",
     "title": "꿈틀거리는 웅덩이",
-    "floors": [
+    "zones": [
       1
     ],
     "path": "rain-culvert",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "variants": [
       {
         "id": "leeches",
@@ -196,13 +196,13 @@
   {
     "id": "f1-rusted-sluice",
     "title": "녹슨 수문",
-    "floors": [
+    "zones": [
       1
     ],
     "path": "rain-culvert",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -367,13 +367,13 @@
   {
     "id": "f1-bloated-beast",
     "title": "불어 터진 짐승",
-    "floors": [
+    "zones": [
       1
     ],
     "path": "rain-culvert",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -455,13 +455,13 @@
   {
     "id": "f1-tangled-rats",
     "title": "꼬리 엉킨 쥐들",
-    "floors": [
+    "zones": [
       1
     ],
     "path": "rain-culvert",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -545,13 +545,13 @@
   {
     "id": "f1-grate-light",
     "title": "창살 너머 빛",
-    "floors": [
+    "zones": [
       1
     ],
     "path": "rain-culvert",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -609,13 +609,13 @@
   {
     "id": "f1-paper-boats",
     "title": "종이배들",
-    "floors": [
+    "zones": [
       1
     ],
     "path": "rain-culvert",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "variants": [
       {
         "id": "row",
@@ -690,13 +690,13 @@
   {
     "id": "f1-lone-wheel",
     "title": "혼자 도는 물레",
-    "floors": [
+    "zones": [
       1
     ],
     "path": "rain-culvert",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -788,13 +788,13 @@
   {
     "id": "f1-blocked-ladder",
     "title": "막힌 사다리",
-    "floors": [
+    "zones": [
       1
     ],
     "path": "rain-culvert",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -880,13 +880,13 @@
   {
     "id": "f1-washing-woman",
     "title": "천을 빠는 사람",
-    "floors": [
+    "zones": [
       1
     ],
     "path": "rain-culvert",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -974,13 +974,13 @@
   {
     "id": "f1-leaking-dam",
     "title": "새는 둑",
-    "floors": [
+    "zones": [
       1
     ],
     "path": "rain-culvert",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -1051,13 +1051,13 @@
   {
     "id": "f1-silent-frogs",
     "title": "멈춘 개구리 울음",
-    "floors": [
+    "zones": [
       1
     ],
     "path": "rain-culvert",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {

@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { loadStory, validateStory } = require('./src/engine/story');
 const { startRun, resumeRun, choose, giveUp, viewOf, useItem } = require('./src/engine/run');
-const { finalizeRecord, unlockedClassIds } = require('./src/engine/records');
+const { finalizeRecord, unlockedClassIds, deepestGate } = require('./src/engine/records');
 const { openStores } = require('./src/store');
 const {
   applySettings, hideToTaskbar, showFromTaskbar, toggleVisible, registerHotkey, createMainWindow,
@@ -19,6 +19,7 @@ let records;
 const newRun = () => startRun(story, {
   seed: Number(process.env.LAST_VERSE_SEED) || Date.now() >>> 0,
   unlockedClassIds: unlockedClassIds(story, records),
+  waypoint: deepestGate(records),
 });
 
 // 바뀔 때마다 바로 저장한다. 끝난 판은 여기서 기록으로 옮겨진다.

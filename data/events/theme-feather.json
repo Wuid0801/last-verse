@@ -1,6 +1,6 @@
 [
   {
-    "id": "t-feather-draft", "title": "땅 밑의 바람", "floors": [1, 2], "weight": 6, "theme": "feather", "exit": false,
+    "id": "t-feather-draft", "title": "땅 밑의 바람", "zones": [1, 2], "weight": 6, "theme": "feather",
     "start": "a",
     "steps": {
       "a": {
@@ -17,7 +17,7 @@
     }
   },
   {
-    "id": "t-feather-sky", "title": "잿빛 하늘을 짜는 어미", "floors": [3], "weight": 6, "theme": "feather", "exit": false,
+    "id": "t-feather-sky", "title": "잿빛 하늘을 짜는 어미", "zones": [3], "weight": 6, "theme": "feather",
     "start": "a",
     "steps": {
       "a": {
@@ -37,7 +37,7 @@
     }
   },
   {
-    "id": "t-feather-pinhole", "title": "바늘구멍 하늘", "floors": [4, 5], "weight": 6, "theme": "feather", "exit": false,
+    "id": "t-feather-pinhole", "title": "바늘구멍 하늘", "zones": [4, 5], "weight": 6, "theme": "feather",
     "start": "a",
     "steps": {
       "a": {

@@ -32,11 +32,16 @@ test('endOfRound: poison ignores acting, bleed needs an attack, durations drop, 
   const b = endOfRound(c, 4, { me: false, foe: false });
   assert.deepEqual([b.combat.hp, b.lines], [10, ['독 −2']]);
   assert.deepEqual(endOfRound({ hp: 5, meStatus: {}, foeStatus: {} }, 1, { me: true, foe: true }).lines, []);
-  assert.equal(endOfRound({ hp: 5, meStatus: { poison: 1 }, foeStatus: {} }, 9, { me: true, foe: true }).meDamage, 3); // 최대 3
+  assert.equal(endOfRound({ hp: 5, meStatus: { poison: 1 }, foeStatus: {} }, 9, { me: true, foe: true }).meDamage, 5); // 최대 5
+});
+
+test('poison by zone: 1, 3, 5 at zones 1, 5, 10', () => {
+  const dmg = z => endOfRound({ hp: 50, meStatus: { poison: 1 }, foeStatus: {} }, z, { me: false, foe: false }).meDamage;
+  assert.deepEqual([1, 5, 10].map(dmg), [1, 3, 5]);
 });
 
 test('poison hurts at round end through combatTurn and ticks down', () => {
-  const r = inFight({ floor: 5, stats: dodge }, { hp: 50, meStatus: { poison: 3 } });
+  const r = inFight({ floor: 50, stats: dodge }, { hp: 50, meStatus: { poison: 3 } });
   const out = combatTurn(story, r, 'defend');
   assert.ok(lines(out, r).some(e => e.who === 'sys' && e.text === '독 −3'));
   assert.equal(out.at.combat.meStatus.poison, 2);
@@ -96,7 +101,7 @@ test('statuses end with the fight', () => {
 test('combat state with statuses survives a save round trip, and bad saves are refused', () => {
   const r = inFight({}, { meStatus: { poison: 2 }, foeStatus: { stun: 1 } });
   const saved = JSON.parse(JSON.stringify(r));
-  assert.equal(saved.version, 4);
+  assert.equal(saved.version, 5);
   assert.deepEqual(resumeRun(story, saved), r);
   assert.equal(resumeRun(story, { ...saved, version: 3 }), null);
   const withC = c => ({ ...saved, at: { combat: { ...saved.at.combat, ...c } } });

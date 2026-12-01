@@ -1,6 +1,6 @@
 [
   {
-    "id": "f4-skinless-hunter", "title": "가죽 없는 사냥꾼", "floors": [4], "path": "rust-hunt", "weight": 1, "theme": null, "exit": false,
+    "id": "f4-skinless-hunter", "title": "가죽 없는 사냥꾼", "zones": [4], "path": "rust-hunt", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -25,7 +25,7 @@
     }
   },
   {
-    "id": "f4-drowned-chapel", "title": "잠긴 예배당", "floors": [4], "path": "drowned-way", "weight": 1, "theme": null, "exit": false,
+    "id": "f4-drowned-chapel", "title": "잠긴 예배당", "zones": [4], "path": "drowned-way", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -51,7 +51,7 @@
     }
   },
   {
-    "id": "f4-rust-sentinel", "title": "녹슨 파수병", "floors": [4], "path": "rust-hunt", "weight": 1, "theme": null, "exit": false,
+    "id": "f4-rust-sentinel", "title": "녹슨 파수병", "zones": [4], "path": "rust-hunt", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -78,7 +78,7 @@
     }
   },
   {
-    "id": "f4-black-lake", "title": "검은 호수", "floors": [4], "path": "drowned-way", "weight": 1, "theme": null, "exit": false,
+    "id": "f4-black-lake", "title": "검은 호수", "zones": [4], "path": "drowned-way", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -96,7 +96,7 @@
     }
   },
   {
-    "id": "f4-hanging-skins", "title": "널어 둔 가죽들", "floors": [4], "path": "rust-hunt", "weight": 1, "theme": null, "exit": false,
+    "id": "f4-hanging-skins", "title": "널어 둔 가죽들", "zones": [4], "path": "rust-hunt", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -116,7 +116,7 @@
     }
   },
   {
-    "id": "f4-rust-armory", "title": "녹슨 무기고", "floors": [4], "path": "rust-hunt", "weight": 1, "theme": null, "exit": false,
+    "id": "f4-rust-armory", "title": "녹슨 무기고", "zones": [4], "path": "rust-hunt", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -136,7 +136,7 @@
     }
   },
   {
-    "id": "f4-echo-well", "title": "메아리 우물", "floors": [4], "path": "drowned-way", "weight": 1, "theme": null, "exit": false,
+    "id": "f4-echo-well", "title": "메아리 우물", "zones": [4], "path": "drowned-way", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -153,7 +153,7 @@
     }
   },
   {
-    "id": "f4-sunken-stair", "title": "잠긴 계단", "floors": [4], "path": "drowned-way", "weight": 1, "theme": null, "exit": false,
+    "id": "f4-sunken-stair", "title": "잠긴 계단", "zones": [4], "path": "drowned-way", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -170,7 +170,7 @@
     }
   },
   {
-    "id": "f4-bone-merchant", "title": "뼈 장수", "floors": [4], "path": "rust-hunt", "weight": 1, "theme": null, "exit": false,
+    "id": "f4-bone-merchant", "title": "뼈 장수", "zones": [4], "path": "rust-hunt", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -189,7 +189,7 @@
     }
   },
   {
-    "id": "f4-old-delver", "title": "먼저 내려온 자", "floors": [4], "path": "rust-hunt", "weight": 1, "theme": null, "exit": false,
+    "id": "f4-old-delver", "title": "먼저 내려온 자", "zones": [4], "path": "rust-hunt", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -207,7 +207,7 @@
     }
   },
   {
-    "id": "f4-rising-water", "title": "거꾸로 흐르는 물", "floors": [4], "path": "drowned-way", "weight": 1, "theme": null, "exit": false,
+    "id": "f4-rising-water", "title": "거꾸로 흐르는 물", "zones": [4], "path": "drowned-way", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -227,7 +227,7 @@
     }
   },
   {
-    "id": "f4-hunter-trap", "title": "사냥꾼의 덫", "floors": [4], "path": "rust-hunt", "weight": 1, "theme": null, "exit": false,
+    "id": "f4-hunter-trap", "title": "사냥꾼의 덫", "zones": [4], "path": "rust-hunt", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -246,7 +246,7 @@
     }
   },
   {
-    "id": "f4-drowned-hands", "title": "물 밑의 손들", "floors": [4], "path": "drowned-way", "weight": 1, "theme": null, "exit": false,
+    "id": "f4-drowned-hands", "title": "물 밑의 손들", "zones": [4], "path": "drowned-way", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -266,7 +266,7 @@
     }
   },
   {
-    "id": "f4-rust-rain", "title": "녹물 비", "floors": [4], "path": "rust-hunt", "weight": 1, "theme": null, "exit": false,
+    "id": "f4-rust-rain", "title": "녹물 비", "zones": [4], "path": "rust-hunt", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -287,7 +287,7 @@
     }
   },
   {
-    "id": "f4-candle-boats", "title": "촛불 배", "floors": [4], "path": "drowned-way", "weight": 1, "theme": null, "exit": false,
+    "id": "f4-candle-boats", "title": "촛불 배", "zones": [4], "path": "drowned-way", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -304,7 +304,7 @@
     }
   },
   {
-    "id": "f4-dog-returns", "title": "다시 온 개", "floors": [4, 5], "weight": 3, "theme": null, "exit": false,
+    "id": "f4-dog-returns", "title": "다시 온 개", "zones": [4, 5], "weight": 3, "theme": null,
     "requires": { "flags": ["spared-dog"] },
     "start": "a",
     "steps": {
@@ -320,7 +320,7 @@
     }
   },
   {
-    "id": "f4-unpaid-toll", "title": "노파의 그림자", "floors": [4, 5], "weight": 3, "theme": null, "exit": false,
+    "id": "f4-unpaid-toll", "title": "노파의 그림자", "zones": [4, 5], "weight": 3, "theme": null,
     "requires": { "flags": ["promised-toll"] },
     "start": "a",
     "steps": {

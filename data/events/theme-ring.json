@@ -1,6 +1,6 @@
 [
   {
-    "id": "t-ring-hand", "title": "벽 틈의 손", "floors": [1, 2], "weight": 6, "theme": "ring", "exit": false,
+    "id": "t-ring-hand", "title": "벽 틈의 손", "zones": [1, 2], "weight": 6, "theme": "ring",
     "start": "a",
     "steps": {
       "a": {
@@ -21,7 +21,7 @@
     }
   },
   {
-    "id": "t-ring-wedding", "title": "곡꾼들의 혼례", "floors": [3], "weight": 6, "theme": "ring", "exit": false,
+    "id": "t-ring-wedding", "title": "곡꾼들의 혼례", "zones": [3], "weight": 6, "theme": "ring",
     "start": "a",
     "steps": {
       "a": {
@@ -43,7 +43,7 @@
     }
   },
   {
-    "id": "t-ring-voice", "title": "낯익은 목소리", "floors": [4, 5], "weight": 6, "theme": "ring", "exit": false,
+    "id": "t-ring-voice", "title": "낯익은 목소리", "zones": [4, 5], "weight": 6, "theme": "ring",
     "start": "a",
     "steps": {
       "a": {

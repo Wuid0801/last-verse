@@ -93,7 +93,7 @@ test('ids are kebab-case English, names are Korean', () => {
 });
 
 // Floors 1-3 general events (theme and exit events belong to later tasks).
-const early = story.events.filter(e => !e.theme && !e.exit && e.floors.some(f => f <= 3));
+const early = story.events.filter(e => !e.theme && !e.gate && e.zones.some(f => f <= 3));
 const DC_RANGE = { 1: [10, 13], 2: [11, 14], 3: [12, 15] };
 const choicesOf = e => Object.values(e.steps).flatMap(s => s.choices);
 const outcomesOf = e => choicesOf(e).flatMap(c => [c.outcome, c.success, c.failure].filter(Boolean));
@@ -105,7 +105,7 @@ test('events floors 1-3: 12+ plain per floor, checks 80%+, fights 25%+, items 6+
   const plain = e => !flagsOf(e.requires).length && !(e.requires?.items || []).length
     && !Object.keys(e.requires?.stats || {}).length && !(e.requires?.gold > 0);
   for (const f of [1, 2, 3]) {
-    const n = early.filter(e => e.floors.includes(f) && plain(e)).length;
+    const n = early.filter(e => e.zones.includes(f) && plain(e)).length;
     assert.ok(n >= 12, `floor ${f}: plain events ${n}`);
   }
   const share = pred => early.filter(pred).length / early.length;
@@ -123,10 +123,10 @@ test('events floors 1-3: 5+ events leave flags, 5+ use them, every flag is used 
   const usedAnywhere = new Set(story.events.flatMap(e => requiresOf(e).flatMap(flagsOf)));
   for (const f of set) assert.ok(usedAnywhere.has(f), `flag '${f}' is never required`);
   // A gate is reachable only if its flag can be set on the same floor or earlier.
-  const firstFloor = f => Math.min(...setters.filter(e => effectsOf(e, 'setFlag').includes(f)).flatMap(e => e.floors));
+  const firstFloor = f => Math.min(...setters.filter(e => effectsOf(e, 'setFlag').includes(f)).flatMap(e => e.zones));
   for (const e of users) {
     for (const f of requiresOf(e).flatMap(flagsOf)) {
-      if (set.has(f)) assert.ok(firstFloor(f) <= Math.max(...e.floors), `${e.id}: '${f}' is set too late`);
+      if (set.has(f)) assert.ok(firstFloor(f) <= Math.max(...e.zones), `${e.id}: '${f}' is set too late`);
     }
   }
 });
@@ -138,7 +138,7 @@ test('events floors 1-3: title, 2-4 choices per step with one open to all, floor
       assert.ok(between(s.choices.length, 2, 4), `${e.id} ${sid}: ${s.choices.length} choices`);
       assert.ok(s.choices.some(c => !c.requires), `${e.id} ${sid}: no choice open to everyone`);
     }
-    const fs = e.floors.filter(f => f <= 3);
+    const fs = e.zones.filter(f => f <= 3);
     const lo = Math.max(...fs.map(f => DC_RANGE[f][0]));
     const hi = Math.min(...fs.map(f => DC_RANGE[f][1]));
     for (const c of choicesOf(e)) if (c.check) assert.ok(between(c.check.dc, lo, hi), `${e.id}: dc ${c.check.dc}`);
@@ -159,28 +159,27 @@ test('events: a choice that spends gold requires at least that much gold', () =>
 });
 
 // Floors 4-5 general events and exit events (no theme events here).
-const deep = story.events.filter(e => !e.theme && e.floors.length && e.floors.every(f => f >= 4));
-const exits = story.events.filter(e => e.exit);
+const deep = story.events.filter(e => !e.theme && e.zones.length && e.zones.every(f => f >= 4));
+const exits = story.events.filter(e => e.gate);
 const DEEP_DC = { 4: [13, 16], 5: [14, 17] };
 
 test('events floors 4-5: 12+ plain per floor, 3+ exit events on floor 5, 60+ general events in all', () => {
-  const plain = e => !e.exit && !flagsOf(e.requires).length && !(e.requires?.items || []).length
+  const plain = e => !e.gate && !flagsOf(e.requires).length && !(e.requires?.items || []).length
     && !Object.keys(e.requires?.stats || {}).length && !(e.requires?.gold > 0);
   for (const f of [4, 5]) {
-    const n = deep.filter(e => e.floors.includes(f) && plain(e)).length;
+    const n = deep.filter(e => e.zones.includes(f) && plain(e)).length;
     assert.ok(n >= 12, `floor ${f}: plain events ${n}`);
   }
   assert.ok(exits.length >= 3, `exit events ${exits.length}`);
-  for (const e of exits) assert.deepEqual(e.floors, [5], e.id);
-  const general = story.events.filter(e => !e.theme && !e.exit).length;
+  const general = story.events.filter(e => !e.theme && !e.gate).length;
   assert.ok(general >= 60, `general events ${general}`);
 });
 
-test('exit events: no event-level requires, a path to escape, no theme-object variable', () => {
+test('gate events: no event-level requires, an end to the event, no theme-object variable', () => {
   for (const e of exits) {
     assert.ok(!e.requires, `${e.id}: an exit must always be drawable`);
     const nexts = outcomesOf(e).map(o => o.next);
-    assert.ok(nexts.some(n => n?.end === 'escape'), `${e.id}: no escape`);
+    assert.ok(nexts.some(n => n === null), `${e.id}: no way to end the event`); // 판은 문 선택이 끝낸다
     assert.doesNotMatch(JSON.stringify(e), /\{주제 물건/, e.id);
   }
 });
@@ -192,8 +191,8 @@ test('events floors 4-5: title, 2-4 choices per step with one open to all, floor
       assert.ok(between(s.choices.length, 2, 4), `${e.id} ${sid}: ${s.choices.length} choices`);
       assert.ok(s.choices.some(c => !c.requires), `${e.id} ${sid}: no choice open to everyone`);
     }
-    const lo = Math.max(...e.floors.map(f => DEEP_DC[f][0]));
-    const hi = Math.min(...e.floors.map(f => DEEP_DC[f][1]));
+    const lo = Math.max(...e.zones.map(f => DEEP_DC[f][0]));
+    const hi = Math.min(...e.zones.map(f => DEEP_DC[f][1]));
     for (const c of choicesOf(e)) if (c.check) assert.ok(between(c.check.dc, lo, hi), `${e.id}: dc ${c.check.dc}`);
     for (const t of [...Object.values(e.steps).map(s => s.text), ...outcomesOf(e).map(o => o.text)]) {
       assert.ok(t.split(/[.!?]+/).filter(s => /[가-힣]/.test(s)).length <= 3, `${e.id}: ${t}`);
@@ -220,10 +219,10 @@ test('theme events: 3+ per theme, each theme can lose its object and open a choi
     assert.ok(es.length >= 3, `${t}: ${es.length} events`);
     assert.ok(es.some(e => outcomesOf(e).some(losesIt)), `${t}: no way to lose it`);
     assert.ok(es.some(e => choicesOf(e).some(c => (c.requires?.items || []).includes(item))), `${t}: no choice it opens`);
-    assert.deepEqual([...new Set(es.flatMap(e => e.floors))].sort(), [1, 2, 3, 4, 5], `${t}: floors`);
+    assert.deepEqual([...new Set(es.flatMap(e => e.zones))].sort(), [1, 2, 3, 4, 5], `${t}: floors`);
   }
   for (const f of [1, 2, 3, 4, 5]) {
-    const n = themed.filter(e => e.floors.includes(f)).length;
+    const n = themed.filter(e => e.zones.includes(f)).length;
     assert.ok(n >= 8, `floor ${f}: theme events ${n}`);
   }
 });
@@ -231,7 +230,7 @@ test('theme events: 3+ per theme, each theme can lose its object and open a choi
 test('theme events: shape, floor DCs, short text; losing the object is a choice with a price', () => {
   const themeItems = new Set(story.openings.map(o => o.themeItem));
   for (const e of themed) {
-    assert.ok(e.title && !e.exit, e.id);
+    assert.ok(e.title && !e.gate, e.id);
     for (const [sid, s] of Object.entries(e.steps)) {
       assert.ok(between(s.choices.length, 2, 4), `${e.id} ${sid}: ${s.choices.length} choices`);
       assert.ok(s.choices.some(c => !c.requires), `${e.id} ${sid}: no choice open to everyone`);
@@ -240,8 +239,8 @@ test('theme events: shape, floor DCs, short text; losing the object is a choice 
         assert.ok(s.choices.some(c => !c.requires && !outs(c).some(losesIt)), `${e.id} ${sid}: losing it is forced`);
       }
     }
-    const lo = Math.max(...e.floors.map(f => ALL_DC[f][0]));
-    const hi = Math.min(...e.floors.map(f => ALL_DC[f][1]));
+    const lo = Math.max(...e.zones.map(f => ALL_DC[f][0]));
+    const hi = Math.min(...e.zones.map(f => ALL_DC[f][1]));
     for (const c of choicesOf(e)) if (c.check) assert.ok(between(c.check.dc, lo, hi), `${e.id}: dc ${c.check.dc}`);
     for (const t of [...Object.values(e.steps).map(s => s.text), ...outcomesOf(e).map(o => o.text)]) {
       assert.ok(t.split(/[.!?]+/).filter(s => /[가-힣]/.test(s)).length <= 3, `${e.id}: ${t}`);
@@ -281,13 +280,13 @@ test('random playthroughs end cleanly', () => {
 });
 
 test('stat-gated choices: 12+, all four stats, 2+ on every floor, threshold 2 or 3', () => {
-  const gated = story.events.filter(e => !e.exit).flatMap(e => choicesOf(e)
+  const gated = story.events.filter(e => !e.gate).flatMap(e => choicesOf(e)
     .filter(c => Object.keys(c.requires?.stats || {}).length).map(c => ({ e, stats: c.requires.stats })));
   assert.ok(gated.length >= 12, `stat-gated choices ${gated.length}`);
   assert.deepEqual([...new Set(gated.flatMap(g => Object.keys(g.stats)))].sort(), [...STATS].sort());
   for (const g of gated) for (const v of Object.values(g.stats)) assert.ok(v === 2 || v === 3, g.e.id);
   for (const f of [1, 2, 3, 4, 5]) {
-    const n = gated.filter(g => g.e.floors.includes(f)).length;
+    const n = gated.filter(g => g.e.zones.includes(f)).length;
     assert.ok(n >= 2, `floor ${f}: ${n} stat-gated choices`);
   }
 });
@@ -342,7 +341,7 @@ test('coin counts written in event text match a gold amount of that event', () =
 // 층마다 길을 고른다(설계 2026-11-19-last-verse-paths). 한 층의 두 길은 이름도 분위기도 다르다.
 test('every floor offers two paths with distinct names, ids and Korean text', () => {
   for (let f = 1; f <= 5; f++) {
-    const paths = story.paths.filter(p => p.floors.includes(f));
+    const paths = story.paths.filter(p => p.zones.includes(f));
     assert.ok(paths.length >= 2, `${f}층`);
     assert.equal(new Set(paths.map(p => p.name)).size, paths.length);
   }
@@ -357,8 +356,8 @@ test('every floor offers two paths with distinct names, ids and Korean text', ()
 test('every path can fill its floor without repeats, and the data passes validation', () => {
   const { validateStory } = require('../../src/engine/story');
   assert.deepEqual(validateStory(story), []);
-  for (const p of story.paths) for (const f of p.floors) {
-    const plain = story.events.filter(e => e.path === p.id && e.floors.includes(f) && !e.requires);
+  for (const p of story.paths) for (const f of p.zones) {
+    const plain = story.events.filter(e => e.path === p.id && e.zones.includes(f) && !e.requires);
     assert.ok(plain.length >= (f === 5 ? 3 : 4), `${p.id} ${f}층: ${plain.length}`);
   }
   assert.ok(story.events.every(e => !('hint' in e)), 'hint는 길이 대신한다');
@@ -377,7 +376,7 @@ test('existing ids are kept', () => {
 for (const pathId of STAGE_PATHS) test(`stage ${pathId}: shape rules (design 5.2)`, () => {
   const path = story.paths.find(p => p.id === pathId);
   assert.ok(path, 'path exists');
-  const floor = path.floors[0];
+  const floor = path.zones[0];
   const evs = story.events.filter(e => e.path === pathId);
   const fresh = evs.filter(e => !BASE.events.includes(e.id));
   // 수와 모양 — 길 전체(기존 + 새)
@@ -404,7 +403,7 @@ for (const pathId of STAGE_PATHS) test(`stage ${pathId}: shape rules (design 5.2
   const obtainable = new Set([
     ...Object.values(story.classes).flatMap(c => c.items),
     ...Object.values(story.items).filter(i => i.shop && i.shop[0] <= floor).map(i => i.id),
-    ...story.events.filter(e => !e.theme && !e.exit && (e.floors.some(f => f < floor) || e.path === pathId)).flatMap(e => effectsOf(e, 'addItem')),
+    ...story.events.filter(e => !e.theme && !e.gate && (e.zones.some(f => f < floor) || e.path === pathId)).flatMap(e => effectsOf(e, 'addItem')),
   ]);
   for (const c of evs.flatMap(choicesOf)) for (const id of c.requires?.items || []) assert.ok(obtainable.has(id), `${id} by floor ${floor}`);
   // 새 길은 자기 적이 하나 이상
@@ -417,8 +416,8 @@ for (const pathId of STAGE_PATHS) test(`stage ${pathId}: shape rules (design 5.2
 
 test('new enemies stay inside their floor band', () => {
   const BAND = { 7: [4, 8, 9, 12, 10, 12, 2, 4], 10: [9, 12, 10, 13, 11, 13, 2, 3], 13: [14, 19, 10, 13, 11, 14, 4, 5], 16: [20, 24, 12, 14, 12, 15, 5, 5], 19: [18, 30, 12, 16, 12, 16, 5, 7] };
-  const GOLD = { 7: 6, 10: 9, 13: 12, 16: 15, 19: 18 };
-  for (const e of Object.values(story.enemies).filter(e => !BASE.enemies.includes(e.id))) {
+  const GOLD = { 7: 4, 10: 5, 13: 7, 16: 8, 19: 10 };
+  for (const e of Object.values(story.enemies).filter(e => !BASE.enemies.includes(e.id) && !e.noFlee)) {
     const b = BAND[e.xp];
     assert.ok(b, `${e.id}: xp must be 7/10/13/16/19`);
     assert.equal(e.gold, GOLD[e.xp], e.id);
@@ -427,10 +426,10 @@ test('new enemies stay inside their floor band', () => {
 });
 
 test('stage totals: 4/4/3/3/3 paths, all 17 checked, 205+ general events, variants, few new items', () => {
-  assert.deepEqual([1, 2, 3, 4, 5].map(f => story.paths.filter(p => p.floors.includes(f)).length), [4, 4, 3, 3, 3]);
+  assert.deepEqual([1, 2, 3, 4, 5].map(f => story.paths.filter(p => p.zones.includes(f)).length), [4, 4, 3, 3, 3]);
   assert.deepEqual([...STAGE_PATHS].sort(), story.paths.map(p => p.id).sort());
-  assert.ok(story.events.filter(e => !e.theme && !e.exit).length >= 205);
-  const fresh = story.events.filter(e => !e.theme && !e.exit && !BASE.events.includes(e.id));
+  assert.ok(story.events.filter(e => !e.theme && !e.gate).length >= 205);
+  const fresh = story.events.filter(e => !e.theme && !e.gate && !BASE.events.includes(e.id));
   assert.ok(fresh.filter(e => (e.variants || []).length >= 2).length >= 30, 'variants on about a quarter of new events');
   const newItems = Object.values(story.items).filter(i => !BASE.items.includes(i.id));
   assert.ok(newItems.length <= 5 && newItems.every(i => (!i.shop || ['antidote', 'bandage'].includes(i.id)) && ['consumable', 'key'].includes(i.kind)));
@@ -454,7 +453,7 @@ test('every enemy has 1-2 known traits', () => {
 });
 
 test('floor-1 enemies have no heavy/hardened/stun traits', () => {
-  for (const e of Object.values(story.enemies).filter(x => x.xp === 7)) {
+  for (const e of Object.values(story.enemies).filter(x => x.xp === 7 || x.id === 'threshold-keeper')) {
     for (const id of e.traits) {
       const t = story.traits[id];
       assert.ok(!t.heavy && !t.hardened && !(t.onHit && t.onHit.status === 'stun'), `${e.id}: ${id}`);
@@ -476,6 +475,38 @@ test('every weapon has a verb', () => {
 });
 
 test('cure items are given by 4+ events on floors 2-5', () => {
-  const givers = story.events.filter(e => e.floors.some(f => f >= 2) && /"addItem":\s*"(antidote|bandage)"/.test(JSON.stringify(e)));
+  const givers = story.events.filter(e => e.zones.some(f => f >= 2) && /"addItem":\s*"(antidote|bandage)"/.test(JSON.stringify(e)));
   assert.ok(givers.length >= 4, `cure givers ${givers.length}`);
+});
+
+// 문 사건과 문지기(설계 5.2, 5.6).
+const ZONE_XP = [7, 10, 13, 16]; // 1~4구역 적의 경험치로 구역을 알아본다
+test('zones 1-5 each have 3+ paths and 1+ gate event', () => {
+  for (let z = 1; z <= 5; z++) {
+    assert.ok(story.paths.filter(p => p.zones.includes(z)).length >= 3, `zone ${z} paths`);
+    assert.ok(story.events.filter(e => e.gate && e.zones.includes(z)).length >= 1, `zone ${z} gate`);
+  }
+});
+
+test('gatekeepers are noFlee and stronger than their zone', () => {
+  for (const e of Object.values(story.enemies)) assert.ok(e.noFlee === undefined || typeof e.noFlee === 'boolean', e.id);
+  const keepers = Object.values(story.enemies).filter(e => e.noFlee).sort((a, b) => a.xp - b.xp);
+  assert.equal(keepers.length, 4);
+  keepers.forEach((k, i) => {
+    const foes = Object.values(story.enemies).filter(e => !e.noFlee && e.xp === ZONE_XP[i]);
+    const top = f => Math.max(...foes.map(f));
+    assert.ok(k.hp >= top(e => e.hp) && k.attack.dc >= top(e => e.attack.dc) && k.attack.damage >= top(e => e.attack.damage), `${k.id} hp/attack`);
+    assert.ok(k.defense > top(e => e.defense), `${k.id} defense`);
+    assert.equal(k.xp, Math.round(1.5 * ZONE_XP[i]), k.id);
+    assert.equal(k.gold, Math.round(1.5 * foes[0].gold), k.id);
+    assert.equal(k.traits.length, 2, k.id);
+    const used = story.events.filter(e => e.gate && e.zones.includes(i + 1)).flatMap(outcomesOf).filter(o => o.next && o.next.combat === k.id);
+    assert.ok(used.length, `${k.id} is fought at the zone-${i + 1} gate`);
+  });
+});
+
+test('old exit events are zone 5 gates only', () => {
+  const old = story.events.filter(e => e.id.startsWith('exit-'));
+  assert.equal(old.length, 4);
+  for (const e of old) assert.deepEqual(e.zones, [5], e.id);
 });

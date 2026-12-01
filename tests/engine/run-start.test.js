@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const { loadStory } = require('../../src/engine/story');
 const { createRng, restoreRng } = require('../../src/engine/rng');
+const { zoneOf } = require('../../src/engine/story');
 const { startRun, beginDescent, viewOf, drawEvent, varsOf } = require('../../src/engine/run');
 
 const story = loadStory(path.join(__dirname, '..', 'fixtures', 'story-min'));
@@ -20,9 +21,15 @@ test('startRun shows opening and class pick', () => {
   assert.equal(viewOf(story, r).header.place, '계단 위');
 });
 
+test('startRun is a version 5 run with start, gate and zonePaths', () => {
+  const r = start();
+  assert.deepEqual([r.version, r.start, r.gate, r.zonePaths, r.waypoint, 'eventsOnFloor' in r], [5, 1, 0, [], 0, false]);
+  assert.equal(startRun(story, { seed: 1, unlockedClassIds: ['sellsword'], waypoint: 30 }).waypoint, 30);
+});
+
 test('beginDescent applies class and offers a fork before the first event', () => {
   const run = descend();
-  assert.deepEqual([run.hp, run.maxHp, run.floor, run.eventsOnFloor], [22, 22, 1, 0]);
+  assert.deepEqual([run.hp, run.maxHp, run.floor, run.start, run.gate], [22, 22, 1, 1, 0]);
   assert.deepEqual(run.bag, ['short-sword', 'potion']);
   assert.equal(run.themeItemKept, true);
   assert.deepEqual(run.transcript.slice(2, 4).map(e => [e.who, e.text]), [['me', '용병'], ['sys', '— 지하 1층 —']]);
@@ -42,13 +49,13 @@ test('does not mutate input', () => {
   assert.deepEqual(r, copy);
 });
 
-test('drawEvent respects floors, requires, theme and used', () => {
+test('drawEvent respects zones, requires, theme and used', () => {
   const base = descend();
-  const f3 = at(base, { floor: 3, eventsOnFloor: 0 });
+  const f3 = at(base, { floor: 21 }); // 3구역
   assert.ok([...ids(f3)].every(id => id.startsWith('f3-') || id === 'lantern-gust'));
   assert.ok(!ids(f3).has('f3-collapsed-hall'));
   assert.ok(ids(at(f3, { flags: ['prayed'] })).has('f3-collapsed-hall'));
-  const f4 = at(base, { floor: 4 });
+  const f4 = at(base, { floor: 31 }); // 4구역
   assert.ok(ids(f4).has('f4-black-pool'));
   assert.ok(!ids(at(f4, { flags: ['prayed'] })).has('f4-black-pool'));
   assert.ok(ids(f4).has('lantern-gust'));
@@ -57,13 +64,15 @@ test('drawEvent respects floors, requires, theme and used', () => {
   assert.ok(!ids(used).has('f1-rusty-door'));
   const allUsed = at(base, { floor: 1, usedEvents: story.events.map(e => e.id) });
   assert.ok(drawEvent(story, allUsed, createRng(1)));
-  assert.equal(drawEvent(story, at(base, { floor: 9 }), createRng(1)), null);
+  assert.equal(drawEvent(story, at(base, { floor: 91 }), createRng(1)), null);
 });
 
-test('floor 5 last slot draws only exit events', () => {
-  const f5 = at(descend(), { floor: 5, eventsOnFloor: 3 });
-  assert.deepEqual([...ids(f5)], ['f5-last-stair']);
-  assert.ok(!ids(at(f5, { eventsOnFloor: 2 })).has('f5-last-stair'));
+test('the gate slot (last floor of a zone) draws only that zone\'s gate events', () => {
+  const f50 = at(descend(), { floor: 50 });
+  assert.deepEqual([...ids(f50)], ['f5-last-stair']);
+  assert.deepEqual([...ids(at(f50, { floor: 10 }))], ['gate-1']);
+  assert.ok(!ids(at(f50, { floor: 49 })).has('f5-last-stair'));
+  assert.equal(zoneOf(50), 5);
 });
 
 test('bag choice is always last with id 0', () => {
@@ -113,4 +122,61 @@ test('the class pick shows starting hp including the wil bonus', () => {
   s.classes.sellsword.stats.wil = 2; // 용병 체력 22 + 의지 2 × 2
   const note = viewOf(s, startRun(s, { seed: 1, unlockedClassIds: ['sellsword'] })).choices[0].note;
   assert.equal(note, '힘 +3 · 민첩 +1 · 감지 +0 · 의지 +2 · 체력 26 · 짧은 검, 물약');
+});
+
+const { choose, giveUp, resumeRun } = require('../../src/engine/run');
+const withWaypoint = waypoint => beginDescent(story, startRun(story, { seed: 1, unlockedClassIds: ['sellsword'], waypoint }), 'sellsword');
+const viaJson = r => JSON.parse(JSON.stringify(r));
+
+test('no waypoint means no start question', () => {
+  assert.ok(withWaypoint(0).at.fork);
+});
+
+test('waypoint 30 offers 1층부터, 21층부터, 31층부터', () => {
+  const r = withWaypoint(30);
+  assert.deepEqual(r.at, { start: [1, 21, 31] });
+  assert.equal(r.floor, 0);
+  assert.equal(r.transcript.at(-1).text, '어디서부터 내려갈까?');
+  assert.deepEqual(viewOf(story, r).choices.map(c => c.label), ['1층부터', '21층부터', '31층부터', '가방 보기']);
+  assert.deepEqual(withWaypoint(10).at, { start: [1, 11] });
+});
+
+test('start options never point below the data', () => {
+  assert.deepEqual(withWaypoint(50).at, { start: [1, 31, 41] });
+});
+
+test('starting at 1 goes to the first fork', () => {
+  const r = choose(story, withWaypoint(30), '1');
+  assert.deepEqual([r.floor, r.start, r.gate], [1, 1, 0]);
+  assert.ok(r.at.fork);
+});
+
+test("starting at 21 gives the table's level-ups and gold, then 문 너머, then floor 21's fork", () => {
+  let r = choose(story, withWaypoint(30), '2');
+  assert.deepEqual([r.floor, r.gate, r.start, r.level, r.pendingLevels, r.gold, r.themeItemKept, r.flags], [20, 20, 21, 1, 2, 20, true, []]);
+  assert.ok(r.at.levelUp);
+  r = choose(story, r, '1');
+  assert.ok(r.at.levelUp);
+  r = choose(story, r, '1');
+  assert.deepEqual([r.level, r.pendingLevels], [3, 0]);
+  assert.ok(r.at.shop);
+  assert.equal(viewOf(story, r).header.place, '문 너머');
+  r = choose(story, r, viewOf(story, r).choices.find(c => c.label === '떠난다').id);
+  assert.equal(r.floor, 21);
+  assert.ok(r.at.fork || r.at.event); // 3구역은 길이 하나뿐이라 바로 들어간다
+});
+
+test('the start question survives a save round trip', () => {
+  const r = withWaypoint(30);
+  assert.deepEqual(resumeRun(story, viaJson(r)), r);
+  assert.equal(resumeRun(story, { ...viaJson(r), at: { start: [1, 11, 21] } }), null);
+  assert.equal(resumeRun(story, { ...viaJson(r), waypoint: 25 }), null);
+  const deep = choose(story, r, '2');
+  assert.deepEqual(resumeRun(story, viaJson(deep)), deep);
+  assert.equal(resumeRun(story, { ...viaJson(deep), start: 41 }), null); // 층보다 두 층 아래
+});
+
+test('giving up at the start question changes nothing', () => {
+  const r = withWaypoint(30);
+  assert.equal(giveUp(story, r), r);
 });

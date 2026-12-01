@@ -1,6 +1,6 @@
 [
   {
-    "id": "f5-stray-child", "title": "무리에서 떨어진 아이", "floors": [5], "path": "pale-pasture", "weight": 1, "theme": null, "exit": false,
+    "id": "f5-stray-child", "title": "무리에서 떨어진 아이", "zones": [5], "path": "pale-pasture", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -30,7 +30,7 @@
     }
   },
   {
-    "id": "f5-shepherd-dog", "title": "목자의 개", "floors": [5], "path": "pale-pasture", "weight": 1, "theme": null, "exit": false,
+    "id": "f5-shepherd-dog", "title": "목자의 개", "zones": [5], "path": "pale-pasture", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -57,7 +57,7 @@
     }
   },
   {
-    "id": "f5-tally-stick", "title": "셈 막대", "floors": [5], "path": "pale-pasture", "weight": 1, "theme": null, "exit": false,
+    "id": "f5-tally-stick", "title": "셈 막대", "zones": [5], "path": "pale-pasture", "weight": 1, "theme": null,
     "variants": [
       { "id": "wall", "phrase": "벽에 걸려 있다" },
       { "id": "ground", "phrase": "바닥에 꽂혀 있다" }
@@ -77,7 +77,7 @@
     }
   },
   {
-    "id": "f5-sleep-spring", "title": "잠의 샘", "floors": [5], "path": "pale-pasture", "weight": 1, "theme": null, "exit": false,
+    "id": "f5-sleep-spring", "title": "잠의 샘", "zones": [5], "path": "pale-pasture", "weight": 1, "theme": null,
     "variants": [
       { "id": "crack", "phrase": "갈라진 바닥 틈에 샘이 고여 있다" },
       { "id": "pillar", "phrase": "무너진 기둥 아래에 샘이 고여 있다" }
@@ -96,7 +96,7 @@
     }
   },
   {
-    "id": "f5-pen-gate", "title": "우리 문", "floors": [5], "path": "pale-pasture", "weight": 1, "theme": null, "exit": false,
+    "id": "f5-pen-gate", "title": "우리 문", "zones": [5], "path": "pale-pasture", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -120,7 +120,7 @@
     }
   },
   {
-    "id": "f5-wool-heap", "title": "양털 더미", "floors": [5], "path": "pale-pasture", "weight": 1, "theme": null, "exit": false,
+    "id": "f5-wool-heap", "title": "양털 더미", "zones": [5], "path": "pale-pasture", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -136,7 +136,7 @@
     }
   },
   {
-    "id": "f5-counting-one", "title": "머릿수를 세는 이", "floors": [5], "path": "pale-pasture", "weight": 1, "theme": null, "exit": false,
+    "id": "f5-counting-one", "title": "머릿수를 세는 이", "zones": [5], "path": "pale-pasture", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -160,7 +160,7 @@
     }
   },
   {
-    "id": "f5-night-watch", "title": "불침번", "floors": [5], "path": "pale-pasture", "weight": 1, "theme": null, "exit": false,
+    "id": "f5-night-watch", "title": "불침번", "zones": [5], "path": "pale-pasture", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {

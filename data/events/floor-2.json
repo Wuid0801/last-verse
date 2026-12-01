@@ -1,6 +1,6 @@
 [
   {
-    "id": "f2-chain-hound", "title": "사슬 개의 문", "floors": [2], "path": "chain-hall", "weight": 1, "theme": null, "exit": false,
+    "id": "f2-chain-hound", "title": "사슬 개의 문", "zones": [2], "path": "chain-hall", "weight": 1, "theme": null,
     "variants": [
       { "id": "wine", "item": "funeral-wine", "gold": 6, "phrase": "목에 사슬을 꿴" },
       { "id": "one-eye", "item": "red-draught", "gold": 4, "phrase": "눈알 하나가 빠진 채 사슬에 묶인" },
@@ -31,7 +31,7 @@
     }
   },
   {
-    "id": "f2-caged-captive", "title": "매달린 우리", "floors": [2], "path": "chain-hall", "weight": 3, "theme": null, "exit": false,
+    "id": "f2-caged-captive", "title": "매달린 우리", "zones": [2], "path": "chain-hall", "weight": 3, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -52,7 +52,7 @@
     }
   },
   {
-    "id": "f2-bone-crows", "title": "뼈 까마귀 둥지", "floors": [2], "path": "chain-hall", "weight": 1, "theme": null, "exit": false,
+    "id": "f2-bone-crows", "title": "뼈 까마귀 둥지", "zones": [2], "path": "chain-hall", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -78,7 +78,7 @@
     }
   },
   {
-    "id": "f2-coffin-owner", "title": "따라온 관의 주인", "floors": [2], "weight": 3, "theme": null, "exit": false,
+    "id": "f2-coffin-owner", "title": "따라온 관의 주인", "zones": [2], "weight": 3, "theme": null,
     "requires": { "flags": ["woke-dead"] },
     "start": "a",
     "steps": {
@@ -106,7 +106,7 @@
     }
   },
   {
-    "id": "f2-cold-brazier", "title": "식은 화로", "floors": [3], "path": "mourning-gallery", "weight": 1, "theme": null, "exit": false,
+    "id": "f2-cold-brazier", "title": "식은 화로", "zones": [3], "path": "mourning-gallery", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -124,7 +124,7 @@
     }
   },
   {
-    "id": "f2-wax-chapel", "title": "밀랍 예배당", "floors": [2], "path": "tallow-road", "weight": 1, "theme": null, "exit": false,
+    "id": "f2-wax-chapel", "title": "밀랍 예배당", "zones": [2], "path": "tallow-road", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -144,7 +144,7 @@
     }
   },
   {
-    "id": "f2-chain-bridge", "title": "사슬 다리", "floors": [2], "path": "chain-hall", "weight": 1, "theme": null, "exit": false,
+    "id": "f2-chain-bridge", "title": "사슬 다리", "zones": [2], "path": "chain-hall", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -161,7 +161,7 @@
     }
   },
   {
-    "id": "f2-crow-oracle", "title": "점치는 까마귀", "floors": [2], "path": "chain-hall", "weight": 1, "theme": null, "exit": false,
+    "id": "f2-crow-oracle", "title": "점치는 까마귀", "zones": [2], "path": "chain-hall", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -179,7 +179,7 @@
     }
   },
   {
-    "id": "f2-grave-digger", "title": "무덤 파는 사내", "floors": [2], "path": "tallow-road", "weight": 1, "theme": null, "exit": false,
+    "id": "f2-grave-digger", "title": "무덤 파는 사내", "zones": [2], "path": "tallow-road", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -199,7 +199,7 @@
     }
   },
   {
-    "id": "f2-wine-store", "title": "제삿술 곳간", "floors": [2], "path": "tallow-road", "weight": 1, "theme": null, "exit": false,
+    "id": "f2-wine-store", "title": "제삿술 곳간", "zones": [2], "path": "tallow-road", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -217,7 +217,7 @@
     }
   },
   {
-    "id": "f2-shadow-ahead", "title": "앞서 걷는 그림자", "floors": [2], "path": "tallow-road", "weight": 1, "theme": null, "exit": false,
+    "id": "f2-shadow-ahead", "title": "앞서 걷는 그림자", "zones": [2], "path": "tallow-road", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -235,7 +235,7 @@
     }
   },
   {
-    "id": "f2-ash-procession", "title": "잿빛 행렬", "floors": [2], "path": "tallow-road", "weight": 1, "theme": null, "exit": false,
+    "id": "f2-ash-procession", "title": "잿빛 행렬", "zones": [2], "path": "tallow-road", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -252,7 +252,7 @@
     }
   },
   {
-    "id": "f2-rusted-gate", "title": "녹슨 쇠창살 문", "floors": [2], "path": "chain-hall", "weight": 1, "theme": null, "exit": false,
+    "id": "f2-rusted-gate", "title": "녹슨 쇠창살 문", "zones": [2], "path": "chain-hall", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {

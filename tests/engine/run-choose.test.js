@@ -32,7 +32,7 @@ test('does not mutate its input', () => {
 });
 
 test('check writes me, roll, gm lines in order', () => {
-  const r = inEvent('f2-broken-bridge', { floor: 2 });
+  const r = inEvent('f2-broken-bridge', { floor: 12 });
   const n = r.transcript.length;
   const out = choose(story, r, '1');
   assert.deepEqual(whos(out, n).slice(0, 3), ['me', 'roll', 'gm']);
@@ -47,19 +47,19 @@ test('same seed and same choices reproduce the same transcript', () => {
   } return r; };
   const a = play();
   assert.deepEqual(a, play());
-  assert.ok(a.floor > 1 || a.eventsOnFloor > 0);
+  assert.ok(a.floor > 1);
 });
 
 test('effects clamp hp to max, keep gold >= 0, track flags', () => {
-  const r = choose(story, inEvent('f2-shrine', { floor: 2, hp: 21 }), '1');
+  const r = choose(story, inEvent('f2-shrine', { floor: 12, hp: 21 }), '1');
   assert.equal(r.hp, 22);
   assert.ok(r.flags.includes('prayed'));
   assert.equal(choose(story, inEvent('f1-rusty-door', { gold: 0, stats: hopeless }), '1').gold, 0);
 });
 
 test('flags gate later events', () => {
-  const pool = r => { const rng = createRng(3); return new Set(Array.from({ length: 100 }, () => drawEvent(story, { ...r, floor: 3 }, rng).id)); };
-  const run = inEvent('f2-shrine', { floor: 2 });
+  const pool = r => { const rng = createRng(3); return new Set(Array.from({ length: 100 }, () => drawEvent(story, { ...r, floor: 21 }, rng).id)); };
+  const run = inEvent('f2-shrine', { floor: 12 });
   assert.ok(!pool(run).has('f3-collapsed-hall'));
   assert.ok(pool(choose(story, run, '1')).has('f3-collapsed-hall'));
 });
@@ -83,27 +83,34 @@ test('bag full asks what to drop, then continues to stored next', () => {
   assert.deepEqual(choose(story, r, '7').bag, bag);
 });
 
-test('floor advances after EVENTS_PER_FLOOR events, by way of the stair-landing shop', () => {
-  const shop = choose(story, inEvent('f1-dripping-hall', { eventsOnFloor: 3 }), '2');
+test('each event ends one floor; the rest shop sits on floor 5', () => {
+  const shop = choose(story, inEvent('f1-dripping-hall', { floor: 4 }), '2');
   assert.ok(shop.at.shop);
+  assert.equal(shop.floor, 5);
   const leave = viewOf(story, shop).choices.find(c => c.label === '떠난다').id;
   const out = choose(story, shop, leave);
-  assert.deepEqual([out.floor, out.eventsOnFloor], [2, 0]);
-  assert.ok(out.transcript.some(e => e.who === 'sys' && e.text === '— 지하 2층 —'));
+  assert.equal(out.floor, 6);
+  assert.ok(out.transcript.some(e => e.who === 'sys' && e.text === '— 지하 6층 —'));
   assert.equal(out.transcript.at(-1).who, 'gm');
-  const mid = choose(story, inEvent('f1-dripping-hall', { eventsOnFloor: 1 }), '1');
-  assert.deepEqual([mid.floor, mid.eventsOnFloor], [1, 2]);
+  const mid = choose(story, inEvent('f1-dripping-hall', { floor: 2 }), '1');
+  assert.equal(mid.floor, 3);
 });
 
 test('hp <= 0 ends run with death', () => {
-  const out = choose(story, inEvent('f2-broken-bridge', { floor: 2, hp: 1, stats: hopeless }), '1');
+  const out = choose(story, inEvent('f2-broken-bridge', { floor: 12, hp: 1, stats: hopeless }), '1');
   assert.equal(out.ended.end, 'death');
   assert.deepEqual(out.at, { done: true });
 });
 
-test('finishing floor 5 ends run with escape', () => {
-  assert.equal(choose(story, inEvent('f5-last-stair', { floor: 5, eventsOnFloor: 3 }), '1').ended.end, 'escape');
-  assert.equal(choose(story, inEvent('f5-hollow-voice', { floor: 5, eventsOnFloor: 3 }), '1').ended.end, 'escape');
+// 맨 밑 구역의 문: 사건이 끝나면 올라가는 길뿐이고, 고르면 판이 귀환으로 끝난다.
+const endedRun = () => choose(story, choose(story, inEvent('f5-last-stair', { floor: 50 }), '1'), '1');
+
+test('the deepest gate ends the run with escape, only by going up', () => {
+  const gate = choose(story, inEvent('f5-last-stair', { floor: 50 }), '1');
+  assert.deepEqual([gate.ended, !!gate.at.gate, gate.gate], [null, true, 50]);
+  assert.equal(endedRun().ended.end, 'escape');
+  const next = choose(story, inEvent('f5-hollow-voice', { floor: 49 }), '2'); // 물러선다
+  assert.equal(next.at.event, 'f5-last-stair'); // 49층 다음은 문
 });
 
 test('bag key adds nothing to the chat', () => {
@@ -154,7 +161,7 @@ test('an item cannot be used at full health, from a weapon or empty slot, in a f
 
 test('no sheet before the class pick or after the run ends', () => {
   assert.equal(viewOf(story, fresh()).sheet, null);
-  assert.equal(viewOf(story, choose(story, inEvent('f5-last-stair', { floor: 5, eventsOnFloor: 3 }), '1')).sheet, null);
+  assert.equal(viewOf(story, endedRun()).sheet, null);
 });
 
 test('combat next enters combat with lastFoe set', () => {
@@ -165,7 +172,7 @@ test('combat next enters combat with lastFoe set', () => {
 });
 
 test('ended run is returned as is', () => {
-  const r = choose(story, inEvent('f5-last-stair', { floor: 5, eventsOnFloor: 3 }), '1');
+  const r = endedRun();
   assert.equal(choose(story, r, '1'), r);
 });
 
@@ -186,11 +193,22 @@ test('requires.stats hides a choice at modifier N-1 and shows it at N', () => {
 });
 
 test('header: ended run has no place and hp never below 0; drop state names its event', () => {
-  const dead = choose(story, inEvent('f2-broken-bridge', { floor: 2, hp: 1, stats: hopeless }), '1');
+  const dead = choose(story, inEvent('f2-broken-bridge', { floor: 12, hp: 1, stats: hopeless }), '1');
   assert.equal(dead.ended.end, 'death');
   const h = viewOf(story, { ...dead, hp: -3 }).header;
   assert.deepEqual([h.place, h.hp], ['', 0]);
   const bag = ['short-sword', 'dagger', 'potion', 'potion', 'lockpick', 'potion'];
   const drop = choose(story, inEvent('f1-bone-pile', { bag }), '1');
   assert.equal(viewOf(story, drop).header.place, story.events.find(e => e.id === 'f1-bone-pile').title);
+});
+
+test('fromTop choices are hidden for a deep start and open for a run from floor 1', () => {
+  const s = structuredClone(story);
+  const ev = s.events.find(e => e.id === 'f1-dripping-hall');
+  ev.steps[ev.start].choices.push({ label: '처음부터 온 자의 길', requires: { fromTop: true }, outcome: { text: 'x', next: null } });
+  const at = over => ({ ...beginDescent(s, fresh(), 'sellsword'), usedEvents: [ev.id], path: ev.path, at: { event: ev.id, step: ev.start }, ...over });
+  const labels = r => viewOf(s, r).choices.map(c => c.label);
+  assert.ok(labels(at({ start: 1 })).includes('처음부터 온 자의 길'));
+  assert.ok(!labels(at({ start: 21 })).includes('처음부터 온 자의 길'));
+  assert.ok(!viewOf(s, at({ start: 21 })).locked.some(c => c.label === '처음부터 온 자의 길'));
 });

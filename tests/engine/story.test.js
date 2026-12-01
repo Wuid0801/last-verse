@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
-const { loadStory, validateStory, FLOORS, EVENTS_PER_FLOOR, BAG_SIZE, STATS } = require('../../src/engine/story');
+const { loadStory, validateStory, ZONE_SIZE, REST_POS, GATE_POS, zoneOf, posOf, bottomZone, BAG_SIZE, STATS } = require('../../src/engine/story');
 
 const FIXTURE = path.join(__dirname, '..', 'fixtures', 'story-min');
 const fresh = () => loadStory(FIXTURE);
@@ -12,13 +12,28 @@ const errsOf = (mutate) => { const s = fresh(); mutate(s); return validateStory(
 const firstChoice = (s) => s.events[0].steps[s.events[0].start].choices[0];
 
 test('exports constants', () => {
-  assert.deepEqual([FLOORS, EVENTS_PER_FLOOR, BAG_SIZE], [5, 4, 6]);
+  assert.deepEqual([ZONE_SIZE, REST_POS, GATE_POS, BAG_SIZE], [10, 5, 10, 6]);
   assert.deepEqual(STATS, ['str', 'agi', 'per', 'wil']);
+});
+
+test('item shop range past the bottom zone is an error', () => {
+  const errs = errsOf(s => { Object.values(s.items).find(i => i.shop).shop = [2, bottomZone(s) + 1]; });
+  assert.ok(errs.some(e => /shop/.test(e)));
+});
+
+test('zoneOf and posOf split floors into zones of ten', () => {
+  const table = [[1, 1, 1], [5, 1, 5], [10, 1, 10], [11, 2, 1], [20, 2, 10], [50, 5, 10]];
+  for (const [floor, zone, pos] of table) assert.deepEqual([zoneOf(floor), posOf(floor)], [zone, pos], String(floor));
+});
+
+test('bottomZone is the deepest zone any path reaches', () => {
+  assert.equal(bottomZone(fresh()), 5);
+  assert.equal(bottomZone({ paths: [{ zones: [1, 2] }, { zones: [7] }] }), 7);
 });
 
 test('loads fixture', () => {
   const s = loadStory(FIXTURE);
-  assert.ok(s.classes.sellsword && s.events.length === 30);
+  assert.ok(s.classes.sellsword && s.events.length === 34);
   assert.deepEqual(s.paths.map(p => p.id), ['f1-west', 'f1-east', 'f2-way', 'f3-way', 'f4-way', 'f5-way']);
   assert.equal(s.classes.scout.unlockAfterRuns, 1);
 });
@@ -72,18 +87,31 @@ test('reports step loop with no way out', () => {
   assert.ok(errs.some(e => e.includes('f1-rusty-door') && e.includes('door')));
 });
 
-test('reports floor with too few plain events, missing exit', () => {
+test('reports a zone with too few plain events, or with no gate event', () => {
   const a = errsOf(s => { s.events = s.events.filter(e => !e.id.startsWith('f3-')); });
-  assert.ok(a.some(e => e.includes('3층')));
-  const b = errsOf(s => { s.events = s.events.filter(e => !e.exit); });
-  assert.ok(b.some(e => e.includes('exit')));
+  assert.ok(a.some(e => e.includes('3구역')));
+  const b = errsOf(s => { s.events = s.events.filter(e => e.id !== 'gate-2'); });
+  assert.ok(b.some(e => e.includes('2구역') && e.includes('문 사건')));
 });
 
-test('reports an event on a missing path or on a floor its path lacks', () => {
+test('reports bad zones on paths and events, and an event next.end', () => {
+  const a = errsOf(s => { s.events.find(e => e.id === 'f1-rats').zones = 'x'; s.paths[2].zones = [0]; });
+  assert.ok(a.some(e => e.includes('f1-rats') && e.includes('zones')));
+  assert.ok(a.some(e => e.includes('f2-way') && e.includes('zones')));
+  const b = errsOf(s => { s.events.find(e => e.id === 'f1-rats').zones = [1.5]; });
+  assert.ok(b.some(e => e.includes('f1-rats') && e.includes('zones')));
+});
+
+test('lines.gate must not be empty', () => {
+  const errs = errsOf(s => { s.lines.gate = []; });
+  assert.ok(errs.some(e => e.includes('gate')));
+});
+
+test('reports an event on a missing path or in a zone its path lacks', () => {
   const a = errsOf(s => { s.events.find(e => e.id === 'f1-rats').path = 'no-path'; });
   assert.ok(a.some(e => e.includes('f1-rats') && e.includes('no-path')));
-  const b = errsOf(s => { s.events.find(e => e.id === 'f1-rats').floors = [1, 2]; });
-  assert.ok(b.some(e => e.includes('f1-rats') && e.includes('2층') && e.includes('f1-west')));
+  const b = errsOf(s => { s.events.find(e => e.id === 'f1-rats').zones = [1, 2]; });
+  assert.ok(b.some(e => e.includes('f1-rats') && e.includes('2구역') && e.includes('f1-west')));
   const c = errsOf(s => { delete s.events.find(e => e.id === 'f1-rats').path; });
   assert.ok(c.some(e => e.includes('f1-rats')));
 });
@@ -93,10 +121,10 @@ test('reports a stat reward with an unknown stat', () => {
   assert.ok(errs.some(e => e.includes('luck')));
 });
 
-test('theme, exit and follow-up events must not have a path', () => { // 후속 사건: 사건에 requires가 붙은 것
+test('theme, gate and follow-up events must not have a path', () => { // 후속 사건: 사건에 requires가 붙은 것
   const errs = errsOf(s => {
     s.events.find(e => e.theme).path = 'f1-west';
-    s.events.find(e => e.exit).path = 'f5-way';
+    s.events.find(e => e.id === 'f5-last-stair').path = 'f5-way';
     s.events.find(e => e.id === 'f3-collapsed-hall').path = 'f3-way';
   });
   assert.ok(errs.some(e => e.includes('lantern-gust')));
@@ -104,27 +132,26 @@ test('theme, exit and follow-up events must not have a path', () => { // 후속 
   assert.ok(errs.some(e => e.includes('f3-collapsed-hall')));
 });
 
-test('reports a path too short to fill its floor', () => {
+test('reports a path too short to fill its zone', () => {
   const a = errsOf(s => { s.events = s.events.filter(e => e.id !== 'f1-east-ash'); });
-  assert.ok(a.some(e => e.includes('f1-east') && e.includes('1층') && e.includes('3개')));
+  assert.ok(a.some(e => e.includes('f1-east') && e.includes('1구역') && e.includes('3개')));
   const drop = ids => errsOf(s => { s.events = s.events.filter(e => !ids.includes(e.id)); });
-  const b = drop(['f5-old-grave', 'f5-black-pool', 'f5-scratch-marks']); // 5층은 탈출 자리를 빼고 3개면 된다
-  assert.ok(b.some(e => e.includes('f5-way') && e.includes('5층')));
-  assert.deepEqual(drop(['f5-old-grave', 'f5-black-pool']), []);
+  assert.ok(drop(['f5-old-grave', 'f5-black-pool']).some(e => e.includes('f5-way') && e.includes('5구역'))); // 문 자리는 따로라 일반 사건이 4개 있어야 한다
+  assert.deepEqual(drop(['f5-old-grave']), []);
 });
 
-test('reports bad paths: duplicate id, missing name or text, brace, bad floors, floor with no path', () => {
+test('reports bad paths: duplicate id, missing name or text, brace, bad zones, zone with no path', () => {
   const errs = errsOf(s => {
     s.paths.push({ ...s.paths[0] });
     s.paths[2].name = ' ';
     s.paths[3].text = '{이름}의 길';
-    s.paths[4].floors = [9];
+    s.paths[4].zones = [9];
   });
   assert.ok(errs.some(e => e.includes('f1-west') && e.includes('중복')));
   assert.ok(errs.some(e => e.includes('f2-way') && e.includes('name')));
   assert.ok(errs.some(e => e.includes('f3-way') && e.includes('{')));
-  assert.ok(errs.some(e => e.includes('f4-way') && e.includes('floors')));
-  assert.ok(errs.some(e => e.includes('4층') && e.includes('길이 없다')));
+  assert.ok(errs.some(e => e.includes('f4-way') && e.includes('4구역')));
+  assert.ok(errs.some(e => e.includes('4구역') && e.includes('길이 없다')));
 });
 
 test('reports missing ending and bad theme item', () => {
@@ -187,10 +214,11 @@ test('a choice label with a brace is an error (labels are shown raw)', () => {
   assert.ok(errs.some(e => e.includes('선택지 1') && e.includes('{')));
 });
 
-test('next.end other than escape is an error', () => {
-  const bad = errsOf(s => { firstChoice(s).outcome = { text: 'x', next: { end: 'death' } }; });
-  assert.ok(bad.some(e => e.includes('end') && e.includes('death')));
-  assert.deepEqual(errsOf(s => { firstChoice(s).outcome = { text: 'x', next: { end: 'escape' } }; }), []);
+test('an event next.end is an error', () => { // 판은 문에서 끝난다
+  for (const end of ['death', 'escape']) {
+    const bad = errsOf(s => { firstChoice(s).outcome = { text: 'x', next: { end } }; });
+    assert.ok(bad.some(e => e.includes('end') && e.includes(end)), end);
+  }
 });
 
 test('a JSON parse error names the file', () => {
@@ -239,4 +267,16 @@ test('item cure, weapon onHit and verb are checked', () => {
   assert.ok(bad(w.id, { onHit: { ...hit, chance: 101 } }).length);
   assert.ok(bad(w.id, { onHit: [hit] }).length);
   assert.ok(bad(w.id, { verb: '' }).length);
+});
+
+test('waypoints must cover every gate above the bottom zone', () => {
+  assert.deepEqual(fresh().waypoints.map(w => w.gate), [10, 20, 30, 40]);
+  assert.ok(errsOf(s => { s.waypoints = s.waypoints.filter(w => w.gate !== 30); }).some(e => e.includes('waypoints') && e.includes('30')));
+  assert.ok(errsOf(s => { s.waypoints[0].level = 0; }).some(e => e.includes('waypoints')));
+  assert.ok(errsOf(s => { s.waypoints[0].gold = -1; }).some(e => e.includes('waypoints')));
+});
+
+test('requires.fromTop accepts only true', () => {
+  assert.deepEqual(errsOf(s => { firstChoice(s).requires = { fromTop: true }; }), []);
+  assert.ok(errsOf(s => { firstChoice(s).requires = { fromTop: false }; }).some(e => e.includes('fromTop')));
 });

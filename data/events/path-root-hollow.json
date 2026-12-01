@@ -2,13 +2,13 @@
   {
     "id": "f1-root-bound",
     "title": "뿌리에 감긴 사람",
-    "floors": [
+    "zones": [
       1
     ],
     "path": "root-hollow",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -100,13 +100,13 @@
   {
     "id": "f1-earth-wind",
     "title": "흙냄새 바람",
-    "floors": [
+    "zones": [
       1
     ],
     "path": "root-hollow",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -189,13 +189,13 @@
   {
     "id": "f1-burrowing-sound",
     "title": "파 들어오는 소리",
-    "floors": [
+    "zones": [
       1
     ],
     "path": "root-hollow",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -283,13 +283,13 @@
   {
     "id": "f1-red-sap",
     "title": "붉은 수액",
-    "floors": [
+    "zones": [
       1
     ],
     "path": "root-hollow",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -347,13 +347,13 @@
   {
     "id": "f1-clutched-box",
     "title": "뿌리가 쥔 상자",
-    "floors": [
+    "zones": [
       1
     ],
     "path": "root-hollow",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "variants": [
       {
         "id": "bread",
@@ -440,13 +440,13 @@
   {
     "id": "f1-grub-room",
     "title": "애벌레 방",
-    "floors": [
+    "zones": [
       1
     ],
     "path": "root-hollow",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -534,13 +534,13 @@
   {
     "id": "f1-old-knot",
     "title": "늙은 옹이",
-    "floors": [
+    "zones": [
       1
     ],
     "path": "root-hollow",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -661,13 +661,13 @@
   {
     "id": "f1-swallowed-village",
     "title": "삼켜진 마을",
-    "floors": [
+    "zones": [
       1
     ],
     "path": "root-hollow",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "variants": [
       {
         "id": "salve",
@@ -758,13 +758,13 @@
   {
     "id": "f1-gold-ants",
     "title": "금화 나르는 개미",
-    "floors": [
+    "zones": [
       1
     ],
     "path": "root-hollow",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "variants": [
       {
         "id": "row",
@@ -862,13 +862,13 @@
   {
     "id": "f1-root-spring",
     "title": "땅속 샘",
-    "floors": [
+    "zones": [
       1
     ],
     "path": "root-hollow",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -936,13 +936,13 @@
   {
     "id": "f1-root-bridge",
     "title": "뿌리 다리",
-    "floors": [
+    "zones": [
       1
     ],
     "path": "root-hollow",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {
@@ -1013,13 +1013,13 @@
   {
     "id": "f1-snare-hut",
     "title": "덫 놓은 자리",
-    "floors": [
+    "zones": [
       1
     ],
     "path": "root-hollow",
     "weight": 1,
     "theme": null,
-    "exit": false,
+   
     "start": "a",
     "steps": {
       "a": {

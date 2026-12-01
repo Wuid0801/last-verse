@@ -1,6 +1,6 @@
 [
   {
-    "id": "t-book-moths", "title": "종이를 먹는 날개", "floors": [1, 2], "weight": 6, "theme": "book", "exit": false,
+    "id": "t-book-moths", "title": "종이를 먹는 날개", "zones": [1, 2], "weight": 6, "theme": "book",
     "start": "a",
     "steps": {
       "a": {
@@ -17,7 +17,7 @@
     }
   },
   {
-    "id": "t-book-scribe", "title": "눈먼 필경사", "floors": [3], "weight": 6, "theme": "book", "exit": false,
+    "id": "t-book-scribe", "title": "눈먼 필경사", "zones": [3], "weight": 6, "theme": "book",
     "start": "a",
     "steps": {
       "a": {
@@ -35,7 +35,7 @@
     }
   },
   {
-    "id": "t-book-sentinel", "title": "이름을 적으라는 파수병", "floors": [4, 5], "weight": 6, "theme": "book", "exit": false,
+    "id": "t-book-sentinel", "title": "이름을 적으라는 파수병", "zones": [4, 5], "weight": 6, "theme": "book",
     "start": "a",
     "steps": {
       "a": {

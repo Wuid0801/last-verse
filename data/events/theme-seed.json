@@ -1,6 +1,6 @@
 [
   {
-    "id": "t-seed-soil", "title": "검은 흙", "floors": [1, 2], "weight": 6, "theme": "seed", "exit": false,
+    "id": "t-seed-soil", "title": "검은 흙", "zones": [1, 2], "weight": 6, "theme": "seed",
     "start": "a",
     "steps": {
       "a": {
@@ -18,7 +18,7 @@
     }
   },
   {
-    "id": "t-seed-hunger", "title": "돌 먹는 자의 허기", "floors": [3], "weight": 6, "theme": "seed", "exit": false,
+    "id": "t-seed-hunger", "title": "돌 먹는 자의 허기", "zones": [3], "weight": 6, "theme": "seed",
     "start": "a",
     "steps": {
       "a": {
@@ -38,7 +38,7 @@
     }
   },
   {
-    "id": "t-seed-chasm", "title": "끝이 안 보이는 틈", "floors": [4, 5], "weight": 6, "theme": "seed", "exit": false,
+    "id": "t-seed-chasm", "title": "끝이 안 보이는 틈", "zones": [4, 5], "weight": 6, "theme": "seed",
     "start": "a",
     "steps": {
       "a": {

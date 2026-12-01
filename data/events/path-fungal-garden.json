@@ -1,6 +1,6 @@
 [
   {
-    "id": "f3-glowing-ring", "title": "빛나는 버섯 고리", "floors": [3], "path": "fungal-garden", "weight": 1, "theme": null, "exit": false,
+    "id": "f3-glowing-ring", "title": "빛나는 버섯 고리", "zones": [3], "path": "fungal-garden", "weight": 1, "theme": null,
     "variants": [
       { "id": "blue", "phrase": "푸르스름하게 빛나는" },
       { "id": "silver", "phrase": "은빛으로 젖은" },
@@ -23,7 +23,7 @@
     }
   },
   {
-    "id": "f3-spore-wind", "title": "포자 바람", "floors": [3], "path": "fungal-garden", "weight": 1, "theme": null, "exit": false,
+    "id": "f3-spore-wind", "title": "포자 바람", "zones": [3], "path": "fungal-garden", "weight": 1, "theme": null,
     "variants": [
       { "id": "yellow", "phrase": "누런" },
       { "id": "glow", "phrase": "푸르게 빛나는" },
@@ -47,7 +47,7 @@
     }
   },
   {
-    "id": "f3-sleeping-gardener", "title": "잠든 정원사", "floors": [3], "path": "fungal-garden", "weight": 1, "theme": null, "exit": false,
+    "id": "f3-sleeping-gardener", "title": "잠든 정원사", "zones": [3], "path": "fungal-garden", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -72,7 +72,7 @@
     }
   },
   {
-    "id": "f3-three-mushrooms", "title": "세 가지 버섯", "floors": [3], "path": "fungal-garden", "weight": 1, "theme": null, "exit": false,
+    "id": "f3-three-mushrooms", "title": "세 가지 버섯", "zones": [3], "path": "fungal-garden", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -97,7 +97,7 @@
     }
   },
   {
-    "id": "f3-mushroom-corpse", "title": "버섯이 자란 시체", "floors": [3], "path": "fungal-garden", "weight": 1, "theme": null, "exit": false,
+    "id": "f3-mushroom-corpse", "title": "버섯이 자란 시체", "zones": [3], "path": "fungal-garden", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -117,7 +117,7 @@
     }
   },
   {
-    "id": "f3-upside-down-flowers", "title": "거꾸로 핀 꽃밭", "floors": [3], "path": "fungal-garden", "weight": 1, "theme": null, "exit": false,
+    "id": "f3-upside-down-flowers", "title": "거꾸로 핀 꽃밭", "zones": [3], "path": "fungal-garden", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -142,7 +142,7 @@
     }
   },
   {
-    "id": "f3-white-hyphae", "title": "흰 균사 길", "floors": [3], "path": "fungal-garden", "weight": 1, "theme": null, "exit": false,
+    "id": "f3-white-hyphae", "title": "흰 균사 길", "zones": [3], "path": "fungal-garden", "weight": 1, "theme": null,
     "variants": [
       { "id": "fluffy", "phrase": "눈송이처럼 포슬한" },
       { "id": "beat", "phrase": "맥박이 비치는" },
@@ -165,7 +165,7 @@
     }
   },
   {
-    "id": "f3-spore-dream", "title": "포자 속 꿈", "floors": [3], "path": "fungal-garden", "weight": 1, "theme": null, "exit": false,
+    "id": "f3-spore-dream", "title": "포자 속 꿈", "zones": [3], "path": "fungal-garden", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -203,7 +203,7 @@
     }
   },
   {
-    "id": "f3-mushroom-peddler", "title": "버섯 장수", "floors": [3], "path": "fungal-garden", "weight": 1, "theme": null, "exit": false,
+    "id": "f3-mushroom-peddler", "title": "버섯 장수", "zones": [3], "path": "fungal-garden", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -220,7 +220,7 @@
     }
   },
   {
-    "id": "f3-moss-armor", "title": "이끼 덮인 갑옷", "floors": [3], "path": "fungal-garden", "weight": 1, "theme": null, "exit": false,
+    "id": "f3-moss-armor", "title": "이끼 덮인 갑옷", "zones": [3], "path": "fungal-garden", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -245,7 +245,7 @@
     }
   },
   {
-    "id": "f3-glowing-pond", "title": "빛나는 연못", "floors": [3], "path": "fungal-garden", "weight": 1, "theme": null, "exit": false,
+    "id": "f3-glowing-pond", "title": "빛나는 연못", "zones": [3], "path": "fungal-garden", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {
@@ -263,7 +263,7 @@
     }
   },
   {
-    "id": "f3-garden-master", "title": "정원의 주인", "floors": [3], "path": "fungal-garden", "weight": 1, "theme": null, "exit": false,
+    "id": "f3-garden-master", "title": "정원의 주인", "zones": [3], "path": "fungal-garden", "weight": 1, "theme": null,
     "start": "a",
     "steps": {
       "a": {

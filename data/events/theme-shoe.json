@@ -1,6 +1,6 @@
 [
   {
-    "id": "t-shoe-prints", "title": "작은 발자국", "floors": [1, 2], "weight": 6, "theme": "shoe", "exit": false,
+    "id": "t-shoe-prints", "title": "작은 발자국", "zones": [1, 2], "weight": 6, "theme": "shoe",
     "start": "a",
     "steps": {
       "a": {
@@ -19,7 +19,7 @@
     }
   },
   {
-    "id": "t-shoe-barefoot", "title": "맨발의 그림자", "floors": [3], "weight": 6, "theme": "shoe", "exit": false,
+    "id": "t-shoe-barefoot", "title": "맨발의 그림자", "zones": [3], "weight": 6, "theme": "shoe",
     "start": "a",
     "steps": {
       "a": {
@@ -40,7 +40,7 @@
     }
   },
   {
-    "id": "t-shoe-heap", "title": "한 짝뿐인 신발 더미", "floors": [4, 5], "weight": 6, "theme": "shoe", "exit": false,
+    "id": "t-shoe-heap", "title": "한 짝뿐인 신발 더미", "zones": [4, 5], "weight": 6, "theme": "shoe",
     "start": "a",
     "steps": {
       "a": {

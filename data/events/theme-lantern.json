@@ -1,6 +1,6 @@
 [
   {
-    "id": "t-lantern-wick", "title": "꺼져 가는 심지", "floors": [1, 2], "weight": 6, "theme": "lantern", "exit": false,
+    "id": "t-lantern-wick", "title": "꺼져 가는 심지", "zones": [1, 2], "weight": 6, "theme": "lantern",
     "start": "a",
     "steps": {
       "a": {
@@ -29,7 +29,7 @@
     }
   },
   {
-    "id": "t-lantern-spinner", "title": "빛을 탐내는 어미", "floors": [3], "weight": 6, "theme": "lantern", "exit": false,
+    "id": "t-lantern-spinner", "title": "빛을 탐내는 어미", "zones": [3], "weight": 6, "theme": "lantern",
     "start": "a",
     "steps": {
       "a": {
@@ -51,7 +51,7 @@
     }
   },
   {
-    "id": "t-lantern-black-water", "title": "검은 물의 불빛", "floors": [4, 5], "weight": 6, "theme": "lantern", "exit": false,
+    "id": "t-lantern-black-water", "title": "검은 물의 불빛", "zones": [4, 5], "weight": 6, "theme": "lantern",
     "start": "a",
     "steps": {
       "a": {

@@ -34,7 +34,7 @@ test('finalizeRecord adds once', () => {
   const now = new Date('2026-11-11T00:00:00Z');
   const a = finalizeRecord(old, ended, now);
   assert.equal(a.records.length, 2);
-  assert.deepEqual(a.records[0], { first: ended.ended.first, last: ended.ended.last, end: 'giveup', floor: ended.floor, date: now.toISOString() });
+  assert.deepEqual(a.records[0], { first: ended.ended.first, last: ended.ended.last, end: 'giveup', floor: ended.floor, date: now.toISOString(), start: 1, gate: 0 });
   assert.equal(a.run.recorded, true);
   assert.equal(old.length, 1);
   assert.equal(ended.recorded, false);
@@ -67,7 +67,7 @@ test('resumeRun returns null for missing event', () => {
 });
 
 test('resumeRun returns null for wrong version', () => {
-  assert.equal(resumeRun(story, { ...roundTrip(run()), version: 5 }), null);
+  assert.equal(resumeRun(story, { ...roundTrip(run()), version: 4 }), null);
 });
 
 test('resumeRun refuses a version 3 save', () => { // 업데이트 전 저장: 새 판으로 시작하고 기록은 다른 파일이라 남는다
@@ -83,4 +83,17 @@ test('resumeRun returns null for malformed or dangling refs', () => {
     { ...r, at: { combat: { enemy: { id: 'nope' }, hp: 1, then: null, event: r.at.event, itemMenu: false } } },
     { ...r, at: { combat: { enemy: story.enemies['cave-rat'], hp: 1, then: 'gone', event: r.at.event, itemMenu: false } } },
   ]) assert.equal(resumeRun(story, bad), null, JSON.stringify(bad));
+});
+
+test('a record keeps start and gate', () => {
+  const r = { ...giveUp(story, run()), start: 21, gate: 30 };
+  const rec = finalizeRecord([], r, new Date('2026-11-11T00:00:00Z')).records[0];
+  assert.deepEqual([rec.start, rec.gate], [21, 30]);
+});
+
+test('old records count as gate 0', () => {
+  const { deepestGate } = require('../../src/engine/records');
+  assert.equal(deepestGate([]), 0);
+  assert.equal(deepestGate([{ floor: 3 }]), 0);
+  assert.equal(deepestGate([{ floor: 3 }, { floor: 9, gate: 20 }, { floor: 4, gate: 10 }]), 20);
 });
