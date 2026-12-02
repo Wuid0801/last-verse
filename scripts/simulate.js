@@ -1,4 +1,4 @@
-// 밸런스 확인용 시뮬레이션. 앱 없이 엔진 함수만 쓴다. 실행: node scripts/simulate.js [판 수=300]
+// 밸런스 확인용 시뮬레이션. 앱 없이 엔진 함수만 쓴다. 실행: node scripts/simulate.js [판 수=300] [보스 실험 판 수=400]
 // "주력 플레이": 직업의 가장 높은 능력치를 주력으로 정해 레벨업마다 올리고, 사건에서는 성공률이 가장 높은 판정을,
 // 전투에서는 공격(체력이 1/3 아래면 회복 아이템)을, 상점에서는 더 좋은 무기·방어구를 먼저 산다.
 // 설계 5.9·5.12의 합격 기준과 비교해 출력한다.
@@ -14,6 +14,8 @@ const { STAT_CAP } = require('../src/engine/growth');
 
 const story = loadStory(path.join(__dirname, '..', 'data'));
 const RUNS = Number(process.argv[2]) || 300;
+const BOSS_RUNS = Number(process.argv[3]) || 400; // 보스 실험(91층 표석 시작) 판 수: 생존 80~90%여도 보스 싸움 200판 이상이 나오게 넉넉히 잡는다
+const BOSS = story.events.find(e => e.boss); // 마지막 보스 사건(없으면 undefined)
 const STATS = ['str', 'agi', 'per', 'wil'];
 const ZONES = bottomZone(story);
 const TARGET = Object.fromEntries(Array.from({ length: ZONES }, (_, i) => [i + 1, [55, 65]])); // 주력 판정 성공률 목표(5.9: 구역마다 55~65)
@@ -109,7 +111,9 @@ function playRun(seed, classId, log, opt = {}) {
   let prevEvent = null;
   let lastEvent = null; // 죽기 직전에 있던 사건(싸움 중이면 그 싸움의 사건)
   let fight = null; // 지금 하는 싸움: 시작한 층과 지금까지 쓴 턴(아이템 메뉴 여닫기는 턴이 아니다)
+  const endFight = () => { if (fight.boss) boss.turns = fight.turns; else log.turns[zoneOf(fight.floor)].push(fight.turns); fight = null; }; // 보스 턴은 구역 평균 턴과 섞지 않는다
   const met = { early: false, late: false, follow: false };
+  let boss = null; // 보스 사건에 닿은 판의 기록: 이김, 싸움 턴, 닿은 가장 높은 단계(0부터), 한 방 죽음, 봉인·물건 갈래가 열렸나
   for (let n = 0; !run.ended && n < 3000; n++) {
     if (posOf(run.floor) === 1 && !reached.has(run.floor)) { reached.add(run.floor); cur = 0; log.levelAt[zoneOf(run.floor)].push(run.level); log.arrive[zoneOf(run.floor)] += 1; }
     if (run.at.shop && !run.at.shop.selling && posOf(run.floor) === 5 && !log.seenShop.has(`${seed}:${classId}:${run.floor}`)) { // 쉼터 앞
@@ -126,14 +130,22 @@ function playRun(seed, classId, log, opt = {}) {
       const ev = story.events.find(e => e.id === run.at.event);
       if (ev.theme && ev.theme === run.theme) { if (zoneOf(run.floor) <= 2) met.early = true; else if (zoneOf(run.floor) >= 4) met.late = true; }
       if (!ev.theme && !ev.gate && ev.requires && Object.keys(ev.requires).length) met.follow = true;
+      if (ev.boss && !boss) { boss = { fromTop: run.start === 1, turns: 0, phase: 0, oneShot: false, fought: false, sealSeen: false, itemSeen: false }; log.choices[zoneOf(run.floor)].push(cur); } // 싸움 뒤 end 단계로 돌아올 때 다시 만들지 않는다. 구역의 선택 수는 보스 사건 시작 앞까지 한 번만 센다
+    }
+    if (boss && run.at.event === BOSS.id && run.at.step === 'end') { // 엔딩 갈래에서 잠긴 갈래가 보이는지(숨긴 조건은 보이지 않는다)
+      const labels = viewOf(story, run).choices.map(c => c.label);
+      boss.sealSeen = labels.includes('봉인한다');
+      boss.itemSeen = labels.includes('지켜 온 것을 내민다');
     }
     prevEvent = run.at.event || null;
     lastEvent = run.at.event || (run.at.combat && run.at.combat.event) || lastEvent;
     const id = pickChoice(run, rng, main, log, opt.gate);
     let counts = true; // 싸움의 아이템 메뉴 여닫기는 턴도, 고른 횟수도 아니다
+    const hp0 = run.hp; // 이 라운드를 시작한 체력(한 방 죽음 검사용)
+    let label = null;
     if (run.at.combat) {
-      fight = fight || { floor: run.floor, turns: 0 };
-      const label = viewOf(story, run).choices.find(c => c.id === id).label;
+      fight = fight || { floor: run.floor, turns: 0, boss: !!BOSS && run.at.combat.event === BOSS.id };
+      label = viewOf(story, run).choices.find(c => c.id === id).label;
       if (label !== '아이템' && label !== '돌아간다') fight.turns += 1; else counts = false;
     }
     if (counts) cur += 1;
@@ -142,15 +154,21 @@ function playRun(seed, classId, log, opt = {}) {
       log.choices[zoneOf(run.floor)].push(cur);
     }
     run = choose(story, run, id);
-    if (fight && !run.at.combat) { log.turns[zoneOf(fight.floor)].push(fight.turns); fight = null; }
+    if (fight && fight.boss) { // 보스 싸움: 단계 도달과 한 방 죽음(설계 8장 3: 라운드를 최대 체력 60% 이상으로 시작, 방어를 골랐고, 그 라운드에 죽음)
+      boss.fought = true;
+      if (run.at.combat) boss.phase = Math.max(boss.phase, run.at.combat.phase || 0);
+      if (run.ended && run.ended.end === 'death' && label === '방어' && hp0 >= 0.6 * run.maxHp) boss.oneShot = true;
+    }
+    if (fight && !run.at.combat) endFight();
   }
-  if (fight) log.turns[zoneOf(fight.floor)].push(fight.turns); // 싸움 중에 죽은 판
+  if (fight) endFight(); // 싸움 중에 죽은 판
+  if (boss) boss.won = !!run.ended && run.ended.end === 'victory';
   if (met.early) log.themeEarly += 1;
   if (met.late) log.themeLate += 1;
   if (met.follow) log.follow += 1;
   if (run.ended && run.ended.end === 'death' && run.path && !(story.events.find(e => e.id === lastEvent) || {}).gate) log.pathDeath[run.path] = (log.pathDeath[run.path] || 0) + 1;
   log.ends[run.ended ? run.ended.end : 'stuck'] = (log.ends[run.ended ? run.ended.end : 'stuck'] || 0) + 1;
-  return { run, upAt };
+  return { run, upAt, boss };
 }
 
 // 5구역 전투 실험: 4구역을 마치고 5구역(41~49층)에 닿은 상태를 흉내 내, 체력을 가득 채우고 그 구역 적과 싸운다.
@@ -186,12 +204,14 @@ const makeLog = () => {
 const log = makeLog();
 const classes = Object.keys(story.classes);
 const lastBags = {};
+const bossFromOne = []; // 1층부터 내려간 판의 보스 기록
 const epiCount = [0, 0, 0, 0]; // 후일담 줄 수별 판 수
 const epiShown = Object.fromEntries(story.epilogues.map(e => [e.id, 0])); // 줄마다 나온 판 수
 // 구역 표: 1층에서 시작해 문마다 내려간다(맨 밑 문은 올라간다뿐)
 for (let i = 0; i < RUNS; i++) {
   const classId = classes[i % classes.length];
-  const { run } = playRun(i + 1, classId, log, { gate: 'down' });
+  const { run, boss } = playRun(i + 1, classId, log, { gate: 'down' });
+  if (boss) bossFromOne.push(boss);
   const lines = (run.ended && run.ended.epilogue) || [];
   epiCount[lines.length] += 1;
   for (const e of story.epilogues) if (lines.includes(fillTemplate(e.text, varsOf(story, run), TEMPLATE_FALLBACKS))) epiShown[e.id] += 1;
@@ -211,24 +231,46 @@ for (let z = 1; z <= ZONES; z++) {
   console.log(`${z}구역(${(z - 1) * ZONE_SIZE + 1}~${z * ZONE_SIZE}층) | ${String(log.arrive[z]).padStart(4)} | ${avg(log.levelAt[z]).toFixed(1).padStart(8)} | ${pct(m)}${flag(m, TARGET[z])} | ${pct(o)}${flag(o, OFF[z])} | ${Number.isNaN(gold) ? '   -' : gold.toFixed(1).padStart(6)} | ${avg(log.turns[z]).toFixed(1)} | ${Number.isNaN(ch) ? '-' : ch.toFixed(1)}${chFlag} (${log.choices[z].length}) | ${z < ZONES ? usefulPrice(z) : '-'}`);
 }
 console.log('끝난 방식:', JSON.stringify(log.ends));
-console.log(`처음부터 ${ZONES * ZONE_SIZE}층(${ZONES}구역 문)까지 한 번에 간 비율: ${pct(100 * (log.ends.escape || 0) / RUNS)} (${log.ends.escape || 0}/${RUNS})`);
+console.log(`처음부터 ${ZONES * ZONE_SIZE}층까지 가 끝낸 비율: ${pct(100 * (log.ends.victory || 0) / RUNS)} (${log.ends.victory || 0}/${RUNS})`);
 
 // 구역 생존 실험(5.9): 그 구역에 들어서서 문에서 올라간다를 고르면 산 것. 1구역은 1층 시작, 나머지는 그 구역 표석 시작.
 const survival = [];
+const bossFrom91 = []; // 맨 밑 구역은 91층 표석 시작(BOSS_RUNS판)의 보스 기록을 모은다
+let zoneLab = null;
 for (let z = 1; z <= ZONES; z++) {
+  const runs = z === ZONES && BOSS ? BOSS_RUNS : RUNS;
   const per = {};
   for (const c of classes) per[c] = { up: 0, n: 0 };
   const lab = makeLog();
-  for (let i = 0; i < RUNS; i++) {
+  for (let i = 0; i < runs; i++) {
     const classId = classes[i % classes.length];
-    const { upAt } = playRun(i + 1, classId, lab, { waypoint: (z - 1) * ZONE_SIZE, gate: 'up' });
+    const { upAt, boss } = playRun(i + 1, classId, lab, { waypoint: (z - 1) * ZONE_SIZE, gate: 'up' });
     per[classId].n += 1;
-    if (upAt === z) per[classId].up += 1;
+    if (z === ZONES && BOSS) { if (boss) { bossFrom91.push(boss); per[classId].up += 1; } } // 맨 밑 구역은 문이 없다: 보스 앞에 닿으면 산 것
+    else if (upAt === z) per[classId].up += 1;
   }
+  if (z === ZONES) zoneLab = lab;
   const all = classes.reduce((a, c) => a + per[c].up, 0);
-  survival.push(100 * all / RUNS);
-  const ok = 100 * all / RUNS >= 80 && 100 * all / RUNS <= 90 ? ' ✓' : ' ✗'; // 목표 80~90%(통제자 결정 2026-12-01)
-  console.log(`${z}구역 생존(${z === 1 ? '1층' : `${(z - 1) * ZONE_SIZE + 1}층`} 시작, 문에서 올라간다): 전체 ${pct(100 * all / RUNS)}${ok} · ${classes.map(c => `${story.classes[c].name} ${pct(100 * per[c].up / per[c].n)}`).join(' · ')}`);
+  survival.push(100 * all / runs);
+  const ok = 100 * all / runs >= 80 && 100 * all / runs <= 90 ? ' ✓' : ' ✗'; // 목표 80~90%(통제자 결정 2026-12-01)
+  console.log(`${z}구역 생존(${z === 1 ? '1층' : `${(z - 1) * ZONE_SIZE + 1}층`} 시작, ${z === ZONES && BOSS ? '보스 앞까지' : '문에서 올라간다'}, ${runs}판): 전체 ${pct(100 * all / runs)}${ok} · ${classes.map(c => `${story.classes[c].name} ${pct(100 * per[c].up / per[c].n)}`).join(' · ')}`);
+}
+if (BOSS) {
+  const rate = (xs, f) => (xs.length ? 100 * xs.filter(f).length / xs.length : NaN);
+  const n91 = bossFrom91.length;
+  const fights = [...bossFrom91, ...bossFromOne].filter(b => b.fought);
+  console.log(`10구역 고른 횟수(91층 갈림길부터 보스 사건 앞까지): ${avg(zoneLab.choices[ZONES]).toFixed(1)} (${zoneLab.choices[ZONES].length}판, 목표 ${CHOICE_GOAL.join('~')})`);
+  console.log(`보스 실험: 91층 표석 시작 ${BOSS_RUNS}판 중 100층 도착 ${n91} · 1층부터 ${RUNS}판 중 도착 ${bossFromOne.length} · 보스 싸움 ${fights.length}판 (목표 200판 이상${fights.length >= 200 ? ' ✓' : ' ✗'})`);
+  const win91 = rate(bossFrom91, b => b.won);
+  console.log(`보스 승률(분모 100층 도착): 91층 시작 ${pct(win91)}${win91 >= 60 && win91 <= 75 ? ' ✓' : ' ✗'} (${bossFrom91.filter(b => b.won).length}/${n91}, 목표 60~75%) · 1층부터 ${pct(rate(bossFromOne, b => b.won))} (${bossFromOne.filter(b => b.won).length}/${bossFromOne.length}, 보고만)`);
+  const fightTurns = xs => avg(xs.filter(b => b.fought).map(b => b.turns));
+  console.log(`보스 싸움 평균 턴(이긴 판·진 판 모두): 91층 시작 ${fightTurns(bossFrom91).toFixed(1)} · 1층부터 ${fightTurns(bossFromOne).toFixed(1)}`);
+  const reach = xs => [0, 1, 2].map(p => `${p + 1}단계 ${pct(rate(xs.filter(b => b.fought), b => b.phase >= p))}`).join(' · ');
+  console.log(`보스 단계 도달률: 91층 시작 ${reach(bossFrom91)} · 1층부터 ${reach(bossFromOne)}`);
+  const oneShots = fights.filter(b => b.oneShot).length;
+  console.log(`한 방 죽음(라운드를 최대 체력 60% 이상으로 시작, 방어를 고르고 그 라운드에 죽음): ${oneShots}/${fights.length}판 (목표 0${oneShots === 0 ? ' ✓' : ' ✗'})`);
+  const winners = bossFromOne.filter(b => b.won);
+  console.log(`1층부터 이긴 ${winners.length}판 중 봉인한다가 보인 판 ${pct(rate(winners, b => b.sealSeen))} · 지켜 온 것을 내민다가 보인 판 ${pct(rate(winners, b => b.itemSeen))} (보고만)`);
 }
 console.log(`구역 생존 한 줄: ${survival.map((x, i) => `${i + 1}구역 ${x.toFixed(0)}%`).join(' · ')}`);
 console.log(`구역마다 고른 횟수 한 줄: ${Array.from({ length: ZONES }, (_, i) => `${i + 1}구역 ${avg(log.choices[i + 1]).toFixed(1)}`).join(' · ')} (목표 ${CHOICE_GOAL.join('~')})`);

@@ -34,5 +34,17 @@
     "end": "giveup",
     "kept": false,
     "text": "{주제 물건:을/를} 두고 돌아섰다. 지하 {층}층이 마지막 기억이다."
+  },
+  {
+    "theme": "lantern",
+    "end": "victory",
+    "kept": true,
+    "text": "등불이 끝까지 타올랐다. 어둠은 더 없었다."
+  },
+  {
+    "theme": "lantern",
+    "end": "victory",
+    "kept": false,
+    "text": "손잡이만 남았지만, 끝낸 것은 끝낸 것이다."
   }
 ]

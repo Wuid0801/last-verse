@@ -62,7 +62,8 @@ function loadStory(dir) {
 const isPlain = (e) => !e.theme && !e.gate && !hasRequires(e.requires);
 function hasRequires(r) {
   return !!r && ((r.flags || []).length > 0 || (r.notFlags || []).length > 0
-    || (r.items || []).length > 0 || Object.keys(r.stats || {}).length > 0 || r.gold > 0 || r.fromTop !== undefined);
+    || (r.items || []).length > 0 || Object.keys(r.stats || {}).length > 0 || r.gold > 0 || r.fromTop !== undefined
+    || (r.anyFlags || []).length > 0 || r.themeKept !== undefined);
 }
 
 function validateStory(story) {
@@ -83,6 +84,8 @@ function validateStory(story) {
     for (const id of r.items || []) if (!hasItem(id)) err(`${where}: 없는 아이템 '${id}' (requires)`);
     for (const k of Object.keys(r.stats || {})) if (!STATS.includes(k)) err(`${where}: 알 수 없는 능력치 '${k}' (requires)`);
     if (r.fromTop !== undefined && r.fromTop !== true) err(`${where}: fromTop은 true만 쓴다 (requires)`);
+    if (r.themeKept !== undefined && r.themeKept !== true) err(`${where}: themeKept는 true만 쓴다 (requires)`);
+    if (r.anyFlags !== undefined && !(Array.isArray(r.anyFlags) && r.anyFlags.length && r.anyFlags.every(f => typeof f === 'string'))) err(`${where}: anyFlags는 비지 않은 글 배열 (requires)`);
     if (r.gold !== undefined && !(Number.isInteger(r.gold) && r.gold >= 0)) err(`${where}: 잘못된 금화 조건 'gold: ${r.gold}' (requires)`);
   };
 
@@ -161,6 +164,18 @@ function validateStory(story) {
     if (!count(e.gold)) err(`enemies ${e.id}: 금화 gold가 없다`);
     if (e.noFlee !== undefined && typeof e.noFlee !== 'boolean') err(`enemies ${e.id}: noFlee는 true/false`);
     for (const id of e.traits || []) if (!story.traits[id]) err(`enemies ${e.id}: 없는 특징 '${id}'`);
+    if (e.phases !== undefined) { // 보스 단계: 체력이 below × 최대 체력 미만이면 traits로 바뀐다
+      if (!Array.isArray(e.phases) || !e.phases.length) err(`enemies ${e.id}: phases는 비어 있지 않은 배열`);
+      else e.phases.forEach((p, i) => {
+        const at = `enemies ${e.id}: phases[${i}]`;
+        if (!p || typeof p !== 'object') return void err(`${at}: 단계는 { below, traits, text } 객체`);
+        if (typeof p.below !== 'number' || !(p.below > 0 && p.below < 1)) err(`${at}: below는 0보다 크고 1보다 작은 수 ('${p.below}')`);
+        else if (i > 0 && !(p.below < (e.phases[i - 1] || {}).below)) err(`${at}: below는 앞 단계보다 작아야 한다(내림차순)`);
+        if (!Array.isArray(p.traits)) err(`${at}: traits는 특징 id 목록`);
+        else for (const id of p.traits) if (!story.traits[id]) err(`${at}: 없는 특징 '${id}'`);
+        if (typeof p.text !== 'string' || !p.text) err(`${at}: text(글)가 없다`);
+      });
+    }
   }
 
   // 사건 변주: 사건이 쓰는 '$foe'·'$item'·'$gold'·{변주}를 모든 변주가 채워야 하고, 변주 없는 사건은 쓸 수 없다.
@@ -194,7 +209,7 @@ function validateStory(story) {
 
   const setFlags = new Set(story.events.flatMap(e => JSON.stringify(e).match(/"setFlag":"[^"]*"/g) || []).map(m => m.slice(11, -1)));
   const checkFlags = (where, r) => {
-    for (const f of [...(r?.flags || []), ...(r?.notFlags || [])]) if (!setFlags.has(f)) err(`${where}: 어떤 사건도 세우지 않는 표시 '${f}'`);
+    for (const f of [...(r?.flags || []), ...(r?.notFlags || []), ...(Array.isArray(r?.anyFlags) ? r.anyFlags : [])]) if (!setFlags.has(f)) err(`${where}: 어떤 사건도 세우지 않는 표시 '${f}'`);
   };
 
   const zonesOf = p => (Array.isArray(p.zones) ? p.zones : []);
@@ -225,6 +240,8 @@ function validateStory(story) {
     if (!Array.isArray(ev.zones) || !ev.zones.length || ev.zones.some(badZone)) err(`event ${ev.id}: zones는 1 이상의 정수 배열이어야 한다`);
     checkRequires(`event ${ev.id}`, ev.requires);
     checkFlags(`event ${ev.id}`, ev.requires);
+    if (ev.boss !== undefined && ev.boss !== true) err(`event ${ev.id}: boss는 true만 쓴다`);
+    if (ev.boss && !ev.gate) err(`event ${ev.id}: 보스 사건은 gate: true여야 한다`);
     if (ev.theme && !story.openings.some(o => o.theme === ev.theme)) err(`event ${ev.id}: 첫 문장에 없는 주제 '${ev.theme}'`);
     const evPath = story.paths.find(p => p.id === ev.path);
     // 후속 사건(사건에 requires가 붙은 것)은 앞선 선택을 받으므로 주제·문 사건처럼 어느 길에서나 나온다.
@@ -237,13 +254,16 @@ function validateStory(story) {
     const ends = new Set(); // steps with some path to the event's end
     const edges = [];       // [stepId, nextStepId]
     const checkNext = (where, from, next) => {
-      if (next === null || next === undefined) return ends.add(from);
+      if (next === null || next === undefined) {
+        if (ev.boss) err(`${where}: 보스 사건은 next: null로 끝날 수 없다`);
+        return ends.add(from);
+      }
       if (typeof next === 'string') {
         if (!steps[next]) err(`${where}: 없는 step '${next}'`);
         return edges.push([from, next]);
       }
-      if (next.end) { // 판은 문에서 끝난다. 사건 안에서는 끝내지 않는다
-        err(`${where}: 사건 안에서 판을 끝낼 수 없다 (end '${next.end}')`);
+      if (next.end) { // 판은 문에서 끝나지만, 보스 사건만 승리로 끝낼 수 있다
+        if (!ev.boss || next.end !== 'victory') err(`${where}: 사건 안에서 판을 끝낼 수 없다 (end '${next.end}')`);
         return ends.add(from);
       }
       if (next.combat) {
@@ -293,6 +313,10 @@ function validateStory(story) {
     checkVariants(ev);
   }
 
+  // 마지막 구역이 10이면 보스 사건이 정확히 하나. 더 얕은 이야기(픽스처)에는 요구하지 않는다.
+  const bosses = story.events.filter(e => e.boss).length;
+  if (bottom === 10 && bosses !== 1) err(`보스 사건이 정확히 하나여야 한다 (${bosses}개)`);
+
   // 구역마다 길과 문 사건이 있어야 하고, 길마다 갈림길 한 번에 쓸 사건을 겹치지 않고 채울 수 있어야 한다.
   for (let z = 1; z <= bottom; z++) {
     const paths = story.paths.filter(p => zonesOf(p).includes(z));
@@ -315,7 +339,8 @@ function validateStory(story) {
   }
   story.endings.forEach((e, n) => checkText(`ending ${n + 1} (${e.theme}/${e.end})`, e.text));
   const { EPILOGUE_SLOTS, WHEN_KEYS } = require('./epilogue');
-  const ENDS = ['death', 'escape', 'giveup'];
+  const ENDS = ['death', 'escape', 'giveup', 'victory'];
+  const playedEnds = bosses ? ENDS : ENDS.filter(x => x !== 'victory'); // 승리 글은 보스 사건이 있을 때만 요구한다
   const epIds = new Set();
   for (const e of story.epilogues || []) {
     const at = `epilogue ${e.id}`;
@@ -335,7 +360,7 @@ function validateStory(story) {
     for (const k of ['flags', 'notFlags']) if (w[k] !== undefined && !Array.isArray(w[k])) err(`${at}: ${k}는 배열`);
     checkFlags(at, { flags: Array.isArray(w.flags) ? w.flags : [], notFlags: Array.isArray(w.notFlags) ? w.notFlags : [] });
   }
-  for (const end of ENDS) {
+  for (const end of playedEnds) {
     // 조건 없는 기본 줄: 어떤 판이든 그날 자리는 비지 않는다
     const base = (story.epilogues || []).some(e => e.slot === '그날' && Object.keys(e.when || {}).every(k => k === 'end') && (!(e.when || {}).end || e.when.end.includes(end)));
     if (!base) err(`epilogue: ${end}에 기본 그날 줄이 없다`);
@@ -346,7 +371,7 @@ function validateStory(story) {
     else list.forEach((t, n) => checkText(`lines ${kind} ${n + 1}`, t));
   }
   for (const theme of themes) {
-    for (const end of ['death', 'escape', 'giveup']) {
+    for (const end of playedEnds) {
       for (const kept of [true, false]) {
         if (!story.endings.some(e => e.theme === theme && e.end === end && e.kept === kept)) err(`ending: ${theme} ${end} kept=${kept} 가 없다`);
       }

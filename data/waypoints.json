@@ -6,5 +6,6 @@
   { "gate": 50, "level": 6, "gold": 28 },
   { "gate": 60, "level": 7, "gold": 30 },
   { "gate": 70, "level": 8, "gold": 32 },
-  { "gate": 80, "level": 10, "gold": 36 }
+  { "gate": 80, "level": 10, "gold": 36 },
+  { "gate": 90, "level": 11, "gold": 38 }
 ]

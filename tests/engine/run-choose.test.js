@@ -166,7 +166,7 @@ test('no sheet before the class pick or after the run ends', () => {
 
 test('combat next enters combat with lastFoe set', () => {
   const out = choose(story, inEvent('f1-rats'), '1');
-  assert.deepEqual(out.at.combat, { enemy: story.enemies['cave-rat'], hp: 5, then: null, event: 'f1-rats', itemMenu: false, firstTurn: true, foeStatus: {}, meStatus: {}, cooldown: 0, aim: 0, heavy: null });
+  assert.deepEqual(out.at.combat, { enemy: story.enemies['cave-rat'], hp: 5, then: null, event: 'f1-rats', itemMenu: false, firstTurn: true, foeStatus: {}, meStatus: {}, cooldown: 0, aim: 0, heavy: null, phase: 0, rest: false });
   assert.equal(out.lastFoe, 'cave-rat');
   assert.equal(out.transcript.at(-1).text, '굴쥐 떼가 앞을 막는다.');
 });
@@ -211,4 +211,23 @@ test('fromTop choices are hidden for a deep start and open for a run from floor 
   assert.ok(labels(at({ start: 1 })).includes('처음부터 온 자의 길'));
   assert.ok(!labels(at({ start: 21 })).includes('처음부터 온 자의 길'));
   assert.ok(!viewOf(s, at({ start: 21 })).locked.some(c => c.label === '처음부터 온 자의 길'));
+});
+
+test('victory ends the run with a victory ending and record', () => {
+  const r = choose(story, inEvent('f10-boss-test', { floor: 100 }), '1');
+  assert.deepEqual([r.ended.end, r.at, r.flags.includes('boss-ended')], ['victory', { done: true }, true]);
+  assert.equal(r.ended.last, '등불이 끝까지 타올랐다. 어둠은 더 없었다.');
+  assert.ok(r.ended.epilogue.includes('그날 끝은 끝났다.'));
+  const { records } = require('../../src/engine/records').finalizeRecord([], r, new Date(0));
+  assert.equal(records[0].end, 'victory');
+});
+
+test('anyFlags and themeKept choices are hidden when unmet', () => {
+  const boss = over => inEvent('f10-boss-test', { floor: 100, ...over });
+  const labels = r => viewOf(story, r).choices.map(c => c.label);
+  assert.deepEqual(labels(boss()), ['끝낸다', '지켜 온 것을 내민다', '가방 보기']);
+  assert.ok(labels(boss({ flags: ['prayed'] })).includes('봉인한다'));
+  assert.ok(!labels(boss({ flags: ['prayed'], start: 11 })).includes('봉인한다')); // fromTop도 같이 요구한다
+  assert.ok(!labels(boss({ themeItemKept: false })).includes('지켜 온 것을 내민다'));
+  assert.deepEqual(viewOf(story, boss({ themeItemKept: false, start: 11 })).locked, []);
 });

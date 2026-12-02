@@ -42,9 +42,9 @@
   { "id": "dream-soldier", "name": "꿈꾸는 병사", "hp": 22, "defense": 13, "attack": { "dc": 14, "damage": 6 }, "xp": 22, "gold": 11, "traits": ["swift", "rending-claws"] },
   { "id": "hanging-gardener", "name": "매달린 정원사", "hp": 20, "defense": 12, "attack": { "dc": 13, "damage": 5 }, "xp": 22, "gold": 11, "traits": ["regrowth", "venom-sting"] },
   { "id": "fruit-wraith", "name": "열매 귀신", "hp": 22, "defense": 14, "attack": { "dc": 15, "damage": 6 }, "xp": 22, "gold": 11, "traits": ["toll", "tight-coil"] },
-  { "id": "tide-walker", "name": "물결 걷는 자", "hp": 20, "defense": 12, "attack": { "dc": 13, "damage": 5 }, "xp": 25, "gold": 12, "traits": ["entangle"] },
-  { "id": "tide-wretch", "name": "검은 물가의 허기", "hp": 21, "defense": 13, "attack": { "dc": 14, "damage": 5 }, "xp": 25, "gold": 12, "traits": ["venom-sting", "clinging"] },
-  { "id": "ash-scribe", "name": "재의 필경사", "hp": 20, "defense": 13, "attack": { "dc": 14, "damage": 6 }, "xp": 25, "gold": 12, "traits": ["toll", "swift"] },
+  { "id": "tide-walker", "name": "물결 걷는 자", "hp": 22, "defense": 13, "attack": { "dc": 14, "damage": 6 }, "xp": 25, "gold": 12, "traits": ["entangle"] },
+  { "id": "tide-wretch", "name": "검은 물가의 허기", "hp": 22, "defense": 13, "attack": { "dc": 14, "damage": 6 }, "xp": 25, "gold": 12, "traits": ["venom-sting", "clinging"] },
+  { "id": "ash-scribe", "name": "재의 필경사", "hp": 22, "defense": 13, "attack": { "dc": 14, "damage": 6 }, "xp": 25, "gold": 12, "traits": ["toll", "swift"] },
   { "id": "name-burner", "name": "이름 태우는 자", "hp": 22, "defense": 14, "attack": { "dc": 15, "damage": 6 }, "xp": 25, "gold": 12, "traits": ["deep-claws", "tight-coil"] },
   { "id": "empty-retainer", "name": "빈 시종", "hp": 24, "defense": 15, "attack": { "dc": 16, "damage": 6 }, "xp": 25, "gold": 12, "traits": ["hard-hide", "big-blow"] },
   { "id": "salt-keeper", "name": "소금 문지기", "hp": 26, "defense": 15, "attack": { "dc": 15, "damage": 7 }, "xp": 33, "gold": 17, "traits": ["big-blow", "tight-coil"], "noFlee": true },
@@ -62,5 +62,16 @@
   { "id": "erased-mourner", "name": "지워진 곡꾼", "hp": 20, "defense": 13, "attack": { "dc": 14, "damage": 6 }, "xp": 31, "gold": 14, "traits": ["toll", "tight-coil"] },
   { "id": "stair-sentinel", "name": "계단 파수꾼", "hp": 24, "defense": 15, "attack": { "dc": 16, "damage": 6 }, "xp": 31, "gold": 14, "traits": ["big-blow", "heavy-crush"] },
   { "id": "climbing-penitent", "name": "기어오르는 참회자", "hp": 22, "defense": 14, "attack": { "dc": 14, "damage": 6 }, "xp": 31, "gold": 14, "traits": ["regrowth", "clinging"] },
-  { "id": "stair-keeper", "name": "왕좌 아래 문지기", "hp": 26, "defense": 16, "attack": { "dc": 16, "damage": 6 }, "xp": 47, "gold": 21, "traits": ["hard-hide", "big-blow"], "noFlee": true }
+  { "id": "stair-keeper", "name": "왕좌 아래 문지기", "hp": 26, "defense": 16, "attack": { "dc": 16, "damage": 6 }, "xp": 47, "gold": 21, "traits": ["hard-hide", "big-blow"], "noFlee": true },
+  { "id": "petal-warden", "name": "꽃잎지기", "hp": 24, "defense": 14, "attack": { "dc": 15, "damage": 6 }, "xp": 34, "gold": 15, "traits": ["regrowth", "venom-sting"] },
+  { "id": "ever-bloom", "name": "시들지 않는 것", "hp": 26, "defense": 15, "attack": { "dc": 16, "damage": 6 }, "xp": 34, "gold": 15, "traits": ["hard-hide", "faint-venom"] },
+  { "id": "hour-reaver", "name": "거꾸로 도는 자", "hp": 22, "defense": 14, "attack": { "dc": 16, "damage": 7 }, "xp": 34, "gold": 15, "traits": ["swift", "rending-claws"] },
+  { "id": "unspooled-clock", "name": "풀려 버린 시계", "hp": 25, "defense": 16, "attack": { "dc": 15, "damage": 6 }, "xp": 34, "gold": 15, "traits": ["toll", "tight-coil"] },
+  { "id": "name-herald", "name": "이름 부르는 자", "hp": 24, "defense": 15, "attack": { "dc": 16, "damage": 7 }, "xp": 34, "gold": 15, "traits": ["big-blow", "deep-claws"] },
+  { "id": "hall-sentinel", "name": "회랑 파수꾼", "hp": 28, "defense": 16, "attack": { "dc": 17, "damage": 7 }, "xp": 34, "gold": 15, "traits": ["hard-hide", "heavy-crush"] },
+  { "id": "the-ender", "name": "끝맺는 자", "hp": 72, "defense": 17, "attack": { "dc": 18, "damage": 6 }, "xp": 0, "gold": 0, "traits": ["swift"], "noFlee": true,
+    "phases": [
+      { "below": 0.7, "traits": ["hard-hide", "slow-blow"], "text": "왕좌에서 일어선다" },
+      { "below": 0.35, "traits": ["quick-blow", "crushing"], "text": "내 마지막 문장을 쓰기 시작한다" }
+    ] }
 ]

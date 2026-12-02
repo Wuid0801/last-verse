@@ -10,5 +10,39 @@
     },
     "xp": 3,
     "gold": 2
+  },
+  {
+    "id": "the-warden",
+    "name": "파수꾼",
+    "hp": 20,
+    "defense": 10,
+    "attack": {
+      "dc": 11,
+      "damage": 2
+    },
+    "xp": 3,
+    "gold": 2,
+    "noFlee": true,
+    "traits": [
+      "swift"
+    ],
+    "phases": [
+      {
+        "below": 0.7,
+        "traits": [
+          "hard-hide",
+          "big-blow"
+        ],
+        "text": "파수꾼이 갑옷을 굳힌다."
+      },
+      {
+        "below": 0.35,
+        "traits": [
+          "big-blow",
+          "venom-fang"
+        ],
+        "text": "파수꾼의 숨이 거칠어진다."
+      }
+    ]
   }
 ]

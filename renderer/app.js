@@ -1,6 +1,6 @@
 // renderer/app.js — 메인이 보낸 View를 그리고, 키·클릭을 메인에 보낸다. 게임 규칙은 여기 없다.
 const $ = (id) => document.getElementById(id);
-const END_NAMES = { death: '죽음', escape: '귀환', giveup: '포기' };
+const END_NAMES = { death: '죽음', escape: '귀환', giveup: '포기', victory: '승리' };
 
 let covered = false; // 덮개가 떠 있는 동안(숨기는 중·숨긴 뒤) 입력은 무시한다
 let busy = false;    // 답이 오기 전의 연타는 버린다 — 다음 선택지에 같은 번호가 있으면 원치 않게 골라진다

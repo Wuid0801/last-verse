@@ -32,11 +32,11 @@ test('general items: 20+, weapons 6+, consumables 6+, keys 3+', () => {
   for (const c of of('consumable')) assert.ok(c.cure ? c.heal === undefined || between(c.heal, 1, 20) : between(c.heal, 1, 20), c.id); // 해독약·붕대는 cure가 있다
 });
 
-test('enemies: 15+, numbers in range, difficulty spread over zones 1-9', () => {
-  const es = Object.values(story.enemies);
+test('enemies: 15+, numbers in range, difficulty spread over zones 1-10', () => {
+  const es = Object.values(story.enemies).filter(e => !e.phases); // 보스(단계가 있는 적)는 따로 본다(boss event shape)
   assert.ok(es.length >= 15, `enemies ${es.length}`);
   for (const e of es) {
-    assert.ok(between(e.hp, 4, 30) && between(e.defense, 9, 16) && between(e.attack.dc, 10, 16)
+    assert.ok(between(e.hp, 4, 30) && between(e.defense, 9, 16) && between(e.attack.dc, 10, 17)
       && between(e.attack.damage, 1, 20), e.id);
   }
   // Evenly spread: every fifth of the hp range has at least 2 enemies, and defense/dc reach both ends.
@@ -46,7 +46,7 @@ test('enemies: 15+, numbers in range, difficulty spread over zones 1-9', () => {
   const defs = es.map(e => e.defense);
   const dcs = es.map(e => e.attack.dc);
   assert.deepEqual([Math.min(...defs), Math.max(...defs)], [9, 16]);
-  assert.deepEqual([Math.min(...dcs), Math.max(...dcs)], [10, 16]);
+  assert.deepEqual([Math.min(...dcs), Math.max(...dcs)], [10, 17]); // 10구역 회랑 파수꾼이 17
 });
 
 test('openings: 12 distinct themes, each with a first sentence and its own theme item', () => {
@@ -161,7 +161,7 @@ test('events: a choice that spends gold requires at least that much gold', () =>
 // Floors 4-5 general events and exit events (no theme events here).
 const deep = story.events.filter(e => !e.theme && e.zones.length && e.zones.every(f => f >= 4));
 const exits = story.events.filter(e => e.gate);
-const DEEP_DC = { 4: [13, 16], 5: [14, 17], 6: [15, 17], 7: [16, 18], 8: [16, 18], 9: [17, 19] };
+const DEEP_DC = { 4: [13, 16], 5: [14, 17], 6: [15, 17], 7: [16, 18], 8: [16, 18], 9: [17, 19], 10: [18, 20] };
 
 test('events floors 4-5: 12+ plain per floor, 3+ exit events on floor 5, 60+ general events in all', () => {
   const plain = e => !e.gate && !flagsOf(e.requires).length && !(e.requires?.items || []).length
@@ -176,7 +176,7 @@ test('events floors 4-5: 12+ plain per floor, 3+ exit events on floor 5, 60+ gen
 });
 
 test('gate events: no event-level requires, an end to the event, no theme-object variable', () => {
-  for (const e of exits) {
+  for (const e of exits.filter(x => !x.boss)) { // 보스 사건은 문 선택으로 끝나지 않고 승리로 끝난다(boss event shape)
     assert.ok(!e.requires, `${e.id}: an exit must always be drawable`);
     const nexts = outcomesOf(e).map(o => o.next);
     assert.ok(nexts.some(n => n === null), `${e.id}: no way to end the event`); // 판은 문 선택이 끝낸다
@@ -207,7 +207,7 @@ test('events zones 4-7: title, 2-4 choices per step with one open to all, floor 
 
 // Theme-object events: the only place the run's theme lives.
 const themed = story.events.filter(e => e.theme);
-const ALL_DC = { 1: [10, 13], 2: [11, 14], 3: [12, 15], 4: [13, 16], 5: [14, 17], 6: [15, 17], 7: [16, 18], 8: [16, 19], 9: [16, 19] }; // 주제 사건은 8·9구역 모두 16~19
+const ALL_DC = { 1: [10, 13], 2: [11, 14], 3: [12, 15], 4: [13, 16], 5: [14, 17], 6: [15, 17], 7: [16, 18], 8: [16, 19], 9: [16, 19], 10: [18, 20] }; // 주제 사건은 8·9구역 모두 16~19
 const losesIt = o => (o.effects || []).some(x => x.loseThemeItem);
 
 test('theme events: 3+ per theme, each theme can lose its object and open a choice with it, zones 1-5 even, plus one deep zone (6-9)', () => {
@@ -366,7 +366,7 @@ test('every path can fill its floor without repeats, and the data passes validat
 });
 
 const BASE = require('./stage-baseline.json');
-const STAGE_PATHS = ['rain-culvert', 'root-hollow', 'dead-market', 'kiln-row', 'grave-lane', 'dead-shaft', 'chain-hall', 'tallow-road', 'fungal-garden', 'frost-hall', 'sunken-spire', 'mourning-gallery', 'stone-gut', 'drowned-way', 'rust-hunt', 'pale-pasture', 'bone-court', 'salt-cathedral', 'sleeping-barracks', 'hanging-orchard', 'starless-shore', 'ash-archive', 'hollow-throne-road', 'bleeding-vein', 'still-pool', 'headless-abbey', 'painted-sky', 'grave-of-names', 'last-stair']; // 길 하나를 다 채울 때마다 그 길 id를 더한다(설계 5.1·5.2)
+const STAGE_PATHS = ['rain-culvert', 'root-hollow', 'dead-market', 'kiln-row', 'grave-lane', 'dead-shaft', 'chain-hall', 'tallow-road', 'fungal-garden', 'frost-hall', 'sunken-spire', 'mourning-gallery', 'stone-gut', 'drowned-way', 'rust-hunt', 'pale-pasture', 'bone-court', 'salt-cathedral', 'sleeping-barracks', 'hanging-orchard', 'starless-shore', 'ash-archive', 'hollow-throne-road', 'bleeding-vein', 'still-pool', 'headless-abbey', 'painted-sky', 'grave-of-names', 'last-stair', 'unrotting-garden', 'backward-hours', 'throne-hall']; // 길 하나를 다 채울 때마다 그 길 id를 더한다(설계 5.1·5.2)
 
 test('existing ids are kept', () => {
   for (const id of BASE.events) assert.ok(story.events.some(e => e.id === id), id);
@@ -420,20 +420,20 @@ for (const pathId of STAGE_PATHS) test(`stage ${pathId}: shape rules (design 5.2
 });
 
 test('new enemies stay inside their floor band', () => {
-  const BAND = { 7: [4, 8, 9, 12, 10, 12, 2, 4], 10: [9, 12, 10, 13, 11, 13, 2, 3], 13: [14, 19, 10, 13, 11, 14, 4, 5], 16: [20, 24, 12, 14, 12, 15, 5, 5], 19: [18, 30, 12, 16, 12, 16, 5, 7], 22: [20, 26, 12, 15, 13, 15, 5, 6], 25: [20, 24, 12, 15, 13, 16, 5, 6], 28: [20, 25, 13, 15, 13, 16, 6, 6], 31: [20, 25, 13, 15, 13, 16, 6, 6] }; // 8·9구역은 시뮬레이션 균형으로 계획의 시작 수치를 낮춘 범위 // 6·7구역은 계획의 시작 수치를 3단계 균형(시뮬레이션)에서 낮춘 범위
-  const xps = [25, 28, 31]; // 깊을수록 약해지면 안 된다: 7구역부터 구역마다 범위가 앞 구역보다 낮지 않다
+  const BAND = { 7: [4, 8, 9, 12, 10, 12, 2, 4], 10: [9, 12, 10, 13, 11, 13, 2, 3], 13: [14, 19, 10, 13, 11, 14, 4, 5], 16: [20, 24, 12, 14, 12, 15, 5, 5], 19: [18, 30, 12, 16, 12, 16, 5, 7], 22: [20, 24, 12, 14, 13, 15, 5, 6], 25: [20, 24, 13, 15, 13, 16, 6, 6], 28: [20, 25, 13, 15, 13, 16, 6, 6], 31: [20, 25, 13, 15, 13, 16, 6, 6], 34: [22, 28, 14, 16, 15, 17, 6, 7] }; // 8·9구역은 시뮬레이션 균형으로 계획의 시작 수치를 낮춘 범위 // 6·7구역은 계획의 시작 수치를 3단계 균형(시뮬레이션)에서 낮춘 범위
+  const xps = [22, 25, 28, 31, 34]; // 깊을수록 약해지면 안 된다: 6구역부터 구역마다 범위가 앞 구역보다 낮지 않다
   for (let i = 1; i < xps.length; i++) for (let k = 0; k < 8; k += 2) assert.ok(BAND[xps[i]][k] >= BAND[xps[i - 1]][k] && BAND[xps[i]][k + 1] >= BAND[xps[i - 1]][k + 1], `band ${xps[i]} below ${xps[i - 1]}`);
-  const GOLD = { 7: 4, 10: 5, 13: 7, 16: 8, 19: 10, 22: 11, 25: 12, 28: 13, 31: 14 };
+  const GOLD = { 7: 4, 10: 5, 13: 7, 16: 8, 19: 10, 22: 11, 25: 12, 28: 13, 31: 14, 34: 15 };
   for (const e of Object.values(story.enemies).filter(e => !BASE.enemies.includes(e.id) && !e.noFlee)) {
     const b = BAND[e.xp];
-    assert.ok(b, `${e.id}: xp must be 7/10/13/16/19/22/25/28/31`);
+    assert.ok(b, `${e.id}: xp must be 7/10/13/16/19/22/25/28/31/34`);
     assert.equal(e.gold, GOLD[e.xp], e.id);
     assert.ok(between(e.hp, b[0], b[1]) && between(e.defense, b[2], b[3]) && between(e.attack.dc, b[4], b[5]) && between(e.attack.damage, b[6], b[7]), e.id);
   }
 });
 
-test('stage totals: 4/4/3/3/3/3/3/3/3 paths, all 17 checked, 205+ general events, variants, few new items', () => {
-  assert.deepEqual([1, 2, 3, 4, 5, 6, 7, 8, 9].map(f => story.paths.filter(p => p.zones.includes(f)).length), [4, 4, 3, 3, 3, 3, 3, 3, 3]);
+test('stage totals: 4/4/3/3/3/3/3/3/3/3 paths, all 17 checked, 205+ general events, variants, few new items', () => {
+  assert.deepEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(f => story.paths.filter(p => p.zones.includes(f)).length), [4, 4, 3, 3, 3, 3, 3, 3, 3, 3]);
   assert.deepEqual([...STAGE_PATHS].sort(), story.paths.map(p => p.id).sort());
   assert.ok(story.events.filter(e => !e.theme && !e.gate).length >= 205);
   const fresh = story.events.filter(e => !e.theme && !e.gate && !BASE.events.includes(e.id));
@@ -510,8 +510,8 @@ test('zone 8-9 gear: 3 weapons with verbs across str/agi/per, 2 consumables, all
 // 문 사건과 문지기(설계 5.2, 5.6).
 const KEEPER_ZONES = [1, 2, 3, 4, 6, 7, 8, 9]; // 문지기가 있는 구역(5구역 문은 싸움이 없다)
 const ZONE_XP = { 1: 7, 2: 10, 3: 13, 4: 16, 6: 22, 7: 25, 8: 28, 9: 31 }; // 구역 적의 경험치로 구역을 알아본다
-test('zones 1-9 each have 3+ paths and 1+ gate event', () => {
-  for (let z = 1; z <= 9; z++) {
+test('zones 1-10 each have 3+ paths and 1+ gate event', () => {
+  for (let z = 1; z <= 10; z++) {
     assert.ok(story.paths.filter(p => p.zones.includes(z)).length >= 3, `zone ${z} paths`);
     assert.ok(story.events.filter(e => e.gate && e.zones.includes(z)).length >= 1, `zone ${z} gate`);
   }
@@ -519,7 +519,7 @@ test('zones 1-9 each have 3+ paths and 1+ gate event', () => {
 
 test('gatekeepers are noFlee and stronger than their zone', () => {
   for (const e of Object.values(story.enemies)) assert.ok(e.noFlee === undefined || typeof e.noFlee === 'boolean', e.id);
-  const keepers = Object.values(story.enemies).filter(e => e.noFlee).sort((a, b) => a.xp - b.xp);
+  const keepers = Object.values(story.enemies).filter(e => e.noFlee && !e.phases).sort((a, b) => a.xp - b.xp);
   assert.equal(keepers.length, KEEPER_ZONES.length);
   keepers.forEach((k, i) => {
     const z = KEEPER_ZONES[i];
@@ -553,7 +553,7 @@ function flagChoices() {
 
 test('epilogues: 40ish lines, every slot used, every end type has a 그날 default', () => {
   const eps = story.epilogues;
-  assert.ok(eps.length >= 36 && eps.length <= 66, `epilogues ${eps.length}`);
+  assert.ok(eps.length >= 36 && eps.length <= 80, `epilogues ${eps.length}`);
   for (const slot of ['그날', '사람들', '남은 것']) assert.ok(eps.some(e => e.slot === slot), slot);
   for (const end of ['death', 'escape', 'giveup']) {
     assert.ok(eps.some(e => e.slot === '그날' && Object.keys(e.when).join() === 'end' && e.when.end.includes(end)), `${end} default`);
@@ -575,4 +575,52 @@ test('deed flags: 12+ new, set by a labeled choice, each used by an epilogue lin
 test('every flag an epilogue uses is set by some event', () => {
   const set = flagChoices();
   for (const e of story.epilogues) for (const f of [...(e.when.flags || []), ...(e.when.notFlags || [])]) assert.ok(set[f], `${e.id}: ${f}`);
+});
+
+// 보스 사건과 마지막 문장(설계 4.3, 8장).
+const boss = story.events.find(e => e.boss);
+
+test('1~9 zones each offer a mercy-flag choice', () => {
+  const mercy = boss.steps.end.choices.find(c => c.label === '봉인한다').requires.anyFlags;
+  assert.ok(mercy.length >= 1);
+  for (let z = 1; z <= 9; z++) {
+    const here = story.events.filter(e => e.zones.includes(z) && effectsOf(e, 'setFlag').some(f => mercy.includes(f)));
+    assert.ok(here.length >= 1, `zone ${z}: no choice sets a mercy flag`);
+  }
+});
+
+test('boss event shape: 4 endings with the planned labels, flags and conditions', () => {
+  assert.equal(story.events.filter(e => e.boss).length, 1);
+  assert.deepEqual([boss.zones, boss.gate, boss.path], [[10], true, undefined]);
+  const ender = story.enemies['the-ender'];
+  assert.ok(ender.noFlee && ender.phases.length === 2);
+  assert.ok(boss.steps[boss.start].choices.every(c => c.outcome.next.combat === 'the-ender' && c.outcome.next.then === 'end'));
+  const ends = boss.steps.end.choices;
+  assert.deepEqual(ends.map(c => c.label), ['끝낸다', '왕좌에 앉는다', '봉인한다', '지켜 온 것을 내민다']);
+  assert.deepEqual(ends.map(c => c.outcome.effects), ['boss-ended', 'boss-throned', 'boss-sealed', 'boss-rewritten'].map(f => [{ setFlag: f }]));
+  for (const c of ends) assert.deepEqual(c.outcome.next, { end: 'victory' }, c.label);
+  assert.equal(ends[0].requires, undefined);
+  assert.equal(ends[1].requires, undefined);
+  assert.deepEqual(Object.keys(ends[2].requires).sort(), ['anyFlags', 'fromTop']);
+  assert.equal(ends[2].requires.fromTop, true);
+  assert.ok(Array.isArray(ends[2].requires.anyFlags) && ends[2].requires.anyFlags.length >= 1);
+  assert.deepEqual(ends[3].requires, { fromTop: true, themeKept: true });
+  assert.ok(!ends[3].outcome.effects.some(x => x.loseThemeItem), 'the theme object is not lost');
+});
+
+test('anyFlags is any-of: only the second flag opens the seal choice', () => {
+  const { startRun, beginDescent, viewOf } = require('../../src/engine/run');
+  const [, second] = boss.steps.end.choices[2].requires.anyFlags;
+  const base = beginDescent(story, startRun(story, { seed: 8, unlockedClassIds: ['exiled-knight'] }), 'exiled-knight');
+  const at = flags => viewOf(story, { ...base, floor: 100, start: 1, flags, usedEvents: [boss.id], at: { event: boss.id, step: 'end' } }).choices.map(c => c.label);
+  assert.ok(second);
+  assert.ok(!at([]).includes('봉인한다'));
+  assert.ok(at([second]).includes('봉인한다'));
+});
+
+test('victory has 24 last sentences: 12 themes x kept/lost', () => {
+  const wins = story.endings.filter(e => e.end === 'victory');
+  assert.equal(wins.length, 24);
+  const themes = [...new Set(story.openings.map(o => o.theme))];
+  for (const t of themes) for (const kept of [true, false]) assert.equal(wins.filter(e => e.theme === t && e.kept === kept).length, 1, `${t} ${kept}`);
 });

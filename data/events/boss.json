@@ -1,0 +1,125 @@
+[
+  {
+    "id": "boss-ender",
+    "title": "끝맺는 자",
+    "zones": [
+      10
+    ],
+    "weight": 1,
+    "theme": null,
+    "gate": true,
+    "boss": true,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "왕좌는 비어 있지 않다. 내려온 이들의 마지막 문장을 대신 써 온 자가 펜을 쥐고, 앉은 채 고개만 든다. 그의 쇠사슬은 살려 둔 이름들로 엮을 수 있고, 끝까지 쥐고 온 것 앞에서는 그의 펜이 꺾인다고 한다.",
+        "choices": [
+          {
+            "label": "다가간다",
+            "outcome": {
+              "text": "한 걸음마다 내 문장이 줄어드는 소리가 난다. 끝맺는 자가 펜을 내려놓고 천천히 손을 편다.",
+              "effects": [],
+              "next": {
+                "combat": "the-ender",
+                "then": "end"
+              }
+            }
+          },
+          {
+            "label": "싸운다",
+            "outcome": {
+              "text": "무기를 든다. 끝맺는 자는 앉은 채 웃는다. 이미 쓴 문장을 읽듯이.",
+              "effects": [],
+              "next": {
+                "combat": "the-ender",
+                "then": "end"
+              }
+            }
+          }
+        ]
+      },
+      "end": {
+        "text": "끝맺는 자가 무릎을 꿇는다. 펜이 바닥에 구르고, 방이 조용해진다. 마지막 문장은 이제 누가 쓰는가.",
+        "choices": [
+          {
+            "label": "끝낸다",
+            "outcome": {
+              "text": "펜을 밟아 부러뜨린다. 끝맺는 자가 재가 되어 흩어지고, 왕좌는 비어 남는다. 아무도 내 문장을 대신 쓰지 않는다.",
+              "effects": [
+                {
+                  "setFlag": "boss-ended"
+                }
+              ],
+              "next": {
+                "end": "victory"
+              }
+            }
+          },
+          {
+            "label": "왕좌에 앉는다",
+            "outcome": {
+              "text": "왕좌에 앉는다. 식은 펜이 손에 쥐어지고, 아래에서 누가 내려오는 소리가 난다. 그의 마지막 문장은 내가 쓸 것이다.",
+              "effects": [
+                {
+                  "setFlag": "boss-throned"
+                }
+              ],
+              "next": {
+                "end": "victory"
+              }
+            }
+          },
+          {
+            "label": "봉인한다",
+            "requires": {
+              "fromTop": true,
+              "anyFlags": [
+                "spared-dog",
+                "fed-the-dead",
+                "freed-captive",
+                "buried-bones",
+                "closed-eyes",
+                "tucked-child",
+                "salt-pilgrim-aided",
+                "barracks-lullaby",
+                "shore-floated-dead",
+                "pool-returned-bundle",
+                "names-mourner-named",
+                "names-grave-tended"
+              ]
+            },
+            "outcome": {
+              "text": "살려 둔 이름들이 쇠사슬로 엮여 끝맺는 자를 왕좌에 묶는다. 죽이지 않았다. 그는 이제 쓰지 못하고 듣기만 한다.",
+              "effects": [
+                {
+                  "setFlag": "boss-sealed"
+                }
+              ],
+              "next": {
+                "end": "victory"
+              }
+            }
+          },
+          {
+            "label": "지켜 온 것을 내민다",
+            "requires": {
+              "fromTop": true,
+              "themeKept": true
+            },
+            "outcome": {
+              "text": "{주제 물건:을/를} 내민다. 끝맺는 자의 펜이 그것에 닿자 꺾인다. 나는 그 조각으로 내 마지막 문장을 내 손으로 쓴다.",
+              "effects": [
+                {
+                  "setFlag": "boss-rewritten"
+                }
+              ],
+              "next": {
+                "end": "victory"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+]

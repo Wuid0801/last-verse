@@ -15,5 +15,7 @@
   { "id": "faint-crush", "name": "약한 짓누르기", "onHit": { "status": "weak", "turns": 2, "chance": 25 } },
   { "id": "deep-claws", "name": "깊은 발톱", "onHit": { "status": "bleed", "turns": 3, "chance": 35 } },
   { "id": "heavy-crush", "name": "짓이기기", "onHit": { "status": "weak", "turns": 3, "chance": 40 } },
-  { "id": "tight-coil", "name": "옥죄기", "onHit": { "status": "slow", "turns": 3, "chance": 35 } }
+  { "id": "tight-coil", "name": "옥죄기", "onHit": { "status": "slow", "turns": 3, "chance": 35 } },
+  { "id": "slow-blow", "name": "더딘 일격", "heavy": { "every": 4, "mult": 3 } },
+  { "id": "quick-blow", "name": "빠른 일격", "heavy": { "every": 3, "mult": 3 } }
 ]

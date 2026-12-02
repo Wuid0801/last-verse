@@ -17,6 +17,7 @@
   { "id": "deed-fed-the-dead", "slot": "사람들", "when": { "flags": ["fed-the-dead"] }, "text": "무덤 골목의 밥상은 그날도 차려져 있었다. 마른 손이 쓰다듬던 그릇만 따뜻했다." },
   { "id": "deed-snatched-bread", "slot": "사람들", "when": { "flags": ["snatched-bread"] }, "text": "죽은 이의 상에서 빵을 낚아챈 손을, 무덤 흙은 오래 기억했다." },
   { "id": "deed-freed-miner", "slot": "사람들", "when": { "flags": ["freed-miner"] }, "text": "돌 밑에서 나온 광부가 \"내 몫은 여기까지요\" 하며 그을린 지도를 내밀었다." },
+  { "id": "deed-hours-spared-reaver", "slot": "사람들", "when": { "flags": ["hours-spared-reaver"] }, "text": "거꾸로 걷던 칼잡이는 물살 속에서 제 발자국을 끝까지 따라가 앞으로 돌아섰다고들 했다." },
   { "id": "deed-robbed-convict", "slot": "사람들", "when": { "flags": ["robbed-convict"] }, "text": "사슬 토막을 빼앗긴 사내는 금화를 던져 놓고 달아났다. 쇠 끄는 소리가 멀어졌다." },
   { "id": "deed-knelt-saint", "slot": "사람들", "when": { "flags": ["knelt-saint"] }, "text": "성자상 앞에 무릎 꿇은 자리의 밀랍은, 식은 뒤에도 사람 모양으로 패어 있었다." },
   { "id": "deed-buried-bones", "slot": "사람들", "when": { "flags": ["buried-bones"] }, "text": "이끼 아래 묻힌 뼈 위로 버섯 하나가 고개를 들었다." },
@@ -64,5 +65,17 @@
   { "id": "giveup-deep-1", "slot": "그날", "when": { "end": ["giveup"], "minFloor": 51, "maxFloor": 70 }, "text": "그날 잠든 군대 곁에 한 사람이 앉았다. 아무도 깨지 않았다." },
   { "id": "death-depths-1", "slot": "그날", "when": { "end": ["death"], "minFloor": 71, "maxFloor": 90 }, "text": "그날 목 없는 기도와 그려진 별 사이에서 발소리 하나가 칠처럼 말랐다." },
   { "id": "escape-depths-1", "slot": "그날", "when": { "end": ["escape"], "minFloor": 71, "maxFloor": 90 }, "text": "그날 올라온 이의 손톱 밑에 붉은 흙과 푸른 물감이 함께 끼어 있었다." },
-  { "id": "giveup-depths-1", "slot": "그날", "when": { "end": ["giveup"], "minFloor": 71, "maxFloor": 90 }, "text": "그날 이름 없는 계단 한 칸에 한 사람이 앉았다. 아무도 이름을 묻지 않았다." }
+  { "id": "giveup-depths-1", "slot": "그날", "when": { "end": ["giveup"], "minFloor": 71, "maxFloor": 90 }, "text": "그날 이름 없는 계단 한 칸에 한 사람이 앉았다. 아무도 이름을 묻지 않았다." },
+
+  {"id":"victory-base-1","slot":"그날","when":{"end":["victory"]},"text":"그날 왕좌 아래에서 펜 소리가 멎었다. 계단 위의 사람들은 그것을 몰랐다."},
+  {"id":"victory-ended","slot":"그날","when":{"end":["victory"],"flags":["boss-ended"]},"text":"그날 빈 왕좌 위로 먼지가 내렸다. 더는 아무도 아래에서 올라오는 문장을 받아 적지 않았다."},
+  {"id":"victory-throned","slot":"그날","when":{"end":["victory"],"flags":["boss-throned"]},"text":"그날 왕좌에 새 그림자가 앉았다. 계단 아래에서 펜 긋는 소리가 다시 시작되었다."},
+  {"id":"victory-sealed","slot":"그날","when":{"end":["victory"],"flags":["boss-sealed"]},"text":"그날 왕좌에 쇠사슬이 감겼다. 사슬 고리마다 이름이 하나씩, 나직이 숨 쉬었다."},
+  {"id":"victory-rewritten","slot":"그날","when":{"end":["victory"],"flags":["boss-rewritten"]},"text":"그날 꺾인 펜 조각이 바닥에서 마르지 않은 잉크로 빛났다. 거기서 새 문장이 시작되었다."},
+  {"id":"death-zenith-1","slot":"그날","when":{"end":["death"],"minFloor":91,"maxFloor":100},"text":"그날 왕좌가 가까운 곳에서 발소리 하나가 마지막 문장도 없이 끊겼다."},
+  {"id":"giveup-zenith-1","slot":"그날","when":{"end":["giveup"],"minFloor":91,"maxFloor":100},"text":"그날 왕좌의 그림자가 닿는 계단에 한 사람이 앉았다. 문장은 거기서 쓰이지 않았다."},
+  {"id":"victory-rem-ended","slot":"남은 것","when":{"end":["victory"],"flags":["boss-ended"]},"text":"부러진 펜 곁에는 아무것도 없었다. 그래서 내 문장만 남았다."},
+  {"id":"victory-rem-sealed","slot":"남은 것","when":{"end":["victory"],"flags":["boss-sealed"]},"text":"살려 둔 이름들이 사슬이 되어 왕좌를 감고 있었다. 그 무게는 내가 아는 것이었다."},
+  {"id":"victory-rem-rewritten","slot":"남은 것","when":{"end":["victory"],"flags":["boss-rewritten"]},"text":"{주제 물건:은/는} 끝까지 손에 남았다. 꺾인 것은 펜이었고, 그 자리에 내 문장이 마르지 않은 채 적혔다."},
+  {"id":"victory-rem-throned","slot":"남은 것","when":{"end":["victory"],"flags":["boss-throned"]},"text":"왕좌에 앉은 이의 손에는 식은 펜이 쥐여 있었다. 아래에서 오는 발소리마다 그는 문장을 하나씩 받아 적었다."}
 ]

@@ -1433,5 +1433,71 @@
         ]
       }
     }
+  },
+  {
+    "id": "f10-boss-test",
+    "title": "끝맺는 자",
+    "zones": [
+      10
+    ],
+    "weight": 1,
+    "theme": null,
+    "gate": true,
+    "boss": true,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "왕좌 앞에 선 이가 길을 막는다.",
+        "choices": [
+          {
+            "label": "끝낸다",
+            "outcome": {
+              "text": "모든 것이 멈춘다.",
+              "effects": [
+                {
+                  "setFlag": "boss-ended"
+                }
+              ],
+              "next": {
+                "end": "victory"
+              }
+            }
+          },
+          {
+            "label": "봉인한다",
+            "requires": {
+              "fromTop": true,
+              "anyFlags": [
+                "prayed"
+              ]
+            },
+            "outcome": {
+              "text": "문이 닫힌다.",
+              "effects": [
+                {
+                  "setFlag": "boss-sealed"
+                }
+              ],
+              "next": {
+                "end": "victory"
+              }
+            }
+          },
+          {
+            "label": "지켜 온 것을 내민다",
+            "requires": {
+              "themeKept": true
+            },
+            "outcome": {
+              "text": "{주제 물건:을/를} 내민다.",
+              "effects": [],
+              "next": {
+                "end": "victory"
+              }
+            }
+          }
+        ]
+      }
+    }
   }
 ]

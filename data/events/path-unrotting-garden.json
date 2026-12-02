@@ -1,0 +1,1217 @@
+[
+  {
+    "id": "f10-garden-first-bed",
+    "title": "첫 꽃밭",
+    "zones": [
+      10
+    ],
+    "path": "unrotting-garden",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "꽃밭이 철문 안쪽까지 이어진다. 꽃잎은 한 장도 떨어지지 않고 피어난 채로 멈춰 있다. 줄기마다 이름이 적힌 종이표가 감겨 있고, 놓아준 이름이 감긴 줄기는 쇠사슬보다 굵어 한데 엮여 왕좌 쪽으로 뻗는다.",
+        "choices": [
+          {
+            "label": "꽃잎 사이로 난 길을 눈으로 따라간다",
+            "check": {
+              "stat": "per",
+              "dc": 18
+            },
+            "success": {
+              "text": "꽃 사이에 줄기가 눌린 길이 하나 있다. 먼저 지나간 이의 발자국이다.",
+              "effects": [
+                {
+                  "xp": 6
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "같은 꽃이 겹쳐 보여 눈이 아프다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "꽃을 밟지 않고 가장자리로 돈다",
+            "outcome": {
+              "text": "가장자리 돌이 차다. 꽃들이 고개를 돌려 너를 따라본다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "줄기 사이로 난 길 끝에 이름표 다발이 한데 묶여 있다.",
+        "choices": [
+          {
+            "label": "줄기에 손을 대고 이름을 하나씩 헤아린다",
+            "requires": {
+              "stats": {
+                "wil": 3
+              }
+            },
+            "outcome": {
+              "text": "손바닥에 맥이 뛴다. 숨이 길어진다.",
+              "effects": [
+                {
+                  "hp": 4
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "읽고 지나간다",
+            "outcome": {
+              "text": "이름 하나가 네 이름 아래로 지나가는 것 같다.",
+              "effects": [
+                {
+                  "xp": 3
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f10-garden-warden-post",
+    "title": "꽃잎지기의 초소",
+    "zones": [
+      10
+    ],
+    "path": "unrotting-garden",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "길 한복판에 낫을 든 꽃잎지기가 서 있다. 낫날마다 꽃잎이 한 장씩 붙어 있다. 초소 뒤로 궤가 보인다.",
+        "choices": [
+          {
+            "label": "낫 아래로 몸을 낮춰 미끄러져 지나간다",
+            "check": {
+              "stat": "agi",
+              "dc": 19
+            },
+            "success": {
+              "text": "낫이 머리 위를 스친다. 꽃잎지기가 돌아볼 때는 이미 초소 뒤다.",
+              "effects": [
+                {
+                  "xp": 7
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "낫 손잡이가 어깨를 친다. 꽃잎지기가 돌아선다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": {
+                "combat": "petal-warden",
+                "then": "b"
+              }
+            }
+          },
+          {
+            "label": "낫을 든 팔부터 친다",
+            "outcome": {
+              "text": "꽃잎이 흩날리고 꽃잎지기가 낫을 고쳐 쥔다.",
+              "effects": [],
+              "next": {
+                "combat": "petal-warden",
+                "then": "b"
+              }
+            }
+          },
+          {
+            "label": "손대지 않고 지나간다",
+            "outcome": {
+              "text": "꽃잎지기가 낫을 내리고 길을 비켜 준다. 꽃잎이 한 장 떨어진다. 이 정원에서 처음 보는 낙하다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "초소 안 궤에 녹슨 자물쇠가 걸려 있다. 안쪽에서 향이 새어 나온다.",
+        "choices": [
+          {
+            "label": "녹슨 열쇠로 자물쇠를 연다",
+            "requires": {
+              "items": [
+                "rusted-key"
+              ]
+            },
+            "outcome": {
+              "text": "열쇠가 자물쇠 안에서 부서진다. 궤 안에 시들지 않는 꽃차 한 통이 있다.",
+              "effects": [
+                {
+                  "removeItem": "rusted-key"
+                },
+                {
+                  "addItem": "ever-petal-tea"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "궤 뚜껑 틈으로 가루만 쓸어 간다",
+            "outcome": {
+              "text": "틈에 낀 금빛 꽃가루가 금화처럼 무겁다.",
+              "effects": [
+                {
+                  "gold": 5
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f10-garden-ever-bloom",
+    "title": "시들지 않는 것",
+    "zones": [
+      10
+    ],
+    "path": "unrotting-garden",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "화단에 한 송이만 사람 키로 자라 있다. 꽃잎이 겹겹이 얼굴 모양이다. 시든 적이 없는 얼굴이다.",
+        "choices": [
+          {
+            "label": "꽃과 눈을 맞추고 말을 건넨다",
+            "check": {
+              "stat": "wil",
+              "dc": 19
+            },
+            "success": {
+              "text": "꽃이 천천히 고개를 숙인다. 줄기에 감긴 숨이 풀리며 네 쪽으로 따뜻한 바람이 분다.",
+              "effects": [
+                {
+                  "hp": 3
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "꽃의 얼굴이 네 얼굴로 바뀐다. 몸 안이 한 번 비어 버린다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": {
+                "combat": "ever-bloom",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "꽃을 뿌리째 뽑는다",
+            "check": {
+              "stat": "str",
+              "dc": 20
+            },
+            "success": {
+              "text": "뿌리 끝에서 시들지 않는 꽃차 한 통이 굴러 나온다. 챙긴다.",
+              "effects": [
+                {
+                  "addItem": "ever-petal-tea"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "뿌리가 손을 감고 놓지 않는다.",
+              "effects": [
+                {
+                  "hp": -4
+                }
+              ],
+              "next": {
+                "combat": "ever-bloom",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "손대지 않고 지나간다",
+            "outcome": {
+              "text": "꽃이 너를 올려다본다. 등 뒤에서 오래 그러고 있다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f10-garden-glass-house",
+    "title": "유리 온실",
+    "zones": [
+      10
+    ],
+    "path": "unrotting-garden",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "온실 한 채가 길을 막고 서 있다. 유리 안에는 안개가 끼고, 안개 속에 샘이 보인다. 문은 틀째 얼어붙은 듯 굳어 있다.",
+        "choices": [
+          {
+            "label": "어깨로 유리 틀을 민다",
+            "check": {
+              "stat": "str",
+              "dc": 19
+            },
+            "success": {
+              "text": "틀이 우두둑 하고 꺾인다. 안으로 들어선다.",
+              "effects": [
+                {
+                  "xp": 4
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "유리 조각이 팔에 박힌다.",
+              "effects": [
+                {
+                  "hp": -4
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "쇠지렛대로 틀을 비튼다",
+            "requires": {
+              "items": [
+                "pry-bar"
+              ]
+            },
+            "outcome": {
+              "text": "틈이 벌어진다. 지렛대를 빼서 안으로 들어선다.",
+              "effects": [
+                {
+                  "xp": 2
+                }
+              ],
+              "next": "b"
+            }
+          },
+          {
+            "label": "손대지 않고 지나간다",
+            "outcome": {
+              "text": "유리에 비친 얼굴이 너보다 먼저 고개를 돌린다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "샘물은 거울처럼 고요하다. 샘 가에 늙은 샘지기가 앉아 바닥을 가리킨다. 바닥에 무언가 가라앉아 있다.",
+        "choices": [
+          {
+            "label": "샘 바닥을 오래 들여다본다",
+            "check": {
+              "stat": "per",
+              "dc": 19
+            },
+            "success": {
+              "text": "바닥의 것이 윤곽을 드러낸다. 활이 한 자루 가라앉아 있다.",
+              "effects": [
+                {
+                  "xp": 5
+                }
+              ],
+              "next": "c"
+            },
+            "failure": {
+              "text": "물이 눈으로 튀어 올라 따갑다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "물만 한 모금 마신다",
+            "outcome": {
+              "text": "물이 달고 시리다. 목이 가라앉는다.",
+              "effects": [
+                {
+                  "hp": 2
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      },
+      "c": {
+        "text": "샘지기가 손을 내민다. 건져 주는 값이 있다는 뜻이다. 활 곁에 작은 병도 하나 뜬다.",
+        "choices": [
+          {
+            "label": "금화 스무 닢을 건네고 활을 건져 낸다",
+            "requires": {
+              "gold": 20
+            },
+            "outcome": {
+              "text": "샘지기가 닢을 세어 샘에 던지고, 대신 활을 건진다. 시들지 않는 활이다. 물방울이 현을 따라 구른다.",
+              "effects": [
+                {
+                  "gold": -20
+                },
+                {
+                  "addItem": "bloom-bow"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "병을 몰래 건진다",
+            "check": {
+              "stat": "agi",
+              "dc": 20
+            },
+            "success": {
+              "text": "샘지기가 졸고 있다. 병 안에는 시들지 않는 꽃차가 있다.",
+              "effects": [
+                {
+                  "addItem": "ever-petal-tea"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "샘지기가 손을 내리친다. 손등이 얼얼하다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "샘지기에게 고개만 숙이고 나온다",
+            "outcome": {
+              "text": "샘지기가 대답 없이 샘 쪽으로 돌아앉는다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f10-garden-weeding-gardener",
+    "title": "잡초 뽑는 정원사",
+    "zones": [
+      10
+    ],
+    "path": "unrotting-garden",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "상복 입은 정원사가 무릎을 꿇고 잡초를 뽑고 있다. 뽑힌 잡초에서 사람 이름 같은 소리가 난다. 바구니에는 벌써 가득하다.",
+        "choices": [
+          {
+            "label": "정원사 대신 뽑는 척하며 바구니를 가로챈다",
+            "check": {
+              "stat": "agi",
+              "dc": 18
+            },
+            "success": {
+              "text": "바구니를 안고 뒤로 물러선다. 정원사가 풀 더미만 쥔 채 오래 앉아 있다.",
+              "effects": [
+                {
+                  "xp": 5
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "정원사의 손이 네 손목을 쥔다. 놓일 때 소매에 흙이 얼어 있다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "정원사 곁에 앉아 한참 지켜본다",
+            "outcome": {
+              "text": "정원사가 말없이 호미를 한 번 더 내리친다. 쓰이지 않은 시간이 흙에 묻힌다.",
+              "effects": [
+                {
+                  "hp": 1
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "바구니 맨 위의 풀이 아직 파랗게 떨고 있고 이름 하나가 뿌리에 엉켜 있다. 이대로 두면 시들고, 심어 주면 정원이 한 평 늘어난다.",
+        "choices": [
+          {
+            "label": "뿌리째 조심스레 화단 구석에 다시 심는다",
+            "check": {
+              "stat": "wil",
+              "dc": 18
+            },
+            "success": {
+              "text": "흙을 덮자 풀이 곧게 선다. 줄기에 이름이 감긴다. 살려 둔 것이 한 줄 생겼다.",
+              "effects": [
+                {
+                  "xp": 5
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "손이 떨려 뿌리를 놓친다. 이름이 소리 없이 부서진다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "바구니를 정원사 곁에 도로 놓는다",
+            "outcome": {
+              "text": "정원사가 바구니를 쳐다보다 다시 뽑는다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f10-garden-pollen-fog",
+    "title": "꽃가루 안개",
+    "zones": [
+      10
+    ],
+    "path": "unrotting-garden",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "노란 꽃가루가 안개처럼 길을 덮는다. 들이마시면 몸속에서 꽃이 피는 것 같다. 안개 한가운데서 시들지 않는 것이 몸을 연다.",
+        "choices": [
+          {
+            "label": "숨을 참고 안개를 가로지른다",
+            "check": {
+              "stat": "wil",
+              "dc": 20
+            },
+            "success": {
+              "text": "가슴이 터질 만큼 참고 건너편에 닿는다. 시들지 않는 것은 아직 몸을 펴지 못했다.",
+              "effects": [
+                {
+                  "xp": 7
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "한 번 들이마셨다. 폐 속에서 무언가 꿈틀거린다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": {
+                "combat": "ever-bloom",
+                "then": "b"
+              }
+            }
+          },
+          {
+            "label": "해독약을 입에 머금고 건넌다",
+            "requires": {
+              "items": [
+                "antidote"
+              ]
+            },
+            "outcome": {
+              "text": "쓴 맛이 숨 대신 길을 낸다. 약병이 비어 버린다.",
+              "effects": [
+                {
+                  "removeItem": "antidote"
+                }
+              ],
+              "next": "b"
+            }
+          },
+          {
+            "label": "손으로 입을 막고 되돌아간다",
+            "outcome": {
+              "text": "발소리가 가루에 묻혀 사라진다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "안개 끝에 이 정원에서 유일하게 시든 꽃 한 포기가 있다. 줄기에 펜 한 자루가 꽂혀 있는데 촉이 꺾여 있다. 곁의 푯말에는 끝까지 쥔 손은 어떤 펜촉도 꺾는다고 적혀 있다.",
+        "choices": [
+          {
+            "label": "시든 꽃을 품에 거둔다",
+            "outcome": {
+              "text": "꽃이 가슴께에서 바스러지며 향이 번진다. 숨이 한결 깊어진다.",
+              "effects": [
+                {
+                  "hp": 3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "푯말만 읽고 지나간다",
+            "outcome": {
+              "text": "꺾인 펜촉이 바람에 돌아간다.",
+              "effects": [
+                {
+                  "xp": 3
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f10-garden-petal-storm",
+    "title": "꽃잎 폭풍",
+    "zones": [
+      10
+    ],
+    "path": "unrotting-garden",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "꽃잎지기 하나가 낫을 휘두르자 꽃잎이 칼날처럼 휘날린다. 꽃잎이 닿은 곳마다 얇은 선이 그어진다.",
+        "choices": [
+          {
+            "label": "낫자루를 붙들고 놓지 않는다",
+            "check": {
+              "stat": "str",
+              "dc": 20
+            },
+            "success": {
+              "text": "자루를 붙든 채 꽃잎지기를 밀어낸다. 꽃잎이 힘없이 떨어진다.",
+              "effects": [
+                {
+                  "xp": 8
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "손바닥이 꽃잎에 베인다. 꽃잎지기가 한 걸음 다가선다.",
+              "effects": [
+                {
+                  "hp": -4
+                }
+              ],
+              "next": {
+                "combat": "petal-warden",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "정면으로 낫을 받아낸다",
+            "outcome": {
+              "text": "낫날이 칼날에 걸려 불꽃이 인다.",
+              "effects": [],
+              "next": {
+                "combat": "petal-warden",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "손대지 않고 지나간다",
+            "outcome": {
+              "text": "꽃잎의 소용돌이가 네 둘레를 돌다 흩어진다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f10-garden-hedge-maze",
+    "title": "산울타리 미로",
+    "zones": [
+      10
+    ],
+    "path": "unrotting-garden",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "가지 친 산울타리가 미로를 이룬다. 울타리마다 가시 대신 입술이 달려 속삭인다. 입구 기둥에 매듭 고리가 걸려 있다.",
+        "choices": [
+          {
+            "label": "가지 틈으로 부는 바람을 따라간다",
+            "check": {
+              "stat": "per",
+              "dc": 18
+            },
+            "success": {
+              "text": "바람이 한쪽으로만 흐른다. 따라가니 중심이다.",
+              "effects": [
+                {
+                  "xp": 5
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "같은 모퉁이를 세 번 돈다. 가시에 찔린다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "삼밧줄을 입구에 묶고 들어간다",
+            "requires": {
+              "items": [
+                "hemp-rope"
+              ]
+            },
+            "outcome": {
+              "text": "줄을 풀며 걷는다. 돌아올 길이 줄에 남는다. 줄은 중심 바닥에 놓고 간다.",
+              "effects": [
+                {
+                  "removeItem": "hemp-rope"
+                }
+              ],
+              "next": "b"
+            }
+          },
+          {
+            "label": "손대지 않고 지나간다",
+            "outcome": {
+              "text": "울타리의 입술들이 네 발소리를 따라 하다 지친다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "미로 한가운데 벤치가 있고 그 옆 모금함에 팻말이 붙어 있다. 쉬어 가는 값은 금화 여섯 닢. 벤치는 푹 꺼져 있다.",
+        "choices": [
+          {
+            "label": "금화 여섯 닢을 넣고 벤치에 앉아 쉰다",
+            "requires": {
+              "gold": 6
+            },
+            "outcome": {
+              "text": "벤치가 몸에 맞춰 내려앉는다. 한참 눈을 감았다 뜬다.",
+              "effects": [
+                {
+                  "gold": -6
+                },
+                {
+                  "hp": 6
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "그냥 앉아 졸음을 견딘다",
+            "check": {
+              "stat": "wil",
+              "dc": 18
+            },
+            "success": {
+              "text": "꿈이 오기 전에 일어선다. 벤치 아래서 붕대가 나온다.",
+              "effects": [
+                {
+                  "addItem": "bandage"
+                },
+                {
+                  "xp": 4
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "깜빡 잠들었다 깬다. 식은땀이 흐른다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "벤치는 두고 걸음을 서두른다",
+            "outcome": {
+              "text": "미로의 출구가 앞에서 열린다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f10-garden-sundial-bed",
+    "title": "해시계 화단",
+    "zones": [
+      10
+    ],
+    "path": "unrotting-garden",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "화단 한가운데 해시계가 서 있다. 그림자는 하루 종일 같은 꽃 한 송이만 가리킨다. 해는 이 정원에 뜬 적이 없다.",
+        "choices": [
+          {
+            "label": "그림자가 가리키는 꽃을 가만히 꺾는다",
+            "check": {
+              "stat": "per",
+              "dc": 19
+            },
+            "success": {
+              "text": "꺾인 줄기에서 맑은 물이 흐른다. 한 모금에 눈이 밝아진다.",
+              "effects": [
+                {
+                  "stat": "per"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "꽃이 꺾이자 그림자가 네 쪽으로 쓰러진다. 어깨가 짓눌린다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "그림자의 방향을 읽는다",
+            "requires": {
+              "stats": {
+                "per": 2
+              }
+            },
+            "outcome": {
+              "text": "그림자는 네가 온 쪽을 가리킨다. 오래 걸린 것 같은데 해시계는 조금도 움직이지 않았다.",
+              "effects": [
+                {
+                  "xp": 8
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "손대지 않고 지나간다",
+            "outcome": {
+              "text": "그림자가 너를 지나친다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f10-garden-everhive",
+    "title": "시들지 않는 벌집",
+    "zones": [
+      10
+    ],
+    "path": "unrotting-garden",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "고목에 벌집이 매달려 있다. 벌들은 꿀 대신 꽃가루 한 알씩을 물고 돈다. 벌집은 숨 쉬듯 부풀었다 가라앉는다.",
+        "choices": [
+          {
+            "label": "벌 소리와 숨을 맞춰 가며 다가간다",
+            "check": {
+              "stat": "wil",
+              "dc": 18
+            },
+            "success": {
+              "text": "벌들이 길을 터 준다. 벌집 밑에 손이 닿는다.",
+              "effects": [
+                {
+                  "xp": 4
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "벌 몇 마리가 손등을 쏜다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "뼈 부적을 가지에 걸어 벌을 쫓는다",
+            "requires": {
+              "items": [
+                "bone-charm"
+              ]
+            },
+            "outcome": {
+              "text": "벌들이 부적 둘레를 한 바퀴 돌고 흩어진다. 부적이 낡아 부서진다.",
+              "effects": [
+                {
+                  "removeItem": "bone-charm"
+                }
+              ],
+              "next": "b"
+            }
+          },
+          {
+            "label": "손대지 않고 지나간다",
+            "outcome": {
+              "text": "벌 소리가 한참 귓가에 남는다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "벌집 아래 갈라진 틈으로 꽃가루 알갱이가 흐른다. 틈 속은 따뜻하고 더 깊다.",
+        "choices": [
+          {
+            "label": "틈에 팔을 넣어 더듬는다",
+            "check": {
+              "stat": "agi",
+              "dc": 19
+            },
+            "success": {
+              "text": "손끝에 단단한 것이 닿는다. 끌어내자 밀랍에 싼 꿀단지다.",
+              "effects": [
+                {
+                  "xp": 4
+                }
+              ],
+              "next": "c"
+            },
+            "failure": {
+              "text": "틈이 손목을 물듯 조인다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "틈을 두고 물러난다",
+            "outcome": {
+              "text": "벌집이 한숨 쉬듯 가라앉는다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "c": {
+        "text": "단지 안의 흰 꿀은 오래 묵었는데도 맑다. 벌들이 거리를 둔 채 너를 지켜본다.",
+        "choices": [
+          {
+            "label": "흰 꿀을 반만 덜어 가고 단지를 되돌려 놓는다",
+            "outcome": {
+              "text": "벌들이 다시 돈다. 흰 꿀 맛이 입안에서 오래 번진다.",
+              "effects": [
+                {
+                  "addItem": "white-honey"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "단지째 챙긴다",
+            "outcome": {
+              "text": "벌들이 한꺼번에 뛰쳐나와 몸을 덮는다. 흰 꿀 단지를 쥐고 뛰어서 간신히 벗어난다.",
+              "effects": [
+                {
+                  "addItem": "white-honey"
+                },
+                {
+                  "hp": -4
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f10-garden-seed-vault",
+    "title": "낟알 곳간",
+    "zones": [
+      10
+    ],
+    "path": "unrotting-garden",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "돌로 지은 곳간이 정원 구석에 있다. 문마다 자물쇠가 걸려 있고, 틈새로 낟알이 싹트는 소리가 들린다. 싹이 돋았다가 다시 말려 들어간다.",
+        "choices": [
+          {
+            "label": "자물쇠 대신 경첩을 하나씩 푼다",
+            "check": {
+              "stat": "agi",
+              "dc": 18
+            },
+            "success": {
+              "text": "경첩이 소리 없이 빠진다. 문이 한쪽으로 기운다.",
+              "effects": [
+                {
+                  "xp": 5
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "경첩이 비명처럼 운다. 곳간에서 싹 하나가 고개를 쑥 내민다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "녹슨 열쇠로 자물쇠를 연다",
+            "requires": {
+              "items": [
+                "rusted-key"
+              ]
+            },
+            "outcome": {
+              "text": "열쇠가 자물쇠 안에서 한 바퀴 돌고 삭아 내린다.",
+              "effects": [
+                {
+                  "removeItem": "rusted-key"
+                }
+              ],
+              "next": "b"
+            }
+          },
+          {
+            "label": "손대지 않고 지나간다",
+            "outcome": {
+              "text": "문틈의 소리가 점점 작아진다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "곳간 안 선반에 항아리가 줄지어 있고, 모두 입구가 석회로 봉해져 있다. 맨 아래 칸의 항아리 하나만 봉이 갈라져 있다.",
+        "choices": [
+          {
+            "label": "힘으로 항아리 봉을 깨뜨린다",
+            "check": {
+              "stat": "str",
+              "dc": 18
+            },
+            "success": {
+              "text": "봉이 깨지며 흰 꿀이 흘러내린다. 한 병을 채운다.",
+              "effects": [
+                {
+                  "addItem": "white-honey"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "항아리가 쏟아져 발등을 때린다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "갈라진 틈새의 금화만 쓸어 담는다",
+            "outcome": {
+              "text": "봉 틈에 낀 금화가 손바닥에 모인다.",
+              "effects": [
+                {
+                  "gold": 7
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f10-garden-last-terrace",
+    "title": "마지막 테라스",
+    "zones": [
+      10
+    ],
+    "path": "unrotting-garden",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "정원의 끝, 층계참에서 계단이 한 층 밑으로 내려간다. 마지막 꽃들이 그곳에서 일제히 한쪽으로 고개를 숙이고 있다. 밑에서 너의 글을 읽는 목소리가 부른다.",
+        "choices": [
+          {
+            "label": "층계 아래의 소리가 무슨 말을 하는지 귀 기울인다",
+            "check": {
+              "stat": "per",
+              "dc": 19
+            },
+            "success": {
+              "text": "네가 쓴 첫 문장이 낭독되고 있다. 소리가 끝나자 숨이 고르다.",
+              "effects": [
+                {
+                  "xp": 8
+                },
+                {
+                  "hp": 3
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "말들이 한꺼번에 귀로 쏟아진다. 두통이 이어진다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "꽃들이 숙인 방향을 거슬러 한 걸음 내딛는다",
+            "check": {
+              "stat": "wil",
+              "dc": 20
+            },
+            "success": {
+              "text": "꽃들이 숨을 죽인다. 한 걸음 만에 마음이 가라앉는다.",
+              "effects": [
+                {
+                  "xp": 8
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "꽃들이 일제히 고개를 든다. 한꺼번에 쏠린 눈빛에 숨이 막힌다.",
+              "effects": [
+                {
+                  "hp": -4
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "손대지 않고 지나간다",
+            "outcome": {
+              "text": "꽃들을 따라 고개를 숙이고 계단 앞에 선다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  }
+]

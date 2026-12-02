@@ -33,7 +33,7 @@ test('bottomZone is the deepest zone any path reaches', () => {
 
 test('loads fixture', () => {
   const s = loadStory(FIXTURE);
-  assert.ok(s.classes.sellsword && s.events.length === 34);
+  assert.ok(s.classes.sellsword && s.events.length === 35);
   assert.deepEqual(s.paths.map(p => p.id), ['f1-west', 'f1-east', 'f2-way', 'f3-way', 'f4-way', 'f5-way']);
   assert.equal(s.classes.scout.unlockAfterRuns, 1);
 });
@@ -296,4 +296,29 @@ test('epilogue data errors are caught', () => {
   ];
   for (const [mutate, re] of cases) assert.ok(errsOf(mutate).some(e => re.test(e)), String(re));
   assert.deepEqual(validateStory(fresh()).filter(e => /epilogue/.test(e)), []);
+});
+
+const bossOf = s => s.events.find(e => e.boss);
+
+test('a non-boss event cannot end the run', () => {
+  assert.ok(errsOf(s => { firstChoice(s).outcome = { text: 'x', next: { end: 'victory' } }; }).some(e => /판을 끝낼 수 없다/.test(e)));
+  assert.ok(errsOf(s => { bossOf(s).steps.a.choices[0].outcome.next = { end: 'escape' }; }).some(e => /판을 끝낼 수 없다/.test(e)));
+});
+
+test('a boss event cannot end with next null', () => {
+  assert.ok(errsOf(s => { bossOf(s).steps.a.choices[0].outcome.next = null; }).some(e => /보스 사건은 next: null/.test(e)));
+  assert.ok(errsOf(s => { delete bossOf(s).gate; }).some(e => /gate: true/.test(e)));
+});
+
+test('victory lines are required only when the story has a boss event', () => {
+  assert.ok(errsOf(s => { s.endings = s.endings.filter(e => !(e.end === 'victory' && e.kept === false)); }).some(e => /victory/.test(e)));
+  assert.ok(errsOf(s => { s.epilogues = s.epilogues.filter(e => e.id !== 'v-base'); }).some(e => /victory에 기본 그날/.test(e)));
+  assert.deepEqual(errsOf(s => { s.events = s.events.filter(e => !e.boss); s.endings = s.endings.filter(e => e.end !== 'victory'); s.epilogues = s.epilogues.filter(e => e.id !== 'v-base'); }), []);
+});
+
+test('requires.themeKept and anyFlags are checked', () => {
+  const choice = s => bossOf(s).steps.a.choices[2];
+  assert.ok(errsOf(s => { choice(s).requires = { themeKept: false }; }).some(e => e.includes('themeKept')));
+  assert.ok(errsOf(s => { bossOf(s).steps.a.choices[1].requires = { anyFlags: ['never-set'] }; }).some(e => e.includes('never-set')));
+  assert.ok(errsOf(s => { bossOf(s).steps.a.choices[1].requires = { anyFlags: [] }; }).some(e => e.includes('anyFlags')));
 });

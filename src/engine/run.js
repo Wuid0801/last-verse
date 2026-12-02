@@ -38,7 +38,9 @@ const say = (story, run, who, text) => ({
 });
 
 const holds = (run, id) => run.bag.includes(id) || (run.themeItemKept && run.themeItem === id);
-const flagsOk = (run, r) => (r.flags || []).every(f => run.flags.includes(f)) && !(r.notFlags || []).some(f => run.flags.includes(f));
+// 표지 조건: flags 모두, notFlags 하나도 없음, anyFlags 하나라도, themeKept면 주제 물건을 아직 지님
+const flagsOk = (run, r) => (r.flags || []).every(f => run.flags.includes(f)) && !(r.notFlags || []).some(f => run.flags.includes(f))
+  && (!(r.anyFlags || []).length || r.anyFlags.some(f => run.flags.includes(f))) && (!r.themeKept || run.themeItemKept);
 
 function meets(run, requires) {
   const r = requires || {};
@@ -369,6 +371,7 @@ function advance(story, run, rng, next, eventId) {
     const text = story.events.find(e => e.id === eventId).steps[next].text;
     return say(story, { ...run, at: { event: eventId, step: next } }, 'gm', text);
   }
+  if (next && next.end) return endRun(story, run, next.end); // 보스 사건의 승리
   if (next && next.combat) return startCombat(story, run, resolve(story, run, next.combat), next.then, eventId);
   return endEvent(story, run, rng);
 }
@@ -475,8 +478,11 @@ function resumeRun(story, saved) {
     const statusOk = m => !!m && typeof m === 'object' && Object.entries(m).every(([id, n]) => has(STATUSES, id) && Number.isInteger(n) && n > 0);
     const countOk = n => Number.isInteger(n) && n >= 0; // 쿨타임과 겨눔
     const heavyOk = h => h === null || (!!h && typeof h === 'object' && countOk(h.left) && typeof h.tele === 'boolean' && (!h.tele || h.left === 0)); // 큰 일격 예고
-    return c.enemy && has(story.enemies, c.enemy.id) && ev && (c.then === null || stepOk(ev, c.then)) && statusOk(c.foeStatus) && statusOk(c.meStatus)
-      && countOk(c.cooldown) && countOk(c.aim) && heavyOk(c.heavy) ? r : null;
+    const phase = c.phase ?? 0; // 옛 저장에는 없다
+    const phaseOk = Number.isInteger(phase) && phase >= 0 && has(story.enemies, c.enemy && c.enemy.id) && phase <= (story.enemies[c.enemy.id].phases || []).length
+      && (c.rest === undefined || typeof c.rest === 'boolean');
+    return phaseOk && c.enemy && has(story.enemies, c.enemy.id) && ev && (c.then === null || stepOk(ev, c.then)) && statusOk(c.foeStatus) && statusOk(c.meStatus)
+      && countOk(c.cooldown) && countOk(c.aim) && heavyOk(c.heavy) ? { ...r, at: { combat: { ...c, phase, rest: c.rest ?? false } } } : null;
   }
   return null;
 }

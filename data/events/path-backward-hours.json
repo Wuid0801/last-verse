@@ -1,0 +1,1171 @@
+[
+  {
+    "id": "f10-hours-erased-steps",
+    "title": "지워지는 발자국",
+    "zones": [
+      10
+    ],
+    "path": "backward-hours",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "내 뒤의 발자국이 한 걸음 만에 지워진다. 앞쪽 바닥에는 아직 밟지 않은 발자국이 먼저 찍혀 있다.",
+        "choices": [
+          {
+            "label": "앞서 찍힌 발자국을 따라 걷는다",
+            "check": {
+              "stat": "agi",
+              "dc": 18
+            },
+            "success": {
+              "text": "발이 미리 찍힌 자리에 꼭 맞는다. 걸음이 한 박자 앞선다.",
+              "effects": [
+                {
+                  "xp": 6
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "발이 닿기도 전에 자국이 지워져 중심을 잃는다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "자국 없는 자리만 골라 딛는다",
+            "outcome": {
+              "text": "길이 낯설다. 그래도 지워질 것은 없다.",
+              "effects": [
+                {
+                  "xp": 2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "손대지 않고 지나간다",
+            "outcome": {
+              "text": "아무것도 건드리지 않고 지나간다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "발자국 끝에 낡은 주머니가 떨어져 있다. 아직 내가 떨어뜨리지 않은 것이다.",
+        "choices": [
+          {
+            "label": "주머니를 줍는다",
+            "outcome": {
+              "text": "금화가 들어 있다. 언젠가 잃어버릴 몫이다.",
+              "effects": [
+                {
+                  "gold": 14
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "그대로 두고 간다",
+            "outcome": {
+              "text": "주머니는 내가 잃어버릴 때까지 거기 있을 것이다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f10-hours-backward-bell",
+    "title": "거꾸로 우는 종",
+    "zones": [
+      10
+    ],
+    "path": "backward-hours",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "종이 소리를 먼저 내고 나중에 흔들린다. 울림이 종 속으로 도로 빨려 들어간다.",
+        "choices": [
+          {
+            "label": "울림이 돌아가는 박자를 헤아린다",
+            "check": {
+              "stat": "wil",
+              "dc": 19
+            },
+            "success": {
+              "text": "박자가 머리에 잡힌다. 마지막 울림이 내 귀 안쪽에 남는다.",
+              "effects": [
+                {
+                  "xp": 6
+                },
+                {
+                  "setFlag": "hours-bell-heard"
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "울림이 귀로 거꾸로 들어와 이명이 인다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "귀를 막고 지나간다",
+            "outcome": {
+              "text": "울림이 몸을 스치고 도로 종으로 돌아간다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "종 안쪽에 바늘 끝으로 판 글자가 빽빽하다. 눈이 닿자 글자가 한 줄씩 지워진다.",
+        "choices": [
+          {
+            "label": "감각을 곤두세워 끝줄을 읽는다",
+            "requires": {
+              "stats": {
+                "per": 2
+              }
+            },
+            "outcome": {
+              "text": "「끝은 시작이 먼저 알았다.」 글이 사라지고 마음에 박힌다.",
+              "effects": [
+                {
+                  "xp": 8
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "읽지 않고 돌아선다",
+            "outcome": {
+              "text": "글은 지워지고 종은 조용하다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f10-hours-reaver-ford",
+    "title": "거꾸로 걷는 여울",
+    "zones": [
+      10
+    ],
+    "path": "backward-hours",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "여울물이 상류로 흐른다. 물 한가운데 한 사람이 거꾸로 걷고 있다. 걸음마다 그림자가 먼저 건너편에 닿는다.",
+        "choices": [
+          {
+            "label": "물살을 앞질러 건넌다",
+            "check": {
+              "stat": "agi",
+              "dc": 19
+            },
+            "success": {
+              "text": "그가 몸을 돌리기 전에 건너편에 닿는다.",
+              "effects": [
+                {
+                  "xp": 6
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "물살이 발을 감는다. 거꾸로 걷던 자가 몸을 돌린다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": {
+                "combat": "hour-reaver",
+                "then": "b"
+              }
+            }
+          },
+          {
+            "label": "그의 걸음에 맞춰 같이 뒤로 걷는다",
+            "check": {
+              "stat": "wil",
+              "dc": 19
+            },
+            "success": {
+              "text": "걸음이 포개진다. 그는 칼을 내리고 물살 속으로 걸어 들어간다. 해치지 않고 돌려보냈다.",
+              "effects": [
+                {
+                  "xp": 8
+                },
+                {
+                  "setFlag": "hours-spared-reaver"
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "걸음이 어긋나는 순간 그가 덮쳐 온다.",
+              "effects": [],
+              "next": {
+                "combat": "hour-reaver",
+                "then": "b"
+              }
+            }
+          },
+          {
+            "label": "가로막고 무기를 든다",
+            "outcome": {
+              "text": "거꾸로 걷던 자가 칼날을 앞세워 돌아선다.",
+              "effects": [],
+              "next": {
+                "combat": "hour-reaver",
+                "then": "b"
+              }
+            }
+          },
+          {
+            "label": "물가로 물러나 지나간다",
+            "outcome": {
+              "text": "여울을 건너지 않고 돌아선다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "건너편 돌 위에 바늘 하나가 꽂혀 있다. 바늘 끝은 온 쪽을 가리킨다.",
+        "choices": [
+          {
+            "label": "바늘을 뽑는다",
+            "check": {
+              "stat": "str",
+              "dc": 18
+            },
+            "success": {
+              "text": "바늘이 뽑힌다. 가볍고, 끝이 거꾸로 돈다.",
+              "effects": [
+                {
+                  "addItem": "hour-needle"
+                }
+              ],
+              "next": "c"
+            },
+            "failure": {
+              "text": "바늘이 손바닥을 찌르고 도로 박힌다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": "c"
+            }
+          },
+          {
+            "label": "바늘을 꽂아 둔 채 둔다",
+            "outcome": {
+              "text": "바늘은 있던 자리에서 있던 쪽을 가리킨다.",
+              "effects": [],
+              "next": "c"
+            }
+          }
+        ]
+      },
+      "c": {
+        "text": "바늘 곁에서 물이 맑게 고여 있다.",
+        "choices": [
+          {
+            "label": "물을 마신다",
+            "outcome": {
+              "text": "물이 차고 달다. 몸이 조금 가벼워진다.",
+              "effects": [
+                {
+                  "hp": 4
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "그냥 지나간다",
+            "outcome": {
+              "text": "물은 물대로 둔다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f10-hours-day-spools",
+    "title": "하루치 실타래",
+    "zones": [
+      10
+    ],
+    "path": "backward-hours",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "천장에서 하루치 실이 거꾸로 감겨 올라간다. 실 끝마다 어제의 소리가 매달려 있다.",
+        "choices": [
+          {
+            "label": "실 끝을 잡아 소리를 따라간다",
+            "check": {
+              "stat": "per",
+              "dc": 19
+            },
+            "success": {
+              "text": "소리가 한곳으로 모인다. 실이 매듭 하나로 묶여 풀리려 한다.",
+              "effects": [
+                {
+                  "xp": 6
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "실이 손가락을 베고 올라간다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "실 아래를 숙여 지나간다",
+            "outcome": {
+              "text": "실이 머리카락을 스치고 올라간다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "매듭이 풀리면 이 하루가 통째로 되감긴다. 누군가 이 매듭을 아직 묶어 두었다.",
+        "choices": [
+          {
+            "label": "삼밧줄로 매듭을 단단히 묶는다",
+            "requires": {
+              "items": [
+                "hemp-rope"
+              ]
+            },
+            "outcome": {
+              "text": "삼밧줄이 매듭에 감겨 닳아 없어진다. 풀린 실 한 가닥이 붕대처럼 손에 감긴다.",
+              "effects": [
+                {
+                  "removeItem": "hemp-rope"
+                },
+                {
+                  "addItem": "bandage"
+                },
+                {
+                  "xp": 6
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "매듭을 건드리지 않고 지나간다",
+            "outcome": {
+              "text": "매듭이 스스로 조금 더 조여진다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f10-hours-stopped-dial",
+    "title": "쇠사슬 문자판",
+    "zones": [
+      10
+    ],
+    "path": "backward-hours",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "벽에 박힌 문자판이 멈춰 있다. 바늘 대신 쇠사슬이 가로지르고, 고리마다 이름이 새겨졌고 비문이 하나 있다. 「살려 둔 이름은 시간이 풀려도 풀리지 않는 사슬이 된다.」",
+        "choices": [
+          {
+            "label": "고리의 이름들을 눈으로 훑는다",
+            "check": {
+              "stat": "per",
+              "dc": 19
+            },
+            "success": {
+              "text": "이름들은 서로 다른 필체로 새겨졌다. 한 번씩 놓아준 자리마다 고리가 하나씩 걸렸다.",
+              "effects": [
+                {
+                  "xp": 6
+                },
+                {
+                  "setFlag": "hours-read-chain"
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "이름이 눈에 들어오기 전에 쇠사슬이 소리 없이 흔들려 눈이 시리다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "사슬을 건드리지 않고 지나간다",
+            "outcome": {
+              "text": "아무것도 건드리지 않고 지나간다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "고리 하나가 헐겁게 매달려 있다. 새겨진 이름이 아직 비어 있다.",
+        "choices": [
+          {
+            "label": "아는 이름 하나를 불러 새겨 둔다",
+            "requires": {
+              "flags": [
+                "hours-read-chain"
+              ]
+            },
+            "outcome": {
+              "text": "손끝에서 글자가 따뜻해진다. 고리가 단단히 잠긴다.",
+              "effects": [
+                {
+                  "hp": 3
+                },
+                {
+                  "xp": 5
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "고리를 그대로 둔다",
+            "outcome": {
+              "text": "빈 고리는 누군가를 기다리듯 흔들린다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f10-hours-unspooled-coil",
+    "title": "풀려 버린 시계",
+    "zones": [
+      10
+    ],
+    "path": "backward-hours",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "바닥에 시계 스프링이 길게 풀려 한 줄로 이어져 있다. 줄 끝에서 시계 몸통이 째깍거리며 줄을 감아 들인다.",
+        "choices": [
+          {
+            "label": "스프링을 천천히 되감아 달랜다",
+            "check": {
+              "stat": "wil",
+              "dc": 20
+            },
+            "success": {
+              "text": "째깍임이 느려진다. 시계는 스스로 몸을 말고 조용해진다. 부수지 않고 달랬다.",
+              "effects": [
+                {
+                  "xp": 8
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "스프링이 튕겨 손등을 때린다. 시계 몸통이 일어선다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": {
+                "combat": "unspooled-clock",
+                "then": "b"
+              }
+            }
+          },
+          {
+            "label": "몸통을 부수러 들어간다",
+            "outcome": {
+              "text": "시계가 스프링을 채찍처럼 끌며 맞선다.",
+              "effects": [],
+              "next": {
+                "combat": "unspooled-clock",
+                "then": "b"
+              }
+            }
+          },
+          {
+            "label": "스프링을 넘어 지나간다",
+            "outcome": {
+              "text": "풀린 줄을 밟지 않고 건넌다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "멈춘 시계 속 톱니 사이에 금화가 끼어 있다. 톱니가 말라 소리를 낸다.",
+        "choices": [
+          {
+            "label": "톱니에 등잔 기름을 먹이고 금화를 뺀다",
+            "requires": {
+              "items": [
+                "lamp-oil"
+              ]
+            },
+            "outcome": {
+              "text": "톱니가 부드럽게 돌아가고 금화가 빠진다. 기름이 다 쓰였다.",
+              "effects": [
+                {
+                  "removeItem": "lamp-oil"
+                },
+                {
+                  "gold": 18
+                },
+                {
+                  "xp": 4
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "금화만 억지로 빼낸다",
+            "outcome": {
+              "text": "톱니 사이에서 금화가 빠진다. 손끝이 긁힌다.",
+              "effects": [
+                {
+                  "gold": 10
+                },
+                {
+                  "hp": -1
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f10-hours-sand-gutter",
+    "title": "거꾸로 오르는 모래",
+    "zones": [
+      10
+    ],
+    "path": "backward-hours",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "모래가 천장으로 한 줄로 오른다. 홈통 끝에 병 하나가 거꾸로 매달려 모래를 받는다.",
+        "choices": [
+          {
+            "label": "오르는 모래의 길을 읽는다",
+            "check": {
+              "stat": "per",
+              "dc": 18
+            },
+            "success": {
+              "text": "모래는 병 하나를 향해 오른다. 그 아래 수염 긴 자가 앉아 있다.",
+              "effects": [
+                {
+                  "xp": 5
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "모래가 눈에 들어간다. 한참 눈물이 난다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "모래가 오르는 곳을 피해 지나간다",
+            "outcome": {
+              "text": "아무것도 건드리지 않고 지나간다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "수염 긴 모래지기가 병 하나를 내민다. 모래 대신 되감은 시간이 찰랑인다.",
+        "choices": [
+          {
+            "label": "금화 여덟 닢을 내고 병을 받는다",
+            "requires": {
+              "gold": 8
+            },
+            "outcome": {
+              "text": "금화를 건네고 병을 받는다. 되감은 시간주다.",
+              "effects": [
+                {
+                  "gold": -8
+                },
+                {
+                  "addItem": "hour-cordial"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "병을 사양한다",
+            "outcome": {
+              "text": "모래지기는 고개를 끄덕이고 병을 도로 매단다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f10-hours-buried-hour",
+    "title": "묻히지 못한 한 시",
+    "zones": [
+      10
+    ],
+    "path": "backward-hours",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "길가에 죽은 시간 하나가 누워 있다. 사람 모양의 빈 껍질인데 가슴에서 초침이 아직 뛴다.",
+        "choices": [
+          {
+            "label": "손으로 흙을 퍼 묻어 준다",
+            "check": {
+              "stat": "str",
+              "dc": 18
+            },
+            "success": {
+              "text": "초침이 멎는다. 흙을 덮자 마른 풀이 거꾸로 돋는다. 묻어 주었다.",
+              "effects": [
+                {
+                  "xp": 7
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "흙이 쏟아져 어깨를 친다. 초침이 더 크게 뛴다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "초침 소리를 뒤로하고 지나간다",
+            "outcome": {
+              "text": "초침 소리가 한참 따라온다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "묻은 자리 위로 작은 싹이 땅속으로 자란다. 뿌리 끝에 반짝이는 것이 남았다.",
+        "choices": [
+          {
+            "label": "반짝이는 것을 줍는다",
+            "outcome": {
+              "text": "작은 금덩이다. 시간이 남긴 몫이다.",
+              "effects": [
+                {
+                  "gold": 12
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "묻힌 자리를 그대로 둔다",
+            "outcome": {
+              "text": "흙에 손을 얹고 잠시 서 있다.",
+              "effects": [
+                {
+                  "xp": 3
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f10-hours-reaver-spiral",
+    "title": "나선 회랑",
+    "zones": [
+      10
+    ],
+    "path": "backward-hours",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "회랑이 나선으로 돌아 내려간다. 먼 벽에서 거꾸로 도는 자의 발소리가 먼저 들린다. 발이 닿기도 전에 소리가 난다.",
+        "choices": [
+          {
+            "label": "발소리가 닿기 전에 길목을 먼저 잡는다",
+            "check": {
+              "stat": "per",
+              "dc": 20
+            },
+            "success": {
+              "text": "길목에서 그가 나타나기 전에 비켜선다. 그는 내가 서 있던 자리를 먼저 지나간다.",
+              "effects": [
+                {
+                  "xp": 8
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "길목이 어긋난다. 그가 벽에서 걸어 나온다.",
+              "effects": [],
+              "next": {
+                "combat": "hour-reaver",
+                "then": "b"
+              }
+            }
+          },
+          {
+            "label": "길목에 버티고 서서 맞선다",
+            "outcome": {
+              "text": "거꾸로 도는 자가 천천히 돌아선다.",
+              "effects": [],
+              "next": {
+                "combat": "hour-reaver",
+                "then": "b"
+              }
+            }
+          },
+          {
+            "label": "벽에 등을 붙이고 숨죽여 지나간다",
+            "outcome": {
+              "text": "발소리가 먼 곳으로 돌아 나간다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "나선 끝에 좁은 틈이 있다. 틈 너머에서 오래된 바람이 거꾸로 분다.",
+        "choices": [
+          {
+            "label": "뒤로 걸어 틈을 빠져나간다",
+            "requires": {
+              "stats": {
+                "agi": 3
+              }
+            },
+            "outcome": {
+              "text": "발이 틈에 꼭 맞는다. 반대편 선반에서 해독약이 손에 잡힌다.",
+              "effects": [
+                {
+                  "addItem": "antidote"
+                },
+                {
+                  "xp": 5
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "틈 앞에서 돌아선다",
+            "outcome": {
+              "text": "바람은 계속 거꾸로 분다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f10-hours-keeper-reading",
+    "title": "시계지기의 말",
+    "zones": [
+      10
+    ],
+    "path": "backward-hours",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "시계지기 노인이 등을 돌리고 앉아 거꾸로 모래를 센다. 입이 뒤로 말한다. 「끝까지 쥐고 온 것은 쓰는 이의 펜을 꺾는다.」",
+        "choices": [
+          {
+            "label": "말을 거꾸로 뒤집어 새긴다",
+            "check": {
+              "stat": "wil",
+              "dc": 19
+            },
+            "success": {
+              "text": "뒤집힌 말이 제 순서로 선다. 쥐고 온 것을 끝까지 놓지 않은 이만이 마지막 문장을 쓴다.",
+              "effects": [
+                {
+                  "xp": 7
+                },
+                {
+                  "setFlag": "hours-keeper-heard"
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "말이 입안에서 엉켜 혀가 얼얼하다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "듣고 지나간다",
+            "outcome": {
+              "text": "노인은 모래를 세며 돌아앉은 채다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "노인이 모래 한 줌을 쥐고 손을 내민다.",
+        "choices": [
+          {
+            "label": "금화 세 닢을 올린다",
+            "requires": {
+              "gold": 3
+            },
+            "outcome": {
+              "text": "노인이 금화를 헤아려 모래 속에 묻는다. 손에서 따뜻한 기운이 번진다.",
+              "effects": [
+                {
+                  "gold": -3
+                },
+                {
+                  "hp": 6
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "고개를 숙인다",
+            "outcome": {
+              "text": "노인이 모래를 조용히 흘려 보낸다.",
+              "effects": [
+                {
+                  "xp": 3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "노인이 말한 순서를 되새긴다",
+            "requires": {
+              "flags": [
+                "hours-keeper-heard"
+              ]
+            },
+            "outcome": {
+              "text": "말의 순서가 마음에 남아 걸음이 단단해진다.",
+              "effects": [
+                {
+                  "xp": 6
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f10-hours-clock-tower",
+    "title": "시계탑 아래",
+    "zones": [
+      10
+    ],
+    "path": "backward-hours",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "시계탑이 하늘로 자라지 않고 거꾸로 땅을 향해 서 있다. 문자판 아래에서 풀려 버린 시계가 톱니를 흘리고 있다.",
+        "choices": [
+          {
+            "label": "몸통을 붙잡아 세운다",
+            "check": {
+              "stat": "str",
+              "dc": 19
+            },
+            "success": {
+              "text": "몸통이 한 번 크게 울고 멈춘다. 톱니가 쏟아진다.",
+              "effects": [
+                {
+                  "xp": 7
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "몸통이 튕겨 나가며 나를 친다. 시계가 일어난다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": {
+                "combat": "unspooled-clock",
+                "then": "b"
+              }
+            }
+          },
+          {
+            "label": "톱니가 도는 곳에 뛰어든다",
+            "outcome": {
+              "text": "시계가 톱니를 흩뿌리며 맞선다.",
+              "effects": [],
+              "next": {
+                "combat": "unspooled-clock",
+                "then": "b"
+              }
+            }
+          },
+          {
+            "label": "문자판 아래를 피해 돌아선다",
+            "outcome": {
+              "text": "톱니 소리를 등지고 걸어간다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "멈춘 몸통 속에서 톱니 하나가 빠져 있다. 빈자리가 뼈대처럼 드러난다.",
+        "choices": [
+          {
+            "label": "뼈 부적을 빈자리에 끼운다",
+            "requires": {
+              "items": [
+                "bone-charm"
+              ]
+            },
+            "outcome": {
+              "text": "부적이 톱니 대신 자리를 채운다. 몸통이 조용히 숨을 고르고 부적은 굳어 버린다.",
+              "effects": [
+                {
+                  "removeItem": "bone-charm"
+                },
+                {
+                  "xp": 8
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "떨어진 톱니를 주워 간다",
+            "outcome": {
+              "text": "톱니는 쓸모는 없지만 팔 수는 있다.",
+              "effects": [
+                {
+                  "gold": 14
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f10-hours-rewinding-room",
+    "title": "되감는 방",
+    "zones": [
+      10
+    ],
+    "path": "backward-hours",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "방이 스스로를 되감고 있다. 가구가 한 칸씩 제자리로 물러나고 문은 들어온 쪽으로 닫힌다.",
+        "choices": [
+          {
+            "label": "방이 되감기는 박자를 놓치지 않고 걷는다",
+            "check": {
+              "stat": "wil",
+              "dc": 20
+            },
+            "success": {
+              "text": "방이 되감기는 한가운데서 걸음이 흔들리지 않는다.",
+              "effects": [
+                {
+                  "xp": 8
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "방이 되감기며 몸이 벽으로 밀린다.",
+              "effects": [
+                {
+                  "hp": -4
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "문틈에 귀를 대 보고 돌아선다",
+            "outcome": {
+              "text": "방은 계속 되감기고 있다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "방 끝에 작은 문이 보인다. 손잡이가 종 모양으로 틀어져 있다.",
+        "choices": [
+          {
+            "label": "들은 종소리를 떠올려 손잡이를 돌린다",
+            "requires": {
+              "flags": [
+                "hours-bell-heard"
+              ]
+            },
+            "outcome": {
+              "text": "종소리가 마음속에서 울리자 문이 열린다. 틈새 선반에 되감은 시간주가 있다.",
+              "effects": [
+                {
+                  "addItem": "hour-cordial"
+                },
+                {
+                  "xp": 6
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "손잡이를 돌려 본다",
+            "outcome": {
+              "text": "손잡이가 돌아가지만 문은 열리지 않는다. 방은 아무 일 없다는 듯 되감긴다.",
+              "effects": [
+                {
+                  "xp": 1
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "방을 나선다",
+            "outcome": {
+              "text": "방이 되감기며 등 뒤에서 닫힌다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  }
+]

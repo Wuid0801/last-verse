@@ -369,11 +369,33 @@ test('floor 70 gate leads down to zone 8', () => {
   assert.ok(real.paths.filter(p => p.zones.includes(8)).some(p => p.id === out.path || viewOf(real, out).choices.some(c => c.label.includes(p.name))), 'the zone-8 fork or path');
 });
 
-test('zone 9 is the bottom for now', () => {
+test('floor 90 gate leads down to zone 10, and waypoint 80 starts at 81', () => {
   const after = pick(realAt('gate-throne-stair', { floor: 90, flags: ['names-true-name'] }), '이름을 읽어 준');
   const gate = pick(after, '문을 넘는다');
   assert.deepEqual([gate.at.gate, gate.gate], [true, 90]);
-  assert.deepEqual(labelsOf(gate), ['올라간다', '가방 보기']);
+  assert.deepEqual(labelsOf(gate), ['내려간다', '올라간다', '가방 보기']);
   const start = beginDescent(real, startRun(real, { seed: 8, unlockedClassIds: ['exiled-knight'], waypoint: 80 }), 'exiled-knight');
   assert.deepEqual(start.at.start, [1, 71, 81]); // 표석 80에서 81층부터 시작할 수 있다
+});
+
+test('waypoint 90 starts at floor 91', () => {
+  const start = beginDescent(real, startRun(real, { seed: 8, unlockedClassIds: ['exiled-knight'], waypoint: 90 }), 'exiled-knight');
+  assert.deepEqual(start.at.start, [1, 81, 91]);
+  let beyond = choose(real, start, '3');
+  while (beyond.at.levelUp) beyond = choose(real, beyond, '1'); // 표석 레벨만큼 쌓인 레벨업을 먼저 넘긴다
+  assert.deepEqual([beyond.start, beyond.gate, beyond.floor, viewOf(real, beyond).header.place], [91, 90, 90, '문 너머']);
+  const out = pick(beyond, '떠난다');
+  assert.equal(out.floor, 91);
+  assert.ok(real.paths.filter(p => p.zones.includes(10)).some(p => p.id === out.path || viewOf(real, out).choices.some(c => c.label.includes(p.name))), 'the zone-10 fork or path');
+});
+
+test('floor 100 has no gate choice', () => {
+  const boss = descend(real, { ...realAt('boss-ender'), floor: 99, usedEvents: [], at: {} }, createRng(1)); // 100층의 문 자리는 보스 사건이다
+  assert.equal(boss.at.event, 'boss-ender');
+  assert.ok(!labelsOf(boss).includes('올라간다') && !labelsOf(boss).includes('내려간다'));
+  const ending = realAt('boss-ender', { floor: 100, at: { event: 'boss-ender', step: 'end' } });
+  assert.ok(!labelsOf(ending).includes('올라간다') && !labelsOf(ending).includes('내려간다'));
+  const out = pick(ending, '끝낸다');
+  assert.equal(out.ended.end, 'victory'); // 문 선택 없이 승리로 끝난다
+  assert.ok(!out.at || !out.at.gate);
 });

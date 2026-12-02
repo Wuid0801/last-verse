@@ -1,0 +1,1184 @@
+[
+  {
+    "id": "f10-hall-pillars",
+    "title": "기둥의 이름",
+    "zones": [
+      10
+    ],
+    "path": "throne-hall",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "회랑 양쪽 기둥마다 이름이 빼곡히 새겨져 있다. 위로 갈수록 글자가 오래되고, 발치의 것은 아직 돌가루가 마르지 않았다.",
+        "choices": [
+          {
+            "label": "이름을 위에서부터 읽어 내려간다",
+            "check": {
+              "stat": "per",
+              "dc": 18
+            },
+            "success": {
+              "text": "읽을수록 이름이 한 사람의 이야기처럼 이어진다. 한 기둥에서 이름 하나가 긁혀 지워진 것을 본다.",
+              "effects": [
+                {
+                  "xp": 5
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "눈이 글자에 붙잡혀 한참 헤맨다. 어지러워 기둥에 이마를 찧는다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "읽지 않고 지나간다",
+            "outcome": {
+              "text": "이름들 사이를 말없이 지나간다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "긁혀 지워진 자리에 글자의 윤곽이 희미하게 남아 있다. 칼끝으로 따라 새기면 되살릴 수 있을 것 같다.",
+        "choices": [
+          {
+            "label": "윤곽을 따라 이름을 다시 새긴다",
+            "check": {
+              "stat": "agi",
+              "dc": 19
+            },
+            "success": {
+              "text": "칼끝만으로 한 획씩 되살린다. 이름이 돌 속에서 숨을 쉰다.",
+              "effects": [
+                {
+                  "xp": 6
+                },
+                {
+                  "setFlag": "hall-name-restored"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "손이 미끄러져 윤곽이 더 망가진다. 칼날에 손가락을 벤다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "이름 자리에 손을 얹고 지나간다",
+            "outcome": {
+              "text": "손바닥 아래가 차다. 그뿐이다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f10-hall-herald-call",
+    "title": "부르는 목소리",
+    "zones": [
+      10
+    ],
+    "path": "throne-hall",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "기둥 사이에서 누가 내 이름을 부른다. 한 번은 아는 이의 목소리로, 한 번은 처음 듣는 목소리로. 부르는 자는 보이지 않는다.",
+        "choices": [
+          {
+            "label": "대답하지 않고 귀를 닫는다",
+            "check": {
+              "stat": "wil",
+              "dc": 19
+            },
+            "success": {
+              "text": "입이 열리려는 것을 이를 악물어 막는다. 목소리가 한 번 더 부르다 멎는다.",
+              "effects": [
+                {
+                  "xp": 5
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "대답이 입 밖으로 새어 나간다. 그림자가 기둥에서 걸어 나온다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": {
+                "combat": "name-herald",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "목소리가 나는 쪽으로 걸어간다",
+            "outcome": {
+              "text": "기둥 뒤에서 이름 부르는 자가 몸을 돌린다.",
+              "effects": [],
+              "next": {
+                "combat": "name-herald",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "손대지 않고 서둘러 지나간다",
+            "outcome": {
+              "text": "등 뒤에서 이름이 한 번 더 불리지만 돌아보지 않는다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "목소리는 기둥 뒤에서 낡은 명부를 든 자의 입에서 나온다. 명부를 넘기는 손이 떨린다. 내 이름 줄에서 손이 멎는다.",
+        "choices": [
+          {
+            "label": "명부를 덮어 주며 다른 이름을 불러 준다",
+            "check": {
+              "stat": "wil",
+              "dc": 20
+            },
+            "success": {
+              "text": "내 것이 아닌 이름을 불러 주자 이름 부르는 자가 그 자리에 주저앉는다. 쥔 명부에서 한 줄이 번져 사라진다.",
+              "effects": [
+                {
+                  "xp": 7
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "엉뚱한 이름에 그가 눈을 든다. 명부가 닫히고 손이 칼처럼 곧아진다.",
+              "effects": [],
+              "next": {
+                "combat": "name-herald",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "명부를 빼앗으려 달려든다",
+            "outcome": {
+              "text": "이름 부르는 자가 명부를 끌어안고 맞선다.",
+              "effects": [],
+              "next": {
+                "combat": "name-herald",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "명부 앞에서 물러난다",
+            "outcome": {
+              "text": "조용히 물러선다. 그는 줄에서 손을 떼지 않는다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f10-hall-sentinel-post",
+    "title": "돌 의자의 파수꾼",
+    "zones": [
+      10
+    ],
+    "path": "throne-hall",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "회랑 한가운데 돌 의자에 파수꾼이 앉아 길을 막고 있다. 철갑 속은 비어 있고, 안에서 오래 눌린 숨소리만 새어 나온다.",
+        "choices": [
+          {
+            "label": "교대 인사를 건네며 비켜 달라 청한다",
+            "check": {
+              "stat": "wil",
+              "dc": 20
+            },
+            "success": {
+              "text": "파수꾼이 무릎의 창을 내려 길을 연다. 투구가 천천히 숙여진다.",
+              "effects": [
+                {
+                  "xp": 6
+                },
+                {
+                  "setFlag": "hall-sentinel-relieved"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "인사가 모욕이 된다. 파수꾼이 일어선다.",
+              "effects": [],
+              "next": {
+                "combat": "hall-sentinel",
+                "then": "b"
+              }
+            }
+          },
+          {
+            "label": "의자째 밀어 쫓아낸다",
+            "outcome": {
+              "text": "갑옷이 삐걱이며 일어선다.",
+              "effects": [],
+              "next": {
+                "combat": "hall-sentinel",
+                "then": "b"
+              }
+            }
+          },
+          {
+            "label": "돌아서 다른 틈으로 지나간다",
+            "outcome": {
+              "text": "기둥 뒤를 돌아 길을 벗어난다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "쓰러진 갑옷 속에서 쇠지렛대 하나가 굴러 나온다. 문 걸쇠를 돌리던 자의 것이다.",
+        "choices": [
+          {
+            "label": "쇠지렛대를 챙긴다",
+            "outcome": {
+              "text": "손에 묵직하다. 걸쇠 하나쯤은 거뜬히 비틀겠다.",
+              "effects": [
+                {
+                  "addItem": "pry-bar"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "갑옷을 의자에 도로 앉혀 놓는다",
+            "outcome": {
+              "text": "빈 갑옷이 다시 길을 지킨다. 조금 덜 쓸쓸해 보인다.",
+              "effects": [
+                {
+                  "xp": 3
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f10-hall-name-chain",
+    "title": "이름으로 엮은 사슬",
+    "zones": [
+      10
+    ],
+    "path": "throne-hall",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "벽에서 굵은 쇠사슬이 늘어져 바닥을 가로지른다. 고리마다 이름이 새겨져 있고, 벽에는 비문이 있다. \"살려 둔 이름들로 엮은 사슬은 끊기지 않는다.\"",
+        "choices": [
+          {
+            "label": "사슬을 들어 고리를 살핀다",
+            "check": {
+              "stat": "str",
+              "dc": 18
+            },
+            "success": {
+              "text": "무겁다. 들어 올리자 고리의 이름이 하나씩 따뜻해진다.",
+              "effects": [
+                {
+                  "xp": 5
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "사슬이 손에서 미끄러져 발등을 친다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "사슬을 넘어 지나간다",
+            "outcome": {
+              "text": "사슬을 밟지 않고 넘는다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "사슬 끝은 벽에 박힌 쇠고리에 물려 있고, 그 고리 하나만 이름 없이 비어 있다.",
+        "choices": [
+          {
+            "label": "비문 아래 작은 글씨를 읽는다",
+            "check": {
+              "stat": "per",
+              "dc": 19
+            },
+            "success": {
+              "text": "사슬은 죽인 이름이 아니라 살려 둔 이름으로만 이어진다고 적혀 있다.",
+              "effects": [
+                {
+                  "xp": 5
+                }
+              ],
+              "next": "c"
+            },
+            "failure": {
+              "text": "글자가 어둠에 묻혀 읽히지 않는다.",
+              "effects": [],
+              "next": null
+            }
+          },
+          {
+            "label": "빈 고리를 만져 본다",
+            "outcome": {
+              "text": "차갑다. 아무 일도 일어나지 않는다.",
+              "effects": [],
+              "next": "c"
+            }
+          }
+        ]
+      },
+      "c": {
+        "text": "빈 고리 옆에 사슬 한 가닥이 느슨하게 늘어져 있다. 누가 이름 하나를 걸어 주려다 만 것 같다.",
+        "choices": [
+          {
+            "label": "내가 살려 둔 이름 하나를 빈 고리에 새긴다",
+            "check": {
+              "stat": "wil",
+              "dc": 19
+            },
+            "success": {
+              "text": "이름이 새겨지자 고리가 사슬에 물린다. 사슬이 한 마디 길어진다.",
+              "effects": [
+                {
+                  "xp": 6
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "이름이 떠오르지 않는다. 쓴 침만 삼킨다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "고리를 비워 둔 채 돌아선다",
+            "outcome": {
+              "text": "고리가 바람 없이 한 번 흔들린다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f10-hall-broken-pen",
+    "title": "꺾인 펜",
+    "zones": [
+      10
+    ],
+    "path": "throne-hall",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "독서대 위에 깃펜 하나가 꺾여 놓여 있고 대 옆 벽에는 한 줄이 새겨져 있다. \"끝까지 쥐고 온 것은 펜을 꺾는다.\" 펜촉에는 마르지 않은 잉크가 맺혀 있다.",
+        "choices": [
+          {
+            "label": "잉크를 손끝에 찍어 글자를 읽어 본다",
+            "check": {
+              "stat": "wil",
+              "dc": 18
+            },
+            "success": {
+              "text": "잉크가 손끝에서 문장으로 번진다. 누군가 쓰다 만 마지막 문장이다. 끝이 없다.",
+              "effects": [
+                {
+                  "xp": 5
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "잉크가 손톱 밑으로 스며들어 쓰리다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "꺾인 펜에는 손대지 않고 지나간다",
+            "outcome": {
+              "text": "펜을 그대로 두고 지나간다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "독서대 서랍에 붕대가 한 묶음 들어 있다. 펜 쥐던 손을 감던 것이다.",
+        "choices": [
+          {
+            "label": "붕대를 챙긴다",
+            "outcome": {
+              "text": "빳빳하지만 쓸 만하다.",
+              "effects": [
+                {
+                  "addItem": "bandage"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "서랍을 닫고 지나간다",
+            "outcome": {
+              "text": "서랍이 소리 없이 닫힌다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f10-hall-wick-corridor",
+    "title": "불값의 복도",
+    "zones": [
+      10
+    ],
+    "path": "throne-hall",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "복도가 어둠에 잠겼고 벽마다 촛대가 늘어서 있지만 심지는 말라 있다. 바닥의 쇠 상자에는 구멍이 뚫려 있고 글이 새겨져 있다. \"불값은 한 줌.\"",
+        "choices": [
+          {
+            "label": "어둠 속을 더듬어 건넌다",
+            "check": {
+              "stat": "agi",
+              "dc": 18
+            },
+            "success": {
+              "text": "발끝으로 바닥을 읽으며 건넌다. 끝에서 벽에 기대 앉은 마른 몸을 만진다.",
+              "effects": [
+                {
+                  "xp": 5
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "무언가에 걸려 넘어진다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "금화 10을 상자에 넣어 촛불을 밝힌다",
+            "requires": {
+              "gold": 10
+            },
+            "outcome": {
+              "text": "촛불이 줄줄이 켜지며 복도 끝까지 길이 열린다. 끝에 마른 몸이 벽에 기대 있다.",
+              "effects": [
+                {
+                  "gold": -10
+                },
+                {
+                  "xp": 4
+                }
+              ],
+              "next": "b"
+            }
+          },
+          {
+            "label": "복도에 들어서지 않고 돌아선다",
+            "outcome": {
+              "text": "어둠이 등 뒤에서 한참 따라온다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "촛대 아래 앉은 이가 오래전에 숨을 거둔 채 심지 하나를 쥐고 있다. 손목에 녹슨 열쇠가 걸려 있다.",
+        "choices": [
+          {
+            "label": "열쇠를 빼낸다",
+            "outcome": {
+              "text": "열쇠가 손목에서 풀려 나온다.",
+              "effects": [
+                {
+                  "addItem": "rusted-key"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "눈을 감겨 주고 심지를 촛대에 꽂아 준다",
+            "outcome": {
+              "text": "심지가 한 번 깜박이다 꺼진다. 얼굴이 편해 보인다.",
+              "effects": [
+                {
+                  "xp": 4
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f10-hall-endless-table",
+    "title": "차려진 식탁",
+    "zones": [
+      10
+    ],
+    "path": "throne-hall",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "긴 식탁이 회랑 끝까지 차려져 있다. 접시마다 음식이 그대로인데 썩지도 식지도 않는다. 향로만이 꺼져 있다.",
+        "choices": [
+          {
+            "label": "접시들 사이에서 먹을 만한 것을 찾는다",
+            "check": {
+              "stat": "per",
+              "dc": 19
+            },
+            "success": {
+              "text": "잔 하나에서만 김이 오른다. 따르자 향 짙은 술이다.",
+              "effects": [
+                {
+                  "xp": 4
+                },
+                {
+                  "addItem": "hour-cordial"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "손댄 접시마다 모래가 쏟아진다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "향로에 등잔 기름을 부어 불을 붙인다",
+            "requires": {
+              "items": [
+                "lamp-oil"
+              ]
+            },
+            "outcome": {
+              "text": "불꽃이 일자 식탁 끝의 빈 의자들이 잠깐 윤곽을 얻는다. 몸이 따뜻해진다.",
+              "effects": [
+                {
+                  "removeItem": "lamp-oil"
+                },
+                {
+                  "hp": 4
+                },
+                {
+                  "xp": 5
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "금화 8을 접시 곁에 놓고 한 술 뜬다",
+            "requires": {
+              "gold": 8
+            },
+            "outcome": {
+              "text": "금화가 접시에 닿자 음식이 처음으로 식는다. 따뜻한 한 술이 속을 데운다.",
+              "effects": [
+                {
+                  "gold": -8
+                },
+                {
+                  "hp": 5
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "음식에 손대지 않고 지나간다",
+            "outcome": {
+              "text": "식탁 곁을 말없이 지나간다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f10-hall-sentinel-ranks",
+    "title": "파수꾼의 대열",
+    "zones": [
+      10
+    ],
+    "path": "throne-hall",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "회랑 양쪽에 파수꾼의 갑옷이 열 지어 서 있다. 가운데 길은 좁고, 투구들은 모두 내 쪽을 향한다. 하나만 창을 내렸다.",
+        "choices": [
+          {
+            "label": "대열 사이를 몸을 비틀어 빠져나간다",
+            "check": {
+              "stat": "agi",
+              "dc": 19
+            },
+            "success": {
+              "text": "창날이 스치되 닿지 않는다. 열을 벗어나자 투구들이 제자리로 돌아간다.",
+              "effects": [
+                {
+                  "xp": 6
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "창이 내려와 어깨를 긋는다. 맨 끝 파수꾼이 걸어 나온다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": {
+                "combat": "hall-sentinel",
+                "then": "b"
+              }
+            }
+          },
+          {
+            "label": "창대를 밀어 힘으로 길을 낸다",
+            "requires": {
+              "stats": {
+                "str": 3
+              }
+            },
+            "outcome": {
+              "text": "창대를 쥐고 밀어붙이자 갑옷이 줄줄이 물러선다. 한 파수꾼이 걸어 나온다.",
+              "effects": [],
+              "next": {
+                "combat": "hall-sentinel",
+                "then": "b"
+              }
+            }
+          },
+          {
+            "label": "대열 앞에서 되돌아 나온다",
+            "outcome": {
+              "text": "투구들이 돌아서는 나를 끝까지 지켜본다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "대열 끝 벽 아래에 허리가 꺾인 파수꾼이 기대어 있다. 투구 틈으로 낮은 숨이 새어 나온다.",
+        "choices": [
+          {
+            "label": "먼저 만난 파수꾼에게 건넨 교대 인사를 같은 말로 건넨다",
+            "requires": {
+              "flags": [
+                "hall-sentinel-relieved"
+              ]
+            },
+            "outcome": {
+              "text": "파수꾼이 창을 내려놓고 벽에 기대 눈을 감는다. 안에서 한 줄 안도가 새어 나온다.",
+              "effects": [
+                {
+                  "xp": 5
+                },
+                {
+                  "hp": 3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "숨소리에 귀를 기울이다 지나간다",
+            "outcome": {
+              "text": "숨소리는 아주 천천히 멀어진다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f10-hall-ledger",
+    "title": "층수 장부",
+    "zones": [
+      10
+    ],
+    "path": "throne-hall",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "명부대에 두꺼운 장부가 펼쳐져 있다. 쪽마다 이름이 줄지어 있고, 줄 옆에 날짜 대신 층수가 적혔다. 가장 마지막 줄은 비어 있다.",
+        "choices": [
+          {
+            "label": "층수를 따라 훑어 내려간다",
+            "check": {
+              "stat": "per",
+              "dc": 19
+            },
+            "success": {
+              "text": "아흔한 층에서 아흔아홉 층까지, 멈춘 이름들이 한 칸씩 어긋나 있다. 어긋난 칸 하나가 비었다.",
+              "effects": [
+                {
+                  "xp": 5
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "글자가 겹쳐 보인다. 눈이 시리다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "장부를 덮고 지나간다",
+            "outcome": {
+              "text": "장부가 소리 없이 닫힌다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "빈 줄 위에 펜 자국이 눌려 있다. 쓰려다 만 모양이다.",
+        "choices": [
+          {
+            "label": "되살려 새긴 이름을 불러 준다",
+            "requires": {
+              "flags": [
+                "hall-name-restored"
+              ]
+            },
+            "outcome": {
+              "text": "이름을 부르자 장부의 빈 줄에 같은 글자가 떠오른다. 줄 옆에 작은 병이 놓인다.",
+              "effects": [
+                {
+                  "xp": 5
+                },
+                {
+                  "addItem": "hour-cordial"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "눌린 자국에 손가락을 대 본다",
+            "outcome": {
+              "text": "눌린 홈이 손끝에 차갑다. 뜻은 읽히지 않는다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f10-hall-herald-corner",
+    "title": "모퉁이의 부름",
+    "zones": [
+      10
+    ],
+    "path": "throne-hall",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "회랑 모퉁이에서 누가 내 이름 뒤에 숫자를 붙여 부른다. 내가 지나온 층이 아니라 아직 닿지 않은 층의 숫자다.",
+        "choices": [
+          {
+            "label": "방패 삼아 팔을 들고 소리 쪽으로 다가간다",
+            "check": {
+              "stat": "str",
+              "dc": 18
+            },
+            "success": {
+              "text": "부름이 팔에 부딪혀 흩어진다. 이름 부르는 자가 한 걸음 물러선다.",
+              "effects": [
+                {
+                  "xp": 6
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "부름이 팔을 뚫고 귀를 때린다. 그림자가 일어선다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": {
+                "combat": "name-herald",
+                "then": "b"
+              }
+            }
+          },
+          {
+            "label": "내 이름을 크게 소리쳐 되받아친다",
+            "outcome": {
+              "text": "메아리가 돌아오기 전에 이름 부르는 자가 모퉁이를 돌아 나온다.",
+              "effects": [],
+              "next": {
+                "combat": "name-herald",
+                "then": "b"
+              }
+            }
+          },
+          {
+            "label": "귀를 막고 돌아간다",
+            "outcome": {
+              "text": "귀를 막은 채 왔던 길로 몇 걸음 물러난다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "이름 부르는 자가 있던 자리에 접힌 종이가 남아 있다. 펼치면 지나온 길의 이름이 적혀 있다.",
+        "choices": [
+          {
+            "label": "종이를 펼쳐 읽는다",
+            "check": {
+              "stat": "wil",
+              "dc": 19
+            },
+            "success": {
+              "text": "적힌 이름이 이어질수록 걸음이 가벼워진다. 이름 하나하나가 내려온 순서 그대로다.",
+              "effects": [
+                {
+                  "xp": 6
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "글자가 눈에 달라붙어 한참 떨어지지 않는다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "종이를 접어 두고 간다",
+            "outcome": {
+              "text": "종이가 바닥에서 바스락거린다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f10-hall-door-glimpse",
+    "title": "문틈의 그림자",
+    "zones": [
+      10
+    ],
+    "path": "throne-hall",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "회랑 끝에 높은 문이 보인다. 문틈으로 빈 왕좌의 그림자가 바닥에 길게 뻗어 나온다. 문 앞 계단은 세 단이다.",
+        "choices": [
+          {
+            "label": "문틈 너머를 들여다본다",
+            "check": {
+              "stat": "per",
+              "dc": 20
+            },
+            "success": {
+              "text": "왕좌는 비었고, 그 앞에 앉은 이가 등을 돌린 채 무언가를 쓰고 있다. 더는 보이지 않는다.",
+              "effects": [
+                {
+                  "xp": 7
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "그림자가 눈을 덮는다. 눈앞이 한참 어둡다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "문을 열지 않고 계단 아래에 선다",
+            "outcome": {
+              "text": "그림자가 발끝에 닿는다. 문은 아직 닫혀 있다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "계단 한 단마다 짧은 글이 새겨져 있다. 세 번째 단의 글은 지워지고 얼룩만 남았다.",
+        "choices": [
+          {
+            "label": "얼룩을 문질러 읽어 본다",
+            "check": {
+              "stat": "wil",
+              "dc": 20
+            },
+            "success": {
+              "text": "문지른 자리에 글자가 살아난다. \"문 앞에 섰다고 쓴 것은 아니다.\"",
+              "effects": [
+                {
+                  "xp": 6
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "얼룩이 손에 묻어 번진다. 쓰리다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "계단을 밟지 않고 물러선다",
+            "outcome": {
+              "text": "계단 아래에서 한참 문을 바라본다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f10-hall-last-bench",
+    "title": "문 앞 벤치",
+    "zones": [
+      10
+    ],
+    "path": "throne-hall",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "문 앞 마지막 의자는 돌로 깎은 긴 벤치다. 앉은 자국이 수없이 패여 있고, 모두 문을 향한다. 한 자리만 아직 따뜻하다.",
+        "choices": [
+          {
+            "label": "따뜻한 자리에 앉아 숨을 고른다",
+            "check": {
+              "stat": "wil",
+              "dc": 19
+            },
+            "success": {
+              "text": "앉자 어깨의 짐이 내려앉는다. 벤치 아래에서 접힌 쪽지가 만져진다.",
+              "effects": [
+                {
+                  "xp": 5
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "앉자마자 일어나고 싶어진다. 목이 조인다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "앉지 않고 선 채 문을 바라본다",
+            "outcome": {
+              "text": "다리가 아프지만 눈은 또렷하다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "쪽지에는 이름 대신 지나온 층수만 적혀 있다. 아래에 한 줄. \"여기서 돌아선 이는 없다.\"",
+        "choices": [
+          {
+            "label": "쪽지를 접어 품에 넣는다",
+            "outcome": {
+              "text": "접힌 종이가 가슴에 무겁다.",
+              "effects": [
+                {
+                  "xp": 3
+                }
+              ],
+              "next": "c"
+            }
+          },
+          {
+            "label": "쪽지를 벤치 아래에 도로 둔다",
+            "outcome": {
+              "text": "쪽지가 있던 자리로 돌아간다.",
+              "effects": [],
+              "next": "c"
+            }
+          }
+        ]
+      },
+      "c": {
+        "text": "벤치 끝에 꽃차 주전자가 놓여 있다. 식지 않은 김이 오른다.",
+        "choices": [
+          {
+            "label": "차를 병에 담아 간다",
+            "outcome": {
+              "text": "따뜻한 병이 손에 잡힌다.",
+              "effects": [
+                {
+                  "addItem": "ever-petal-tea"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "차를 마시고 한숨 돌린다",
+            "outcome": {
+              "text": "향이 목을 타고 내려간다. 몸이 조금 풀린다.",
+              "effects": [
+                {
+                  "hp": 6
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "손대지 않고 일어선다",
+            "outcome": {
+              "text": "벤치에서 일어난다. 문은 그대로다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  }
+]

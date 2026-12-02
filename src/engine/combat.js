@@ -15,9 +15,19 @@ function startCombat(story, run, enemyId, then, eventId) {
   const enemy = story.enemies[enemyId];
   const r = {
     ...run, lastFoe: enemy.id, // id, not name: varsOf looks lastFoe up in story.enemies
-    at: { combat: { enemy, hp: enemy.hp, then: then ?? null, event: eventId, itemMenu: false, firstTurn: true, foeStatus: {}, meStatus: {}, cooldown: 0, aim: 0, heavy: startHeavy(story, enemy) } },
+    at: { combat: { enemy, hp: enemy.hp, then: then ?? null, event: eventId, itemMenu: false, firstTurn: true, foeStatus: {}, meStatus: {}, cooldown: 0, aim: 0, heavy: startHeavy(story, enemy), phase: 0, rest: false } },
   };
   return runModule().say(story, r, 'gm', `${withJosa(enemy.name, '이/가')} 앞을 막는다.`);
+}
+
+// 보스 단계: 체력이 `below × 최대 체력` 미만이면 그 단계다(내림차순이라 넘은 문턱 수 = 단계 번호).
+// 문턱을 둘 넘으면 마지막 단계로 바로 가고 줄은 하나다. 새 특징으로 스냅샷을 덮고 큰 일격을 다시 시작한다(예고는 사라진다).
+function phaseCheck(story, combat) {
+  const phases = story.enemies[combat.enemy.id].phases || [];
+  const to = phases.filter(p => combat.hp < p.below * combat.enemy.hp).length;
+  if (to <= (combat.phase || 0)) return { combat, line: null, crossed: false };
+  const enemy = { ...combat.enemy, traits: phases[to - 1].traits };
+  return { combat: { ...combat, enemy, phase: to, heavy: startHeavy(story, enemy) }, line: phases[to - 1].text, crossed: true };
 }
 
 // 맞힌 정도(차이)에 따른 피해 배율. 치명타는 방어와 상관없이 ×2.
@@ -162,6 +172,12 @@ function enemyTurn(story, run, rng, bonus, counter) {
   return say(story, { ...r, hp: r.hp - damage, at: { combat: { ...r.at.combat, meStatus } } }, 'gm', `${strike ? '벼르던 일격. ' : ''}${what} 체력 ${damage} 감소.${hurt}`);
 }
 
+// 보스 차례 중이나 라운드 끝에 넘은 문턱: 특징과 줄은 바로 바뀌고 다음 보스 차례는 쉰다.
+function breathe(story, r) {
+  const p = phaseCheck(story, r.at.combat);
+  return p.crossed ? runModule().say(story, { ...r, at: { combat: { ...p.combat, rest: true } } }, 'gm', p.line) : r;
+}
+
 function combatTurn(story, run, action) {
   const { say, advance } = runModule();
   const rng = restoreRng(run.rng);
@@ -239,18 +255,23 @@ function combatTurn(story, run, action) {
       at: { combat: { ...run.at.combat, itemMenu: false, meStatus: cured ? left : r.at.combat.meStatus } } }, 'gm', text);
   }
   r = { ...r, at: { combat: { ...r.at.combat, firstTurn: false, aim, cooldown } } }; // 한 턴이 지났다
-  const foeActs = !r.at.combat.foeStatus.stun; // 기절한 적은 차례를 건너뛰고 기절이 풀린다
+  const spoke = phaseCheck(story, r.at.combat); // 내 행동으로 문턱을 넘으면 보스는 공격 대신 줄을 말한다(기절은 남는다)
+  const resting = !spoke.crossed && !!r.at.combat.rest; // 숨 고르는 차례: 기절을 쓰지 않는다
+  const foeActs = !spoke.crossed && !resting && !r.at.combat.foeStatus.stun; // 기절한 적은 차례를 건너뛰고 기절이 풀린다
   const wasTele = !!(r.at.combat.heavy && r.at.combat.heavy.tele);
-  if (foeActs) r = enemyTurn(story, r, rng, bonus, counter);
+  if (spoke.crossed) r = say(story, { ...r, at: { combat: { ...spoke.combat, rest: false } } }, 'gm', spoke.line);
+  else if (resting) r = say(story, { ...r, at: { combat: { ...r.at.combat, rest: false } } }, 'gm', `${withJosa(enemy.name, '이/가')} 숨을 고르며 지켜본다.`);
+  else if (foeActs) r = enemyTurn(story, r, rng, bonus, counter);
   else r = say(story, { ...r, at: { combat: { ...r.at.combat, foeStatus: omitStun(r.at.combat.foeStatus) } } }, 'gm', `${withJosa(enemy.name, '이/가')} 몸이 굳어 움직이지 못한다.`);
   const telegraphed = foeActs && !wasTele && !!(r.at.combat.heavy && r.at.combat.heavy.tele); // 예고 차례는 공격이 아니다
   if (r.at.combat.hp <= 0) return done(win(story, r, rng)); // 반격으로 쓰러뜨렸다
   if (r.hp <= 0) return done(endRun(story, r, 'death'));
-  const end = endOfRound(r.at.combat, zoneOf(r.floor), { me: !!swing, foe: foeActs && !telegraphed }, regenOf(story, enemy)); // 출혈은 공격한 쪽만 아프다. 판정 없는 기술은 공격이 아니다
+  r = breathe(story, r); // 반격으로 넘은 문턱
+  const end = endOfRound(r.at.combat, zoneOf(r.floor), { me: !!swing, foe: foeActs && !telegraphed }, regenOf(story, r.at.combat.enemy)); // 출혈은 공격한 쪽만 아프다. 판정 없는 기술은 공격이 아니다
   r = { ...r, hp: r.hp - end.meDamage, at: { combat: { ...end.combat, cooldown: Math.max(0, end.combat.cooldown - 1) } } }; // 쿨타임은 라운드 끝마다 1씩
   for (const line of end.lines) r = say(story, r, 'sys', line);
   if (r.hp <= 0) return done(endRun(story, r, 'death'));
-  return done(r.at.combat.hp <= 0 ? win(story, r, rng) : r);
+  return done(r.at.combat.hp <= 0 ? win(story, r, rng) : breathe(story, r)); // 라운드 끝 피해로 넘은 문턱
 }
 
-module.exports = { startCombat, combatChoices, combatLocked, combatTurn, tierOf, dodgeTierOf, damageFor, attackOf, meAgi, TIER_MULT };
+module.exports = { startCombat, phaseCheck, combatChoices, combatLocked, combatTurn, tierOf, dodgeTierOf, damageFor, attackOf, meAgi, TIER_MULT };
