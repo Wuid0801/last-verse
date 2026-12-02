@@ -1,0 +1,1181 @@
+[
+  {
+    "id": "f9-sky-brush-rack",
+    "title": "붓걸이",
+    "zones": [
+      9
+    ],
+    "path": "painted-sky",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "벽에 붓이 줄지어 걸려 있다. 털은 마르지 않았고 끝마다 하늘빛이 한 방울씩 맺혀 있다.",
+        "choices": [
+          {
+            "label": "가장 오래 걸린 붓을 눈으로 골라낸다",
+            "check": {
+              "stat": "per",
+              "dc": 17
+            },
+            "success": {
+              "text": "다른 붓은 붉은 털이고 한 자루만 새하얗다. 그 붓대 속에 그림 벌집이 말려 있다.",
+              "effects": [
+                {
+                  "addItem": "painted-honeycomb"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "색이 눈에 번져 어디가 어딘지 모르게 된다. 벽에 이마를 찧는다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "붓 하나를 빼어 털을 만져 본다",
+            "outcome": {
+              "text": "물감이 손가락에 묻어 마르지 않는다. 한참 문질러도 지워지지 않는다.",
+              "effects": [
+                {
+                  "hp": -1
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "손대지 않고 지나간다",
+            "outcome": {
+              "text": "붓들이 바람도 없이 한 방향으로 쏠린다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f9-sky-wet-stars",
+    "title": "마르지 않은 별",
+    "zones": [
+      9
+    ],
+    "path": "painted-sky",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "천장에 별이 그려져 있다. 한 점이 아직 젖어 아래로 길게 흘러내린다. 흘러내린 자리마다 밤이 한 뼘씩 지워진다.",
+        "choices": [
+          {
+            "label": "흐르는 물감을 손바닥으로 받아 멈춘다",
+            "check": {
+              "stat": "wil",
+              "dc": 18
+            },
+            "success": {
+              "text": "물감이 손에서 식는다. 별이 제자리로 오르며 천장 한구석에 틈을 열어 준다.",
+              "effects": [
+                {
+                  "xp": 5
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "물감이 손등을 타고 올라 눈 밑까지 번진다. 쓰리다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "별 아래를 피해 벽을 따라 걷는다",
+            "outcome": {
+              "text": "젖은 별이 걸음마다 한 점씩 따라 흐른다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "틈 안에 작은 칸이 있다. 말라붙은 물감 위에 병이 하나 놓여 있다.",
+        "choices": [
+          {
+            "label": "병을 꺼낸다",
+            "outcome": {
+              "text": "끈적한 단 냄새가 난다. 벌 없는 꿀이다.",
+              "effects": [
+                {
+                  "addItem": "white-honey"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "손대지 않고 닫는다",
+            "outcome": {
+              "text": "틈이 천장의 한 획으로 돌아간다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f9-sky-painter-scaffold",
+    "title": "화가의 발판",
+    "zones": [
+      9
+    ],
+    "path": "painted-sky",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "벽화 앞에 나무 발판이 서 있다. 꼭대기에 누군가 붓을 든 채 매달려 있다. 그의 붓끝이 네 키만큼 아래로 닿는다.",
+        "choices": [
+          {
+            "label": "발판 기둥을 타고 올라 붓을 낚아챈다",
+            "check": {
+              "stat": "agi",
+              "dc": 18
+            },
+            "success": {
+              "text": "붓을 빼앗자 그가 휘청한다. 손에서 물감이 쏟아진다.",
+              "effects": [
+                {
+                  "xp": 4
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "붓끝이 먼저 어깨에 닿는다. 닿은 자리가 하늘색으로 번진다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": "b"
+            }
+          },
+          {
+            "label": "발판 밑에 서서 올려다본다",
+            "outcome": {
+              "text": "그가 붓끝으로 네 그림자를 칠하기 시작한다.",
+              "effects": [],
+              "next": "b"
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "하늘 그리는 자가 발판에서 내려온다. 얼굴이 아직 칠해지지 않았다. 붓이 네 가슴께를 겨눈다.",
+        "choices": [
+          {
+            "label": "붓 든 팔을 막아 말을 건다",
+            "check": {
+              "stat": "wil",
+              "dc": 18
+            },
+            "success": {
+              "text": "그가 붓을 내리고 칠하던 구석을 가리킨다. 마음이 가라앉는다.",
+              "effects": [
+                {
+                  "xp": 5
+                }
+              ],
+              "next": "c"
+            },
+            "failure": {
+              "text": "말이 칠해져 입안에 물감 맛이 돈다.",
+              "effects": [
+                {
+                  "hp": -1
+                }
+              ],
+              "next": {
+                "combat": "sky-painter",
+                "then": "c"
+              }
+            }
+          },
+          {
+            "label": "붓을 쳐내고 맞선다",
+            "outcome": {
+              "text": "그가 붓을 거꾸로 쥔다.",
+              "effects": [],
+              "next": {
+                "combat": "sky-painter",
+                "then": "c"
+              }
+            }
+          }
+        ]
+      },
+      "c": {
+        "text": "발판 위쪽에 마른 칸이 남아 있다. 그가 그리다 만 구름 아래 주머니가 하나 걸려 있다.",
+        "choices": [
+          {
+            "label": "주머니를 풀어 연다",
+            "outcome": {
+              "text": "물감 값으로 쳐 둔 닢이 몇 개 들어 있다.",
+              "effects": [
+                {
+                  "gold": 8
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "그대로 둔다",
+            "outcome": {
+              "text": "구름이 한 번 흔들리고 멎는다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f9-sky-pigment-pool",
+    "title": "안료 웅덩이",
+    "zones": [
+      9
+    ],
+    "path": "painted-sky",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "바닥 전체가 안료 웅덩이다. 푸른색 한가운데에 사람의 윤곽이 천천히 떠오른다. 입이 있어야 할 자리가 비어 있다.",
+        "choices": [
+          {
+            "label": "가장자리 마른 곳만 딛고 가로지른다",
+            "check": {
+              "stat": "agi",
+              "dc": 17
+            },
+            "success": {
+              "text": "발끝이 닿을 때마다 웅덩이가 물러선다. 건너편에 닿는다.",
+              "effects": [
+                {
+                  "xp": 4
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "발이 빠진다. 안료가 종아리를 타고 끈적하게 오른다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": "b"
+            }
+          },
+          {
+            "label": "웅덩이 가에서 윤곽을 들여다본다",
+            "outcome": {
+              "text": "윤곽이 얼굴을 갖추어 간다. 네 얼굴이다.",
+              "effects": [],
+              "next": "b"
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "안료 귀신이 웅덩이에서 일어선다. 몸에서 색이 줄줄 흘러내리는데 흘러내린 자리는 투명하다.",
+        "choices": [
+          {
+            "label": "귀신의 이름 없는 입에 대고 소리를 지른다",
+            "check": {
+              "stat": "wil",
+              "dc": 19
+            },
+            "success": {
+              "text": "색이 한꺼번에 가라앉는다. 귀신이 웅덩이로 무너져 흩어진다.",
+              "effects": [
+                {
+                  "xp": 6
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "소리가 안료에 먹힌다. 귀신이 팔을 뻗는다.",
+              "effects": [],
+              "next": {
+                "combat": "pigment-wraith",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "칼을 뽑아 맞선다",
+            "outcome": {
+              "text": "귀신이 물방울을 튀기며 다가온다.",
+              "effects": [],
+              "next": {
+                "combat": "pigment-wraith",
+                "then": null
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f9-sky-horizon-line",
+    "title": "지평선",
+    "zones": [
+      9
+    ],
+    "path": "painted-sky",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "복도 끝에 선 하나가 가로로 그어져 있다. 선 너머는 그림인지 길인지 알 수 없다. 선 위에 작은 상이 놓여 있다.",
+        "choices": [
+          {
+            "label": "선을 뛰어넘어 상 위의 것을 쥔다",
+            "check": {
+              "stat": "agi",
+              "dc": 17
+            },
+            "success": {
+              "text": "발이 선을 스치자 선이 출렁인다. 상 위에 병이 하나 놓여 있다.",
+              "effects": [
+                {
+                  "addItem": "vein-blood-tonic"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "선이 발목을 베듯 당긴다. 넘어져 무릎을 찧는다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "금화 일곱 닢을 선 위에 얹는다",
+            "requires": {
+              "gold": 7
+            },
+            "outcome": {
+              "text": "선이 닢을 삼키고 아래로 낮아진다. 걸어서 건넌다.",
+              "effects": [
+                {
+                  "gold": -7
+                },
+                {
+                  "xp": 4
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "선 앞에 앉아 쉰다",
+            "outcome": {
+              "text": "선이 숨 쉬는 박자를 따라 천천히 위아래로 움직인다.",
+              "effects": [
+                {
+                  "hp": 2
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f9-sky-blue-door",
+    "title": "푸른 문",
+    "zones": [
+      9
+    ],
+    "path": "painted-sky",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "벽에 문이 그려져 있다. 손잡이만 진짜 놋쇠다. 문틀에는 열쇠 구멍 대신 붓자국이 깊게 패어 있다.",
+        "choices": [
+          {
+            "label": "붓자국을 따라 손잡이를 돌린다",
+            "check": {
+              "stat": "per",
+              "dc": 18
+            },
+            "success": {
+              "text": "붓자국이 맞물려 소리 없이 열린다. 안쪽에서 물감 냄새가 훅 끼친다.",
+              "effects": [
+                {
+                  "xp": 4
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "손잡이가 손바닥을 문다. 놋쇠가 뜨겁다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "쇠지렛대를 붓자국 틈에 박는다",
+            "requires": {
+              "items": [
+                "pry-bar"
+              ]
+            },
+            "outcome": {
+              "text": "그림이 쩍 갈라지며 문이 벽에서 떨어져 나온다. 지렛대 끝이 구부러져 쓸 수 없다.",
+              "effects": [
+                {
+                  "removeItem": "pry-bar"
+                }
+              ],
+              "next": "b"
+            }
+          },
+          {
+            "label": "손대지 않고 지나간다",
+            "outcome": {
+              "text": "문 너머에서 누가 손잡이를 맞잡는 기척이 난다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "문 안은 하늘이다. 발아래가 구름처럼 칠해져 있고 가운데 작은 궤가 하나 놓여 있다.",
+        "choices": [
+          {
+            "label": "구름이 아닌 자리만 골라 딛는다",
+            "check": {
+              "stat": "agi",
+              "dc": 17
+            },
+            "success": {
+              "text": "궤를 열자 제 몫의 닢이 들어 있다. 하늘이 한 번 어두워진다.",
+              "effects": [
+                {
+                  "gold": 9
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "구름이 꺼져 허리까지 빠진다. 간신히 빠져나온다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "문을 닫고 물러난다",
+            "outcome": {
+              "text": "문이 벽에 도로 그려진다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f9-sky-sketch-gallery",
+    "title": "밑그림의 회랑",
+    "zones": [
+      9
+    ],
+    "path": "painted-sky",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "벽마다 밑그림이 걸려 있다. 선만 있고 색이 없다. 한 장은 지금 네 모습을 연필로 그리다 만 것이다.",
+        "choices": [
+          {
+            "label": "밑그림 속 내 손에 쥔 것을 읽는다",
+            "check": {
+              "stat": "per",
+              "dc": 18
+            },
+            "success": {
+              "text": "밑그림의 손에 작은 열쇠가 그려져 있다. 그 자리의 벽을 짚자 틈에서 열쇠가 나온다.",
+              "effects": [
+                {
+                  "addItem": "rusted-key"
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "선이 흐릿하다. 읽는 사이 밑그림의 눈이 네게로 돌아온다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "밑그림 한 장에 이름 없이 손을 얹는다",
+            "outcome": {
+              "text": "종이가 손바닥에 달라붙었다가 떨어진다. 어딘가가 비어 간다.",
+              "effects": [
+                {
+                  "hp": -1
+                },
+                {
+                  "xp": 3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "손대지 않고 지나간다",
+            "outcome": {
+              "text": "걸린 그림들이 모두 같은 쪽을 보고 있다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "열쇠 구멍 모양이 벽에 그려져 있다. 구멍 둘레의 색은 방금 마른 듯하다.",
+        "choices": [
+          {
+            "label": "열쇠를 구멍 그림에 꽂는다",
+            "requires": {
+              "items": [
+                "rusted-key"
+              ]
+            },
+            "outcome": {
+              "text": "그림 구멍이 진짜처럼 맞물린다. 안쪽 서랍에서 붕대가 나온다.",
+              "effects": [
+                {
+                  "removeItem": "rusted-key"
+                },
+                {
+                  "addItem": "bandage"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "돌아선다",
+            "outcome": {
+              "text": "구멍이 벽 전체로 번지는 듯하다가 멎는다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f9-sky-cloud-ceiling",
+    "title": "구름 천장",
+    "zones": [
+      9
+    ],
+    "path": "painted-sky",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "천장이 낮아지고 있다. 칠해진 구름이 한 겹씩 두꺼워지며 아래로 내려온다. 구름 속에서 붓질 소리가 난다.",
+        "choices": [
+          {
+            "label": "구름이 닿기 전에 몸을 눕혀 밑으로 기어 나간다",
+            "check": {
+              "stat": "agi",
+              "dc": 18
+            },
+            "success": {
+              "text": "구름이 등을 스치며 지나간다. 반대편에서 일어선다.",
+              "effects": [
+                {
+                  "xp": 4
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "구름이 등에 눌려 숨이 막힌다. 그 속에서 팔 하나가 나온다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": "b"
+            }
+          },
+          {
+            "label": "손에 힘을 주고 구름을 밀어 올린다",
+            "check": {
+              "stat": "str",
+              "dc": 19
+            },
+            "success": {
+              "text": "구름이 단단한 판처럼 올라간다. 위에 걸려 있던 주머니가 떨어진다.",
+              "effects": [
+                {
+                  "gold": 7
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "구름이 팔을 누른다. 팔 한쪽이 저린다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": "b"
+            }
+          },
+          {
+            "label": "손대지 않고 지나간다",
+            "outcome": {
+              "text": "구름이 걸음을 따라 한 칸 뒤로 물러난다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "구름 속에서 하늘 그리는 자가 나온다. 붓 끝에서 푸른 물감이 가늘게 떨어져 바닥을 판다.",
+        "choices": [
+          {
+            "label": "물감 튀는 방향을 읽고 붓 아래로 파고든다",
+            "check": {
+              "stat": "per",
+              "dc": 18
+            },
+            "success": {
+              "text": "붓이 허공을 칠한다. 틈에 어깨를 박아 그를 밀어낸다.",
+              "effects": [
+                {
+                  "xp": 4
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "물감이 소매에 튀어 따끔거린다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": {
+                "combat": "sky-painter",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "붓을 쳐내고 맞선다",
+            "outcome": {
+              "text": "그가 붓을 창처럼 고쳐 쥔다.",
+              "effects": [],
+              "next": {
+                "combat": "sky-painter",
+                "then": null
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f9-sky-sun-disc",
+    "title": "그려진 해",
+    "zones": [
+      9
+    ],
+    "path": "painted-sky",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "벽 위쪽에 둥근 해가 그려져 있다. 빛은 없고 색만 있다. 해 아래 바닥에 안료가 모여 고여 있다.",
+        "choices": [
+          {
+            "label": "해의 가장자리를 눈으로 끝까지 따라간다",
+            "check": {
+              "stat": "wil",
+              "dc": 18
+            },
+            "success": {
+              "text": "눈이 시려도 감지 않는다. 해가 한 줄 틈으로 열리고 따뜻한 것이 쏟아진다.",
+              "effects": [
+                {
+                  "hp": 3
+                },
+                {
+                  "xp": 4
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "해가 눈 속으로 번진다. 한동안 아무것도 보이지 않는다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": "b"
+            }
+          },
+          {
+            "label": "안료 고인 곳에 손을 넣는다",
+            "outcome": {
+              "text": "손이 붉게 물든다. 그 아래 무언가 딱딱한 것이 걸린다.",
+              "effects": [
+                {
+                  "hp": -1
+                }
+              ],
+              "next": "b"
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "고인 안료 속에서 안료 귀신이 해를 올려다본다. 귀신의 얼굴이 해와 같은 색이다.",
+        "choices": [
+          {
+            "label": "귀신의 시선이 닿는 곳을 피해 뒤로 돈다",
+            "check": {
+              "stat": "agi",
+              "dc": 19
+            },
+            "success": {
+              "text": "귀신이 아무도 없는 쪽을 향해 팔을 뻗는다. 그 틈에 지나간다.",
+              "effects": [
+                {
+                  "xp": 5
+                }
+              ],
+              "next": "c"
+            },
+            "failure": {
+              "text": "귀신의 시선이 어깨에 닿는다. 어깨가 해처럼 뜨겁다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": {
+                "combat": "pigment-wraith",
+                "then": "c"
+              }
+            }
+          },
+          {
+            "label": "귀신 앞에 서서 칼을 겨눈다",
+            "outcome": {
+              "text": "귀신이 해에서 눈을 떼고 돌아본다.",
+              "effects": [],
+              "next": {
+                "combat": "pigment-wraith",
+                "then": "c"
+              }
+            }
+          }
+        ]
+      },
+      "c": {
+        "text": "해 아래 바닥이 말랐다. 마른 안료가 갈라진 틈마다 닢이 박혀 있다.",
+        "choices": [
+          {
+            "label": "닢을 긁어 줍는다",
+            "outcome": {
+              "text": "마른 안료 부스러기와 함께 닢이 손에 쌓인다.",
+              "effects": [
+                {
+                  "gold": 9
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "해를 한 번 더 올려다본다",
+            "outcome": {
+              "text": "해가 천천히 식는다. 마음이 가라앉는다.",
+              "effects": [
+                {
+                  "hp": 2
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f9-sky-palette-keeper",
+    "title": "팔레트지기",
+    "zones": [
+      9
+    ],
+    "path": "painted-sky",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "큰 팔레트를 안은 노인이 벽에 기대 앉아 있다. 팔레트에는 색마다 이름이 적혀 있는데 하나만 칸이 비어 있다.",
+        "choices": [
+          {
+            "label": "비어 있는 색에 어울리는 이름을 댄다",
+            "check": {
+              "stat": "wil",
+              "dc": 17
+            },
+            "success": {
+              "text": "노인이 고개를 끄덕이고 그 칸에 네 말을 적는다. 그가 흰 팔을 내밀어 길을 가리킨다.",
+              "effects": [
+                {
+                  "setFlag": "sky-brush-pass"
+                },
+                {
+                  "xp": 4
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "노인이 고개를 젓는다. 팔레트에서 색 하나가 마르며 네 이마에 번진다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "금화 여덟 닢을 칸 위에 놓는다",
+            "requires": {
+              "gold": 8
+            },
+            "outcome": {
+              "text": "노인이 닢으로 빈 칸을 가린다. 대신 팔레트에서 벌집 하나를 떼어 준다.",
+              "effects": [
+                {
+                  "gold": -8
+                },
+                {
+                  "addItem": "painted-honeycomb"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "힘으로 팔레트를 뺏어 든다",
+            "requires": {
+              "stats": {
+                "str": 3
+              }
+            },
+            "outcome": {
+              "text": "노인의 손은 가볍게 떨어진다. 팔레트가 의외로 무겁다. 그가 눈을 감는다.",
+              "effects": [
+                {
+                  "setFlag": "sky-brush-pass"
+                },
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "손대지 않고 지나간다",
+            "outcome": {
+              "text": "노인이 팔레트로 얼굴을 가린다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f9-sky-ladder-to-sky",
+    "title": "하늘 사다리",
+    "zones": [
+      9
+    ],
+    "path": "painted-sky",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "벽화 속 사다리가 구름 위로 오른다. 아래 몇 칸만 실제 나무고 위로는 물감이다. 맨 위에 새 한 마리가 앉아 있다.",
+        "choices": [
+          {
+            "label": "나무 칸을 힘주어 오르며 물감 칸에 발을 건다",
+            "check": {
+              "stat": "str",
+              "dc": 17
+            },
+            "success": {
+              "text": "물감 칸이 굳어 발을 받친다. 맨 위에서 새가 날아가며 깃 하나를 떨군다.",
+              "effects": [
+                {
+                  "xp": 5
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "물감 칸이 미끄러져 바닥에 떨어진다. 등을 크게 부딪친다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "삼밧줄을 사다리 꼭대기에 건다",
+            "requires": {
+              "items": [
+                "hemp-rope"
+              ]
+            },
+            "outcome": {
+              "text": "줄이 그림 속으로 파고들어 박힌다. 줄을 놓고 오르면 팔이 가볍다.",
+              "effects": [
+                {
+                  "removeItem": "hemp-rope"
+                },
+                {
+                  "xp": 4
+                }
+              ],
+              "next": "b"
+            }
+          },
+          {
+            "label": "손대지 않고 지나간다",
+            "outcome": {
+              "text": "새가 사다리 아래를 한 번 내려다보고 눈을 감는다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "사다리 끝 구름 위에서 아래가 보인다. 구름 한쪽에 매듭지어진 천 꾸러미가 있다.",
+        "choices": [
+          {
+            "label": "구름 가장자리를 짚어 꾸러미까지 기어간다",
+            "check": {
+              "stat": "agi",
+              "dc": 18
+            },
+            "success": {
+              "text": "꾸러미를 풀자 쓴 약 냄새가 난다. 해독약이 한 병 들어 있다.",
+              "effects": [
+                {
+                  "addItem": "antidote"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "구름이 한쪽으로 기운다. 매달려 올라오느라 손이 쓸린다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "내려온다",
+            "outcome": {
+              "text": "사다리 칸이 하나씩 하늘로 흩어진다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f9-sky-mural-seam",
+    "title": "벽화의 이음매",
+    "zones": [
+      9
+    ],
+    "path": "painted-sky",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "벽화 두 폭이 맞닿는 곳이 갈라져 있다. 갈라진 틈이 아래에서 위로 한 줄 이어져 있고, 틈 속에서 마른 붓질 소리가 난다.",
+        "choices": [
+          {
+            "label": "틈에 눈을 대고 안을 살핀다",
+            "check": {
+              "stat": "per",
+              "dc": 18
+            },
+            "success": {
+              "text": "틈 안쪽에 감춘 방이 보인다. 문 그림의 아랫단이 안쪽에서 열리게 되어 있다.",
+              "effects": [
+                {
+                  "xp": 4
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "틈에서 마른 안료 가루가 터져 눈에 들어간다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": "b"
+            }
+          },
+          {
+            "label": "틈을 손톱으로 벌린다",
+            "outcome": {
+              "text": "그림이 종이 찢기듯 갈라진다. 손끝이 쓰라리다.",
+              "effects": [
+                {
+                  "hp": -1
+                }
+              ],
+              "next": "b"
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "틈 안에 작은 방이 있다. 방 벽에 붓으로 쓴 글이 가득하다. 한가운데 선반에 병이 놓여 있다.",
+        "choices": [
+          {
+            "label": "벽의 글을 처음부터 끝까지 소리 내어 읽는다",
+            "check": {
+              "stat": "wil",
+              "dc": 18
+            },
+            "success": {
+              "text": "마지막 줄을 읽자 글이 흐려지며 한 점으로 모인다. 선반의 병이 따뜻해진다.",
+              "effects": [
+                {
+                  "setFlag": "sky-seam-read"
+                },
+                {
+                  "addItem": "ash-salve"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "글이 입안에서 끈적이며 입술을 가른다. 병만 챙겨 도망친다.",
+              "effects": [
+                {
+                  "hp": -3
+                },
+                {
+                  "addItem": "ash-salve"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "아무것도 건드리지 않고 나온다",
+            "outcome": {
+              "text": "틈이 한 번 닫혔다 열린다. 안쪽 글이 한 줄 사라져 있다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  }
+]

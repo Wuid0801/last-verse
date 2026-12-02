@@ -1,54 +1,213 @@
 [
   {
-    "id": "t-book-moths", "title": "종이를 먹는 날개", "zones": [1, 2], "weight": 6, "theme": "book",
+    "id": "t-book-moths",
+    "title": "종이를 먹는 날개",
+    "zones": [
+      1,
+      2
+    ],
+    "weight": 6,
+    "theme": "book",
     "start": "a",
     "steps": {
       "a": {
         "text": "잿빛 나방들이 빈 책 냄새를 맡고 모여든다. 종이를 탐하는 날개 소리가 사각거린다.",
         "choices": [
-          { "label": "빈 책을 펼쳐 미끼로 흔든다", "requires": { "items": ["book"] }, "check": { "stat": "agi", "dc": 12 },
-            "success": { "text": "나방들이 흰 장을 쫓아 한쪽으로 몰린다. 책을 덮고 반대쪽 굴로 빠져나가다 금화 꾸러미를 줍는다.", "effects": [{ "gold": 6 }], "next": null },
-            "failure": { "text": "나방들이 책 대신 얼굴로 몰려든다.", "effects": [], "next": { "combat": "ash-moths", "then": null } } },
-          { "label": "나방을 쳐낸다",
-            "outcome": { "text": "{무기:으로/로} 잿빛 날개들을 휘젓는다.", "effects": [], "next": { "combat": "ash-moths", "then": null } } },
-          { "label": "책을 품고 웅크린다", "outcome": { "text": "날개들이 한참 등을 긁고 지나간다. 책은 무사하다.", "effects": [{ "hp": -2 }], "next": null } }
+          {
+            "label": "빈 책을 펼쳐 미끼로 흔든다",
+            "requires": {
+              "items": [
+                "book"
+              ]
+            },
+            "check": {
+              "stat": "agi",
+              "dc": 12
+            },
+            "success": {
+              "text": "나방들이 흰 장을 쫓아 한쪽으로 몰린다. 책을 덮고 반대쪽 굴로 빠져나가다 금화 꾸러미를 줍는다.",
+              "effects": [
+                {
+                  "gold": 6
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "나방들이 책 대신 얼굴로 몰려든다.",
+              "effects": [],
+              "next": {
+                "combat": "ash-moths",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "나방을 쳐낸다",
+            "outcome": {
+              "text": "{무기:으로/로} 잿빛 날개들을 휘젓는다.",
+              "effects": [],
+              "next": {
+                "combat": "ash-moths",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "책을 품고 웅크린다",
+            "outcome": {
+              "text": "날개들이 한참 등을 긁고 지나간다. 책은 무사하다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          }
         ]
       }
     }
   },
   {
-    "id": "t-book-scribe", "title": "눈먼 필경사", "zones": [3], "weight": 6, "theme": "book",
+    "id": "t-book-scribe",
+    "title": "눈먼 필경사",
+    "zones": [
+      3
+    ],
+    "weight": 6,
+    "theme": "book",
     "start": "a",
     "steps": {
       "a": {
         "text": "눈먼 필경사가 바닥에 앉아 손가락으로 허공에 글을 쓴다. \"빈 책 냄새가 나는군. 내게 주면 네 이야기를 적어 주마.\"",
         "choices": [
-          { "label": "빈 책을 맡긴다",
-            "outcome": { "text": "빈 책을 필경사의 무릎에 놓는다. 필경사가 첫 장을 쓰다듬으며 그을린 지도 한 장을 내민다. \"길은 이것이 안다.\"",
-              "effects": [{ "loseThemeItem": true }, { "addItem": "charred-map" }], "next": null } },
-          { "label": "빈 책을 펼쳐 보인다", "requires": { "items": ["book"] }, "check": { "stat": "wil", "dc": 14 },
-            "success": { "text": "필경사가 빈 장을 더듬다 웃는다. \"아직 쓸 말을 못 찾았구나.\" 그가 금화 몇 닢을 쥐여 준다.", "effects": [{ "gold": 6 }], "next": null },
-            "failure": { "text": "필경사가 책을 낚아채려 한다. 실 같은 손가락이 팔을 파고든다.", "effects": [{ "hp": -3 }], "next": null } },
-          { "label": "고개를 젓고 지나간다", "outcome": { "text": "\"쓸 말을 찾거든 다시 오너라.\" 등 뒤에서 손가락 긁는 소리가 이어진다.", "effects": [], "next": null } }
+          {
+            "label": "빈 책을 맡긴다",
+            "outcome": {
+              "text": "빈 책을 필경사의 무릎에 놓는다. 필경사가 첫 장을 쓰다듬으며 그을린 지도 한 장을 내민다. \"길은 이것이 안다.\"",
+              "effects": [
+                {
+                  "loseThemeItem": true
+                },
+                {
+                  "addItem": "charred-map"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "빈 책을 펼쳐 보인다",
+            "requires": {
+              "items": [
+                "book"
+              ]
+            },
+            "check": {
+              "stat": "wil",
+              "dc": 14
+            },
+            "success": {
+              "text": "필경사가 빈 장을 더듬다 웃는다. \"아직 쓸 말을 못 찾았구나.\" 그가 금화 몇 닢을 쥐여 준다.",
+              "effects": [
+                {
+                  "gold": 6
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "필경사가 책을 낚아채려 한다. 실 같은 손가락이 팔을 파고든다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "고개를 젓고 지나간다",
+            "outcome": {
+              "text": "\"쓸 말을 찾거든 다시 오너라.\" 등 뒤에서 손가락 긁는 소리가 이어진다.",
+              "effects": [],
+              "next": null
+            }
+          }
         ]
       }
     }
   },
   {
-    "id": "t-book-sentinel", "title": "이름을 적으라는 파수병", "zones": [4, 5], "weight": 6, "theme": "book",
+    "id": "t-book-sentinel",
+    "title": "이름을 적으라는 파수병",
+    "zones": [
+      4,
+      5
+    ],
+    "weight": 6,
+    "theme": "book",
     "start": "a",
     "steps": {
       "a": {
         "text": "녹슨 파수병이 길을 막고 빈 책을 가리킨다. \"그 마지막 장에 내 이름을 적어라. 그래야 지나간다.\"",
         "choices": [
-          { "label": "마지막 장을 펴 보인다", "requires": { "items": ["book"] }, "check": { "stat": "wil", "dc": 15 },
-            "success": { "text": "파수병이 빈 장을 오래 보다 길을 비킨다. \"다 쓰거든 내 이름도 넣어라.\" 녹슨 이름 하나가 귀에 남는다.", "effects": [{ "setFlag": "sentinel-word" }], "next": null },
-            "failure": { "text": "\"비어 있구나.\" 파수병이 창을 든다.", "effects": [], "next": { "combat": "rust-sentinel", "then": null } } },
-          { "label": "빈 책을 통째로 건넨다",
-            "outcome": { "text": "빈 책을 파수병의 쇠 손에 얹는다. 파수병이 책을 가슴에 안고 비켜서며, 발치의 금화 자루를 차 보낸다.",
-              "effects": [{ "loseThemeItem": true }, { "gold": 12 }], "next": null } },
-          { "label": "맞선다",
-            "outcome": { "text": "\"마지막 장은 내 것이다.\" {무기:을/를} 고쳐 쥔다.", "effects": [], "next": { "combat": "rust-sentinel", "then": null } } }
+          {
+            "label": "마지막 장을 펴 보인다",
+            "requires": {
+              "items": [
+                "book"
+              ]
+            },
+            "check": {
+              "stat": "wil",
+              "dc": 15
+            },
+            "success": {
+              "text": "파수병이 빈 장을 오래 보다 길을 비킨다. \"다 쓰거든 내 이름도 넣어라.\" 녹슨 이름 하나가 귀에 남는다.",
+              "effects": [
+                {
+                  "setFlag": "sentinel-word"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "\"비어 있구나.\" 파수병이 창을 든다.",
+              "effects": [],
+              "next": {
+                "combat": "rust-sentinel",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "빈 책을 통째로 건넨다",
+            "outcome": {
+              "text": "빈 책을 파수병의 쇠 손에 얹는다. 파수병이 책을 가슴에 안고 비켜서며, 발치의 금화 자루를 차 보낸다.",
+              "effects": [
+                {
+                  "loseThemeItem": true
+                },
+                {
+                  "gold": 12
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "맞선다",
+            "outcome": {
+              "text": "\"마지막 장은 내 것이다.\" {무기:을/를} 고쳐 쥔다.",
+              "effects": [],
+              "next": {
+                "combat": "rust-sentinel",
+                "then": null
+              }
+            }
+          }
         ]
       }
     }
@@ -130,6 +289,92 @@
               "effects": [
                 {
                   "hp": -3
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "t-book-depths",
+    "title": "이름 없는 쪽",
+    "zones": [
+      9
+    ],
+    "weight": 6,
+    "theme": "book",
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "이름의 무덤 한복판에 책상 하나가 놓여 있다. 펼친 책은 쪽마다 이름이 지워져 비어 있다. 빈 책이 그쪽으로 스스로 펼쳐진다.",
+        "choices": [
+          {
+            "label": "빈 책을 책상 위에 놓고 간다",
+            "outcome": {
+              "text": "빈 책을 책상 위에 놓는다. 책은 지워진 쪽 사이에 끼워지고 다시 집히지 않는다. 책상 서랍에서 해독약 한 병이 나온다.",
+              "effects": [
+                {
+                  "loseThemeItem": true
+                },
+                {
+                  "addItem": "antidote"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "빈 책에 지워진 이름을 눌러 옮긴다",
+            "requires": {
+              "items": [
+                "book"
+              ]
+            },
+            "check": {
+              "stat": "per",
+              "dc": 19
+            },
+            "success": {
+              "text": "눌러 옮긴 이름이 몇 줄 읽힌다. 그 이름이 묻힌 곳에서 금화를 찾는다.",
+              "effects": [
+                {
+                  "gold": 20
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "옮기는 사이 이름이 종이에서 일어난다. 지워진 곡꾼이 돌아선다.",
+              "effects": [],
+              "next": {
+                "combat": "erased-mourner",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "책상 밑을 뒤진다",
+            "check": {
+              "stat": "per",
+              "dc": 18
+            },
+            "success": {
+              "text": "서랍 뒤에서 금화가 나온다.",
+              "effects": [
+                {
+                  "gold": 16
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "서랍이 손가락을 문다.",
+              "effects": [
+                {
+                  "hp": -4
                 }
               ],
               "next": null

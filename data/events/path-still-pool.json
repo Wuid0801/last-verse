@@ -1,0 +1,1168 @@
+[
+  {
+    "id": "f8-pool-first-ripple",
+    "title": "처음 번지는 물결",
+    "zones": [
+      8
+    ],
+    "path": "still-pool",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "못가에 서자 물결이 한 번 번지고 멈춘다. 소리가 없다. 발을 내딛어도 물이 울지 않는다.",
+        "choices": [
+          {
+            "label": "무릎을 꿇고 물결의 결을 읽는다",
+            "check": {
+              "stat": "per",
+              "dc": 16
+            },
+            "success": {
+              "text": "물결 사이로 길처럼 이어진 잔잔한 줄이 보인다.",
+              "effects": [],
+              "next": "b"
+            },
+            "failure": {
+              "text": "수면에 비친 내 얼굴이 먼저 눈을 감는다. 어지러워 물가에 손을 짚는다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "물을 건드리지 않고 가장자리로 돌아간다",
+            "outcome": {
+              "text": "젖은 흙을 밟으며 돌아간다. 못은 끝까지 조용하다.",
+              "effects": [
+                {
+                  "xp": 2
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "잔잔한 줄은 못 한가운데 가라앉은 돌에서 끝난다.",
+        "choices": [
+          {
+            "label": "줄을 따라 걸어 돌을 집어 든다",
+            "check": {
+              "stat": "agi",
+              "dc": 17
+            },
+            "success": {
+              "text": "돌이 손에 닿는 순간 물결이 가라앉는다. 못이 나를 받아들인 듯하다.",
+              "effects": [
+                {
+                  "xp": 5
+                },
+                {
+                  "setFlag": "pool-still-water"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "발목이 물에 빠지고 차가운 것이 종아리를 훑는다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "돌은 두고 줄만 밟고 나온다",
+            "outcome": {
+              "text": "줄 위를 조심스레 되밟아 나온다.",
+              "effects": [
+                {
+                  "xp": 3
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f8-pool-mirror-surface",
+    "title": "먼저 움직이는 그림자",
+    "zones": [
+      8
+    ],
+    "path": "still-pool",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "못 속의 내가 한 박자 먼저 움직인다. 고개를 돌리기도 전에 물속의 나는 돌아본다.",
+        "choices": [
+          {
+            "label": "그림자와 같은 속도로 숨을 맞춘다",
+            "check": {
+              "stat": "wil",
+              "dc": 17
+            },
+            "success": {
+              "text": "그림자가 내 숨을 따라 움직이기 시작한다. 이제 내가 앞선다.",
+              "effects": [],
+              "next": "b"
+            },
+            "failure": {
+              "text": "그림자가 물에서 걸어 나와 앞을 막는다.",
+              "effects": [],
+              "next": {
+                "combat": "pool-mirror",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "눈을 감고 물가를 떠난다",
+            "outcome": {
+              "text": "눈 감은 채 열 걸음을 센다. 등 뒤에서 물이 한 번 철썩인다.",
+              "effects": [
+                {
+                  "xp": 2
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "그림자가 물 밑으로 손을 넣는다. 거기 금화 몇 닢이 가라앉아 반짝인다.",
+        "choices": [
+          {
+            "label": "나도 같이 손을 넣어 건진다",
+            "outcome": {
+              "text": "찬 물이 팔꿈치까지 올라온다. 금화 아홉 닢을 쥐고 나온다.",
+              "effects": [
+                {
+                  "gold": 9
+                },
+                {
+                  "hp": -1
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "그림자가 먼저 건지게 둔다",
+            "outcome": {
+              "text": "그림자가 쥔 것을 물 위로 밀어 올린다. 닢 몇 개가 떠올라 손에 닿는다.",
+              "effects": [
+                {
+                  "gold": 4
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f8-pool-drowned-toll",
+    "title": "말 없는 뱃삯",
+    "zones": [
+      8
+    ],
+    "path": "still-pool",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "못 한가운데 돌 위에 익사자가 앉아 입을 크게 벌리고 있다. 입 안에서 소리 대신 마른 물풀이 흔들린다.",
+        "choices": [
+          {
+            "label": "금화 열 닢을 입에 넣어 준다",
+            "requires": {
+              "gold": 10
+            },
+            "outcome": {
+              "text": "입이 천천히 닫힌다. 익사자가 돌 밑을 가리킨다.",
+              "effects": [
+                {
+                  "gold": -10
+                }
+              ],
+              "next": "b"
+            }
+          },
+          {
+            "label": "곁을 소리 없이 지나간다",
+            "check": {
+              "stat": "agi",
+              "dc": 17
+            },
+            "success": {
+              "text": "익사자의 입이 벌어진 채 내 그림자를 따라온다. 무사히 건넌다.",
+              "effects": [
+                {
+                  "xp": 5
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "발밑에서 물이 튀고 익사자가 고개를 돌린다.",
+              "effects": [],
+              "next": {
+                "combat": "silent-drowned",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "아무것도 건네지 않고 물러난다",
+            "outcome": {
+              "text": "빈손으로 뒷걸음질 친다. 입이 따라 벌어졌다 닫힌다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "돌 밑 틈에 병 하나가 끼어 있다. 익사자가 입을 다문 채 기다린다.",
+        "choices": [
+          {
+            "label": "틈에 손을 넣어 병을 꺼낸다",
+            "check": {
+              "stat": "per",
+              "dc": 16
+            },
+            "success": {
+              "text": "병에는 붉은 즙이 한가득 들어 있다. 광맥 피탕이다.",
+              "effects": [
+                {
+                  "addItem": "vein-blood-tonic"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "틈이 손을 물듯 조여 온다. 간신히 빼낸다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "돌 위에 앉아 익사자 곁에서 쉰다",
+            "outcome": {
+              "text": "입 닫은 익사자 곁에서 숨을 고른다.",
+              "effects": [
+                {
+                  "hp": 2
+                },
+                {
+                  "xp": 3
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f8-pool-weir-net",
+    "title": "말뚝에 걸린 그물",
+    "zones": [
+      8
+    ],
+    "path": "still-pool",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "낡은 그물이 물속 말뚝에 걸려 무언가를 끌고 있다. 그물이 팽팽해질 때마다 못이 소리 없이 일렁인다.",
+        "choices": [
+          {
+            "label": "그물을 맨손으로 끌어올린다",
+            "check": {
+              "stat": "str",
+              "dc": 18
+            },
+            "success": {
+              "text": "그물 속에서 붕대 한 묶음이 쏟아진다. 물에 젖었으나 쓸 만하다.",
+              "effects": [
+                {
+                  "addItem": "bandage"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "그물이 손바닥을 갈라 놓고 도로 가라앉는다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "삼밧줄을 말뚝에 걸어 함께 당긴다",
+            "requires": {
+              "items": [
+                "hemp-rope"
+              ]
+            },
+            "outcome": {
+              "text": "밧줄이 팽팽해지고 그물이 올라온다. 안에 흰 꿀 단지가 들어 있다. 삼밧줄은 물에 풀려 떠내려간다.",
+              "effects": [
+                {
+                  "removeItem": "hemp-rope"
+                },
+                {
+                  "addItem": "white-honey"
+                },
+                {
+                  "xp": 4
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "그물을 건드리지 않고 지나친다",
+            "outcome": {
+              "text": "물 밑에서 무언가가 한참 그물을 당기다 놓는다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f8-pool-soundless-bell",
+    "title": "소리 없는 종",
+    "zones": [
+      8
+    ],
+    "path": "still-pool",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "못 한가운데 종이 매달려 흔들린다. 추가 닿는데도 소리가 나지 않는다. 종 줄이 물가까지 늘어져 있다.",
+        "choices": [
+          {
+            "label": "종 줄을 붙잡고 당긴다",
+            "check": {
+              "stat": "wil",
+              "dc": 16
+            },
+            "success": {
+              "text": "종이 크게 흔들리며 물이 한 겹 벗겨진다. 종 안쪽에 이름이 새겨져 있다.",
+              "effects": [],
+              "next": "b"
+            },
+            "failure": {
+              "text": "줄이 손을 감으며 끌어당긴다. 겨우 풀고 물러선다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "종에서 눈을 돌리고 지나간다",
+            "outcome": {
+              "text": "소리 없는 종이 등 뒤에서 오래 흔들린다.",
+              "effects": [
+                {
+                  "xp": 2
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "종 안쪽의 이름은 누구의 것도 아니다. 읽으려 하면 글자가 풀려 물이 된다.",
+        "choices": [
+          {
+            "label": "손가락으로 글자를 따라 쓴다",
+            "check": {
+              "stat": "per",
+              "dc": 17
+            },
+            "success": {
+              "text": "마지막 획을 긋자 이름이 종에서 떨어져 나가 못으로 가라앉는다.",
+              "effects": [],
+              "next": "c"
+            },
+            "failure": {
+              "text": "글자가 손끝에서 풀리며 손등에 찬 물이 맺힌다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "이름 위에 손을 얹고 가만히 있는다",
+            "outcome": {
+              "text": "글자 자국이 손바닥에 서늘하게 남는다.",
+              "effects": [
+                {
+                  "xp": 3
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      },
+      "c": {
+        "text": "종이 멈춘다. 못이 한결 맑아져 바닥에 가라앉은 것들이 보인다.",
+        "choices": [
+          {
+            "label": "벌집 모양으로 엉긴 것을 건져 올린다",
+            "check": {
+              "stat": "agi",
+              "dc": 17
+            },
+            "success": {
+              "text": "물풀에 엉긴 그림 벌집이 건져진다. 아직 단내가 난다.",
+              "effects": [
+                {
+                  "addItem": "painted-honeycomb"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "손이 미끄러져 벌집이 물 밑으로 도로 가라앉는다.",
+              "effects": [
+                {
+                  "hp": -1
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "종 곁에 앉아 숨을 고른다",
+            "outcome": {
+              "text": "소리 없는 종 곁에서 오래 앉아 있다. 귀가 먹먹하다가 비로소 고요하다.",
+              "effects": [
+                {
+                  "hp": 3
+                },
+                {
+                  "setFlag": "pool-heard-nothing"
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f8-pool-name-on-water",
+    "title": "물 위에 쓴 이름",
+    "zones": [
+      8
+    ],
+    "path": "still-pool",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "수면에 누군가의 이름이 글자째 떠 있다. 읽으려 하면 풀어지고, 눈을 떼면 다시 모인다.",
+        "choices": [
+          {
+            "label": "이름을 두 손으로 받아 낸다",
+            "requires": {
+              "stats": {
+                "wil": 3
+              }
+            },
+            "outcome": {
+              "text": "손바닥에 이름이 고인다. 내 것인 듯 낯익다.",
+              "effects": [],
+              "next": "b"
+            }
+          },
+          {
+            "label": "이름의 첫 글자를 눈으로 좇는다",
+            "check": {
+              "stat": "per",
+              "dc": 16
+            },
+            "success": {
+              "text": "글자가 한 곳으로 모이고 손바닥에 고인다.",
+              "effects": [],
+              "next": "b"
+            },
+            "failure": {
+              "text": "글자가 눈 속으로 번져 눈앞이 흐려진다.",
+              "effects": [
+                {
+                  "hp": -1
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "이름을 밟고 지나간다",
+            "outcome": {
+              "text": "발밑에서 글자가 흩어졌다 다시 모인다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "손바닥의 이름을 보고 못 밑에서 그림자가 올라온다. 이름을 내놓으라는 듯 손을 뻗는다.",
+        "choices": [
+          {
+            "label": "이름을 못에 되돌려 보낸다",
+            "outcome": {
+              "text": "이름이 손에서 흘러내려 수면에 다시 퍼진다. 그림자가 가라앉는다.",
+              "effects": [
+                {
+                  "xp": 5
+                },
+                {
+                  "setFlag": "pool-named-shadow"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "이름을 삼킨다",
+            "check": {
+              "stat": "wil",
+              "dc": 18
+            },
+            "success": {
+              "text": "이름이 목을 타고 내려가 가슴에 자리 잡는다. 몸이 단단해진다.",
+              "effects": [
+                {
+                  "maxHp": 1
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "이름이 목에 걸려 숨이 막힌다. 겨우 토해 낸다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "이름을 쥔 채 그림자와 맞선다",
+            "outcome": {
+              "text": "그림자가 손을 뻗어 이름을 낚아채려 한다.",
+              "effects": [],
+              "next": {
+                "combat": "pool-mirror",
+                "then": null
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f8-pool-needle-bed",
+    "title": "바늘 돋은 물바닥",
+    "zones": [
+      8
+    ],
+    "path": "still-pool",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "물이 얕아지는 곳에 바늘 같은 가시가 빽빽이 돋아 반짝인다. 그 사이로 물 한 줄기가 소리 없이 흐른다.",
+        "choices": [
+          {
+            "label": "가시 틈새를 발끝으로 짚어 들어간다",
+            "check": {
+              "stat": "agi",
+              "dc": 17
+            },
+            "success": {
+              "text": "가시 틈새가 길이 되어 열린다. 안쪽으로 들어선다.",
+              "effects": [],
+              "next": "b"
+            },
+            "failure": {
+              "text": "발이 미끄러져 가시에 정강이를 긁힌다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "둔덕에 앉아 바라만 본다",
+            "outcome": {
+              "text": "가시가 물빛을 받아 흔들린다. 바라보는 것만으로도 눈이 시리다.",
+              "effects": [
+                {
+                  "xp": 2
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "한가운데 바늘 하나가 홀로 길고 곧게 서 있다. 그 둘레의 물은 얼어 있다.",
+        "choices": [
+          {
+            "label": "바늘 뿌리를 파서 당긴다",
+            "check": {
+              "stat": "str",
+              "dc": 16
+            },
+            "success": {
+              "text": "바늘이 흙을 털며 뽑혀 나온다.",
+              "effects": [],
+              "next": "c"
+            },
+            "failure": {
+              "text": "뿌리가 손을 밀어낸다. 얼음 조각에 손등이 벤다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "쇠지렛대로 바늘 뿌리를 비튼다",
+            "requires": {
+              "items": [
+                "pry-bar"
+              ]
+            },
+            "outcome": {
+              "text": "지렛대를 끼워 비틀자 바늘이 헐겁게 빠진다. 지렛대는 다시 챙긴다.",
+              "effects": [],
+              "next": "c"
+            }
+          },
+          {
+            "label": "바늘에서 물러난다",
+            "outcome": {
+              "text": "얼음 낀 물을 한참 뒤돌아본다.",
+              "effects": [
+                {
+                  "xp": 2
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      },
+      "c": {
+        "text": "뽑힌 바늘 손잡이 자리에 물풀이 감겨 있다. 날은 맑고 가늘다.",
+        "choices": [
+          {
+            "label": "못 바늘을 챙긴다",
+            "outcome": {
+              "text": "손잡이에 물풀을 다시 감아 쥔다. 찌르기에 맞는 무기다.",
+              "effects": [
+                {
+                  "addItem": "pool-needle"
+                },
+                {
+                  "hp": -1
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "바늘은 두고 물풀만 거둔다",
+            "outcome": {
+              "text": "물풀 틈에서 금화 여섯 닢이 떨어진다.",
+              "effects": [
+                {
+                  "gold": 6
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f8-pool-drowned-row",
+    "title": "줄지어 앉은 익사자들",
+    "zones": [
+      8
+    ],
+    "path": "still-pool",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "익사자들이 못가에 줄지어 앉아 입만 벌리고 있다. 입 속은 마른 물풀로 가득하다.",
+        "choices": [
+          {
+            "label": "줄 끝에 앉아 숨을 죽이고 함께 쉰다",
+            "check": {
+              "stat": "wil",
+              "dc": 18
+            },
+            "success": {
+              "text": "익사자들이 한 명씩 고개를 숙인다. 하나가 보따리를 내려놓는다.",
+              "effects": [],
+              "next": "b"
+            },
+            "failure": {
+              "text": "내 숨소리에 맨 끝 익사자가 고개를 돌린다.",
+              "effects": [],
+              "next": {
+                "combat": "silent-drowned",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "맨 앞 익사자를 흔들어 깨운다",
+            "outcome": {
+              "text": "익사자가 입을 다물고 일어선다.",
+              "effects": [],
+              "next": {
+                "combat": "silent-drowned",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "줄을 피해 물가를 돌아간다",
+            "outcome": {
+              "text": "젖은 갈대를 헤치며 줄 뒤로 돌아간다.",
+              "effects": [
+                {
+                  "xp": 2
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "익사자들이 한 명씩 일어나 못으로 걸어 들어간다. 마지막 하나가 보따리를 두고 간다.",
+        "choices": [
+          {
+            "label": "보따리를 푼다",
+            "outcome": {
+              "text": "보따리 속에 해독약이 하나 들어 있다.",
+              "effects": [
+                {
+                  "addItem": "antidote"
+                },
+                {
+                  "xp": 3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "보따리를 못에 돌려놓는다",
+            "outcome": {
+              "text": "보따리가 물 위에 놓이자 가라앉는다. 수면에 둥근 물결이 하나 번진다.",
+              "effects": [
+                {
+                  "xp": 5
+                },
+                {
+                  "setFlag": "pool-returned-bundle"
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f8-pool-ferryless-wharf",
+    "title": "뱃사공 없는 나루",
+    "zones": [
+      8
+    ],
+    "path": "still-pool",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "못 건너편에 말뚝이 서 있고 배는 얕은 바닥에 가라앉아 있다. 노만 물 위에 떠 있다.",
+        "choices": [
+          {
+            "label": "배를 끌어올려 노를 젓는다",
+            "check": {
+              "stat": "str",
+              "dc": 17
+            },
+            "success": {
+              "text": "배가 물을 쏟으며 떠오른다. 배 밑판 틈에서 금화 열 닢이 떨어진다.",
+              "effects": [
+                {
+                  "gold": 10
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "배가 도로 가라앉으며 팔을 끌어당긴다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "얕은 돌을 밟아 건넌다",
+            "check": {
+              "stat": "agi",
+              "dc": 16
+            },
+            "success": {
+              "text": "돌 하나하나를 짚어 건넌다. 건너편 말뚝에 매인 주머니를 풀자 금화 네 닢이 나온다.",
+              "effects": [
+                {
+                  "xp": 6
+                },
+                {
+                  "gold": 4
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "돌이 뒤집혀 허리까지 물에 빠진다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "말뚝 곁 뱃삯 항아리에 금화 5닢을 넣는다",
+            "requires": {
+              "gold": 5
+            },
+            "outcome": {
+              "text": "금화가 항아리 바닥에 닿는 소리가 나지 않는다. 배가 저절로 떠올라 건너편에 닿는다.",
+              "effects": [
+                {
+                  "gold": -5
+                },
+                {
+                  "xp": 6
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "뱃전에 앉아 물을 바라본다",
+            "outcome": {
+              "text": "잔물결 하나 없는 물을 한참 바라본다. 눈이 편안해진다.",
+              "effects": [
+                {
+                  "hp": 2
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f8-pool-lying-reeds",
+    "title": "한쪽으로만 눕는 갈대",
+    "zones": [
+      8
+    ],
+    "path": "still-pool",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "갈대밭이 바람 없이 한쪽으로만 눕는다. 누운 방향의 끝에 못이 있다.",
+        "choices": [
+          {
+            "label": "눕는 방향을 거슬러 헤치고 들어간다",
+            "check": {
+              "stat": "str",
+              "dc": 16
+            },
+            "success": {
+              "text": "갈대 뿌리 사이에 금화 여덟 닢이 걸려 있다.",
+              "effects": [
+                {
+                  "gold": 8
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "갈대잎이 팔뚝을 그어 피가 맺힌다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "갈대 뿌리를 파서 안을 들여다본다",
+            "requires": {
+              "stats": {
+                "per": 3
+              }
+            },
+            "outcome": {
+              "text": "뿌리 사이에 마른 붕대가 감겨 있다. 쓸 만하다.",
+              "effects": [
+                {
+                  "addItem": "bandage"
+                },
+                {
+                  "xp": 4
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "갈대 가장자리를 따라 돌아간다",
+            "outcome": {
+              "text": "갈대가 누운 쪽으로 몸이 쏠린다. 버티며 걷는다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f8-pool-water-drinker",
+    "title": "물을 마시는 자",
+    "zones": [
+      8
+    ],
+    "path": "still-pool",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "누군가 못가에 엎드려 물을 마시고 있다. 목이 움직이는데 물은 조금도 줄지 않는다.",
+        "choices": [
+          {
+            "label": "어깨를 건드리며 말을 건다",
+            "check": {
+              "stat": "wil",
+              "dc": 16
+            },
+            "success": {
+              "text": "그가 손을 들어 못 바닥을 가리킨다. 가리킨 곳에서 금화 아홉 닢이 건져진다.",
+              "effects": [
+                {
+                  "gold": 9
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "그가 돌아보자 얼굴이 물빛이다. 뒷걸음질 치다 넘어진다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "물그릇을 대신 떠 준다",
+            "requires": {
+              "stats": {
+                "agi": 2
+              }
+            },
+            "outcome": {
+              "text": "그가 그릇을 받아 입에 대고 처음으로 숨을 쉰다. 한결 마음이 놓인다.",
+              "effects": [
+                {
+                  "hp": 2
+                },
+                {
+                  "xp": 5
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "말없이 곁을 지나간다",
+            "outcome": {
+              "text": "마시는 소리 없는 목이 등 뒤에서 계속 움직인다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f8-pool-quiet-mound",
+    "title": "못가의 마른 둔덕",
+    "zones": [
+      8
+    ],
+    "path": "still-pool",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "못가 둔덕에 마른 땅 한 뼘이 있다. 누가 쉬던 자리인지 불 지핀 자국이 남아 있다. 못은 여전히 소리가 없다.",
+        "choices": [
+          {
+            "label": "등잔 기름을 붓고 불을 지핀다",
+            "requires": {
+              "items": [
+                "lamp-oil"
+              ]
+            },
+            "outcome": {
+              "text": "불꽃이 오른다. 타닥 소리조차 나지 않지만 온기는 분명하다. 기름은 다 타 버린다.",
+              "effects": [
+                {
+                  "removeItem": "lamp-oil"
+                },
+                {
+                  "hp": 4
+                },
+                {
+                  "xp": 3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "침묵 속에서 숨은 소리를 찾는다",
+            "check": {
+              "stat": "per",
+              "dc": 18
+            },
+            "success": {
+              "text": "못 밑에서 아주 작은 두드림이 들린다. 그쪽 흙을 파니 금화 열두 닢이 나온다.",
+              "effects": [
+                {
+                  "gold": 12
+                },
+                {
+                  "xp": 2
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "아무 소리도 찾지 못하고 침묵에 귀만 아파 온다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "눕지 않고 앉아서 눈만 붙인다",
+            "outcome": {
+              "text": "물소리 하나 없는 밤이 지나간다.",
+              "effects": [
+                {
+                  "hp": 2
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  }
+]

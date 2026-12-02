@@ -1,60 +1,260 @@
 [
   {
-    "id": "t-shoe-prints", "title": "작은 발자국", "zones": [1, 2], "weight": 6, "theme": "shoe",
+    "id": "t-shoe-prints",
+    "title": "작은 발자국",
+    "zones": [
+      1,
+      2
+    ],
+    "weight": 6,
+    "theme": "shoe",
     "start": "a",
     "steps": {
       "a": {
         "text": "먼지 위에 작은 발자국이 찍혀 있다. 한쪽 발만, 한 줄로.",
         "choices": [
-          { "label": "작은 신발을 대 본다", "requires": { "items": ["shoe"] },
-            "outcome": { "text": "발자국에 꼭 맞지 않는다. 나머지 한 짝의 발자국이다. 발자국 끝에 금화 몇 닢이 흩어져 있다.", "effects": [{ "gold": 4 }], "next": null } },
-          { "label": "살려 준 개를 부른다", "requires": { "flags": ["spared-dog"] },
-            "outcome": { "text": "그 개가 나타나 신발 냄새를 맡고 앞장선다. 개가 멈춘 곳에 쓴 탕약이 묻혀 있다.", "effects": [{ "addItem": "bitter-tonic" }], "next": null } },
-          { "label": "발자국을 따라간다", "check": { "stat": "per", "dc": 12 },
-            "success": { "text": "발자국은 벽 앞에서 끊긴다. 벽 틈에 굳은 빵이 끼어 있다.", "effects": [{ "addItem": "stale-bread" }], "next": null },
-            "failure": { "text": "발자국이 갑자기 여럿으로 늘어난다. 개의 발자국이었다.", "effects": [], "next": { "combat": "hollow-dog", "then": null } } },
-          { "label": "밟지 않고 지나간다", "outcome": { "text": "왠지 밟으면 안 될 것 같았다.", "effects": [], "next": null } }
+          {
+            "label": "작은 신발을 대 본다",
+            "requires": {
+              "items": [
+                "shoe"
+              ]
+            },
+            "outcome": {
+              "text": "발자국에 꼭 맞지 않는다. 나머지 한 짝의 발자국이다. 발자국 끝에 금화 몇 닢이 흩어져 있다.",
+              "effects": [
+                {
+                  "gold": 4
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "살려 준 개를 부른다",
+            "requires": {
+              "flags": [
+                "spared-dog"
+              ]
+            },
+            "outcome": {
+              "text": "그 개가 나타나 신발 냄새를 맡고 앞장선다. 개가 멈춘 곳에 쓴 탕약이 묻혀 있다.",
+              "effects": [
+                {
+                  "addItem": "bitter-tonic"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "발자국을 따라간다",
+            "check": {
+              "stat": "per",
+              "dc": 12
+            },
+            "success": {
+              "text": "발자국은 벽 앞에서 끊긴다. 벽 틈에 굳은 빵이 끼어 있다.",
+              "effects": [
+                {
+                  "addItem": "stale-bread"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "발자국이 갑자기 여럿으로 늘어난다. 개의 발자국이었다.",
+              "effects": [],
+              "next": {
+                "combat": "hollow-dog",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "밟지 않고 지나간다",
+            "outcome": {
+              "text": "왠지 밟으면 안 될 것 같았다.",
+              "effects": [],
+              "next": null
+            }
+          }
         ]
       }
     }
   },
   {
-    "id": "t-shoe-barefoot", "title": "맨발의 그림자", "zones": [3], "weight": 6, "theme": "shoe",
+    "id": "t-shoe-barefoot",
+    "title": "맨발의 그림자",
+    "zones": [
+      3
+    ],
+    "weight": 6,
+    "theme": "shoe",
     "start": "a",
     "steps": {
       "a": {
         "text": "실에 감긴 작은 그림자가 맨발로 서 있다. \"신발 한 짝만 줘. 발이 시려.\"",
         "choices": [
-          { "label": "작은 신발을 신겨 준다",
-            "outcome": { "text": "작은 신발을 그림자의 발에 신겨 준다. 그림자는 한 발로 뛰어 어둠 속으로 사라진다. 서 있던 자리에 재 고약 한 단지가 남았다.",
-              "effects": [{ "loseThemeItem": true }, { "addItem": "ash-salve" }], "next": null } },
-          { "label": "신발을 보여 주며 짝을 묻는다", "requires": { "items": ["shoe"] }, "check": { "stat": "per", "dc": 14 },
-            "success": { "text": "그림자가 작은 신발을 오래 본다. \"그 짝은 더 아래에 있어.\" 그림자가 손에 쥐고 있던 금화를 내민다.", "effects": [{ "gold": 6 }], "next": null },
-            "failure": { "text": "그림자가 신발을 낚아채려다 실이 당겨진다. 천장에서 실 잣는 어미가 내려온다.", "effects": [], "next": { "combat": "thread-mother", "then": null } } },
-          { "label": "실을 끊어 준다", "check": { "stat": "str", "dc": 13 },
-            "success": { "text": "실이 끊기자 그림자가 고개를 숙이고 사라진다. 가슴이 조금 따뜻하다.", "effects": [{ "hp": 2 }], "next": null },
-            "failure": { "text": "실이 손바닥을 가른다.", "effects": [{ "hp": -2 }], "next": null } },
-          { "label": "고개를 젓고 지나간다", "outcome": { "text": "\"그럼 나머지 한 짝을 꼭 찾아.\" 그림자가 등 뒤에서 속삭인다.", "effects": [], "next": null } }
+          {
+            "label": "작은 신발을 신겨 준다",
+            "outcome": {
+              "text": "작은 신발을 그림자의 발에 신겨 준다. 그림자는 한 발로 뛰어 어둠 속으로 사라진다. 서 있던 자리에 재 고약 한 단지가 남았다.",
+              "effects": [
+                {
+                  "loseThemeItem": true
+                },
+                {
+                  "addItem": "ash-salve"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "신발을 보여 주며 짝을 묻는다",
+            "requires": {
+              "items": [
+                "shoe"
+              ]
+            },
+            "check": {
+              "stat": "per",
+              "dc": 14
+            },
+            "success": {
+              "text": "그림자가 작은 신발을 오래 본다. \"그 짝은 더 아래에 있어.\" 그림자가 손에 쥐고 있던 금화를 내민다.",
+              "effects": [
+                {
+                  "gold": 6
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "그림자가 신발을 낚아채려다 실이 당겨진다. 천장에서 실 잣는 어미가 내려온다.",
+              "effects": [],
+              "next": {
+                "combat": "thread-mother",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "실을 끊어 준다",
+            "check": {
+              "stat": "str",
+              "dc": 13
+            },
+            "success": {
+              "text": "실이 끊기자 그림자가 고개를 숙이고 사라진다. 가슴이 조금 따뜻하다.",
+              "effects": [
+                {
+                  "hp": 2
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "실이 손바닥을 가른다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "고개를 젓고 지나간다",
+            "outcome": {
+              "text": "\"그럼 나머지 한 짝을 꼭 찾아.\" 그림자가 등 뒤에서 속삭인다.",
+              "effects": [],
+              "next": null
+            }
+          }
         ]
       }
     }
   },
   {
-    "id": "t-shoe-heap", "title": "한 짝뿐인 신발 더미", "zones": [4, 5], "weight": 6, "theme": "shoe",
+    "id": "t-shoe-heap",
+    "title": "한 짝뿐인 신발 더미",
+    "zones": [
+      4,
+      5
+    ],
+    "weight": 6,
+    "theme": "shoe",
     "start": "a",
     "steps": {
       "a": {
         "text": "수천 짝의 신발이 언덕처럼 쌓였다. 모두 한 짝뿐이다. 더미 위에서 가죽 없는 사냥꾼이 하나씩 냄새를 맡고 있다.",
         "choices": [
-          { "label": "작은 신발의 짝을 찾는다", "requires": { "items": ["shoe"] }, "check": { "stat": "per", "dc": 15 },
-            "success": { "text": "작은 짝을 찾아 들었지만 같은 쪽 발이다. 대신 그 속에서 검은 단검이 나온다.", "effects": [{ "addItem": "black-dagger" }], "next": null },
-            "failure": { "text": "신발 더미가 무너진다. 사냥꾼이 고개를 든다.", "effects": [], "next": { "combat": "skinless-hunter", "then": null } } },
-          { "label": "작은 신발을 더미에 얹고 간다",
-            "outcome": { "text": "작은 신발을 더미 맨 위에 올려 둔다. 사냥꾼이 새 냄새에 정신이 팔린 사이 더미 밑의 금화를 쓸어 담는다.",
-              "effects": [{ "loseThemeItem": true }, { "gold": 12 }], "next": null } },
-          { "label": "더미를 돌아간다", "check": { "stat": "agi", "dc": 15 },
-            "success": { "text": "신발 하나 밟지 않고 지나간다.", "effects": [], "next": null },
-            "failure": { "text": "발밑에서 신발 하나가 운다. 사냥꾼이 돌아본다.", "effects": [], "next": { "combat": "skinless-hunter", "then": null } } }
+          {
+            "label": "작은 신발의 짝을 찾는다",
+            "requires": {
+              "items": [
+                "shoe"
+              ]
+            },
+            "check": {
+              "stat": "per",
+              "dc": 15
+            },
+            "success": {
+              "text": "작은 짝을 찾아 들었지만 같은 쪽 발이다. 대신 그 속에서 검은 단검이 나온다.",
+              "effects": [
+                {
+                  "addItem": "black-dagger"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "신발 더미가 무너진다. 사냥꾼이 고개를 든다.",
+              "effects": [],
+              "next": {
+                "combat": "skinless-hunter",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "작은 신발을 더미에 얹고 간다",
+            "outcome": {
+              "text": "작은 신발을 더미 맨 위에 올려 둔다. 사냥꾼이 새 냄새에 정신이 팔린 사이 더미 밑의 금화를 쓸어 담는다.",
+              "effects": [
+                {
+                  "loseThemeItem": true
+                },
+                {
+                  "gold": 12
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "더미를 돌아간다",
+            "check": {
+              "stat": "agi",
+              "dc": 15
+            },
+            "success": {
+              "text": "신발 하나 밟지 않고 지나간다.",
+              "effects": [],
+              "next": null
+            },
+            "failure": {
+              "text": "발밑에서 신발 하나가 운다. 사냥꾼이 돌아본다.",
+              "effects": [],
+              "next": {
+                "combat": "skinless-hunter",
+                "then": null
+              }
+            }
+          }
         ]
       }
     }
@@ -139,6 +339,92 @@
               "effects": [
                 {
                   "hp": -3
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "t-shoe-depths",
+    "title": "계단의 맨발",
+    "zones": [
+      9
+    ],
+    "weight": 6,
+    "theme": "shoe",
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "마지막 계단 한 칸마다 작은 발자국이 찍혀 있다. 작은 신발이 그 위에 꼭 맞을 듯하다.",
+        "choices": [
+          {
+            "label": "작은 신발을 계단 한 칸에 놓고 간다",
+            "outcome": {
+              "text": "작은 신발을 계단에 놓는다. 신발은 발자국에 들어앉아 돌로 굳는다. 계단 틈에서 붕대 한 뭉치가 나온다.",
+              "effects": [
+                {
+                  "loseThemeItem": true
+                },
+                {
+                  "addItem": "bandage"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "작은 신발의 자국을 밟으며 오른다",
+            "requires": {
+              "items": [
+                "shoe"
+              ]
+            },
+            "check": {
+              "stat": "agi",
+              "dc": 19
+            },
+            "success": {
+              "text": "자국을 따라 밟으니 계단이 꺼지지 않는다. 한 층 위에서 금화를 줍는다.",
+              "effects": [
+                {
+                  "gold": 20
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "자국이 도중에 끊긴다. 기어오르는 참회자가 위에서 내려온다.",
+              "effects": [],
+              "next": {
+                "combat": "climbing-penitent",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "난간을 붙들고 힘으로 오른다",
+            "check": {
+              "stat": "str",
+              "dc": 18
+            },
+            "success": {
+              "text": "난간이 버텨 준다. 숨이 거칠어도 한참을 오른다.",
+              "effects": [
+                {
+                  "hp": 3
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "난간이 부서져 손바닥이 쓸린다.",
+              "effects": [
+                {
+                  "hp": -4
                 }
               ],
               "next": null

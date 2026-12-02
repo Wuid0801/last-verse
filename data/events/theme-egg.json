@@ -1,59 +1,256 @@
 [
   {
-    "id": "t-egg-cold", "title": "식어 가는 알", "zones": [1, 2], "weight": 6, "theme": "egg",
+    "id": "t-egg-cold",
+    "title": "식어 가는 알",
+    "zones": [
+      1,
+      2
+    ],
+    "weight": 6,
+    "theme": "egg",
     "start": "a",
     "steps": {
       "a": {
         "text": "찬 바람이 부는 통로다. 품속의 검은 알이 조금씩 식어 간다.",
         "choices": [
-          { "label": "알을 품에 깊이 안고 버틴다", "requires": { "items": ["egg"] }, "check": { "stat": "wil", "dc": 12 },
-            "success": { "text": "체온을 나눠 주자 알이 다시 따뜻해진다. 이상하게 몸도 덜 춥다.", "effects": [{ "maxHp": 1 }], "next": null },
-            "failure": { "text": "알은 따뜻해졌지만 몸이 얼어붙는다.", "effects": [{ "hp": -2 }], "next": null } },
-          { "label": "등잔 기름으로 불을 피운다", "requires": { "items": ["lamp-oil"] },
-            "outcome": { "text": "작은 불 곁에서 알과 함께 몸을 녹인다.", "effects": [{ "removeItem": "lamp-oil" }, { "hp": 4 }], "next": null } },
-          { "label": "서둘러 지나간다", "outcome": { "text": "바람이 끝나는 곳까지 달린다. 알은 아직 따뜻하다.", "effects": [{ "hp": -1 }], "next": null } }
+          {
+            "label": "알을 품에 깊이 안고 버틴다",
+            "requires": {
+              "items": [
+                "egg"
+              ]
+            },
+            "check": {
+              "stat": "wil",
+              "dc": 12
+            },
+            "success": {
+              "text": "체온을 나눠 주자 알이 다시 따뜻해진다. 이상하게 몸도 덜 춥다.",
+              "effects": [
+                {
+                  "maxHp": 1
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "알은 따뜻해졌지만 몸이 얼어붙는다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "등잔 기름으로 불을 피운다",
+            "requires": {
+              "items": [
+                "lamp-oil"
+              ]
+            },
+            "outcome": {
+              "text": "작은 불 곁에서 알과 함께 몸을 녹인다.",
+              "effects": [
+                {
+                  "removeItem": "lamp-oil"
+                },
+                {
+                  "hp": 4
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "서둘러 지나간다",
+            "outcome": {
+              "text": "바람이 끝나는 곳까지 달린다. 알은 아직 따뜻하다.",
+              "effects": [
+                {
+                  "hp": -1
+                }
+              ],
+              "next": null
+            }
+          }
         ]
       }
     }
   },
   {
-    "id": "t-egg-mother", "title": "제 것이라는 어미", "zones": [3], "weight": 6, "theme": "egg",
+    "id": "t-egg-mother",
+    "title": "제 것이라는 어미",
+    "zones": [
+      3
+    ],
+    "weight": 6,
+    "theme": "egg",
     "start": "a",
     "steps": {
       "a": {
         "text": "실 잣는 어미가 실 끝으로 검은 알을 더듬는다. \"내 것이다. 돌려다오.\"",
         "choices": [
-          { "label": "검은 알을 내준다",
-            "outcome": { "text": "검은 알을 실 위에 올려 준다. 어미가 알을 감아 둥지로 끌어올리고, 실에 매달린 붉은 물약을 끊어 떨군다.",
-              "effects": [{ "loseThemeItem": true }, { "addItem": "red-draught" }], "next": null } },
-          { "label": "알을 어미의 실에 대어 본다", "requires": { "items": ["egg"] }, "check": { "stat": "per", "dc": 14 },
-            "success": { "text": "알의 온기에 실이 움츠러든다. 어미의 것이 아니다. 어미가 실을 거두자 걸려 있던 금화가 떨어진다.", "effects": [{ "gold": 8 }], "next": null },
-            "failure": { "text": "어미가 알째로 감아 가려 한다.", "effects": [], "next": { "combat": "thread-mother", "then": null } } },
-          { "label": "알을 감싸고 달아난다", "check": { "stat": "agi", "dc": 13 },
-            "success": { "text": "실 사이를 빠져나온다. 알은 여전히 따뜻하다.", "effects": [], "next": null },
-            "failure": { "text": "실이 다리를 감는다. 겨우 끊고 나오니 피가 흐른다.", "effects": [{ "hp": -3 }], "next": null } }
+          {
+            "label": "검은 알을 내준다",
+            "outcome": {
+              "text": "검은 알을 실 위에 올려 준다. 어미가 알을 감아 둥지로 끌어올리고, 실에 매달린 붉은 물약을 끊어 떨군다.",
+              "effects": [
+                {
+                  "loseThemeItem": true
+                },
+                {
+                  "addItem": "red-draught"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "알을 어미의 실에 대어 본다",
+            "requires": {
+              "items": [
+                "egg"
+              ]
+            },
+            "check": {
+              "stat": "per",
+              "dc": 14
+            },
+            "success": {
+              "text": "알의 온기에 실이 움츠러든다. 어미의 것이 아니다. 어미가 실을 거두자 걸려 있던 금화가 떨어진다.",
+              "effects": [
+                {
+                  "gold": 8
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "어미가 알째로 감아 가려 한다.",
+              "effects": [],
+              "next": {
+                "combat": "thread-mother",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "알을 감싸고 달아난다",
+            "check": {
+              "stat": "agi",
+              "dc": 13
+            },
+            "success": {
+              "text": "실 사이를 빠져나온다. 알은 여전히 따뜻하다.",
+              "effects": [],
+              "next": null
+            },
+            "failure": {
+              "text": "실이 다리를 감는다. 겨우 끊고 나오니 피가 흐른다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          }
         ]
       }
     }
   },
   {
-    "id": "t-egg-warmth", "title": "온기를 쫓는 것", "zones": [4, 5], "weight": 6, "theme": "egg",
+    "id": "t-egg-warmth",
+    "title": "온기를 쫓는 것",
+    "zones": [
+      4,
+      5
+    ],
+    "weight": 6,
+    "theme": "egg",
     "start": "a",
     "steps": {
       "a": {
         "text": "가죽 없는 사냥꾼이 코를 킁킁거린다. 이 깊이에서 따뜻한 것은 품속의 검은 알뿐이다.",
         "choices": [
-          { "label": "검은 알을 바위 틈에 두고 물러난다",
-            "outcome": { "text": "검은 알을 바위 틈에 내려놓는다. 사냥꾼은 알을 해치지 않고 몸으로 둥글게 감싸 온기를 쬔다. 그사이 녀석이 뜯어 먹던 시체 곁에서 쇠뇌를 줍는다.",
-              "effects": [{ "loseThemeItem": true }, { "addItem": "iron-crossbow" }], "next": null } },
-          { "label": "알을 품은 채 숨을 죽인다", "requires": { "items": ["egg"] }, "check": { "stat": "wil", "dc": 15 },
-            "success": { "text": "알의 온기가 내 냄새까지 덮는다. 사냥꾼은 엉뚱한 곳을 헤집다 사라진다.", "effects": [{ "hp": 2 }], "next": null },
-            "failure": { "text": "사냥꾼의 코가 바로 앞에서 멈춘다.", "effects": [], "next": { "combat": "skinless-hunter", "then": null } } },
-          { "label": "맞선다",
-            "outcome": { "text": "알을 등 뒤로 돌리고 {무기:을/를} 든다.", "effects": [], "next": { "combat": "skinless-hunter", "then": null } } },
-          { "label": "다른 길로 돈다", "check": { "stat": "agi", "dc": 14 },
-            "success": { "text": "바람 아래쪽으로 돌아 빠져나간다.", "effects": [], "next": null },
-            "failure": { "text": "사냥꾼의 손톱이 등을 긋는다.", "effects": [{ "hp": -4 }], "next": null } }
+          {
+            "label": "검은 알을 바위 틈에 두고 물러난다",
+            "outcome": {
+              "text": "검은 알을 바위 틈에 내려놓는다. 사냥꾼은 알을 해치지 않고 몸으로 둥글게 감싸 온기를 쬔다. 그사이 녀석이 뜯어 먹던 시체 곁에서 쇠뇌를 줍는다.",
+              "effects": [
+                {
+                  "loseThemeItem": true
+                },
+                {
+                  "addItem": "iron-crossbow"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "알을 품은 채 숨을 죽인다",
+            "requires": {
+              "items": [
+                "egg"
+              ]
+            },
+            "check": {
+              "stat": "wil",
+              "dc": 15
+            },
+            "success": {
+              "text": "알의 온기가 내 냄새까지 덮는다. 사냥꾼은 엉뚱한 곳을 헤집다 사라진다.",
+              "effects": [
+                {
+                  "hp": 2
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "사냥꾼의 코가 바로 앞에서 멈춘다.",
+              "effects": [],
+              "next": {
+                "combat": "skinless-hunter",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "맞선다",
+            "outcome": {
+              "text": "알을 등 뒤로 돌리고 {무기:을/를} 든다.",
+              "effects": [],
+              "next": {
+                "combat": "skinless-hunter",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "다른 길로 돈다",
+            "check": {
+              "stat": "agi",
+              "dc": 14
+            },
+            "success": {
+              "text": "바람 아래쪽으로 돌아 빠져나간다.",
+              "effects": [],
+              "next": null
+            },
+            "failure": {
+              "text": "사냥꾼의 손톱이 등을 긋는다.",
+              "effects": [
+                {
+                  "hp": -4
+                }
+              ],
+              "next": null
+            }
+          }
         ]
       }
     }
@@ -138,6 +335,92 @@
               "effects": [
                 {
                   "hp": -3
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "t-egg-depths",
+    "title": "식은 둥지",
+    "zones": [
+      8
+    ],
+    "weight": 6,
+    "theme": "egg",
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "피 흐르는 광맥 한쪽에 갱목으로 엮은 둥지가 있다. 알 하나 없이 붉은 재만 깔렸다. 검은 알이 그쪽으로 구르려 한다.",
+        "choices": [
+          {
+            "label": "검은 알을 빈 둥지에 놓고 간다",
+            "outcome": {
+              "text": "검은 알을 빈 둥지에 놓는다. 알은 재 속으로 가라앉아 보이지 않는다. 둥지 밑에서 광맥 피탕 한 병이 나온다.",
+              "effects": [
+                {
+                  "loseThemeItem": true
+                },
+                {
+                  "addItem": "vein-blood-tonic"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "검은 알을 품고 둥지 곁에 앉는다",
+            "requires": {
+              "items": [
+                "egg"
+              ]
+            },
+            "check": {
+              "stat": "wil",
+              "dc": 18
+            },
+            "success": {
+              "text": "알이 가슴에서 한참 뛰다 잠잠해진다. 광맥의 한기가 물러난다.",
+              "effects": [
+                {
+                  "hp": 4
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "알이 갑자기 차가워진다. 붉은 광부가 곡괭이를 끌며 일어선다.",
+              "effects": [],
+              "next": {
+                "combat": "red-miner",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "둥지를 피해 갱도를 돌아간다",
+            "check": {
+              "stat": "agi",
+              "dc": 17
+            },
+            "success": {
+              "text": "둥지를 깨우지 않고 돌아 나온다. 갱목 틈에서 금화가 반짝인다.",
+              "effects": [
+                {
+                  "gold": 15
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "갱목에 정강이를 찧는다.",
+              "effects": [
+                {
+                  "hp": -4
                 }
               ],
               "next": null

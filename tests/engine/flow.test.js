@@ -333,7 +333,7 @@ test('no gain line when a result gives no stat or xp', () => {
   assert.equal(gainLine(out), undefined);
 });
 
-// 실제 데이터로 보는 구역 사이: 5구역 문은 6구역으로 내려가고, 7구역이 지금은 맨 밑이다.
+// 실제 데이터로 보는 구역 사이: 5구역 문은 6구역으로, 70층 문은 8구역으로 내려가고, 9구역이 지금은 맨 밑이다.
 const real = loadStory(path.join(__dirname, '..', '..', 'data'));
 const realAt = (eventId, over = {}) => {
   const run = beginDescent(real, startRun(real, { seed: 8, unlockedClassIds: ['exiled-knight'] }), 'exiled-knight');
@@ -356,11 +356,24 @@ test('floor 50 gate leads down to zone 6', () => {
   assert.ok(real.paths.filter(p => p.zones.includes(6)).some(p => p.id === out.path || viewOf(real, out).choices.some(c => c.label.includes(p.name))), 'the zone-6 fork or path');
 });
 
-test('zone 7 is the bottom for now', () => {
-  const after = pick(realAt('gate-hollow', { floor: 70, flags: ['shore-ferry-pass'] }), '나루 표'); // 판정 없는 선택지
-  const gate = after.at.gate ? after : pick(after, '');
+test('floor 70 gate leads down to zone 8', () => {
+  const after = pick(realAt('gate-hollow', { floor: 70, flags: ['shore-ferry-pass'] }), '나루 표');
+  const gate = pick(after, '문을 넘는다');
   assert.deepEqual([gate.at.gate, gate.gate], [true, 70]);
+  assert.deepEqual(labelsOf(gate), ['내려간다', '올라간다', '가방 보기']);
+  const beyond = pick(gate, '내려간다');
+  assert.equal(viewOf(real, beyond).header.place, '문 너머');
+  assert.ok(beyond.at.shop.stock.length >= 3, 'the zone-8 shop is not empty');
+  const out = pick(beyond, '떠난다');
+  assert.equal(out.floor, 71);
+  assert.ok(real.paths.filter(p => p.zones.includes(8)).some(p => p.id === out.path || viewOf(real, out).choices.some(c => c.label.includes(p.name))), 'the zone-8 fork or path');
+});
+
+test('zone 9 is the bottom for now', () => {
+  const after = pick(realAt('gate-throne-stair', { floor: 90, flags: ['names-true-name'] }), '이름을 읽어 준');
+  const gate = pick(after, '문을 넘는다');
+  assert.deepEqual([gate.at.gate, gate.gate], [true, 90]);
   assert.deepEqual(labelsOf(gate), ['올라간다', '가방 보기']);
-  const start = beginDescent(real, startRun(real, { seed: 8, unlockedClassIds: ['exiled-knight'], waypoint: 60 }), 'exiled-knight');
-  assert.deepEqual(start.at.start, [1, 51, 61]); // 표석 60에서 61층부터 시작할 수 있다
+  const start = beginDescent(real, startRun(real, { seed: 8, unlockedClassIds: ['exiled-knight'], waypoint: 80 }), 'exiled-knight');
+  assert.deepEqual(start.at.start, [1, 71, 81]); // 표석 80에서 81층부터 시작할 수 있다
 });

@@ -1,54 +1,213 @@
 [
   {
-    "id": "t-hourglass-quiet", "title": "모래 소리만 나는 방", "zones": [1, 2], "weight": 6, "theme": "hourglass",
+    "id": "t-hourglass-quiet",
+    "title": "모래 소리만 나는 방",
+    "zones": [
+      1,
+      2
+    ],
+    "weight": 6,
+    "theme": "hourglass",
     "start": "a",
     "steps": {
       "a": {
         "text": "조용한 방이다. 모래시계의 모래 떨어지는 소리만 크게 들린다. 방 한가운데 관 하나가 열려 있다.",
         "choices": [
-          { "label": "남은 모래를 가늠한다", "requires": { "items": ["hourglass"] },
-            "outcome": { "text": "모래는 아직 넉넉하다. 관 곁에 앉아 잠시 숨을 고른다.", "effects": [{ "hp": 3 }], "next": null } },
-          { "label": "관을 뒤진다", "check": { "stat": "per", "dc": 12 },
-            "success": { "text": "관 바닥에서 금화 몇 닢을 찾는다.", "effects": [{ "gold": 6 }], "next": null },
-            "failure": { "text": "관 속 주인이 눈을 뜬다.", "effects": [], "next": { "combat": "gnawing-dead", "then": null } } },
-          { "label": "그냥 지나간다", "outcome": { "text": "모래 소리가 발걸음을 재촉한다.", "effects": [], "next": null } }
+          {
+            "label": "남은 모래를 가늠한다",
+            "requires": {
+              "items": [
+                "hourglass"
+              ]
+            },
+            "outcome": {
+              "text": "모래는 아직 넉넉하다. 관 곁에 앉아 잠시 숨을 고른다.",
+              "effects": [
+                {
+                  "hp": 3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "관을 뒤진다",
+            "check": {
+              "stat": "per",
+              "dc": 12
+            },
+            "success": {
+              "text": "관 바닥에서 금화 몇 닢을 찾는다.",
+              "effects": [
+                {
+                  "gold": 6
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "관 속 주인이 눈을 뜬다.",
+              "effects": [],
+              "next": {
+                "combat": "gnawing-dead",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "그냥 지나간다",
+            "outcome": {
+              "text": "모래 소리가 발걸음을 재촉한다.",
+              "effects": [],
+              "next": null
+            }
+          }
         ]
       }
     }
   },
   {
-    "id": "t-hourglass-trade", "title": "모래 맛을 아는 자", "zones": [3], "weight": 6, "theme": "hourglass",
+    "id": "t-hourglass-trade",
+    "title": "모래 맛을 아는 자",
+    "zones": [
+      3
+    ],
+    "weight": 6,
+    "theme": "hourglass",
     "start": "a",
     "steps": {
       "a": {
         "text": "돌 먹는 자가 바위에 앉아 모래를 씹는다. \"그 유리 속 모래, 맛있겠군. 바꾸자.\"",
         "choices": [
-          { "label": "모래시계를 건넨다",
-            "outcome": { "text": "모래시계를 녀석에게 건넨다. 녀석이 그것을 귀에 대고 흐뭇해하는 사이, 몸 안에 남은 시간이 차오르는 것 같다.",
-              "effects": [{ "loseThemeItem": true }, { "maxHp": 3 }], "next": null } },
-          { "label": "모래시계를 품에 감춘다", "requires": { "items": ["hourglass"] }, "check": { "stat": "agi", "dc": 14 },
-            "success": { "text": "녀석이 고개를 갸웃하다 다시 바위를 씹는다. 깔고 앉았던 금화 몇 닢이 굴러떨어진다.", "effects": [{ "gold": 6 }], "next": null },
-            "failure": { "text": "모래 소리가 품에서 샌다. 녀석이 일어선다.", "effects": [], "next": { "combat": "stone-eater", "then": null } } },
-          { "label": "맞선다",
-            "outcome": { "text": "{무기:을/를} 든다. 녀석이 씹던 모래를 뱉는다.", "effects": [], "next": { "combat": "stone-eater", "then": null } } }
+          {
+            "label": "모래시계를 건넨다",
+            "outcome": {
+              "text": "모래시계를 녀석에게 건넨다. 녀석이 그것을 귀에 대고 흐뭇해하는 사이, 몸 안에 남은 시간이 차오르는 것 같다.",
+              "effects": [
+                {
+                  "loseThemeItem": true
+                },
+                {
+                  "maxHp": 3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "모래시계를 품에 감춘다",
+            "requires": {
+              "items": [
+                "hourglass"
+              ]
+            },
+            "check": {
+              "stat": "agi",
+              "dc": 14
+            },
+            "success": {
+              "text": "녀석이 고개를 갸웃하다 다시 바위를 씹는다. 깔고 앉았던 금화 몇 닢이 굴러떨어진다.",
+              "effects": [
+                {
+                  "gold": 6
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "모래 소리가 품에서 샌다. 녀석이 일어선다.",
+              "effects": [],
+              "next": {
+                "combat": "stone-eater",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "맞선다",
+            "outcome": {
+              "text": "{무기:을/를} 든다. 녀석이 씹던 모래를 뱉는다.",
+              "effects": [],
+              "next": {
+                "combat": "stone-eater",
+                "then": null
+              }
+            }
+          }
         ]
       }
     }
   },
   {
-    "id": "t-hourglass-still", "title": "멈춘 방", "zones": [4, 5], "weight": 6, "theme": "hourglass",
+    "id": "t-hourglass-still",
+    "title": "멈춘 방",
+    "zones": [
+      4,
+      5
+    ],
+    "weight": 6,
+    "theme": "hourglass",
     "start": "a",
     "steps": {
       "a": {
         "text": "시간이 멈춘 방이다. 떨어지던 물방울이 허공에 걸려 있고, 모래시계의 모래만 흐른다.",
         "choices": [
-          { "label": "모래시계를 방에 두고 간다",
-            "outcome": { "text": "모래시계를 방 한가운데 놓는다. 방이 모래 소리를 따라 다시 숨을 쉬고, 걸려 있던 물방울이 상처 위로 떨어진다.",
-              "effects": [{ "loseThemeItem": true }, { "hp": 6 }], "next": null } },
-          { "label": "모래시계를 들고 방을 지난다", "requires": { "items": ["hourglass"] }, "check": { "stat": "wil", "dc": 15 },
-            "success": { "text": "멈춘 것들 사이를 흐르는 모래와 함께 걷는다. 허공에 걸린 금화를 따 담는다.", "effects": [{ "gold": 10 }], "next": null },
-            "failure": { "text": "모래 소리에 멈춰 있던 녹슨 파수병이 움직인다.", "effects": [], "next": { "combat": "rust-sentinel", "then": null } } },
-          { "label": "방을 돌아간다", "outcome": { "text": "먼 길을 돈다. 그사이 모래가 한참 떨어졌다.", "effects": [{ "hp": -2 }], "next": null } }
+          {
+            "label": "모래시계를 방에 두고 간다",
+            "outcome": {
+              "text": "모래시계를 방 한가운데 놓는다. 방이 모래 소리를 따라 다시 숨을 쉬고, 걸려 있던 물방울이 상처 위로 떨어진다.",
+              "effects": [
+                {
+                  "loseThemeItem": true
+                },
+                {
+                  "hp": 6
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "모래시계를 들고 방을 지난다",
+            "requires": {
+              "items": [
+                "hourglass"
+              ]
+            },
+            "check": {
+              "stat": "wil",
+              "dc": 15
+            },
+            "success": {
+              "text": "멈춘 것들 사이를 흐르는 모래와 함께 걷는다. 허공에 걸린 금화를 따 담는다.",
+              "effects": [
+                {
+                  "gold": 10
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "모래 소리에 멈춰 있던 녹슨 파수병이 움직인다.",
+              "effects": [],
+              "next": {
+                "combat": "rust-sentinel",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "방을 돌아간다",
+            "outcome": {
+              "text": "먼 길을 돈다. 그사이 모래가 한참 떨어졌다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          }
         ]
       }
     }
@@ -130,6 +289,92 @@
               "effects": [
                 {
                   "hp": -3
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "t-hourglass-depths",
+    "title": "멈춘 못",
+    "zones": [
+      8
+    ],
+    "weight": 6,
+    "theme": "hourglass",
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "고요한 못가에 가라앉은 종탑이 반쯤 보인다. 모래시계 속 모래가 못의 박자에 맞춰 느리게 떨어진다.",
+        "choices": [
+          {
+            "label": "모래시계를 못가에 묻어 두고 간다",
+            "outcome": {
+              "text": "모래시계를 못가에 묻는다. 모래가 마지막 한 알까지 떨어진 뒤 못은 더 고요해진다. 흙 속에서 붕대 한 뭉치가 나온다.",
+              "effects": [
+                {
+                  "loseThemeItem": true
+                },
+                {
+                  "addItem": "bandage"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "모래시계를 뒤집어 못의 흐름을 잠시 멈춘다",
+            "requires": {
+              "items": [
+                "hourglass"
+              ]
+            },
+            "check": {
+              "stat": "wil",
+              "dc": 19
+            },
+            "success": {
+              "text": "못의 물이 한 호흡 멈춘다. 그 틈에 가라앉은 것들 사이를 지나며 금화를 쥔다.",
+              "effects": [
+                {
+                  "gold": 20
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "멈춘 물이 되감겨 몰려든다. 말 잃은 익사자가 따라 올라온다.",
+              "effects": [],
+              "next": {
+                "combat": "silent-drowned",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "가라앉은 종탑 계단을 오른다",
+            "check": {
+              "stat": "str",
+              "dc": 17
+            },
+            "success": {
+              "text": "계단 위 벽감에서 금화를 찾는다.",
+              "effects": [
+                {
+                  "gold": 15
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "젖은 계단이 미끄러워 넘어진다.",
+              "effects": [
+                {
+                  "hp": -4
                 }
               ],
               "next": null

@@ -1,0 +1,1141 @@
+[
+  {
+    "id": "f9-names-field-of-stones",
+    "title": "빈 비석밭",
+    "zones": [
+      9
+    ],
+    "path": "grave-of-names",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "비석이 끝없이 서 있다. 모두 매끈하다. 글자를 새기려던 흔적만 있고 새겨진 것은 없다.",
+        "choices": [
+          {
+            "label": "비석 사이를 눈여겨 훑는다",
+            "check": {
+              "stat": "per",
+              "dc": 17
+            },
+            "success": {
+              "text": "한 비석 밑동에 천 조각이 끼어 있다. 풀어 보니 누가 두고 간 붕대다.",
+              "effects": [
+                {
+                  "addItem": "bandage"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "같은 비석이 계속 되풀이되어 보인다. 눈이 따갑다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "비석 하나를 뽑아 밑을 턴다",
+            "outcome": {
+              "text": "흙 속에 금화가 몇 닢 묻혀 있다. 비석이 뽑힌 자리가 한참 꺼져 있다.",
+              "effects": [
+                {
+                  "gold": 7
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "비석을 건드리지 않고 지나간다",
+            "outcome": {
+              "text": "매끈한 돌들이 네가 지나가는 쪽으로 조금씩 기운다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f9-names-engraver-stall",
+    "title": "새김 장인",
+    "zones": [
+      9
+    ],
+    "path": "grave-of-names",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "비석 새기는 노인이 끌을 쥐고 앉아 있다. 앞의 돌에는 이름이 없다. \"새기시오, 안 새기면 곧 잊소.\"",
+        "choices": [
+          {
+            "label": "끌을 받아 내 이름을 직접 새긴다",
+            "check": {
+              "stat": "wil",
+              "dc": 18
+            },
+            "success": {
+              "text": "획 하나마다 몸에서 무언가 빠져나가지만 이름은 끝까지 새겨진다. 노인이 고개를 끄덕인다.",
+              "effects": [
+                {
+                  "xp": 6
+                },
+                {
+                  "setFlag": "names-name-kept"
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "끌이 미끄러져 손등을 긁는다. 새기던 글자가 흐려진다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "새김 삯을 치르고 맡긴다",
+            "requires": {
+              "gold": 8
+            },
+            "outcome": {
+              "text": "노인이 삯을 받고 이름을 새긴다. 돌에 새겨진 이름이 한 번 깜박인다.",
+              "effects": [
+                {
+                  "gold": -8
+                },
+                {
+                  "setFlag": "names-carved-name"
+                }
+              ],
+              "next": "b"
+            }
+          },
+          {
+            "label": "고개를 젓고 돌아선다",
+            "outcome": {
+              "text": "노인이 끌 소리를 낸다. 네 등 뒤에서 이름 없는 돌이 또 하나 늘어난다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "노인이 끌 상자에서 작은 뼈 부적을 하나 집어 든다. \"남는 값이오. 가져가든지 말든지.\"",
+        "choices": [
+          {
+            "label": "부적을 받는다",
+            "outcome": {
+              "text": "부적이 손바닥에서 서늘하다. 새겨진 이름 하나가 닳아 있다.",
+              "effects": [
+                {
+                  "addItem": "bone-charm"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "받지 않는다",
+            "outcome": {
+              "text": "노인이 어깨를 으쓱하고 다시 끌을 든다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f9-names-gravedigger-shift",
+    "title": "삽 든 자의 교대",
+    "zones": [
+      9
+    ],
+    "path": "grave-of-names",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "구덩이를 파는 이가 삽질을 멈추지 않는다. 퍼낸 흙 속에서 이름이 한 줄씩 딸려 나와 그의 자루에 담긴다. 그가 이름 파는 자다.",
+        "choices": [
+          {
+            "label": "그림자를 타고 뒤로 돌아간다",
+            "check": {
+              "stat": "agi",
+              "dc": 18
+            },
+            "success": {
+              "text": "자루 끈을 풀어 보지만 가져올 것은 흙뿐이다. 그가 눈치채기 전에 빠져나온다.",
+              "effects": [
+                {
+                  "xp": 6
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "발밑의 흙이 무너져 소리가 난다. 이름 파는 자가 삽을 쥔 채 돌아본다.",
+              "effects": [],
+              "next": {
+                "combat": "name-gravedigger",
+                "then": "b"
+              }
+            }
+          },
+          {
+            "label": "삽 앞으로 나서서 값을 묻는다",
+            "outcome": {
+              "text": "그가 대답 대신 삽날을 든다. 흥정할 만한 상대가 아니다.",
+              "effects": [],
+              "next": {
+                "combat": "name-gravedigger",
+                "then": "b"
+              }
+            }
+          },
+          {
+            "label": "멀리 돌아서 지나간다",
+            "outcome": {
+              "text": "삽질 소리가 한참 따라오다 멈춘다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "구덩이 가장자리에 그가 두고 간 자루가 놓여 있다. 이름표 몇 장이 삐져나와 있다.",
+        "choices": [
+          {
+            "label": "금화로 바꿀 만한 것만 챙긴다",
+            "outcome": {
+              "text": "이름이 지워진 표 뒤에 금속 조각이 박혀 있다. 열 닢쯤 된다.",
+              "effects": [
+                {
+                  "gold": 10
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "자루를 구덩이에 도로 묻는다",
+            "outcome": {
+              "text": "흙이 덮이자 어디선가 낮은 한숨이 들린다.",
+              "effects": [
+                {
+                  "hp": 2
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f9-names-weeping-row",
+    "title": "곡하는 줄",
+    "zones": [
+      9
+    ],
+    "path": "grave-of-names",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "얼굴 없는 곡꾼들이 한 줄로 서서 운다. 울음은 맞춰져 있고 아무도 누구를 위해 우는지 모른다. 줄 끝이 비어 있다.",
+        "choices": [
+          {
+            "label": "빈 자리에 서서 함께 운다",
+            "check": {
+              "stat": "wil",
+              "dc": 17
+            },
+            "success": {
+              "text": "울음이 입에서 흘러나와 줄에 섞인다. 곡꾼들이 한 걸음씩 옆으로 물러선다.",
+              "effects": [
+                {
+                  "xp": 4
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "울음이 목에 걸리고 곡꾼 하나가 고개를 돌린다. 얼굴 자리가 네 쪽으로 향한다.",
+              "effects": [],
+              "next": {
+                "combat": "erased-mourner",
+                "then": "b"
+              }
+            }
+          },
+          {
+            "label": "줄 옆을 조용히 걷는다",
+            "outcome": {
+              "text": "곡소리가 한 박자씩 어긋난 채 너를 따라온다.",
+              "effects": [],
+              "next": "b"
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "줄이 돌아서자 앞쪽 곡꾼 하나가 입을 연다. 말은 없고 같은 가락이 되풀이된다. 가락 속에 이름 하나가 숨어 있는 듯하다.",
+        "choices": [
+          {
+            "label": "가락에 귀를 기울인다",
+            "check": {
+              "stat": "per",
+              "dc": 18
+            },
+            "success": {
+              "text": "가락의 끝음이 이름이다. 입안에서 굴려 보니 낯설지 않다.",
+              "effects": [
+                {
+                  "setFlag": "names-lost-name"
+                },
+                {
+                  "xp": 5
+                }
+              ],
+              "next": "c"
+            },
+            "failure": {
+              "text": "가락이 머릿속을 휘젓는다. 이름은 잡히지 않는다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": "c"
+            }
+          },
+          {
+            "label": "가락을 따라 흥얼거린다",
+            "outcome": {
+              "text": "곡꾼이 고개를 끄덕이는 것 같다. 이름은 여전히 알 수 없다.",
+              "effects": [],
+              "next": "c"
+            }
+          }
+        ]
+      },
+      "c": {
+        "text": "곡꾼 앞 흙에 작은 봉분이 하나 있다. 봉분 위가 비어 있다.",
+        "choices": [
+          {
+            "label": "뼈 부적을 봉분 위에 올려 둔다",
+            "requires": {
+              "items": [
+                "bone-charm"
+              ]
+            },
+            "outcome": {
+              "text": "부적이 봉분에 스민다. 곡꾼들의 울음이 낮아지고 그들이 길을 비킨다. 몸이 가볍다.",
+              "effects": [
+                {
+                  "removeItem": "bone-charm"
+                },
+                {
+                  "setFlag": "names-grave-tended"
+                },
+                {
+                  "hp": 4
+                },
+                {
+                  "xp": 4
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "봉분에 흙을 한 줌 얹고 간다",
+            "outcome": {
+              "text": "흙이 손끝에서 따뜻해졌다가 식는다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f9-names-unmarked-mound",
+    "title": "이름 없는 봉분",
+    "zones": [
+      9
+    ],
+    "path": "grave-of-names",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "비석도 이름도 없는 봉분이 홀로 솟아 있다. 위에 얹힌 흙이 방금 쌓은 것처럼 부슬부슬하다.",
+        "choices": [
+          {
+            "label": "봉분을 파헤친다",
+            "check": {
+              "stat": "str",
+              "dc": 17
+            },
+            "success": {
+              "text": "흙 아래 헝겊에 싼 약병이 있다. 누가 오래 곁에 두었던 것 같다.",
+              "effects": [
+                {
+                  "addItem": "antidote"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "흙이 무너져 손목을 덮치고 어딘가에서 곡소리가 난다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "두 팔 힘으로 봉분 뚜껑돌을 들어낸다",
+            "requires": {
+              "stats": {
+                "str": 3
+              }
+            },
+            "outcome": {
+              "text": "돌이 한 번에 들린다. 아래 상자에 꿀 항아리가 있다. 상자 안쪽에는 누군가의 손톱자국이 있다.",
+              "effects": [
+                {
+                  "addItem": "white-honey"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "봉분에 절하고 지나간다",
+            "outcome": {
+              "text": "흙이 한 번 내려앉는다. 절을 받은 듯하다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f9-names-ledger-of-the-dead",
+    "title": "죽은 자의 명부",
+    "zones": [
+      9
+    ],
+    "path": "grave-of-names",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "선돌 위에 돌 명부가 펼쳐져 있다. 이름이 빽빽한데 글자들이 차례로 스스로 닳아 없어진다.",
+        "choices": [
+          {
+            "label": "닳기 전에 이름들을 눈에 새긴다",
+            "check": {
+              "stat": "per",
+              "dc": 18
+            },
+            "success": {
+              "text": "가장 위 몇 줄을 외운다. 그 순서가 길의 이정표처럼 머리에 남는다.",
+              "effects": [
+                {
+                  "setFlag": "names-ledger-read"
+                },
+                {
+                  "xp": 5
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "글자가 눈앞에서 지워지며 이마가 시리다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "기름으로 글자를 밝혀 읽는다",
+            "requires": {
+              "items": [
+                "lamp-oil"
+              ]
+            },
+            "outcome": {
+              "text": "불빛 아래 글자가 닳기를 멈춘다. 끝까지 읽어 두고 기름병을 비운다.",
+              "effects": [
+                {
+                  "removeItem": "lamp-oil"
+                },
+                {
+                  "setFlag": "names-ledger-read"
+                },
+                {
+                  "xp": 4
+                }
+              ],
+              "next": "b"
+            }
+          },
+          {
+            "label": "명부를 덮고 물러난다",
+            "outcome": {
+              "text": "돌 덮개가 닫히는 소리가 한참 울린다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "명부 맨 끝 장이 느슨하다. 빈 줄 하나가 이름을 기다리는 듯 비어 있다.",
+        "choices": [
+          {
+            "label": "끝 장을 뜯어낸다",
+            "outcome": {
+              "text": "장이 먼지가 되어 흩어진다. 손바닥이 얼얼하다.",
+              "effects": [
+                {
+                  "hp": -2
+                },
+                {
+                  "xp": 5
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "그대로 둔다",
+            "outcome": {
+              "text": "빈 줄이 조금 더 길어진 것 같다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f9-names-epitaph-reader",
+    "title": "비문 읽는 노인",
+    "zones": [
+      9
+    ],
+    "path": "grave-of-names",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "노인이 비석마다 앉아 비문을 소리 내어 읽는다. 읽다가 틀리면 처음부터 다시 읽는다. 한 번도 끝까지 간 적이 없는 듯하다.",
+        "choices": [
+          {
+            "label": "그가 틀린 대목을 바로잡아 읽어 준다",
+            "check": {
+              "stat": "wil",
+              "dc": 17
+            },
+            "success": {
+              "text": "노인이 입을 다물고 오래 서 있다가 처음으로 다음 비석으로 걸음을 옮긴다.",
+              "effects": [
+                {
+                  "xp": 5
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "읽는 소리가 되레 뒤엉켜 머리가 아프다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "술값을 쥐여 주고 쉬게 한다",
+            "requires": {
+              "gold": 7
+            },
+            "outcome": {
+              "text": "노인이 금화를 만지며 장례주를 한 병 건넨다. 목을 축이고서야 입을 연다.",
+              "effects": [
+                {
+                  "gold": -7
+                },
+                {
+                  "addItem": "funeral-wine"
+                }
+              ],
+              "next": "b"
+            }
+          },
+          {
+            "label": "노인의 읽는 소리를 뒤로하고 걷는다",
+            "outcome": {
+              "text": "읽는 소리가 비석 사이를 오래 따라온다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "노인이 네게 눈을 맞춘다. \"자네 이름은 뭐라 새기면 되겠나.\"",
+        "choices": [
+          {
+            "label": "내 이름을 틀림없이 말한다",
+            "check": {
+              "stat": "wil",
+              "dc": 19
+            },
+            "success": {
+              "text": "노인이 이름을 따라 읽는다. 처음으로 틀리지 않는다. 가슴이 따뜻해진다.",
+              "effects": [
+                {
+                  "setFlag": "names-true-name"
+                },
+                {
+                  "hp": 3
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "이름이 입안에서 흩어진다. 노인이 슬프게 고개를 젓는다.",
+              "effects": [
+                {
+                  "hp": -4
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "다른 이름을 댄다",
+            "outcome": {
+              "text": "노인이 그 이름을 정성껏 외운다. 다른 사람의 이름이다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f9-names-grave-pit",
+    "title": "파다 만 구덩이",
+    "zones": [
+      9
+    ],
+    "path": "grave-of-names",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "구덩이가 반쯤 파여 있고 이름 파는 자가 그 속에 서 있다. 그가 파낸 흙이 구덩이 둘레에 쌓여 있다.",
+        "choices": [
+          {
+            "label": "쌓인 흙을 밀어 구덩이를 덮는다",
+            "check": {
+              "stat": "str",
+              "dc": 18
+            },
+            "success": {
+              "text": "흙이 쏟아져 그가 허리까지 묻힌다. 삽이 손에서 빠지고 그가 포기하고 나동그라진다. 삽 옆에 떨어진 금화 여섯 닢을 줍는다.",
+              "effects": [
+                {
+                  "xp": 6
+                },
+                {
+                  "gold": 6
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "흙이 쏟아지다 말고 그가 구덩이에서 뛰쳐나온다.",
+              "effects": [],
+              "next": {
+                "combat": "name-gravedigger",
+                "then": "b"
+              }
+            }
+          },
+          {
+            "label": "구덩이 쪽으로 소리쳐 부른다",
+            "outcome": {
+              "text": "그가 삽을 들고 올라온다.",
+              "effects": [],
+              "next": {
+                "combat": "name-gravedigger",
+                "then": "b"
+              }
+            }
+          },
+          {
+            "label": "구덩이 둘레를 돌아 지나간다",
+            "outcome": {
+              "text": "그가 고개를 들지 않는다. 삽질 소리만 계속된다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "구덩이 바닥에 낡은 관 뚜껑이 드러나 있다. 못이 박힌 채다.",
+        "choices": [
+          {
+            "label": "쇠지렛대로 뚜껑을 비집어 연다",
+            "requires": {
+              "items": [
+                "pry-bar"
+              ]
+            },
+            "outcome": {
+              "text": "뚜껑이 삐걱거리며 들린다. 관 안에 붉은 약병이 한 병 놓여 있다.",
+              "effects": [
+                {
+                  "addItem": "red-draught"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "관을 건드리지 않고 올라온다",
+            "outcome": {
+              "text": "구덩이 흙이 네 발자국을 따라 천천히 흘러내린다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f9-names-whisper-wall",
+    "title": "속삭이는 벽",
+    "zones": [
+      9
+    ],
+    "path": "grave-of-names",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "긴 벽에 작은 구멍이 수없이 뚫려 있다. 구멍마다 이름이 하나씩 속삭인다. 모두 다른 이름이고 모두 같은 높이로 말한다.",
+        "choices": [
+          {
+            "label": "속삭임 속에서 한 목소리를 가려낸다",
+            "check": {
+              "stat": "wil",
+              "dc": 18
+            },
+            "success": {
+              "text": "한 목소리가 낯익다. 따라가자 구멍 안쪽에서 쓴 약병이 나온다.",
+              "effects": [
+                {
+                  "addItem": "bitter-tonic"
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "속삭임이 한꺼번에 귓속으로 몰려든다. 머리가 울린다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "의지로 귀를 닫고 벽을 훑는다",
+            "requires": {
+              "stats": {
+                "wil": 3
+              }
+            },
+            "outcome": {
+              "text": "속삭임이 잦아든다. 벽 틈에서 오래된 금화가 몇 닢 떨어진다.",
+              "effects": [
+                {
+                  "gold": 8
+                }
+              ],
+              "next": "b"
+            }
+          },
+          {
+            "label": "귀를 막고 벽 끝까지 걷는다",
+            "outcome": {
+              "text": "속삭임이 손바닥 사이로 새어 들어온다.",
+              "effects": [],
+              "next": "b"
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "벽 끝에 구멍 하나가 비어 있다. 입을 대고 말하면 대답할 것 같다.",
+        "choices": [
+          {
+            "label": "그 구멍에 이름 하나를 속삭인다",
+            "check": {
+              "stat": "per",
+              "dc": 17
+            },
+            "success": {
+              "text": "벽이 조용해진다. 구멍 속에서 따뜻한 숨이 한 번 새어 나온다.",
+              "effects": [
+                {
+                  "hp": 3
+                },
+                {
+                  "xp": 4
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "구멍이 네 목소리를 삼키고 아무 대답도 하지 않는다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "구멍을 막고 돌아선다",
+            "outcome": {
+              "text": "벽이 낮게 웅웅거린다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f9-names-mourners-bread",
+    "title": "곡 값의 빵",
+    "zones": [
+      9
+    ],
+    "path": "grave-of-names",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "곡꾼 둘이 돌 탁자에 앉아 있다. 앞에 빵이 놓였다. 먹지는 않고 서로 상대의 이름을 틀리게 부르고 있다.",
+        "choices": [
+          {
+            "label": "틀린 이름을 고쳐 불러 준다",
+            "check": {
+              "stat": "wil",
+              "dc": 17
+            },
+            "success": {
+              "text": "두 곡꾼이 서로를 바라본다. 하나가 빵을 쪼개 네게 건넨다. 기운이 돈다.",
+              "effects": [
+                {
+                  "xp": 6
+                },
+                {
+                  "hp": 3
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "고쳐 준 이름이 또 틀린다. 곡소리가 가까워진다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "곡 값을 치르고 해독약을 받는다",
+            "requires": {
+              "gold": 9
+            },
+            "outcome": {
+              "text": "곡꾼이 금화를 받아 소매에 넣고 소매 속에서 해독약 한 병을 꺼내 준다.",
+              "effects": [
+                {
+                  "gold": -9
+                },
+                {
+                  "addItem": "antidote"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "빵에 손대지 않고 자리를 뜬다",
+            "outcome": {
+              "text": "두 곡꾼의 이름 부르는 소리가 서로 엇갈린 채 멀어진다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f9-names-erased-mother",
+    "title": "지워진 어머니",
+    "zones": [
+      9
+    ],
+    "path": "grave-of-names",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "한 곡꾼이 비석을 손바닥으로 문지르고 있다. 문지를수록 글자는 사라지고 손도 닳는다. 얼굴 자리에서 쉰 울음이 난다.",
+        "choices": [
+          {
+            "label": "비석에서 지워진 이름을 소리 내어 불러 준다",
+            "check": {
+              "stat": "wil",
+              "dc": 18
+            },
+            "success": {
+              "text": "곡꾼의 손이 멈춘다. 이름이 비석에 되돌아와 희미하게 떠오른다.",
+              "effects": [
+                {
+                  "setFlag": "names-mourner-named"
+                },
+                {
+                  "xp": 6
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "이름이 틀렸다. 곡꾼이 돌아서며 닳은 손을 든다.",
+              "effects": [],
+              "next": {
+                "combat": "erased-mourner",
+                "then": "b"
+              }
+            }
+          },
+          {
+            "label": "그녀의 손목을 붙잡아 말린다",
+            "outcome": {
+              "text": "손목이 재처럼 부서지며 그녀가 일어선다.",
+              "effects": [],
+              "next": {
+                "combat": "erased-mourner",
+                "then": "b"
+              }
+            }
+          },
+          {
+            "label": "고개를 숙이고 곁을 지난다",
+            "outcome": {
+              "text": "문지르는 소리가 한참 등 뒤를 따라온다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "곡꾼이 서 있던 자리에 작은 보따리가 남아 있다.",
+        "choices": [
+          {
+            "label": "곡하는 줄에서 알아 온 이름을 보따리 앞에서 되뇐다",
+            "requires": {
+              "flags": [
+                "names-lost-name"
+              ]
+            },
+            "outcome": {
+              "text": "이름을 되뇌자 보따리 속 꿀 항아리의 밀랍이 저절로 풀린다. 단맛이 번진다.",
+              "effects": [
+                {
+                  "addItem": "white-honey"
+                },
+                {
+                  "xp": 4
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "보따리를 풀어 쓸 만한 것을 가져간다",
+            "outcome": {
+              "text": "낡은 천 조각과 금화 몇 닢이 나온다.",
+              "effects": [
+                {
+                  "gold": 6
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f9-names-last-epitaph",
+    "title": "마지막 비문",
+    "zones": [
+      9
+    ],
+    "path": "grave-of-names",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "길이 끝나는 곳에 가장 큰 비석이 서 있다. 비문이 반쯤 새겨져 있다. 비어 있는 반쪽이 네 쪽을 바라보는 것 같다.",
+        "choices": [
+          {
+            "label": "빈 반쪽에 새길 말을 고른다",
+            "check": {
+              "stat": "wil",
+              "dc": 17
+            },
+            "success": {
+              "text": "말이 정해지자 비어 있던 자리가 조용히 차오른다. 비석이 한 번 울린다.",
+              "effects": [
+                {
+                  "xp": 6
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "말이 정해지지 않는다. 비석이 차갑게 식는다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "명부에서 외운 이름을 새긴다",
+            "requires": {
+              "flags": [
+                "names-ledger-read"
+              ]
+            },
+            "outcome": {
+              "text": "외워 둔 이름이 정확히 들어맞는다. 비석이 안도하듯 낮게 울린다.",
+              "effects": [
+                {
+                  "xp": 5
+                },
+                {
+                  "hp": 2
+                }
+              ],
+              "next": "b"
+            }
+          },
+          {
+            "label": "비석에 기대어 숨을 고른다",
+            "outcome": {
+              "text": "돌이 차갑다. 비문의 빈 반쪽에서 바람 소리가 난다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "비석 아래 흙이 갈라지며 작은 유골함이 드러난다.",
+        "choices": [
+          {
+            "label": "유골함을 열어 본다",
+            "outcome": {
+              "text": "금화 몇 닢과 말라붙은 꽃잎이 들어 있다.",
+              "effects": [
+                {
+                  "gold": 8
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "손대지 않고 흙을 덮는다",
+            "outcome": {
+              "text": "흙이 덮이자 비문 위로 가벼운 먼지가 내려앉는다.",
+              "effects": [
+                {
+                  "hp": 2
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  }
+]

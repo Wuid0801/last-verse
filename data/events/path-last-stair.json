@@ -1,0 +1,1136 @@
+[
+  {
+    "id": "f9-stair-first-flight",
+    "title": "첫 계단",
+    "zones": [
+      9
+    ],
+    "path": "last-stair",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "계단은 위로 곧게 뻗어 있다. 한 단마다 누군가의 발자국이 패여 있고, 모든 발자국이 위를 향한다. 돌아 내려간 흔적은 없다.",
+        "choices": [
+          {
+            "label": "발자국을 밟아 가며 오른다",
+            "check": {
+              "stat": "agi",
+              "dc": 17
+            },
+            "success": {
+              "text": "발이 앞 사람의 자리에 꼭 맞는다. 한참 오르자 난간 틈에 접힌 천이 끼어 있다.",
+              "effects": [
+                {
+                  "xp": 5
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "발자국이 깊어 발목이 꺾인다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "벽에 붙어 천천히 오른다",
+            "outcome": {
+              "text": "벽이 차다. 한 단 한 단이 길다.",
+              "effects": [],
+              "next": "b"
+            }
+          },
+          {
+            "label": "손대지 않고 지나간다",
+            "outcome": {
+              "text": "아무것도 건드리지 않고 지나간다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "천 속에 말라붙은 빵 한 조각이 싸여 있다. 누군가 위로 가져가려던 것이다.",
+        "choices": [
+          {
+            "label": "빵을 챙긴다",
+            "outcome": {
+              "text": "딱딱하지만 먹을 수는 있다.",
+              "effects": [
+                {
+                  "addItem": "stale-bread"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "도로 싸서 난간에 둔다",
+            "outcome": {
+              "text": "천을 다시 여민다. 계단이 조금 덜 외롭다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f9-stair-counted-steps",
+    "title": "세는 계단",
+    "zones": [
+      9
+    ],
+    "path": "last-stair",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "계단 옆 벽에 금이 새겨져 있다. 다섯 번째마다 가로줄이 그어졌다. 누가 세었고, 어디까지 갔는지는 보이지 않는다.",
+        "choices": [
+          {
+            "label": "금을 따라 단을 센다",
+            "check": {
+              "stat": "wil",
+              "dc": 18
+            },
+            "success": {
+              "text": "숫자가 머릿속에서 어긋나지 않는다. 끝의 금 아래 작은 틈이 보인다.",
+              "effects": [
+                {
+                  "xp": 5
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "세다가 놓친다. 처음부터 다시 세라는 듯 현기증이 인다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "세지 않고 오른다",
+            "outcome": {
+              "text": "발이 알아서 올라간다. 얼마나 왔는지 모른 채.",
+              "effects": [
+                {
+                  "xp": 2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "손대지 않고 지나간다",
+            "outcome": {
+              "text": "금은 금대로 두고 간다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "틈 속에 금화가 한 줌 끼어 있다. 세던 이가 마지막으로 놓은 것 같다.",
+        "choices": [
+          {
+            "label": "금화를 집는다",
+            "outcome": {
+              "text": "손에 차다. 이 몫은 오래 기다렸다.",
+              "effects": [
+                {
+                  "gold": 12
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "틈에 내 금을 한 닢 보탠다",
+            "requires": {
+              "gold": 1
+            },
+            "outcome": {
+              "text": "금화가 틈으로 떨어져 소리 없이 사라진다. 조금 가벼워진다.",
+              "effects": [
+                {
+                  "gold": -1
+                },
+                {
+                  "xp": 3
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f9-stair-sentinel-post",
+    "title": "파수대",
+    "zones": [
+      9
+    ],
+    "path": "last-stair",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "층계참에 돌 의자가 놓이고 그 위에 갑옷이 앉아 있다. 계단 쪽으로 창을 눕혀 길을 막았다. 투구 속에서 낮은 숨소리가 난다.",
+        "choices": [
+          {
+            "label": "창 아래로 몸을 낮춰 지나간다",
+            "check": {
+              "stat": "agi",
+              "dc": 18
+            },
+            "success": {
+              "text": "창대 밑을 스친다. 파수꾼은 끝내 고개를 돌리지 않는다.",
+              "effects": [
+                {
+                  "xp": 6
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "창대가 등을 때린다. 파수꾼이 몸을 일으킨다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": {
+                "combat": "stair-sentinel",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "창을 밀어내고 맞선다",
+            "outcome": {
+              "text": "갑옷이 삐걱이며 일어선다.",
+              "effects": [],
+              "next": {
+                "combat": "stair-sentinel",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "손대지 않고 지나간다",
+            "outcome": {
+              "text": "돌아서 다른 계단으로 올라간다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f9-stair-penitents-climb",
+    "title": "기어오르는 이들",
+    "zones": [
+      9
+    ],
+    "path": "last-stair",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "계단 아래쪽에서 무엇이 기어 올라온다. 무릎과 팔꿈치가 닳아 뼈가 보이는데도 멈추지 않는다. 입은 무언가를 빌고 있다.",
+        "choices": [
+          {
+            "label": "빌고 있는 말을 알아듣는다",
+            "check": {
+              "stat": "per",
+              "dc": 18
+            },
+            "success": {
+              "text": "용서해 달라는 말이 아니다. 올라가게 해 달라는 말이다.",
+              "effects": [
+                {
+                  "xp": 5
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "말이 귀에 엉겨 두통이 인다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": "b"
+            }
+          },
+          {
+            "label": "길을 막고 선다",
+            "outcome": {
+              "text": "참회자가 고개를 든다. 눈이 닳아 없다.",
+              "effects": [],
+              "next": {
+                "combat": "climbing-penitent",
+                "then": "b"
+              }
+            }
+          },
+          {
+            "label": "손대지 않고 지나간다",
+            "outcome": {
+              "text": "계단 한쪽으로 비켜서 준다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "참회자 곁에 끈으로 묶은 짐이 떨어져 있다. 올라가지 못한 이들이 두고 간 것들이다.",
+        "choices": [
+          {
+            "label": "짐 속을 뒤진다",
+            "check": {
+              "stat": "per",
+              "dc": 17
+            },
+            "success": {
+              "text": "무릎 보호대 사이에서 붕대가 나온다.",
+              "effects": [
+                {
+                  "addItem": "bandage"
+                }
+              ],
+              "next": "c"
+            },
+            "failure": {
+              "text": "끈이 손을 감는다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": "c"
+            }
+          },
+          {
+            "label": "짐에 손대지 않는다",
+            "outcome": {
+              "text": "남의 짐이다.",
+              "effects": [],
+              "next": "c"
+            }
+          }
+        ]
+      },
+      "c": {
+        "text": "위에서 종이 한 번 울린다. 참회자들이 동시에 고개를 든다.",
+        "choices": [
+          {
+            "label": "같이 고개를 들어 듣는다",
+            "outcome": {
+              "text": "종소리가 길다. 끝에 이르러서야 숨을 쉰다.",
+              "effects": [
+                {
+                  "hp": 2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "귀를 막고 오른다",
+            "outcome": {
+              "text": "소리가 몸 안쪽에서 울린다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f9-stair-offering-bowl",
+    "title": "공양 그릇",
+    "zones": [
+      9
+    ],
+    "path": "last-stair",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "층계참에 질그릇이 놓여 있다. 안에는 금화 대신 이빨과 단추, 머리카락 한 올이 담겼다. 그릇 옆에 마른 손자국이 찍혀 있다.",
+        "choices": [
+          {
+            "label": "금화 8닢을 넣는다",
+            "requires": {
+              "gold": 8
+            },
+            "outcome": {
+              "text": "금화가 그릇 바닥에 닿자 위쪽 계단에서 무언가 비켜서는 소리가 난다.",
+              "effects": [
+                {
+                  "gold": -8
+                },
+                {
+                  "setFlag": "stair-offering-paid"
+                },
+                {
+                  "xp": 4
+                }
+              ],
+              "next": "b"
+            }
+          },
+          {
+            "label": "그릇 속 물건을 가려낸다",
+            "check": {
+              "stat": "per",
+              "dc": 17
+            },
+            "success": {
+              "text": "단추 틈에서 놋쇠 조각이 나와 금화 5닢 값으로 챙긴다. 가려낸 것을 그릇에 도로 올리니 공양은 된 셈이다.",
+              "effects": [
+                {
+                  "gold": 5
+                },
+                {
+                  "setFlag": "stair-offering-paid"
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "이빨에 손가락이 베인다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "손대지 않고 지나간다",
+            "outcome": {
+              "text": "그릇을 비켜서 지나간다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "그릇이 가벼워졌다. 바닥에 아주 작은 글씨가 보인다. 누가 몇 번째 단에서 멈췄는지 적은 것이다.",
+        "choices": [
+          {
+            "label": "내 이름을 적어 둔다",
+            "outcome": {
+              "text": "손톱으로 새긴다. 돌아올 일은 없겠지만.",
+              "effects": [
+                {
+                  "xp": 3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "읽기만 하고 간다",
+            "outcome": {
+              "text": "남의 멈춘 자리를 마음에 담는다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f9-stair-locked-landing",
+    "title": "잠긴 층계참",
+    "zones": [
+      9
+    ],
+    "path": "last-stair",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "계단 한가운데에 철문이 달려 있다. 옆으로 돌아갈 길이 없다. 문틈으로 바람이 위에서 아래로 분다.",
+        "choices": [
+          {
+            "label": "녹슨 열쇠를 꽂아 본다",
+            "requires": {
+              "items": [
+                "rusted-key"
+              ]
+            },
+            "outcome": {
+              "text": "열쇠가 반쯤 들어가다 부서질 듯 돌아간다. 문이 열린다.",
+              "effects": [
+                {
+                  "removeItem": "rusted-key"
+                },
+                {
+                  "xp": 6
+                },
+                {
+                  "setFlag": "stair-door-opened"
+                }
+              ],
+              "next": "b"
+            }
+          },
+          {
+            "label": "어깨로 문을 민다",
+            "check": {
+              "stat": "str",
+              "dc": 18
+            },
+            "success": {
+              "text": "경첩이 먼저 터진다. 문이 옆으로 쓰러진다.",
+              "effects": [
+                {
+                  "xp": 5
+                },
+                {
+                  "setFlag": "stair-door-opened"
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "어깨뼈가 울린다.",
+              "effects": [
+                {
+                  "hp": -4
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "손대지 않고 지나간다",
+            "outcome": {
+              "text": "문 앞에서 숨을 고르고 물러난다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "문 너머에 좁은 방이 있다. 벽감마다 작은 등잔이 놓였는데 하나만 불이 붙어 있다.",
+        "choices": [
+          {
+            "label": "불붙은 등잔의 기름을 챙긴다",
+            "outcome": {
+              "text": "불꽃이 크게 흔들리지 않는다. 기름이 아직 남았다.",
+              "effects": [
+                {
+                  "addItem": "lamp-oil"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "불을 끄지 않고 둔다",
+            "outcome": {
+              "text": "누군가 돌아올 길을 위해 켜 둔 불일지 모른다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f9-stair-worn-banister",
+    "title": "닳은 난간",
+    "zones": [
+      9
+    ],
+    "path": "last-stair",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "난간이 한 줄로 위까지 이어진다. 손이 닿는 자리마다 매끈하게 닳아 있다. 난간 아래는 어둠뿐이다.",
+        "choices": [
+          {
+            "label": "난간을 움켜쥐고 몸을 끌어올린다",
+            "requires": {
+              "stats": {
+                "str": 3
+              }
+            },
+            "outcome": {
+              "text": "팔이 떨리지만 단을 건너뛴다. 숨이 가쁘다.",
+              "effects": [
+                {
+                  "xp": 5
+                },
+                {
+                  "hp": -1
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "난간 아래를 살핀다",
+            "check": {
+              "stat": "per",
+              "dc": 17
+            },
+            "success": {
+              "text": "어둠 속 난간 밑동에 동전이 가득 박혀 있다.",
+              "effects": [
+                {
+                  "gold": 9
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "발이 미끄러져 난간에 매달린다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "손대지 않고 지나간다",
+            "outcome": {
+              "text": "난간에서 손을 떼고 가운데로 걷는다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f9-stair-empty-chair",
+    "title": "빈 의자",
+    "zones": [
+      9
+    ],
+    "path": "last-stair",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "계단 중간에 나무 의자가 하나 놓였다. 앉은 이는 없고 방석만 눌려 있다. 방석은 아직 따뜻하다.",
+        "choices": [
+          {
+            "label": "앉아서 숨을 고른다",
+            "check": {
+              "stat": "wil",
+              "dc": 17
+            },
+            "success": {
+              "text": "다리가 풀린다. 의자가 내 몸무게를 기억한 듯 받아 준다.",
+              "effects": [
+                {
+                  "hp": 4
+                },
+                {
+                  "setFlag": "stair-chair-rested"
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "앉자마자 일어서야 한다는 생각이 든다. 근육이 뭉친다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "방석만 만져 본다",
+            "outcome": {
+              "text": "온기가 손바닥에서 사라진다.",
+              "effects": [],
+              "next": "b"
+            }
+          },
+          {
+            "label": "손대지 않고 지나간다",
+            "outcome": {
+              "text": "의자를 비켜서 오른다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "의자 다리에 글이 새겨져 있다. 올라간 이를 기다리다 내려온 이를 기다린다는 글이다.",
+        "choices": [
+          {
+            "label": "글을 소리 내어 읽는다",
+            "outcome": {
+              "text": "읽는 소리가 계단 위로 올라간다. 답은 없다.",
+              "effects": [
+                {
+                  "xp": 3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "손으로 글을 가린다",
+            "outcome": {
+              "text": "남의 기다림이다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f9-stair-sentinel-oath",
+    "title": "파수꾼의 맹세",
+    "zones": [
+      9
+    ],
+    "path": "last-stair",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "파수꾼이 계단 한 단에 무릎을 꿇고 있다. 투구 속에서 같은 말이 반복된다. 누구도 지나가지 못하게 하겠다는 맹세다.",
+        "choices": [
+          {
+            "label": "맹세의 끝을 대신 말해 준다",
+            "check": {
+              "stat": "wil",
+              "dc": 18
+            },
+            "success": {
+              "text": "파수꾼의 말이 멎는다. 투구가 천천히 내려앉는다.",
+              "effects": [
+                {
+                  "xp": 6
+                },
+                {
+                  "setFlag": "stair-oath-heard"
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "맹세가 내 입에서 거꾸로 나온다. 혀가 얼얼하다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": {
+                "combat": "stair-sentinel",
+                "then": "b"
+              }
+            }
+          },
+          {
+            "label": "맹세를 끊고 지나간다",
+            "outcome": {
+              "text": "파수꾼이 말을 멈추고 창을 든다.",
+              "effects": [],
+              "next": {
+                "combat": "stair-sentinel",
+                "then": "b"
+              }
+            }
+          },
+          {
+            "label": "손대지 않고 지나간다",
+            "outcome": {
+              "text": "말없이 한 단 아래로 물러난다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "파수꾼이 있던 자리에 접힌 종이가 남았다. 층수가 적혀 있다.",
+        "choices": [
+          {
+            "label": "종이를 펼쳐 읽는다",
+            "outcome": {
+              "text": "위쪽 층수가 이미 지워져 있다. 다 올랐다는 뜻은 아니다.",
+              "effects": [
+                {
+                  "xp": 3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "덮어 두고 간다",
+            "outcome": {
+              "text": "종이는 남아 있는 이의 몫이다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f9-stair-penitents-prayer",
+    "title": "참회자의 기도",
+    "zones": [
+      9
+    ],
+    "path": "last-stair",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "난간에 매달린 참회자가 위를 보며 기도하고 있다. 내가 다가서자 한 손을 뻗어 옷자락을 잡는다.",
+        "choices": [
+          {
+            "label": "손을 풀어 준다",
+            "check": {
+              "stat": "agi",
+              "dc": 18
+            },
+            "success": {
+              "text": "손가락이 하나씩 풀린다. 참회자는 고개만 끄덕이며 쥐고 있던 금화 4닢을 내 손에 떨어뜨린다.",
+              "effects": [
+                {
+                  "xp": 5
+                },
+                {
+                  "gold": 4
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "옷자락이 찢기며 뒤로 끌린다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": {
+                "combat": "climbing-penitent",
+                "then": "b"
+              }
+            }
+          },
+          {
+            "label": "그의 손을 뿌리친다",
+            "outcome": {
+              "text": "참회자가 매달린 채 이를 간다.",
+              "effects": [],
+              "next": {
+                "combat": "climbing-penitent",
+                "then": "b"
+              }
+            }
+          },
+          {
+            "label": "손대지 않고 지나간다",
+            "outcome": {
+              "text": "옷자락을 내어 주고 올라간다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "참회자의 기도가 끝난 자리에 약병이 굴러 떨어진다. 올라가는 자에게 건네려던 모양이다.",
+        "choices": [
+          {
+            "label": "약병을 줍는다",
+            "outcome": {
+              "text": "독기를 풀어 주는 약이다.",
+              "effects": [
+                {
+                  "addItem": "antidote"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "그대로 두고 오른다",
+            "outcome": {
+              "text": "기도 끝에 남은 마지막 것을 건드리지 않는다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f9-stair-throne-shadow",
+    "title": "왕좌의 그림자",
+    "zones": [
+      9
+    ],
+    "path": "last-stair",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "계단 끝 높은 곳에서 그림자가 내려온다. 그림자는 보이지 않는 왕좌 위에서 시작되는 것 같다. 아직 얼굴은 보이지 않는다.",
+        "choices": [
+          {
+            "label": "그림자의 결을 따라 눈을 든다",
+            "check": {
+              "stat": "per",
+              "dc": 19
+            },
+            "success": {
+              "text": "왕좌가 있어야 할 자리에 빈 높이만 보인다. 그 높이가 내 쪽을 향해 있다.",
+              "effects": [
+                {
+                  "xp": 6
+                },
+                {
+                  "setFlag": "stair-throne-glimpsed"
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "눈이 시리다. 그림자가 고개를 숙이는 것 같다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": "b"
+            }
+          },
+          {
+            "label": "눈을 내리깔고 오른다",
+            "outcome": {
+              "text": "발밑만 본다. 그림자가 내 곁을 지나간다.",
+              "effects": [],
+              "next": "b"
+            }
+          },
+          {
+            "label": "손대지 않고 지나간다",
+            "outcome": {
+              "text": "걸음을 늦추고 기다린다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "그림자가 지나간 자리에 먹빛 얼룩이 계단 위로 번져 있다. 얼룩 속에 작은 결이 하나 있다.",
+        "choices": [
+          {
+            "label": "얼룩 속 결을 건드려 본다",
+            "check": {
+              "stat": "wil",
+              "dc": 18
+            },
+            "success": {
+              "text": "결이 손끝에서 풀린다. 달콤한 향이 나는 벌집 한 조각이 손에 들려 있다.",
+              "effects": [
+                {
+                  "addItem": "painted-honeycomb"
+                }
+              ],
+              "next": "c"
+            },
+            "failure": {
+              "text": "손끝이 마른 먹에 데인다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": "c"
+            }
+          },
+          {
+            "label": "얼룩을 밟지 않고 건넌다",
+            "outcome": {
+              "text": "돌아가는 길은 없다. 얼룩 가장자리를 딛는다.",
+              "effects": [],
+              "next": "c"
+            }
+          }
+        ]
+      },
+      "c": {
+        "text": "더 오르면 층계참이 또 나온다. 그 위로도 계단은 이어진다.",
+        "choices": [
+          {
+            "label": "숨을 돌리고 계속 오른다",
+            "outcome": {
+              "text": "발이 무겁다. 그래도 한 단 더.",
+              "effects": [
+                {
+                  "hp": 1
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "뒤를 돌아본다",
+            "outcome": {
+              "text": "올라온 계단이 아득하다. 내려갈 곳도 더 남았다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f9-stair-landing-window",
+    "title": "층계참의 창",
+    "zones": [
+      9
+    ],
+    "path": "last-stair",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "층계참 벽에 좁은 창이 뚫려 있다. 밖은 끝없는 어둠인데 창틀에는 먼지 대신 마른 꽃잎이 쌓였다. 누가 이 높이까지 꽃을 들고 왔다.",
+        "choices": [
+          {
+            "label": "창틀의 꽃잎을 쓸어 본다",
+            "check": {
+              "stat": "per",
+              "dc": 17
+            },
+            "success": {
+              "text": "꽃잎 아래 붕대 한 뭉치가 숨어 있다.",
+              "effects": [
+                {
+                  "addItem": "bandage"
+                },
+                {
+                  "xp": 4
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "꽃잎이 눈에 날려 눈물이 난다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "창밖으로 몸을 내밀어 본다",
+            "outcome": {
+              "text": "바람이 얼굴을 때린다. 아래를 보지 않으려 애쓴다.",
+              "effects": [
+                {
+                  "hp": -1
+                }
+              ],
+              "next": "b"
+            }
+          },
+          {
+            "label": "손대지 않고 지나간다",
+            "outcome": {
+              "text": "창을 등지고 계단을 마저 오른다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "창 아래 벽에 손바닥 자국이 겹겹이 찍혀 있다. 모두 위를 향해 펴진 손이다.",
+        "choices": [
+          {
+            "label": "내 손을 자국에 맞춰 본다",
+            "outcome": {
+              "text": "손이 자국에 꼭 맞는다. 잠시 따뜻하다.",
+              "effects": [
+                {
+                  "hp": 2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "자국을 보고만 간다",
+            "outcome": {
+              "text": "벽이 조용하다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  }
+]

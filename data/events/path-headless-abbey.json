@@ -1,0 +1,1089 @@
+[
+  {
+    "id": "f8-abbey-refectory",
+    "title": "비어 있는 식탁",
+    "zones": [
+      8
+    ],
+    "path": "headless-abbey",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "긴 식탁에 수도복이 줄지어 앉아 있다. 소매 위로 올라와야 할 것이 없다. 사발마다 김이 오르는데 숟가락은 모두 바닥에 떨어져 있다.",
+        "choices": [
+          {
+            "label": "사발 속을 들여다본다",
+            "check": {
+              "stat": "per",
+              "dc": 16
+            },
+            "success": {
+              "text": "김 속에 국물이 아니라 곡식이 떠 있다. 누군가 먹이는 대신 바치고 있었다. 식탁 끝 사발 밑에 숨은 칸이 붙어 있다.",
+              "effects": [],
+              "next": "b"
+            },
+            "failure": {
+              "text": "김이 눈을 찌른다. 눈물을 닦는 사이 수도복 하나가 의자를 밀고 일어난다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "식탁을 건드리지 않고 지나간다",
+            "outcome": {
+              "text": "수도복들이 숟가락 소리도 없이 지나가는 나를 따라 몸을 기울인다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "사발 밑 칸에는 낡은 주머니가 하나 들어 있다.",
+        "choices": [
+          {
+            "label": "주머니를 연다",
+            "outcome": {
+              "text": "주머니 안에 금화 아홉 닢이 있다. 사발 속 곡식이 한 줌 가라앉는다.",
+              "effects": [
+                {
+                  "gold": 9
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "식탁에 숟가락을 도로 올려 둔다",
+            "outcome": {
+              "text": "숟가락을 하나씩 줍는다. 수도복들이 가만히 있다. 어깨가 조금 풀린 것 같다.",
+              "effects": [
+                {
+                  "xp": 4
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f8-abbey-bell-rope",
+    "title": "종탑의 줄",
+    "zones": [
+      8
+    ],
+    "path": "headless-abbey",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "좁은 계단 끝에 종탑이 있다. 줄이 천장에서 내려와 바닥에 똬리를 틀고 있다. 줄 끝이 아직 흔들린다.",
+        "choices": [
+          {
+            "label": "줄이 울리지 않게 붙들고 올라간다",
+            "check": {
+              "stat": "wil",
+              "dc": 17
+            },
+            "success": {
+              "text": "줄이 팔에 감겼다 풀린다. 종은 입을 다문 채 있다.",
+              "effects": [],
+              "next": "b"
+            },
+            "failure": {
+              "text": "줄이 손을 끌어당긴다. 종이 한 번 울리고 층계 아래서 무언가 올라온다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": {
+                "combat": "abbey-bell-ringer",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "줄을 건드리지 않고 내려간다",
+            "outcome": {
+              "text": "종 아래를 지나는 동안 귀가 먼저 아프다. 끝내 소리는 나지 않는다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "종 밑에 종지기의 의자가 놓여 있다. 종 안쪽 벽이 손톱 자국으로 가득하다. 종 머리에 올라가야 추를 잡을 수 있다.",
+        "choices": [
+          {
+            "label": "종 머리에 올라 추를 잡는다",
+            "check": {
+              "stat": "agi",
+              "dc": 17
+            },
+            "success": {
+              "text": "추를 꼭 붙든 채 종 아래를 내려다본다. 종 안쪽이 텅 비어 있다.",
+              "effects": [],
+              "next": "c"
+            },
+            "failure": {
+              "text": "발이 미끄러져 종 모서리에 정강이를 찧는다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "의자에 앉아 숨을 돌린다",
+            "outcome": {
+              "text": "의자가 사람 키에 맞춰 낮게 닳아 있다. 잠깐 앉았다 일어난다.",
+              "effects": [
+                {
+                  "hp": 1
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      },
+      "c": {
+        "text": "추에는 천이 칭칭 감겨 있다. 누군가 소리를 막으려 묶은 천이다.",
+        "choices": [
+          {
+            "label": "추를 천으로 마저 싸서 소리를 막는다",
+            "outcome": {
+              "text": "추가 천 속에 눕는다. 수도원 어디선가 오래 이어지던 울림이 그친다.",
+              "effects": [
+                {
+                  "setFlag": "abbey-bell-silenced"
+                },
+                {
+                  "xp": 6
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "종 줄을 풀어 가져간다",
+            "outcome": {
+              "text": "줄이 손에 묵직하게 감긴다. 삼으로 꼰 질긴 줄이다.",
+              "effects": [
+                {
+                  "addItem": "hemp-rope"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "그냥 내려간다",
+            "outcome": {
+              "text": "계단을 밟는 발소리만 크게 울린다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f8-abbey-scriptorium",
+    "title": "글자 없는 필사실",
+    "zones": [
+      8
+    ],
+    "path": "headless-abbey",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "필사대마다 펼친 책이 놓여 있고, 앉은 이의 손이 펜을 쥔 채 굳어 있다. 쓰던 줄 위에는 머리 대신 잉크 얼룩이 번져 있다.",
+        "choices": [
+          {
+            "label": "마지막 줄을 읽어 본다",
+            "check": {
+              "stat": "per",
+              "dc": 17
+            },
+            "success": {
+              "text": "줄은 기도문이 아니라 목록이다. 이 수도원에서 머리를 내려놓은 이들의 이름이 적혀 있다. 아래 칸이 비어 있다.",
+              "effects": [],
+              "next": "b"
+            },
+            "failure": {
+              "text": "글자가 눈 안으로 쏟아진다. 한동안 앞이 흐려진다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "책을 덮고 지나간다",
+            "outcome": {
+              "text": "책이 덮이는 소리에 필사대의 손가락이 한 번 떨린다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "필사대 아래 서랍에 기름이 마른 등잔이 놓여 있다. 어두운 구석 책장에서 무언가 바스락거린다.",
+        "choices": [
+          {
+            "label": "등잔 기름을 부어 구석을 밝힌다",
+            "requires": {
+              "items": [
+                "lamp-oil"
+              ]
+            },
+            "outcome": {
+              "text": "불이 붙자 책장 사이에 끼워진 금화 몇 닢이 드러난다. 기름 냄새가 오래 남는다.",
+              "effects": [
+                {
+                  "removeItem": "lamp-oil"
+                },
+                {
+                  "gold": 8
+                },
+                {
+                  "xp": 3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "어둠 속에서 손으로 책장을 더듬는다",
+            "check": {
+              "stat": "agi",
+              "dc": 16
+            },
+            "success": {
+              "text": "손끝에 종이 아닌 것이 닿는다. 가죽 주머니 안에 금화가 들었다.",
+              "effects": [
+                {
+                  "gold": 5
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "책장이 기울어 책 몇 권이 머리 위로 쏟아진다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "이름 목록 끝에 내 이름을 쓰지 않고 나온다",
+            "outcome": {
+              "text": "펜을 필사대에 도로 눕힌다. 빈 칸은 빈 채로 둔다.",
+              "effects": [
+                {
+                  "xp": 3
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f8-abbey-cloister",
+    "title": "맴도는 회랑",
+    "zones": [
+      8
+    ],
+    "path": "headless-abbey",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "네모난 회랑을 수사들이 맴돈다. 팔을 모아 가슴에 얹었는데 그 위가 비어 있다. 줄 맨 끝 자리에 한 사람 몫이 비어 있다.",
+        "choices": [
+          {
+            "label": "빈자리로 끼어들어 같이 걷는다",
+            "check": {
+              "stat": "agi",
+              "dc": 16
+            },
+            "success": {
+              "text": "걸음 수를 맞춘다. 수사들이 나를 지나치듯 돌며 한 바퀴를 마친다.",
+              "effects": [],
+              "next": "b"
+            },
+            "failure": {
+              "text": "한 걸음이 어긋난다. 앞선 수사가 가슴의 손을 풀고 돌아선다.",
+              "effects": [],
+              "next": {
+                "combat": "headless-monk",
+                "then": "b"
+              }
+            }
+          },
+          {
+            "label": "기둥 뒤에서 줄이 지나가길 기다린다",
+            "outcome": {
+              "text": "줄이 몇 바퀴 돌고 나서야 틈이 생긴다. 틈을 타 건너편 문으로 간다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "회랑 한가운데 마당이 있다. 마당 흙에 머리 모양 구덩이가 줄지어 파여 있다.",
+        "choices": [
+          {
+            "label": "구덩이 하나를 파 본다",
+            "check": {
+              "stat": "per",
+              "dc": 17
+            },
+            "success": {
+              "text": "흙 아래서 작은 항아리가 나온다. 안에 그림처럼 무늬가 새겨진 벌집이 들어 있다.",
+              "effects": [
+                {
+                  "addItem": "painted-honeycomb"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "손톱 밑에 흙이 박히고 손가락이 갈라진다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "구덩이를 밟지 않고 가장자리를 돈다",
+            "outcome": {
+              "text": "구덩이 끝을 따라 걷는다. 발밑에서 무언가 낮게 숨을 내쉰다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f8-abbey-confessional",
+    "title": "목 없는 고해실",
+    "zones": [
+      8
+    ],
+    "path": "headless-abbey",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "고해실 격자 너머에 수사복이 앉아 있다. 들을 귀가 있어야 할 자리가 평평하다. 격자 아래 헌금함이 열려 있다.",
+        "choices": [
+          {
+            "label": "귀 없는 이에게 무엇을 털어놓을지 고른다",
+            "check": {
+              "stat": "wil",
+              "dc": 17
+            },
+            "success": {
+              "text": "입이 가는 대로 가장 오래 숨긴 말을 꺼낸다. 격자 너머에서 수사복이 천천히 고개를 숙이는 시늉을 한다.",
+              "effects": [
+                {
+                  "setFlag": "abbey-confessed"
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "말이 목에 걸려 나오지 않는다. 수사복이 격자 틈으로 차가운 숨을 뿜는다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "헌금함에 금화 여섯 닢을 넣고 간다",
+            "requires": {
+              "gold": 6
+            },
+            "outcome": {
+              "text": "금화가 안에서 울리지도 않고 사라진다. 격자 너머가 조용해진다.",
+              "effects": [
+                {
+                  "gold": -6
+                },
+                {
+                  "xp": 4
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "그냥 고해실을 지나친다",
+            "outcome": {
+              "text": "격자 너머의 시선 없는 시선이 등을 따라온다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "수사복이 격자 안에서 작은 병을 밀어 준다. 병 안에서 붉은 탕이 흔들린다.",
+        "choices": [
+          {
+            "label": "병을 받아 마신다",
+            "outcome": {
+              "text": "쇠 냄새 나는 탕이 속을 데운다. 병은 마시자마자 바스러진다.",
+              "effects": [
+                {
+                  "hp": 3
+                },
+                {
+                  "xp": 3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "병을 받아 챙긴다",
+            "outcome": {
+              "text": "병 대신 같은 탕이 든 작은 단지가 손에 남는다.",
+              "effects": [
+                {
+                  "addItem": "vein-blood-tonic"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "병을 돌려주고 일어난다",
+            "outcome": {
+              "text": "수사복이 병을 도로 가져간다. 문이 소리 없이 열린다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f8-abbey-head-jars",
+    "title": "머리를 담은 항아리",
+    "zones": [
+      8
+    ],
+    "path": "headless-abbey",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "벽 선반마다 항아리가 놓여 있다. 항아리에는 기도문 같은 글귀가 붙어 있고, 뚜껑이 모두 단단히 눌려 있다. 맨 아랫줄 하나만 뚜껑이 비뚜름하다.",
+        "choices": [
+          {
+            "label": "뚜껑이 비뚜름한 항아리를 조용히 연다",
+            "check": {
+              "stat": "per",
+              "dc": 18
+            },
+            "success": {
+              "text": "안은 비어 있다. 바닥에 짧은 투석기가 가죽끈과 함께 놓여 있다. 머리 대신 이것을 지킨 이가 있었다.",
+              "effects": [
+                {
+                  "addItem": "abbey-sling"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "뚜껑 틈에서 차가운 입김이 쏟아져 손이 무디게 굳는다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "굳센 마음으로 항아리를 모조리 눌러 닫는다",
+            "requires": {
+              "stats": {
+                "wil": 3
+              }
+            },
+            "outcome": {
+              "text": "항아리 뚜껑을 꾹꾹 눌러 간다. 안에서 무언가 한 번씩 부딪친다.",
+              "effects": [
+                {
+                  "xp": 3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "항아리를 건드리지 않고 나온다",
+            "outcome": {
+              "text": "선반 앞을 지나는 동안 항아리마다 글귀가 조금씩 어두워진다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f8-abbey-garden",
+    "title": "채마밭의 무",
+    "zones": [
+      8
+    ],
+    "path": "headless-abbey",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "수도원 뒤편 채마밭에 하얀 무가 가지런히 자라 있다. 이랑 사이를 수사복 하나가 허리 굽혀 훑고 지나간다. 흙이 막 갈려 있다.",
+        "choices": [
+          {
+            "label": "수사복이 지나간 이랑을 따라 걷는다",
+            "check": {
+              "stat": "per",
+              "dc": 16
+            },
+            "success": {
+              "text": "그가 뽑지 않은 무만 땅이 따뜻하다. 하나를 뽑아 보니 속이 달고 단단하다.",
+              "effects": [],
+              "next": "b"
+            },
+            "failure": {
+              "text": "무 대신 돌을 뽑는다. 손바닥이 돌 모서리에 베인다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "밭 가장자리에서 흙냄새만 맡고 간다",
+            "outcome": {
+              "text": "흙에서 갓 베어낸 풀 냄새가 난다. 속이 조금 가라앉는다.",
+              "effects": [
+                {
+                  "hp": 1
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "무밭 끝에 우물 두레박이 걸려 있다. 두레박 끈에 흙 묻은 손자국이 남아 있다.",
+        "choices": [
+          {
+            "label": "무를 씻어 먹는다",
+            "outcome": {
+              "text": "차갑고 달다. 입안이 오랜만에 깨끗해진다.",
+              "effects": [
+                {
+                  "hp": 4
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "밭 주인 몫으로 무 하나를 남기고 간다",
+            "outcome": {
+              "text": "이랑 끝에 무를 가지런히 눕혀 둔다. 어디선가 흙 터는 소리가 난다.",
+              "effects": [
+                {
+                  "xp": 4
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f8-abbey-chapel",
+    "title": "고개 숙인 예배당",
+    "zones": [
+      8
+    ],
+    "path": "headless-abbey",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "예배당 긴 의자에 수사들이 줄지어 엎드려 있다. 기도하는 듯한데 숙일 머리가 없어 어깨만 바닥으로 기운다. 제단 위에 촛불이 하나 켜져 있다.",
+        "choices": [
+          {
+            "label": "엎드린 이들 사이를 발끝으로 지나 제단으로 간다",
+            "check": {
+              "stat": "agi",
+              "dc": 17
+            },
+            "success": {
+              "text": "의자 다리 사이로 몸을 접어 지난다. 촛불 앞에 선다.",
+              "effects": [],
+              "next": "b"
+            },
+            "failure": {
+              "text": "바닥이 한 번 삐걱인다. 엎드린 수사 하나가 팔로 바닥을 밀어 일어난다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": {
+                "combat": "headless-monk",
+                "then": "b"
+              }
+            }
+          },
+          {
+            "label": "입구에서 멈춰 서서 고개를 숙인다",
+            "outcome": {
+              "text": "엎드린 이들 쪽으로 가볍게 예를 올린다. 몇이 어깨를 들썩인다.",
+              "effects": [
+                {
+                  "xp": 3
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "촛불 아래 제단 위에는 얇은 칼 한 자루와 마른 빵이 놓여 있다.",
+        "choices": [
+          {
+            "label": "빵을 떼어 입에 넣는다",
+            "outcome": {
+              "text": "딱딱하지만 소금 맛이 돈다. 몸에 힘이 조금 돈다.",
+              "effects": [
+                {
+                  "hp": 3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "칼을 집어 든다",
+            "check": {
+              "stat": "wil",
+              "dc": 18
+            },
+            "success": {
+              "text": "칼날에 머리 없는 수사복이 비친다. 마음을 눌러 칼을 쥐자 그림자가 물러난다.",
+              "effects": [
+                {
+                  "addItem": "vein-cleaver"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "칼이 손아귀를 밀어낸다. 손등이 얇게 베인다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "촛불을 끄고 나온다",
+            "outcome": {
+              "text": "예배당이 어두워지자 엎드린 이들이 한꺼번에 숨을 내쉰다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f8-abbey-mill",
+    "title": "멈춘 방앗간",
+    "zones": [
+      8
+    ],
+    "path": "headless-abbey",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "물 없는 수로 끝에 방앗간이 서 있다. 바퀴가 가로질러 박힌 쇠막대에 걸려 멈춰 있다. 맷돌 틈새에서 곡식 가루가 흘러나온다.",
+        "choices": [
+          {
+            "label": "막대를 지렛대처럼 눌러 바퀴를 푼다",
+            "check": {
+              "stat": "str",
+              "dc": 17
+            },
+            "success": {
+              "text": "바퀴가 한 번 삐걱이며 돌고 맷돌이 갈린다. 가루 밑에서 작은 가죽 주머니가 굴러 나온다.",
+              "effects": [
+                {
+                  "gold": 7
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "막대가 튀어 올라 팔을 친다. 바퀴는 그대로 선다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "쇠지렛대를 막대 밑에 걸어 비튼다",
+            "requires": {
+              "items": [
+                "pry-bar"
+              ]
+            },
+            "outcome": {
+              "text": "쇠지렛대로 막대를 비튼다. 바퀴가 풀리고 가루 속에서 금화가 구른다.",
+              "effects": [
+                {
+                  "gold": 5
+                },
+                {
+                  "xp": 3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "가루를 한 줌 쥐어 보고 지나간다",
+            "outcome": {
+              "text": "가루가 손바닥에서 사르르 흩어진다. 따뜻한 곡식 냄새가 난다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f8-abbey-well",
+    "title": "수사들이 마시는 우물",
+    "zones": [
+      8
+    ],
+    "path": "headless-abbey",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "안뜰 우물 둘레가 하얗게 닳아 있다. 물에서 쓴 냄새가 올라온다. 우물 돌에는 머리를 기대던 자국이 둥글게 패어 있다.",
+        "choices": [
+          {
+            "label": "두레박을 내려 물을 길어 본다",
+            "check": {
+              "stat": "wil",
+              "dc": 16
+            },
+            "success": {
+              "text": "물이 새까맣다. 눈을 감고 한 모금 머금자 쓴맛 뒤에 오래된 기도문 한 구절이 입에서 흘러나온다.",
+              "effects": [],
+              "next": "b"
+            },
+            "failure": {
+              "text": "물이 두레박째 튀어 얼굴을 적신다. 눈과 입이 쓰리다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "우물에서 멀찍이 떨어져 지나간다",
+            "outcome": {
+              "text": "쓴 냄새가 옷에 배지만 몸은 상하지 않는다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "물 밑에서 하얀 거품이 뭉쳐 오른다. 독이 든 듯 보인다. 물을 마시려는 수사복 하나가 우물 곁에서 굳어 있다.",
+        "choices": [
+          {
+            "label": "해독약을 우물에 풀어 정화한다",
+            "requires": {
+              "items": [
+                "antidote"
+              ]
+            },
+            "outcome": {
+              "text": "해독약이 가라앉자 물이 맑아진다. 굳은 수사복이 우물에 손을 담그고, 우물 돌 틈에서 금화가 몇 닢 나온다.",
+              "effects": [
+                {
+                  "removeItem": "antidote"
+                },
+                {
+                  "xp": 7
+                },
+                {
+                  "gold": 6
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "굳은 수사복 손에 금화 5닢을 쥐여 준다",
+            "requires": {
+              "gold": 5
+            },
+            "outcome": {
+              "text": "금화가 손아귀로 들어가자 수사복이 한 번 떨고 우물 곁에서 물러난다. 돌 위에 젖은 기도 한 줄이 남는다.",
+              "effects": [
+                {
+                  "gold": -5
+                },
+                {
+                  "xp": 5
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "조용히 물을 뜨지 않고 돌아선다",
+            "outcome": {
+              "text": "수사복 곁을 지나 우물을 등진다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f8-abbey-ringer-cell",
+    "title": "종지기의 독방",
+    "zones": [
+      8
+    ],
+    "path": "headless-abbey",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "낮은 독방 문이 열려 있다. 침상 위에 종지기의 옷이 개켜 있고, 벽에는 줄 매듭이 걸려 있다. 문지방에 놓인 종채가 아직 따뜻하다.",
+        "choices": [
+          {
+            "label": "종을 잠재웠다고 알리며 들어간다",
+            "requires": {
+              "flags": [
+                "abbey-bell-silenced"
+              ]
+            },
+            "outcome": {
+              "text": "독방이 아무 소리도 내지 않는다. 침상 밑에서 낡은 주머니가 비어져 나온다.",
+              "effects": [
+                {
+                  "gold": 7
+                },
+                {
+                  "xp": 4
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "벽에 걸린 줄 매듭을 풀어 본다",
+            "check": {
+              "stat": "per",
+              "dc": 17
+            },
+            "success": {
+              "text": "매듭 사이에 손때 묻은 뼈 조각이 숨겨져 있다. 부적 같은 모양이다.",
+              "effects": [
+                {
+                  "addItem": "bone-charm"
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "매듭이 손가락을 조여 오고, 문밖에서 둔탁한 소리가 울린다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": {
+                "combat": "abbey-bell-ringer",
+                "then": "b"
+              }
+            }
+          },
+          {
+            "label": "문을 닫고 지나간다",
+            "outcome": {
+              "text": "문고리가 철컥한다. 안쪽에서 종채가 구르는 소리가 난다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "침상 아래 상자에 낡은 종채가 줄지어 있다. 끝에 놓인 것에는 이름이 새겨져 있다.",
+        "choices": [
+          {
+            "label": "맨 끝 종채를 든 채 이름을 소리 내어 읽는다",
+            "outcome": {
+              "text": "이름이 방에 울린다. 종은 울리지 않고 방의 먼지가 가라앉는다.",
+              "effects": [
+                {
+                  "xp": 6
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "상자를 닫고 일어난다",
+            "outcome": {
+              "text": "상자 뚜껑이 닫히며 작게 쇳소리가 난다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f8-abbey-dormitory",
+    "title": "침상이 늘어선 숙소",
+    "zones": [
+      8
+    ],
+    "path": "headless-abbey",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "긴 방 양쪽으로 침상이 늘어서 있다. 이불이 사람 모양으로 불룩한데 머리 쪽이 납작하다. 가장 안쪽 침상만 이불이 개켜 있다.",
+        "choices": [
+          {
+            "label": "개켜진 침상에 눕는다",
+            "outcome": {
+              "text": "이불에서 마른 풀 냄새가 난다. 잠깐 눈을 붙인다. 불룩한 이불들은 끝내 움직이지 않는다.",
+              "effects": [
+                {
+                  "hp": 5
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "침상 밑을 더듬어 본다",
+            "requires": {
+              "stats": {
+                "agi": 3
+              }
+            },
+            "outcome": {
+              "text": "손끝에 금화 주머니가 걸린다. 이불들이 숨을 죽인다.",
+              "effects": [
+                {
+                  "gold": 4
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "방을 지나쳐 나간다",
+            "outcome": {
+              "text": "이불 가장자리가 발걸음 따라 한 번씩 들린다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  }
+]

@@ -1,0 +1,1132 @@
+[
+  {
+    "id": "f8-vein-weeping-seam",
+    "title": "우는 돌 틈",
+    "zones": [
+      8
+    ],
+    "path": "bleeding-vein",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "갱도 벽의 돌 틈에서 붉은 물이 한 줄로 흘러내린다. 흐름이 숨 쉬듯 느려졌다 빨라진다.",
+        "choices": [
+          {
+            "label": "흐름의 박자를 들으며 틈을 따라 걷는다",
+            "check": {
+              "stat": "per",
+              "dc": 16
+            },
+            "success": {
+              "text": "박자가 끊기는 자리가 한 곳 있다. 그 아래 돌을 들추자 길이 하나 열린다.",
+              "effects": [
+                {
+                  "xp": 5
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "박자에 귀가 홀려 벽에 이마를 찧는다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "틈에 손을 넣어 긁어 본다",
+            "outcome": {
+              "text": "손톱 밑에 붉은 광석 부스러기가 낀다. 팔면 몇 닢은 된다.",
+              "effects": [
+                {
+                  "hp": -1
+                },
+                {
+                  "gold": 5
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "물을 건드리지 않고 지나간다",
+            "outcome": {
+              "text": "물줄기가 네 그림자를 따라 한참 흐른다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "돌 밑에 낡은 헝겊 주머니가 끼어 있다. 안쪽이 아직 젖어 있다.",
+        "choices": [
+          {
+            "label": "주머니를 꺼낸다",
+            "outcome": {
+              "text": "헝겊을 풀자 마른 붕대가 한 감 들어 있다.",
+              "effects": [
+                {
+                  "addItem": "bandage"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "그대로 덮는다",
+            "outcome": {
+              "text": "돌이 제자리로 내려앉는다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f8-vein-leech-pool",
+    "title": "거머리 고인 웅덩이",
+    "zones": [
+      8
+    ],
+    "path": "bleeding-vein",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "갱도 바닥에 붉은 물이 괴어 있다. 수면 아래에서 검고 긴 것들이 서로를 감고 풀기를 되풀이한다.",
+        "choices": [
+          {
+            "label": "웅덩이 가장자리를 뛰어 건넌다",
+            "check": {
+              "stat": "agi",
+              "dc": 17
+            },
+            "success": {
+              "text": "발끝이 수면을 스치기도 전에 건넌다. 맞은편 바닥에 누가 흘린 금화가 붙어 있다.",
+              "effects": [
+                {
+                  "gold": 6
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "발목에 무언가 감긴다. 거머리가 물 밖으로 솟는다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": {
+                "combat": "vein-leech",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "등잔 기름을 물에 붓고 불을 붙인다",
+            "requires": {
+              "items": [
+                "lamp-oil"
+              ]
+            },
+            "outcome": {
+              "text": "물 위로 기름 불이 번지고 거머리들이 한꺼번에 가라앉는다. 바닥에서 쇠 냄새가 올라온다.",
+              "effects": [
+                {
+                  "removeItem": "lamp-oil"
+                },
+                {
+                  "xp": 6
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "웅덩이를 돌아 벽을 타고 간다",
+            "outcome": {
+              "text": "벽이 미끄러워 한 번 주저앉는다. 그 뒤로 물소리가 따라온다.",
+              "effects": [
+                {
+                  "hp": -1
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f8-vein-miner-shift",
+    "title": "붉은 광부의 교대",
+    "zones": [
+      8
+    ],
+    "path": "bleeding-vein",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "곡괭이 든 광부들이 줄지어 서 있다. 온몸이 붉게 젖었고, 맨 앞 하나가 너를 보고 교대 시간이라며 곡괭이를 내민다.",
+        "choices": [
+          {
+            "label": "교대할 사람인 척 말을 받아 준다",
+            "check": {
+              "stat": "wil",
+              "dc": 17
+            },
+            "success": {
+              "text": "광부가 고개를 끄덕이고 줄에서 한 걸음 물러선다. 말이 통했다.",
+              "effects": [
+                {
+                  "xp": 5
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "광부의 눈이 네 얼굴에서 멈춘다. 곡괭이가 올라온다.",
+              "effects": [],
+              "next": {
+                "combat": "red-miner",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "곡괭이를 빼앗아 휘두른다",
+            "outcome": {
+              "text": "곡괭이가 손에서 빠지자 광부들이 일제히 돌아선다.",
+              "effects": [],
+              "next": {
+                "combat": "red-miner",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "줄 옆으로 비켜 선다",
+            "outcome": {
+              "text": "광부들이 너를 지나 갱 안쪽으로 걸어 들어간다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "광부가 허리춤에서 쇠로 된 도구 하나를 풀어 건넨다. 대신 교대가 끝날 때까지 곁에 있으라 한다.",
+        "choices": [
+          {
+            "label": "도구를 받고 곁에 선다",
+            "outcome": {
+              "text": "광부들이 말없이 채굴하는 소리를 한참 듣는다. 도구는 쇠지렛대다.",
+              "effects": [
+                {
+                  "addItem": "pry-bar"
+                },
+                {
+                  "hp": -1
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "고맙다 하고 물러선다",
+            "outcome": {
+              "text": "광부는 빈손으로 곡괭이를 든다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f8-vein-blood-gauge",
+    "title": "피 재는 눈금",
+    "zones": [
+      8
+    ],
+    "path": "bleeding-vein",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "갱도 한가운데 놋쇠 눈금판이 박혀 있다. 눈금은 벽 속을 흐르는 피의 높이를 가리킨다.",
+        "choices": [
+          {
+            "label": "눈금의 숫자를 읽고 바늘을 맞춘다",
+            "check": {
+              "stat": "wil",
+              "dc": 17
+            },
+            "success": {
+              "text": "바늘이 제자리를 찾자 벽에 구멍이 열린다. 안에서 더운 김이 샌다.",
+              "effects": [
+                {
+                  "xp": 4
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "바늘이 거꾸로 튀며 손등을 친다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "눈금판을 주먹으로 친다",
+            "outcome": {
+              "text": "놋쇠가 울고 벽에서 붉은 물이 튄다.",
+              "effects": [
+                {
+                  "hp": -1
+                },
+                {
+                  "xp": 3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "눈금을 읽지 않고 지나간다",
+            "outcome": {
+              "text": "바늘이 네 뒤꿈치를 따라 한 칸 올라간다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "구멍 안쪽이 맥처럼 뛴다. 안으로 팔을 넣으면 무언가 잡힐 것 같다.",
+        "choices": [
+          {
+            "label": "손바닥을 베어 구멍에 피를 먹인다",
+            "outcome": {
+              "text": "구멍이 피를 빨아들이고 길게 숨을 내쉰다. 벽이 한 번 뛴다.",
+              "effects": [
+                {
+                  "hp": -3
+                },
+                {
+                  "setFlag": "vein-blood-given"
+                }
+              ],
+              "next": "c"
+            }
+          },
+          {
+            "label": "구멍에 팔을 넣어 더듬는다",
+            "check": {
+              "stat": "agi",
+              "dc": 17
+            },
+            "success": {
+              "text": "손끝에 주머니가 걸린다. 금화가 들어 있다.",
+              "effects": [
+                {
+                  "gold": 7
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "구멍이 팔을 물고 놓지 않다가 한참 뒤에야 뱉는다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "구멍을 닫아 둔다",
+            "outcome": {
+              "text": "벽이 소리 없이 아문다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "c": {
+        "text": "구멍이 따뜻한 국물을 한 사발 밀어 낸다. 맥이 아직 네 손바닥에 붙어 뛴다.",
+        "choices": [
+          {
+            "label": "사발을 비워 마신다",
+            "outcome": {
+              "text": "쇠 맛이 목을 데우며 내려간다. 상처가 닫힌다.",
+              "effects": [
+                {
+                  "hp": 4
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "국물을 병에 담아 간다",
+            "outcome": {
+              "text": "병 안에서 국물이 식지 않는다.",
+              "effects": [
+                {
+                  "addItem": "vein-blood-tonic"
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f8-vein-cleaver-rack",
+    "title": "식칼 걸이",
+    "zones": [
+      8
+    ],
+    "path": "bleeding-vein",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "갱 입구 옆에 식칼 걸이가 서 있다. 칼날마다 마른 피가 눌어붙었고, 하나만 새것처럼 반짝인다.",
+        "choices": [
+          {
+            "label": "반짝이는 칼을 걸이에서 비틀어 뺀다",
+            "check": {
+              "stat": "str",
+              "dc": 18
+            },
+            "success": {
+              "text": "칼이 철컹 소리와 함께 빠진다. 손잡이가 뜨겁다.",
+              "effects": [
+                {
+                  "addItem": "vein-cleaver"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "걸이가 흔들려 칼들이 어깨 위로 쏟아진다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "걸이를 어깨로 밀어 눕힌다",
+            "requires": {
+              "stats": {
+                "str": 3
+              }
+            },
+            "outcome": {
+              "text": "걸이째 쓰러지며 칼들이 흩어진다. 그 아래서 금화가 몇 닢 나온다.",
+              "effects": [
+                {
+                  "hp": -1
+                },
+                {
+                  "gold": 4
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "걸이에 손대지 않는다",
+            "outcome": {
+              "text": "칼날들이 네가 지나간 쪽으로 천천히 기운다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f8-vein-pump-keeper",
+    "title": "펌프지기",
+    "zones": [
+      8
+    ],
+    "path": "bleeding-vein",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "쇠 펌프가 벽 속 깊은 곳에서 무언가를 끌어올린다. 곁에 앉은 펌프지기가 손잡이를 놓지 않고 너를 본다.",
+        "choices": [
+          {
+            "label": "대신 손잡이를 잡고 눌러 준다",
+            "check": {
+              "stat": "str",
+              "dc": 16
+            },
+            "success": {
+              "text": "펌프가 한 번 깊게 울린다. 펌프지기가 고개를 숙여 고마움을 표한다.",
+              "effects": [
+                {
+                  "xp": 5
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "손잡이가 도로 튀어 올라 턱을 친다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "금화 여덟 닢을 펌프지기 무릎에 놓는다",
+            "requires": {
+              "gold": 8
+            },
+            "outcome": {
+              "text": "펌프지기가 닢을 세고 발치의 통에서 병을 건넨다.",
+              "effects": [
+                {
+                  "gold": -8
+                },
+                {
+                  "addItem": "vein-blood-tonic"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "말없이 펌프 곁을 지난다",
+            "outcome": {
+              "text": "펌프 소리가 한참 뒤를 따른다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "펌프에서 올라온 것이 통을 채운다. 맑은 피 같기도 하고 물 같기도 하다.",
+        "choices": [
+          {
+            "label": "통에서 한 모금 받아 마신다",
+            "outcome": {
+              "text": "쓴맛 뒤에 몸이 가벼워진다.",
+              "effects": [
+                {
+                  "hp": 3
+                },
+                {
+                  "xp": 3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "통을 걷어차 엎는다",
+            "outcome": {
+              "text": "쏟아진 것이 바닥으로 스며들고 펌프가 멈춘다.",
+              "effects": [
+                {
+                  "xp": 2
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f8-vein-sleeping-miners",
+    "title": "잠든 광부들",
+    "zones": [
+      8
+    ],
+    "path": "bleeding-vein",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "갱 옆 굴에 광부들이 겹쳐 누워 잔다. 곡괭이는 손에 쥔 채이고, 숨소리마다 붉은 거품이 터진다.",
+        "choices": [
+          {
+            "label": "발끝을 세워 사이를 지난다",
+            "check": {
+              "stat": "agi",
+              "dc": 17
+            },
+            "success": {
+              "text": "광부 하나가 뒤척였지만 깨지 않는다. 굴 끝 선반에서 금화 주머니를 슬쩍 집는다.",
+              "effects": [
+                {
+                  "gold": 7
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "발밑 곡괭이가 쓰러지며 굴이 울린다. 가까운 광부가 눈을 뜬다.",
+              "effects": [],
+              "next": {
+                "combat": "red-miner",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "광부들의 숨 간격을 세어 약한 곳을 본다",
+            "check": {
+              "stat": "per",
+              "dc": 17
+            },
+            "success": {
+              "text": "한 사람만 숨이 얕다. 그에게서 붕대를 빌려 온다.",
+              "effects": [
+                {
+                  "addItem": "bandage"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "숨 세는 사이에 한 명이 돌아눕는다. 눈이 마주친다.",
+              "effects": [
+                {
+                  "hp": -1
+                }
+              ],
+              "next": {
+                "combat": "red-miner",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "조용히 돌아선다",
+            "outcome": {
+              "text": "잠꼬대가 네 이름을 한 번 부른다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f8-vein-vein-altar",
+    "title": "맥의 제단",
+    "zones": [
+      8
+    ],
+    "path": "bleeding-vein",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "광맥이 두 갈래로 갈라지는 자리에 낮은 제단이 놓였다. 제단 위 홈에 피가 고였다 말랐다를 되풀이한다.",
+        "choices": [
+          {
+            "label": "홈에 손을 얹어 피를 알아본다",
+            "requires": {
+              "flags": [
+                "vein-blood-given"
+              ]
+            },
+            "outcome": {
+              "text": "제단이 네 손바닥을 알아보고 맥을 한 번 쥐어짠다. 열린 틈으로 바람이 새어 든다.",
+              "effects": [
+                {
+                  "hp": 3
+                },
+                {
+                  "setFlag": "vein-seam-open"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "홈의 피를 말없이 핥아 맛을 본다",
+            "check": {
+              "stat": "wil",
+              "dc": 18
+            },
+            "success": {
+              "text": "쇠맛 뒤에 누군가의 기억이 얹힌다. 정신이 맑아진다.",
+              "effects": [
+                {
+                  "xp": 6
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "맛이 아니라 이름이 입에 남는다. 속이 뒤집힌다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "제단을 지나친다",
+            "outcome": {
+              "text": "제단의 홈이 네가 떠난 쪽으로 기운다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "제단 뒤 벽에 손바닥만 한 틈이 났다. 안쪽에서 맥이 가볍게 뛴다.",
+        "choices": [
+          {
+            "label": "틈에 손을 넣어 안을 더듬는다",
+            "outcome": {
+              "text": "손끝에 따뜻한 것이 닿는다. 몸이 풀린다.",
+              "effects": [
+                {
+                  "hp": 2
+                },
+                {
+                  "setFlag": "vein-seam-open"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "틈을 돌로 막는다",
+            "outcome": {
+              "text": "돌이 틈에 맞물려 맥 소리가 멎는다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f8-vein-lichen-wall",
+    "title": "붉은 이끼 벽",
+    "zones": [
+      8
+    ],
+    "path": "bleeding-vein",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "갱도 벽 전체가 붉은 이끼로 덮여 있다. 이끼 아래 돌이 숨 쉬는 것처럼 오르내린다.",
+        "choices": [
+          {
+            "label": "이끼 결을 읽어 마른 길을 찾는다",
+            "check": {
+              "stat": "per",
+              "dc": 17
+            },
+            "success": {
+              "text": "이끼가 얇은 곳을 따라가자 쓸 만한 약초 더미가 나온다.",
+              "effects": [
+                {
+                  "addItem": "antidote"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "이끼 포자가 눈과 코에 들어온다. 한참 기침한다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "이끼를 칼로 긁어 낸다",
+            "outcome": {
+              "text": "긁은 자리에서 피 같은 물이 번진다. 손이 끈적하다.",
+              "effects": [
+                {
+                  "hp": -1
+                },
+                {
+                  "xp": 3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "벽에서 떨어져 걷는다",
+            "outcome": {
+              "text": "이끼가 네 뒤에서 한 번 부푼다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f8-vein-bleeding-ceiling",
+    "title": "피 듣는 천장",
+    "zones": [
+      8
+    ],
+    "path": "bleeding-vein",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "천장 갈라진 틈에서 붉은 물이 굵은 방울로 떨어진다. 바닥에 고인 물에 방울이 닿을 때마다 갱도 전체가 한 박자 흔들린다.",
+        "choices": [
+          {
+            "label": "방울 사이로 박자를 맞춰 지난다",
+            "check": {
+              "stat": "agi",
+              "dc": 16
+            },
+            "success": {
+              "text": "방울이 어깨 한 뼘 옆에 떨어진다. 갱도가 네 걸음에 맞춰 흔들린다.",
+              "effects": [
+                {
+                  "xp": 5
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "방울 하나가 어깨에 맞자 살이 시리게 파인다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "붕대로 갈라진 틈을 틀어막는다",
+            "requires": {
+              "items": [
+                "bandage"
+              ]
+            },
+            "outcome": {
+              "text": "붕대가 붉게 젖다가 멈춘다. 방울이 멎고 갱도가 조용해진다.",
+              "effects": [
+                {
+                  "removeItem": "bandage"
+                },
+                {
+                  "xp": 6
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "돌아서 다른 길로 간다",
+            "outcome": {
+              "text": "돌아가는 길 내내 방울 소리가 귓가를 지나간다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "건너편 벽에 작은 선반이 있다. 누가 쓰다 둔 물건이 놓여 있다.",
+        "choices": [
+          {
+            "label": "선반의 병을 집는다",
+            "outcome": {
+              "text": "병마개를 열자 쓴 탕약 냄새가 난다.",
+              "effects": [
+                {
+                  "addItem": "bitter-tonic"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "선반을 그대로 둔다",
+            "outcome": {
+              "text": "방울 소리가 다시 박자를 되찾는다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f8-vein-leech-nest",
+    "title": "거머리 둥지",
+    "zones": [
+      8
+    ],
+    "path": "bleeding-vein",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "갱도 모퉁이 천장에 검은 덩어리가 매달려 있다. 덩어리가 맥박에 맞춰 부풀었다 가라앉는다.",
+        "choices": [
+          {
+            "label": "덩어리를 건드리지 않고 아래를 지난다",
+            "check": {
+              "stat": "wil",
+              "dc": 16
+            },
+            "success": {
+              "text": "숨을 죽이고 한 걸음씩 지난다. 덩어리가 맥과 함께 가라앉는다.",
+              "effects": [
+                {
+                  "xp": 5
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "긴장한 숨이 새어 나간다. 덩어리가 터지듯 떨어져 내린다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": {
+                "combat": "vein-leech",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "뼈 부적을 천장에 걸어 둔다",
+            "requires": {
+              "items": [
+                "bone-charm"
+              ]
+            },
+            "outcome": {
+              "text": "부적이 천장에 닿자 덩어리가 오그라든다. 부적은 검게 변한다.",
+              "effects": [
+                {
+                  "removeItem": "bone-charm"
+                },
+                {
+                  "xp": 6
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "다른 길로 에돌아간다",
+            "outcome": {
+              "text": "멀리서 덩어리가 터지는 소리가 한 번 들린다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "덩어리 밑에 말라붙은 물주머니가 매달려 있다. 안에 무언가 들었다.",
+        "choices": [
+          {
+            "label": "주머니를 칼로 따서 연다",
+            "outcome": {
+              "text": "안에서 마른 빵과 금화 몇 닢이 나온다.",
+              "effects": [
+                {
+                  "gold": 4
+                },
+                {
+                  "hp": 1
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "주머니를 건드리지 않는다",
+            "outcome": {
+              "text": "덩어리가 한 번 더 부풀고 가라앉는다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f8-vein-miner-ledger",
+    "title": "광부의 장부",
+    "zones": [
+      8
+    ],
+    "path": "bleeding-vein",
+    "weight": 1,
+    "theme": null,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "갱 입구 책상에 장부가 펼쳐져 있다. 이름 옆마다 붉은 손가락 자국이 찍혀 있고, 아래쪽 이름은 아직 마르지 않았다.",
+        "choices": [
+          {
+            "label": "장부에서 아직 마르지 않은 이름을 따라 읽는다",
+            "check": {
+              "stat": "per",
+              "dc": 18
+            },
+            "success": {
+              "text": "마르지 않은 이름들이 같은 갱도를 가리킨다. 그 갱이 안전한 길이다.",
+              "effects": [
+                {
+                  "xp": 6
+                }
+              ],
+              "next": "b"
+            },
+            "failure": {
+              "text": "글씨가 번져 눈앞이 붉어진다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "맥이 열린 자리를 알아보는 손으로 장 끝을 펴 본다",
+            "requires": {
+              "flags": [
+                "vein-seam-open"
+              ]
+            },
+            "outcome": {
+              "text": "장 끝에 갱도 약도가 있다. 약도의 한 줄이 네 쪽을 향해 길게 이어진다.",
+              "effects": [
+                {
+                  "xp": 4
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "장부를 덮고 지나간다",
+            "outcome": {
+              "text": "책상 서랍이 한 번 열렸다 닫힌다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      },
+      "b": {
+        "text": "장부 곁에 열쇠가 걸려 있다. 갱의 한 칸을 여는 열쇠 같다.",
+        "choices": [
+          {
+            "label": "열쇠를 떼어 챙긴다",
+            "outcome": {
+              "text": "열쇠는 녹슬었지만 이가 맞는다.",
+              "effects": [
+                {
+                  "addItem": "rusted-key"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "곁의 광부에게 금화 6닢을 쥐여 주고 약도를 받는다",
+            "requires": {
+              "gold": 6
+            },
+            "outcome": {
+              "text": "광부가 금화를 말없이 쥔다. 손가락 자국이 찍힌 약도 한 장이 건너온다.",
+              "effects": [
+                {
+                  "gold": -6
+                },
+                {
+                  "xp": 5
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "걸어 둔 채로 둔다",
+            "outcome": {
+              "text": "열쇠가 못에 걸려 흔들린다.",
+              "effects": [],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  }
+]

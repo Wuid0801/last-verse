@@ -1,0 +1,106 @@
+[
+  {
+    "id": "gate-throne-stair",
+    "title": "왕좌 아래 문",
+    "zones": [
+      9
+    ],
+    "weight": 1,
+    "theme": null,
+    "gate": true,
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "마지막 계단 끝에 낮은 문이 서 있다. 문 아래 돌계단에 문지기가 앉아 위를 지킨다. 문틈으로 위가 아니라 아래에서 바람이 분다.",
+        "choices": [
+          {
+            "label": "이름을 읽어 준 일을 말한다",
+            "requires": {
+              "flags": [
+                "names-true-name"
+              ]
+            },
+            "outcome": {
+              "text": "문지기가 머리를 천천히 끄덕인다. 이름을 아는 자를 막은 적은 없다. 문이 열린다.",
+              "effects": [],
+              "next": "after"
+            }
+          },
+          {
+            "label": "무덤을 돌본 손을 내보인다",
+            "requires": {
+              "flags": [
+                "names-grave-tended"
+              ]
+            },
+            "outcome": {
+              "text": "문지기가 손바닥의 흙을 본다. 길게 숨을 내쉬고 비켜선다.",
+              "effects": [],
+              "next": "after"
+            }
+          },
+          {
+            "label": "문지기의 눈을 피해 문틈으로 파고든다",
+            "check": {
+              "stat": "agi",
+              "dc": 18
+            },
+            "success": {
+              "text": "몸이 문틈을 빠져나간다. 문지기는 고개를 들지 않는다.",
+              "effects": [],
+              "next": "after"
+            },
+            "failure": {
+              "text": "발이 계단을 울린다. 문지기가 일어선다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": {
+                "combat": "stair-keeper",
+                "then": "after"
+              }
+            }
+          },
+          {
+            "label": "문지기와 맞선다",
+            "outcome": {
+              "text": "문지기가 돌계단에서 일어서며 창을 짚는다.",
+              "effects": [],
+              "next": {
+                "combat": "stair-keeper",
+                "then": "after"
+              }
+            }
+          }
+        ]
+      },
+      "after": {
+        "text": "문이 열린다. 문 너머로 계단이 더 이어지고, 아래에서 올라오는 바람이 이름 모를 냄새를 싣고 온다.",
+        "choices": [
+          {
+            "label": "문을 넘는다",
+            "outcome": {
+              "text": "발을 들인다. 문이 등 뒤에서 조용히 닫힌다.",
+              "effects": [],
+              "next": null
+            }
+          },
+          {
+            "label": "숨을 돌린 뒤 넘는다",
+            "outcome": {
+              "text": "계단 끝에서 잠시 눈을 감는다. 숨이 돌아온다.",
+              "effects": [
+                {
+                  "hp": 2
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  }
+]

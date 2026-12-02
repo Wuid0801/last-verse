@@ -1,68 +1,265 @@
 [
   {
-    "id": "t-bell-fork", "title": "세 갈래 길", "zones": [1, 2], "weight": 6, "theme": "bell",
+    "id": "t-bell-fork",
+    "title": "세 갈래 길",
+    "zones": [
+      1,
+      2
+    ],
+    "weight": 6,
+    "theme": "bell",
     "start": "a",
     "steps": {
       "a": {
         "text": "길이 셋으로 갈라진다. 셋 다 똑같이 어둡고, 바람은 어느 쪽에서도 불지 않는다.",
         "choices": [
-          { "label": "작은 종을 흔든다", "requires": { "items": ["bell"] },
-            "outcome": { "text": "맑은 소리가 한쪽 길에서만 되돌아온다. 그 길 끝에 누가 떨어뜨린 금화가 있다.", "effects": [{ "gold": 6 }], "next": null } },
-          { "label": "바닥의 발자국을 읽는다", "check": { "stat": "per", "dc": 12 },
-            "success": { "text": "가장 많이 밟힌 길을 고른다. 끝에 굳은 빵 한 덩이가 놓여 있다.", "effects": [{ "addItem": "stale-bread" }], "next": null },
-            "failure": { "text": "발자국은 원을 그리며 제자리로 돌아온다. 헤매다 기운이 빠진다.", "effects": [{ "hp": -2 }], "next": null } },
-          { "label": "아무 길이나 간다",
-            "outcome": { "text": "고른 길 끝에서 무언가 갉는 소리가 난다.", "effects": [], "next": { "combat": "gnawing-dead", "then": null } } }
+          {
+            "label": "작은 종을 흔든다",
+            "requires": {
+              "items": [
+                "bell"
+              ]
+            },
+            "outcome": {
+              "text": "맑은 소리가 한쪽 길에서만 되돌아온다. 그 길 끝에 누가 떨어뜨린 금화가 있다.",
+              "effects": [
+                {
+                  "gold": 6
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "바닥의 발자국을 읽는다",
+            "check": {
+              "stat": "per",
+              "dc": 12
+            },
+            "success": {
+              "text": "가장 많이 밟힌 길을 고른다. 끝에 굳은 빵 한 덩이가 놓여 있다.",
+              "effects": [
+                {
+                  "addItem": "stale-bread"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "발자국은 원을 그리며 제자리로 돌아온다. 헤매다 기운이 빠진다.",
+              "effects": [
+                {
+                  "hp": -2
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "아무 길이나 간다",
+            "outcome": {
+              "text": "고른 길 끝에서 무언가 갉는 소리가 난다.",
+              "effects": [],
+              "next": {
+                "combat": "gnawing-dead",
+                "then": null
+              }
+            }
+          }
         ]
       }
     }
   },
   {
-    "id": "t-bell-echo", "title": "대답하는 종소리", "zones": [3], "weight": 6, "theme": "bell",
+    "id": "t-bell-echo",
+    "title": "대답하는 종소리",
+    "zones": [
+      3
+    ],
+    "weight": 6,
+    "theme": "bell",
     "start": "a",
     "steps": {
       "a": {
         "text": "어둠 저편에서 종소리가 난다. 허리의 작은 종과 꼭 같은 소리다.",
         "choices": [
-          { "label": "작은 종을 흔들어 대답한다", "requires": { "items": ["bell"] }, "check": { "stat": "wil", "dc": 13 },
-            "success": { "text": "저편 종소리가 멎는다. 무엇이었든 대답에 만족한 모양이다. 발치에 무덤 이끼가 돋아 있다.", "effects": [{ "addItem": "grave-moss" }], "next": null },
-            "failure": { "text": "저편 소리가 점점 가까워진다.", "effects": [], "next": "near" } },
-          { "label": "소리를 따라간다", "outcome": { "text": "종소리를 따라 굴 깊숙이 들어간다.", "effects": [], "next": "near" } },
-          { "label": "귀를 막고 돌아간다", "outcome": { "text": "종소리는 등 뒤에서 한참 울리다 그친다.", "effects": [], "next": null } }
+          {
+            "label": "작은 종을 흔들어 대답한다",
+            "requires": {
+              "items": [
+                "bell"
+              ]
+            },
+            "check": {
+              "stat": "wil",
+              "dc": 13
+            },
+            "success": {
+              "text": "저편 종소리가 멎는다. 무엇이었든 대답에 만족한 모양이다. 발치에 무덤 이끼가 돋아 있다.",
+              "effects": [
+                {
+                  "addItem": "grave-moss"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "저편 소리가 점점 가까워진다.",
+              "effects": [],
+              "next": "near"
+            }
+          },
+          {
+            "label": "소리를 따라간다",
+            "outcome": {
+              "text": "종소리를 따라 굴 깊숙이 들어간다.",
+              "effects": [],
+              "next": "near"
+            }
+          },
+          {
+            "label": "귀를 막고 돌아간다",
+            "outcome": {
+              "text": "종소리는 등 뒤에서 한참 울리다 그친다.",
+              "effects": [],
+              "next": null
+            }
+          }
         ]
       },
       "near": {
         "text": "소리의 끝에 돌 먹는 자가 웅크려 있다. 녀석이 흉내 내던 소리를 멈추고 작은 종을 보며 입맛을 다신다.",
         "choices": [
-          { "label": "작은 종을 굴려 준다",
-            "outcome": { "text": "작은 종을 바닥에 굴린다. 돌 먹는 자가 그것을 품고 물러나며 울려 보고, 깔고 앉았던 쇠망치를 남긴다.",
-              "effects": [{ "loseThemeItem": true }, { "addItem": "iron-maul" }], "next": null } },
-          { "label": "맞선다",
-            "outcome": { "text": "{무기:을/를} 고쳐 쥔다. 녀석이 바위 같은 몸을 일으킨다.", "effects": [], "next": { "combat": "stone-eater", "then": null } } },
-          { "label": "슬그머니 물러선다", "check": { "stat": "agi", "dc": 13 },
-            "success": { "text": "녀석이 고개를 돌리기 전에 빠져나온다.", "effects": [], "next": null },
-            "failure": { "text": "돌 같은 손이 등을 후려친다.", "effects": [{ "hp": -3 }], "next": null } }
+          {
+            "label": "작은 종을 굴려 준다",
+            "outcome": {
+              "text": "작은 종을 바닥에 굴린다. 돌 먹는 자가 그것을 품고 물러나며 울려 보고, 깔고 앉았던 쇠망치를 남긴다.",
+              "effects": [
+                {
+                  "loseThemeItem": true
+                },
+                {
+                  "addItem": "iron-maul"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "맞선다",
+            "outcome": {
+              "text": "{무기:을/를} 고쳐 쥔다. 녀석이 바위 같은 몸을 일으킨다.",
+              "effects": [],
+              "next": {
+                "combat": "stone-eater",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "슬그머니 물러선다",
+            "check": {
+              "stat": "agi",
+              "dc": 13
+            },
+            "success": {
+              "text": "녀석이 고개를 돌리기 전에 빠져나온다.",
+              "effects": [],
+              "next": null
+            },
+            "failure": {
+              "text": "돌 같은 손이 등을 후려친다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          }
         ]
       }
     }
   },
   {
-    "id": "t-bell-lost-way", "title": "길 잃은 자리", "zones": [4, 5], "weight": 6, "theme": "bell",
+    "id": "t-bell-lost-way",
+    "title": "길 잃은 자리",
+    "zones": [
+      4,
+      5
+    ],
+    "weight": 6,
+    "theme": "bell",
     "start": "a",
     "steps": {
       "a": {
         "text": "같은 기둥을 세 번째 지난다. 그을린 표식들이 저마다 다른 쪽을 가리킨다.",
         "choices": [
-          { "label": "작은 종을 흔든다", "requires": { "items": ["bell"] },
-            "outcome": { "text": "소리가 기둥 사이를 돌다 한쪽 벽에서 멎는다. 벽 뒤 숨은 길에 금화가 흩어져 있다.", "effects": [{ "gold": 8 }], "next": null } },
-          { "label": "그을린 지도를 편다", "requires": { "items": ["charred-map"] },
-            "outcome": { "text": "타다 남은 선이 기둥의 순서와 맞는다. 길이 보인다.", "effects": [], "next": null } },
-          { "label": "작은 종을 기둥에 매달고 간다",
-            "outcome": { "text": "작은 종을 기둥에 매단다. 바람에 울리는 소리를 등지고 걸으니 길이 곧게 펴진다. 발밑에 붉은 물약 한 병이 굴러 있다.",
-              "effects": [{ "loseThemeItem": true }, { "addItem": "red-draught" }], "next": null } },
-          { "label": "감으로 걷는다", "check": { "stat": "per", "dc": 15 },
-            "success": { "text": "그을음이 한쪽으로만 짙다. 그쪽으로 빠져나온다.", "effects": [], "next": null },
-            "failure": { "text": "헤매는 사이 무언가 냄새를 맡았다.", "effects": [], "next": { "combat": "skinless-hunter", "then": null } } }
+          {
+            "label": "작은 종을 흔든다",
+            "requires": {
+              "items": [
+                "bell"
+              ]
+            },
+            "outcome": {
+              "text": "소리가 기둥 사이를 돌다 한쪽 벽에서 멎는다. 벽 뒤 숨은 길에 금화가 흩어져 있다.",
+              "effects": [
+                {
+                  "gold": 8
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "그을린 지도를 편다",
+            "requires": {
+              "items": [
+                "charred-map"
+              ]
+            },
+            "outcome": {
+              "text": "타다 남은 선이 기둥의 순서와 맞는다. 길이 보인다.",
+              "effects": [],
+              "next": null
+            }
+          },
+          {
+            "label": "작은 종을 기둥에 매달고 간다",
+            "outcome": {
+              "text": "작은 종을 기둥에 매단다. 바람에 울리는 소리를 등지고 걸으니 길이 곧게 펴진다. 발밑에 붉은 물약 한 병이 굴러 있다.",
+              "effects": [
+                {
+                  "loseThemeItem": true
+                },
+                {
+                  "addItem": "red-draught"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "감으로 걷는다",
+            "check": {
+              "stat": "per",
+              "dc": 15
+            },
+            "success": {
+              "text": "그을음이 한쪽으로만 짙다. 그쪽으로 빠져나온다.",
+              "effects": [],
+              "next": null
+            },
+            "failure": {
+              "text": "헤매는 사이 무언가 냄새를 맡았다.",
+              "effects": [],
+              "next": {
+                "combat": "skinless-hunter",
+                "then": null
+              }
+            }
+          }
         ]
       }
     }
@@ -144,6 +341,92 @@
               "effects": [
                 {
                   "hp": -3
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "t-bell-depths",
+    "title": "말 없는 종",
+    "zones": [
+      9
+    ],
+    "weight": 6,
+    "theme": "bell",
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "마지막 계단 중간에 종탑 하나가 서 있다. 종은 있는데 추가 없다. 작은 종이 그 박자에 맞춰 운다.",
+        "choices": [
+          {
+            "label": "작은 종을 빈 종틀에 걸어 두고 간다",
+            "outcome": {
+              "text": "작은 종을 빈 종틀에 건다. 종은 한 번 울고 그대로 굳는다. 종틀 밑에서 그림 벌집 한 덩이가 떨어진다.",
+              "effects": [
+                {
+                  "loseThemeItem": true
+                },
+                {
+                  "addItem": "painted-honeycomb"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "작은 종으로 종탑의 박자를 맞춘다",
+            "requires": {
+              "items": [
+                "bell"
+              ]
+            },
+            "check": {
+              "stat": "per",
+              "dc": 19
+            },
+            "success": {
+              "text": "계단이 박자에 맞춰 낮아진다. 한 층 위에서 금화를 줍는다.",
+              "effects": [
+                {
+                  "gold": 20
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "박자가 어긋난다. 계단 파수꾼이 소리를 듣고 내려온다.",
+              "effects": [],
+              "next": {
+                "combat": "stair-sentinel",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "귀를 막고 한 계단씩 오른다",
+            "check": {
+              "stat": "wil",
+              "dc": 18
+            },
+            "success": {
+              "text": "소리가 닿지 않는다. 숨이 고르게 돌아온다.",
+              "effects": [
+                {
+                  "hp": 3
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "귀를 막은 손 사이로 소리가 새어 든다. 머리가 울린다.",
+              "effects": [
+                {
+                  "hp": -4
                 }
               ],
               "next": null

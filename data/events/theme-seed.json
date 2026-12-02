@@ -1,58 +1,232 @@
 [
   {
-    "id": "t-seed-soil", "title": "검은 흙", "zones": [1, 2], "weight": 6, "theme": "seed",
+    "id": "t-seed-soil",
+    "title": "검은 흙",
+    "zones": [
+      1,
+      2
+    ],
+    "weight": 6,
+    "theme": "seed",
     "start": "a",
     "steps": {
       "a": {
         "text": "무너진 벽 밑에 검은 흙이 쌓였다. 손에 쥔 씨앗이 그쪽으로 기우는 것 같다.",
         "choices": [
-          { "label": "씨앗을 흙에 대 본다", "requires": { "items": ["seed"] },
-            "outcome": { "text": "흙이 미지근하다. 아직 깊지 않다는 것을 손이 안다. 흙 위의 무덤 이끼를 한 줌 걷어 온다.",
-              "effects": [{ "addItem": "grave-moss" }], "next": null } },
-          { "label": "흙을 판다", "check": { "stat": "str", "dc": 12 },
-            "success": { "text": "흙 밑에서 녹슨 열쇠가 나온다.", "effects": [{ "addItem": "rusted-key" }], "next": null },
-            "failure": { "text": "흙 속에 누워 있던 것이 일어난다.", "effects": [], "next": { "combat": "gnawing-dead", "then": null } } },
-          { "label": "지나간다", "outcome": { "text": "흙 냄새가 한동안 손에 남는다.", "effects": [], "next": null } }
+          {
+            "label": "씨앗을 흙에 대 본다",
+            "requires": {
+              "items": [
+                "seed"
+              ]
+            },
+            "outcome": {
+              "text": "흙이 미지근하다. 아직 깊지 않다는 것을 손이 안다. 흙 위의 무덤 이끼를 한 줌 걷어 온다.",
+              "effects": [
+                {
+                  "addItem": "grave-moss"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "흙을 판다",
+            "check": {
+              "stat": "str",
+              "dc": 12
+            },
+            "success": {
+              "text": "흙 밑에서 녹슨 열쇠가 나온다.",
+              "effects": [
+                {
+                  "addItem": "rusted-key"
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "흙 속에 누워 있던 것이 일어난다.",
+              "effects": [],
+              "next": {
+                "combat": "gnawing-dead",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "지나간다",
+            "outcome": {
+              "text": "흙 냄새가 한동안 손에 남는다.",
+              "effects": [],
+              "next": null
+            }
+          }
         ]
       }
     }
   },
   {
-    "id": "t-seed-hunger", "title": "돌 먹는 자의 허기", "zones": [3], "weight": 6, "theme": "seed",
+    "id": "t-seed-hunger",
+    "title": "돌 먹는 자의 허기",
+    "zones": [
+      3
+    ],
+    "weight": 6,
+    "theme": "seed",
     "start": "a",
     "steps": {
       "a": {
         "text": "돌 먹는 자가 바위를 씹다 멈춘다. 콧구멍이 씨앗 쥔 주먹을 향해 벌름거린다.",
         "choices": [
-          { "label": "씨앗을 내준다",
-            "outcome": { "text": "씨앗을 녀석의 넓은 손바닥에 떨군다. 녀석은 그것을 삼키지 않고 바위 틈에 숨겨 두더니, 씹던 바위에서 금화를 뱉어 준다.",
-              "effects": [{ "loseThemeItem": true }, { "gold": 12 }], "next": null } },
-          { "label": "주먹을 꽉 쥐고 버틴다", "requires": { "items": ["seed"] }, "check": { "stat": "wil", "dc": 14 },
-            "success": { "text": "녀석이 한참 냄새를 맡다 바위로 돌아간다. 씨앗은 손안에서 따뜻하다.", "effects": [{ "hp": 2 }], "next": null },
-            "failure": { "text": "녀석이 주먹째 물어뜯으려 덤빈다.", "effects": [], "next": { "combat": "stone-eater", "then": null } } },
-          { "label": "달아난다", "check": { "stat": "agi", "dc": 13 },
-            "success": { "text": "녀석이 무거운 몸을 돌리기 전에 멀어진다.", "effects": [], "next": null },
-            "failure": { "text": "바위 조각이 날아와 어깨를 찍는다.", "effects": [{ "hp": -3 }], "next": null } }
+          {
+            "label": "씨앗을 내준다",
+            "outcome": {
+              "text": "씨앗을 녀석의 넓은 손바닥에 떨군다. 녀석은 그것을 삼키지 않고 바위 틈에 숨겨 두더니, 씹던 바위에서 금화를 뱉어 준다.",
+              "effects": [
+                {
+                  "loseThemeItem": true
+                },
+                {
+                  "gold": 12
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "주먹을 꽉 쥐고 버틴다",
+            "requires": {
+              "items": [
+                "seed"
+              ]
+            },
+            "check": {
+              "stat": "wil",
+              "dc": 14
+            },
+            "success": {
+              "text": "녀석이 한참 냄새를 맡다 바위로 돌아간다. 씨앗은 손안에서 따뜻하다.",
+              "effects": [
+                {
+                  "hp": 2
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "녀석이 주먹째 물어뜯으려 덤빈다.",
+              "effects": [],
+              "next": {
+                "combat": "stone-eater",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "달아난다",
+            "check": {
+              "stat": "agi",
+              "dc": 13
+            },
+            "success": {
+              "text": "녀석이 무거운 몸을 돌리기 전에 멀어진다.",
+              "effects": [],
+              "next": null
+            },
+            "failure": {
+              "text": "바위 조각이 날아와 어깨를 찍는다.",
+              "effects": [
+                {
+                  "hp": -3
+                }
+              ],
+              "next": null
+            }
+          }
         ]
       }
     }
   },
   {
-    "id": "t-seed-chasm", "title": "끝이 안 보이는 틈", "zones": [4, 5], "weight": 6, "theme": "seed",
+    "id": "t-seed-chasm",
+    "title": "끝이 안 보이는 틈",
+    "zones": [
+      4,
+      5
+    ],
+    "weight": 6,
+    "theme": "seed",
     "start": "a",
     "steps": {
       "a": {
         "text": "바닥이 갈라져 끝이 보이지 않는 틈이 났다. 틈에서 따뜻한 숨 같은 바람이 올라온다.",
         "choices": [
-          { "label": "씨앗을 틈에 떨군다",
-            "outcome": { "text": "씨앗을 틈에 떨군다. 한참 뒤에야 아주 작은 소리가 난다. 올라오는 바람에 몸이 가벼워진다.",
-              "effects": [{ "loseThemeItem": true }, { "hp": 6 }], "next": null } },
-          { "label": "씨앗을 바람에 대 본다", "requires": { "items": ["seed"] }, "check": { "stat": "per", "dc": 15 },
-            "success": { "text": "씨앗이 손안에서 식는다. 여기는 아직 가장 깊은 곳이 아니다. 그 앎이 다리에 힘을 준다.", "effects": [{ "maxHp": 1 }], "next": null },
-            "failure": { "text": "바람 소리에 귀를 기울이는 사이 등 뒤로 무언가 다가왔다.", "effects": [], "next": { "combat": "skinless-hunter", "then": null } } },
-          { "label": "틈을 건너뛴다", "check": { "stat": "agi", "dc": 14 },
-            "success": { "text": "틈 건너편에 발이 닿는다.", "effects": [], "next": null },
-            "failure": { "text": "틈 가장자리가 무너진다. 겨우 기어 올라온다.", "effects": [{ "hp": -4 }], "next": null } }
+          {
+            "label": "씨앗을 틈에 떨군다",
+            "outcome": {
+              "text": "씨앗을 틈에 떨군다. 한참 뒤에야 아주 작은 소리가 난다. 올라오는 바람에 몸이 가벼워진다.",
+              "effects": [
+                {
+                  "loseThemeItem": true
+                },
+                {
+                  "hp": 6
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "씨앗을 바람에 대 본다",
+            "requires": {
+              "items": [
+                "seed"
+              ]
+            },
+            "check": {
+              "stat": "per",
+              "dc": 15
+            },
+            "success": {
+              "text": "씨앗이 손안에서 식는다. 여기는 아직 가장 깊은 곳이 아니다. 그 앎이 다리에 힘을 준다.",
+              "effects": [
+                {
+                  "maxHp": 1
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "바람 소리에 귀를 기울이는 사이 등 뒤로 무언가 다가왔다.",
+              "effects": [],
+              "next": {
+                "combat": "skinless-hunter",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "틈을 건너뛴다",
+            "check": {
+              "stat": "agi",
+              "dc": 14
+            },
+            "success": {
+              "text": "틈 건너편에 발이 닿는다.",
+              "effects": [],
+              "next": null
+            },
+            "failure": {
+              "text": "틈 가장자리가 무너진다. 겨우 기어 올라온다.",
+              "effects": [
+                {
+                  "hp": -4
+                }
+              ],
+              "next": null
+            }
+          }
         ]
       }
     }
@@ -134,6 +308,95 @@
               "effects": [
                 {
                   "hp": -3
+                }
+              ],
+              "next": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "t-seed-depths",
+    "title": "피 속의 싹",
+    "zones": [
+      8
+    ],
+    "weight": 6,
+    "theme": "seed",
+    "start": "a",
+    "steps": {
+      "a": {
+        "text": "피 흐르는 광맥의 갱도 바닥에 붉은 물이 고여 뿌리처럼 갈라진다. 품속의 씨앗이 그 물 쪽으로 싹눈을 내민다.",
+        "choices": [
+          {
+            "label": "씨앗을 붉은 물에 심는다",
+            "outcome": {
+              "text": "씨앗을 붉은 물에 심는다. 싹은 피를 한 모금 빨고 시들어 버리고, 씨앗은 다시 나오지 않는다. 뿌리 자리에서 광맥 피탕 한 병이 올라온다.",
+              "effects": [
+                {
+                  "loseThemeItem": true
+                },
+                {
+                  "addItem": "vein-blood-tonic"
+                }
+              ],
+              "next": null
+            }
+          },
+          {
+            "label": "씨앗을 쥐고 싹눈이 가리키는 갈래를 따라간다",
+            "requires": {
+              "items": [
+                "seed"
+              ]
+            },
+            "check": {
+              "stat": "wil",
+              "dc": 18
+            },
+            "success": {
+              "text": "싹눈이 마른 갈래만 짚는다. 광맥 깊은 곳을 돌아 나오자 몸이 한결 든든하다.",
+              "effects": [
+                {
+                  "maxHp": 1
+                },
+                {
+                  "hp": 3
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "붉은 물이 발목을 감고 올라온다. 물속에서 광맥 거머리가 일어난다.",
+              "effects": [],
+              "next": {
+                "combat": "vein-leech",
+                "then": null
+              }
+            }
+          },
+          {
+            "label": "갱도 벽을 더듬어 마른 길을 찾는다",
+            "check": {
+              "stat": "per",
+              "dc": 17
+            },
+            "success": {
+              "text": "벽 틈에 굳은 금 부스러기가 박혀 있다.",
+              "effects": [
+                {
+                  "gold": 15
+                }
+              ],
+              "next": null
+            },
+            "failure": {
+              "text": "벽이 피를 뿜어 팔이 젖는다. 쓰리다.",
+              "effects": [
+                {
+                  "hp": -4
                 }
               ],
               "next": null
