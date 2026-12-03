@@ -324,11 +324,11 @@ test('shown chances follow the real faces: nat 1 and crit range count, dodge is 
 const withItems = items => { const s = structuredClone(story); Object.assign(s.items, items); return s; };
 const cures = withItems({
   antidote: { id: 'antidote', name: '해독약', kind: 'consumable', cure: 'poison', price: 4 },
-  bandage: { id: 'bandage', name: '붕대', kind: 'consumable', cure: 'bleed', heal: 1, price: 3 },
+  bandage: { id: 'bandage', name: '붕대', kind: 'consumable', cure: 'bleed', healPct: 25, price: 8 },
 });
 const sick = bag => { const r = inFight({ stats: dodge, bag, hp: 10 }); return { ...r, at: { combat: { ...r.at.combat, meStatus: { poison: 3, bleed: 3 } } } }; };
 
-test('the antidote cures poison only; the bandage cures bleeding and heals 1', () => {
+test('the antidote cures poison only; the bandage cures bleeding and heals a quarter of max hp', () => {
   const a = combatTurn(cures, sick(['antidote']), { item: 'antidote' });
   assert.equal(a.at.combat.meStatus.poison, undefined);
   assert.ok(a.at.combat.meStatus.bleed);
@@ -336,7 +336,7 @@ test('the antidote cures poison only; the bandage cures bleeding and heals 1', (
   const b = combatTurn(cures, sick(['bandage']), { item: 'bandage' });
   assert.equal(b.at.combat.meStatus.bleed, undefined);
   assert.ok(b.at.combat.meStatus.poison);
-  assert.ok(b.hp >= 10 && b.transcript.some(e => e.text.includes('체력 1 회복')));
+  assert.ok(b.transcript.some(e => e.text.includes(`체력 ${Math.ceil(b.maxHp / 4)} 회복`))); // 최대 체력의 25%, 올림
   assert.deepEqual(b.bag, []);
 });
 
@@ -363,7 +363,7 @@ test('cure items are combat-only outside a fight', () => {
   const base = beginDescent(cures, startRun(cures, { seed: 1, unlockedClassIds: ['sellsword'] }), 'sellsword');
   const r = { ...base, hp: 5, bag: ['bandage'] };
   const bag = v(cures, r).sheet.bag[0];
-  assert.deepEqual([bag.usable, bag.blocked, bag.note], [false, '싸움 중에만 쓴다', '출혈 멈춤 · 체력 +1']);
+  assert.deepEqual([bag.usable, bag.blocked, bag.note], [false, '싸움 중에만 쓴다', '출혈 멈춤 · 최대 체력의 25% 회복']);
   assert.equal(useItem(cures, r, 0), r);
 });
 

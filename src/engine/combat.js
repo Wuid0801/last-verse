@@ -84,7 +84,9 @@ function win(story, run, rng) {
 
 const omitStun = ({ stun, ...rest }) => rest;
 // 걸리지 않은 상태의 약(체력 회복도 없는)은 내놓지 않는다
-const consumables = (story, run) => run.bag.filter(id => { const i = story.items[id]; return i.kind === 'consumable' && !(i.cure && !i.heal && !run.at.combat.meStatus[i.cure]); });
+// 회복량: 고정(heal) 또는 최대 체력의 비율(healPct, 올림). 비율은 깊은 층에서도 쓸모가 줄지 않게 한다
+const healOf = (item, maxHp) => (item.healPct ? Math.max(1, Math.ceil(maxHp * item.healPct / 100)) : item.heal || 0);
+const consumables = (story, run) => run.bag.filter(id => { const i = story.items[id]; return i.kind === 'consumable' && !(i.cure && !i.heal && !i.healPct && !run.at.combat.meStatus[i.cure]); });
 
 // 방어하다가 적의 공격을 피하면 이만큼 되받아친다. 방어가 시간만 끄는 선택지가 되지 않게 한다.
 const COUNTER = 2;
@@ -249,9 +251,10 @@ function combatTurn(story, run, action) {
     if (i < 0) return run;
     const cured = item.cure && r.at.combat.meStatus[item.cure] ? item.cure : null; // 걸리지 않은 상태의 약은 헛수고
     const { [cured]: _gone, ...left } = r.at.combat.meStatus;
+    const heal = healOf(item, r.maxHp);
     const text = [`${withJosa(item.name, '을/를')} 쓴다.`, cured && `${withJosa(STATUSES[cured].name, '이/가')} 풀린다.`,
-      item.heal && `체력 ${item.heal} 회복.`].filter(Boolean).join(' ');
-    r = say(story, { ...r, hp: Math.min(r.maxHp, r.hp + (item.heal || 0)), bag: r.bag.filter((_, j) => j !== i),
+      heal && `체력 ${heal} 회복.`].filter(Boolean).join(' ');
+    r = say(story, { ...r, hp: Math.min(r.maxHp, r.hp + heal), bag: r.bag.filter((_, j) => j !== i),
       at: { combat: { ...run.at.combat, itemMenu: false, meStatus: cured ? left : r.at.combat.meStatus } } }, 'gm', text);
   }
   r = { ...r, at: { combat: { ...r.at.combat, firstTurn: false, aim, cooldown } } }; // 한 턴이 지났다

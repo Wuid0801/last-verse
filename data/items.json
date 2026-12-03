@@ -34,8 +34,8 @@
   { "id": "painted-honeycomb", "name": "그림 벌집", "kind": "consumable", "heal": 18, "price": 18, "shop": [8, 9] },
   { "id": "ever-petal-tea", "name": "시들지 않는 꽃차", "kind": "consumable", "heal": 20, "price": 20, "shop": [10, 10] },
   { "id": "hour-cordial", "name": "되감은 시간주", "kind": "consumable", "heal": 20, "price": 20, "shop": [10, 10] },
-  { "id": "antidote", "name": "해독약", "kind": "consumable", "cure": "poison", "price": 4, "shop": [2, 10] },
-  { "id": "bandage", "name": "붕대", "kind": "consumable", "cure": "bleed", "heal": 1, "price": 3, "shop": [2, 10] },
+  { "id": "antidote", "name": "해독약", "kind": "consumable", "cure": "poison", "healPct": 25, "price": 8, "shop": [2, 10] },
+  { "id": "bandage", "name": "붕대", "kind": "consumable", "cure": "bleed", "healPct": 25, "price": 8, "shop": [2, 10] },
   { "id": "white-honey", "name": "흰 꿀", "kind": "consumable", "heal": 10, "price": 10, "shop": [4, 10] },
 
   { "id": "bent-pick", "name": "구부러진 꼬챙이", "kind": "key", "price": 5 },

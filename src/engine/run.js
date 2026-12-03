@@ -285,7 +285,7 @@ function itemNote(i) {
   const statName = Object.fromEntries(STAT_NAMES);
   if (i.kind === 'weapon') return `피해 ${2 + (i.damage || 0)} · ${statName[i.stat || 'str']}`;
   if (i.kind === 'armor') return `받는 피해 -${i.armor}`;
-  if (i.cure) return [i.cure === 'bleed' ? '출혈 멈춤' : `${STATUSES[i.cure].name} 풀기`, i.heal && `체력 +${i.heal}`].filter(Boolean).join(' · ');
+  if (i.cure) return [i.cure === 'bleed' ? '출혈 멈춤' : `${STATUSES[i.cure].name} 풀기`, i.heal && `체력 +${i.heal}`, i.healPct && `최대 체력의 ${i.healPct}% 회복`].filter(Boolean).join(' · ');
   return i.heal ? `체력 +${i.heal}` : '';
 }
 

@@ -130,6 +130,7 @@ function validateStory(story) {
   for (const i of Object.values(story.items)) {
     if (i.stat !== undefined && !STATS.includes(i.stat)) err(`items ${i.id}: 알 수 없는 능력치 '${i.stat}'`);
     if (i.cure !== undefined && !STATUSES[i.cure]) err(`items ${i.id}: cure에 없는 상태 '${i.cure}'`);
+    if (i.healPct !== undefined && !(count(i.healPct, 1, 100) && i.kind === 'consumable' && i.cure)) err(`items ${i.id}: healPct는 상태를 푸는 소모품의 1~100 정수 ('${i.healPct}')`); // 비율 회복은 싸움에서만 쓰는 약에만
     if (i.verb !== undefined && !(typeof i.verb === 'string' && i.verb.trim())) err(`items ${i.id}: verb는 비어 있지 않은 글`);
     if (i.onHit !== undefined) {
       if (i.kind !== 'weapon') err(`items ${i.id}: onHit은 무기에만 있다`);
